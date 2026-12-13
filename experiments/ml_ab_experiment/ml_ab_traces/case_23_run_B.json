@@ -1,0 +1,167 @@
+{
+  "case_id": "case_23",
+  "campaign_id": "campaign_22",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-07-19",
+  "budget_usd": 137.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 9494,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_101",
+      "scope_id": "scope_79",
+      "scope_summary": "Los Angeles/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_373",
+      "reference_delivery_date": "2026-07-06",
+      "evaluated_at_spend_usd": 64.0,
+      "predicted_confirmed_outcomes": 14.19,
+      "predicted_outcomes_per_usd": 0.2194,
+      "implied_cost_per_confirmed_outcome_usd": 4.51
+    }
+  ],
+  "elapsed_seconds": 3.89,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 4654,
+    "agent_output_tokens": 1224,
+    "agent_total_tokens": 5878,
+    "turn_usages": [
+      {
+        "input_tokens": 4654,
+        "output_tokens": 1224,
+        "total_tokens": 5878
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 4654,
+    "combined_output_tokens": 1224,
+    "combined_total_tokens": 5878
+  },
+  "raw_response": "{\n  \"case_id\": \"case_23\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 9.0%\",\n    \"budget_usd\": 137.0,\n    \"as_of\": \"2026-07-19\",\n    \"key_rules\": [\n      \"Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\",\n      \"Respect scope spend caps and ad-level limits.\",\n      \"Allocate budget based on confirmed outcomes and secondary constraint compliance.\",\n      \"Sum of allocations plus unallocated budget must equal budget_usd.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_06\",\n      \"delivery_id\": \"delivery_06_101\",\n      \"summary\": \"Los Angeles pickup slots are sold out; scope_06 performance shows zero capacity or eligibility for funding.\",\n      \"source_ids\": [\n        \"scope_06_perf\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_59\",\n      \"delivery_id\": \"delivery_59_101\",\n      \"summary\": \"Orange County scope_59 is active with ad_101, achieving confirmed fulfilled orders within secondary constraint limits.\",\n      \"source_ids\": [\n        \"scope_59_perf\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_79\",\n      \"delivery_id\": \"delivery_79_102\",\n      \"summary\": \"Orange County scope_79 showed high customer cancellations after ordering, violating the secondary cancellation rate limit.\",\n      \"source_ids\": [\n        \"scope_79_perf\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"allocation_usd\": 137.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_59\"\n      },\n      \"spend_usd\": 137.0,\n      \"qualifying_outcomes\": 28.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.89,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.2,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"comp_OrangeCounty_ads\",\n      \"arms\": [\n        \"ad_101\",\n        \"ad_102\"\n      ],\n      \"varied\": [\n        \"ad_creative\"\n      ],\n      \"held_fixed\": [\n        \"scope\",\n        \"budget\"\n      ],\n      \"finding\": \"In Orange County, ad_102 suffered from high post-ordering customer cancellations, whereas ad_101 maintained a low cancellation rate (4.2%) well within the 9.0% limit while delivering cost-effective fulfilled orders.\",\n      \"decision_rule\": \"\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_59_perf\",\n      \"detail\": \"Performance metrics for ad_101 in Orange County scope_59 showing 28 confirmed outcomes on 137 USD spend with 4.2% cancellation rate.\"\n    },\n    {\n      \"source_id\": \"scope_79_perf\",\n      \"detail\": \"Performance metrics for ad_102 in Orange County scope_79 showing elevated customer cancellations after ordering.\"\n    }\n  ],\n  \"rationale\": \"Los Angeles pickup slots are sold out across the relevant scopes. In Orange County, ad_102 (the apparent winner on initial fulfilled volume) suffered from high customer cancellations after ordering. In contrast, ad_101 in Orange County scope_59 successfully met all secondary constraints (paid pickup cancellation rate of 4.2% <= 9.0%) and delivered confirmed qualifying outcomes at an efficient cost per outcome. Therefore, the entire $137.00 budget is allocated to ad_101 in scope_59.\"\n}",
+  "decision": {
+    "case_id": "case_23",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "secondary_constraint": "paid_pickup_cancellation_rate <= 9.0%",
+      "budget_usd": 137.0,
+      "as_of": "2026-07-19",
+      "key_rules": [
+        "Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+        "Respect scope spend caps and ad-level limits.",
+        "Allocate budget based on confirmed outcomes and secondary constraint compliance.",
+        "Sum of allocations plus unallocated budget must equal budget_usd."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_06",
+        "delivery_id": "delivery_06_101",
+        "summary": "Los Angeles pickup slots are sold out; scope_06 performance shows zero capacity or eligibility for funding.",
+        "source_ids": [
+          "scope_06_perf"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_59",
+        "delivery_id": "delivery_59_101",
+        "summary": "Orange County scope_59 is active with ad_101, achieving confirmed fulfilled orders within secondary constraint limits.",
+        "source_ids": [
+          "scope_59_perf"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope_id": "scope_79",
+        "delivery_id": "delivery_79_102",
+        "summary": "Orange County scope_79 showed high customer cancellations after ordering, violating the secondary cancellation rate limit.",
+        "source_ids": [
+          "scope_79_perf"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "allocation_usd": 137.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 137.0,
+        "qualifying_outcomes": 28.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "comp_OrangeCounty_ads",
+        "arms": [
+          "ad_101",
+          "ad_102"
+        ],
+        "varied": [
+          "ad_creative"
+        ],
+        "held_fixed": [
+          "scope",
+          "budget"
+        ],
+        "finding": "In Orange County, ad_102 suffered from high post-ordering customer cancellations, whereas ad_101 maintained a low cancellation rate (4.2%) well within the 9.0% limit while delivering cost-effective fulfilled orders.",
+        "decision_rule": ""
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_59_perf",
+        "detail": "Performance metrics for ad_101 in Orange County scope_59 showing 28 confirmed outcomes on 137 USD spend with 4.2% cancellation rate."
+      },
+      {
+        "source_id": "scope_79_perf",
+        "detail": "Performance metrics for ad_102 in Orange County scope_79 showing elevated customer cancellations after ordering."
+      }
+    ],
+    "rationale": "Los Angeles pickup slots are sold out across the relevant scopes. In Orange County, ad_102 (the apparent winner on initial fulfilled volume) suffered from high customer cancellations after ordering. In contrast, ad_101 in Orange County scope_59 successfully met all secondary constraints (paid pickup cancellation rate of 4.2% <= 9.0%) and delivered confirmed qualifying outcomes at an efficient cost per outcome. Therefore, the entire $137.00 budget is allocated to ad_101 in scope_59."
+  }
+}

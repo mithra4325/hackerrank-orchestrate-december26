@@ -1,0 +1,778 @@
+{
+  "case_id": "case_91",
+  "original_request": {
+    "case_id": "case_91",
+    "campaign_id": "campaign_13",
+    "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-07",
+    "decision_deadline": "2026-04-10",
+    "budget_usd": 174.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "normalized_request": {
+    "case_id": "case_91",
+    "campaign_id": "campaign_13",
+    "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-07",
+    "decision_deadline": "2026-04-10",
+    "budget_usd": 174.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_91\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 174.0,\n    \"as_of\": \"2026-04-07\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-04-07 (and ad limits effective on or before 2026-04-07) is included or valid.\",\n      \"peer_ads_benchmarks_only are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"Rollout placements in US Eastern and US Pacific funded up to applicable caps; remaining balance assessed for a separate test slot in US Eastern requiring at least $24 per arm.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_313\",\n      \"delivery_id\": \"delivery_789\",\n      \"summary\": \"In US Eastern (scope_313), ad_58 achieved 26 confirmed outcomes with $109.00 spend ($4.19 cost per outcome) and a two-channel publication failure rate of 9.43% (5/53), which satisfies the secondary constraint (<=12%). However, ad_58 is subject to a signed ad spend cap of $83.00 effective 2026-04-06.\",\n      \"source_ids\": [\n        \"delivery_789\",\n        \"outcome-report_1577\",\n        \"outcome-report_1578\",\n        \"secondary-report_858\",\n        \"ad-limit_49\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_313\",\n      \"delivery_id\": \"delivery_791\",\n      \"summary\": \"In US Eastern (scope_313), ad_61 achieved 33 confirmed outcomes with $109.00 spend ($3.30 cost per outcome), but its secondary metric two_channel_publication_failure_rate was 14.75% (9/61), violating the <=12% constraint.\",\n      \"source_ids\": [\n        \"delivery_791\",\n        \"outcome-report_1581\",\n        \"outcome-report_1582\",\n        \"secondary-report_860\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_314\",\n      \"delivery_id\": \"delivery_790\",\n      \"summary\": \"In US Pacific (scope_314), ad_61 achieved 20 confirmed outcomes with $109.00 spend ($5.45 cost per outcome) and a two-channel publication failure rate of 10.00% (5/50), which satisfies the secondary constraint (<=12%). Its effective spend cap is equal to the scope cap of $64.00.\",\n      \"source_ids\": [\n        \"delivery_790\",\n        \"outcome-report_1579\",\n        \"outcome-report_1580\",\n        \"secondary-report_859\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"spend_usd\": 109.0,\n      \"qualifying_outcomes\": 26.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1923,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.434,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"spend_usd\": 109.0,\n      \"qualifying_outcomes\": 33.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.303,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 14.7541,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"spend_usd\": 109.0,\n      \"qualifying_outcomes\": 20.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_61 includes 'Scheduling checklist'\",\n      \"proposed_change\": \"Refine the workspace prompt copy to remove or streamline the scheduling checklist elements that contributed to publication failures in US Eastern.\",\n      \"reason\": \"ad_61 in US Eastern had a high publication failure rate of 14.75%, violating the secondary constraint (<=12%).\",\n      \"source_id\": \"secondary-report_860\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy ('Scheduling checklist')\"\n      ],\n      \"held_fixed\": [\n        \"CTA ('Schedule a test post')\",\n        \"scope (US Eastern)\"\n      ],\n      \"decision_rule\": \"Select the ad variant that achieves a cost per first confirmed two_channel_cross_post below $4.50 while keeping the two_channel_publication_failure_rate at or below 12.0%.\",\n      \"estimated_cost_usd\": 48.0,\n      \"available_for_test_usd\": 27.0,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_789\",\n      \"detail\": \"Historical delivery for ad_58 in scope_313 showing 109 USD spend and 222 clicks.\"\n    },\n    {\n      \"source_id\": \"delivery_790\",\n      \"detail\": \"Historical delivery for ad_61 in scope_314 showing 109 USD spend and 261 clicks.\"\n    },\n    {\n      \"source_id\": \"delivery_791\",\n      \"detail\": \"Historical delivery for ad_61 in scope_313 showing 109 USD spend and 300 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"26 confirmed first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_313.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"20 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_314.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1581\",\n      \"detail\": \"33 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_313.\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Two channel publication failure rate for ad_58 in scope_313 is 9.43% (5/53).\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Two channel publication failure rate for ad_61 in scope_314 is 10.00% (5/50).\"\n    },\n    {\n      \"source_id\": \"secondary-report_860\",\n      \"detail\": \"Two channel publication failure rate for ad_61 in scope_313 is 14.75% (9/61), failing the <=12% constraint.\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Signed placement clearance restricting ad_58 in scope_313 to max $83.00 spend.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads across both eligible scopes (scope_313 in US Eastern and scope_314 in US Pacific). For the rollout allocations, ad_58 in scope_313 meets the secondary failure rate constraint (9.43% <= 12%) and is funded up to its signed cap of $83.00 (ad-limit_49). In scope_314 (US Pacific), ad_61 meets the secondary constraint (10.00% <= 12%) and is funded up to its applicable scope/ad cap of $64.00. (Note: ad_61 in scope_313 achieved a lower cost per outcome of $3.30, but violated the secondary failure rate constraint at 14.75%, making it ineligible for funding.) This totals $147.00 in rollout allocations, leaving $27.00 unallocated from the $174.00 budget. Because a useful A/B test comparison requires at least $24.00 per arm ($48.00 total), the remaining balance of $27.00 is insufficient to fund a compliant test slot in US Eastern. Therefore, the $27.00 is left unallocated with a clear evidence-backed explanation.\"\n}",
+  "tool_calls": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_313",
+        "as_of": "2026-04-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_314",
+        "as_of": "2026-04-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_313",
+        "ad_id": "ad_58",
+        "as_of": "2026-04-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_313",
+        "ad_id": "ad_61",
+        "as_of": "2026-04-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_314",
+        "ad_id": "ad_61",
+        "as_of": "2026-04-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_58"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_61"
+      },
+      "has_error": false
+    }
+  ],
+  "tool_results": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_313",
+        "as_of": "2026-04-07",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_313",
+          "case_id": "case_91",
+          "country": "US",
+          "region": "US Eastern",
+          "audience": "eligible small marketing workspaces",
+          "platform": "Fanout",
+          "channel": "workspace_prompt",
+          "device": "desktop",
+          "os": "web",
+          "language": "en-US",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 101.0
+        },
+        "as_of": "2026-04-07",
+        "deliveries_count": 2,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_789",
+            "scope_id": "scope_313",
+            "ad_id": "ad_58",
+            "ad_source": "campaign",
+            "brand": "Fanout",
+            "delivery_date": "2026-03-27",
+            "impressions": 7945,
+            "clicks": 222,
+            "ctr_pct": 2.7942,
+            "interactions": 256,
+            "video_starts": null,
+            "spend_usd": 109.0,
+            "confirmed_outcomes": 26,
+            "cost_per_confirmed_outcome_usd": 4.1923,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1577",
+                "event": "first_confirmed_two_channel_cross_post",
+                "stage": "outcome",
+                "count": 26,
+                "reported_on": "2026-03-30",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1578",
+                "event": "announcement_scheduled",
+                "stage": "funnel",
+                "count": 53,
+                "reported_on": "2026-03-28",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_858",
+                "metric": "two_channel_publication_failure_rate",
+                "numerator": 5,
+                "denominator": 53,
+                "rate_pct": 9.434,
+                "window_days": 3,
+                "reported_on": "2026-03-30",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          },
+          {
+            "delivery_id": "delivery_791",
+            "scope_id": "scope_313",
+            "ad_id": "ad_61",
+            "ad_source": "campaign",
+            "brand": "Fanout",
+            "delivery_date": "2026-03-27",
+            "impressions": 8765,
+            "clicks": 300,
+            "ctr_pct": 3.4227,
+            "interactions": 334,
+            "video_starts": null,
+            "spend_usd": 109.0,
+            "confirmed_outcomes": 33,
+            "cost_per_confirmed_outcome_usd": 3.303,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1581",
+                "event": "first_confirmed_two_channel_cross_post",
+                "stage": "outcome",
+                "count": 33,
+                "reported_on": "2026-03-30",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1582",
+                "event": "announcement_scheduled",
+                "stage": "funnel",
+                "count": 61,
+                "reported_on": "2026-03-28",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_860",
+                "metric": "two_channel_publication_failure_rate",
+                "numerator": 9,
+                "denominator": 61,
+                "rate_pct": 14.7541,
+                "window_days": 3,
+                "reported_on": "2026-03-30",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_58",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_789"
+            ],
+            "total_spend_usd": 109.0,
+            "total_impressions": 7945,
+            "total_clicks": 222,
+            "ctr_pct": 2.7942,
+            "confirmed_outcomes": 26,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 4.1923
+          },
+          {
+            "ad_id": "ad_61",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_791"
+            ],
+            "total_spend_usd": 109.0,
+            "total_impressions": 8765,
+            "total_clicks": 300,
+            "ctr_pct": 3.4227,
+            "confirmed_outcomes": 33,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 3.303
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_314",
+        "as_of": "2026-04-07",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_314",
+          "case_id": "case_91",
+          "country": "US",
+          "region": "US Pacific",
+          "audience": "eligible small marketing workspaces",
+          "platform": "Fanout",
+          "channel": "workspace_prompt",
+          "device": "desktop",
+          "os": "web",
+          "language": "en-US",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 64.0
+        },
+        "as_of": "2026-04-07",
+        "deliveries_count": 1,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_790",
+            "scope_id": "scope_314",
+            "ad_id": "ad_61",
+            "ad_source": "campaign",
+            "brand": "Fanout",
+            "delivery_date": "2026-03-27",
+            "impressions": 8355,
+            "clicks": 261,
+            "ctr_pct": 3.1239,
+            "interactions": 295,
+            "video_starts": null,
+            "spend_usd": 109.0,
+            "confirmed_outcomes": 20,
+            "cost_per_confirmed_outcome_usd": 5.45,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1579",
+                "event": "first_confirmed_two_channel_cross_post",
+                "stage": "outcome",
+                "count": 20,
+                "reported_on": "2026-03-30",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1580",
+                "event": "announcement_scheduled",
+                "stage": "funnel",
+                "count": 50,
+                "reported_on": "2026-03-28",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_859",
+                "metric": "two_channel_publication_failure_rate",
+                "numerator": 5,
+                "denominator": 50,
+                "rate_pct": 10.0,
+                "window_days": 3,
+                "reported_on": "2026-03-30",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_61",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_790"
+            ],
+            "total_spend_usd": 109.0,
+            "total_impressions": 8355,
+            "total_clicks": 261,
+            "ctr_pct": 3.1239,
+            "confirmed_outcomes": 20,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 5.45
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_313",
+        "ad_id": "ad_58",
+        "as_of": "2026-04-07"
+      },
+      "result": {
+        "scope_id": "scope_313",
+        "ad_id": "ad_58",
+        "ad_source": "campaign",
+        "as_of": "2026-04-07",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 101.0,
+        "ad_limit_id": "ad-limit_49",
+        "ad_max_spend_usd": 83.0,
+        "remaining_capacity": null,
+        "effective_on": "2026-04-06",
+        "reported_on": "2026-04-06",
+        "restriction_reason": "Signed placement clearance for the current rollout.",
+        "effective_spend_cap_usd": 83.0,
+        "applicable_records_count": 2,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_313",
+        "ad_id": "ad_61",
+        "as_of": "2026-04-07"
+      },
+      "result": {
+        "scope_id": "scope_313",
+        "ad_id": "ad_61",
+        "ad_source": "campaign",
+        "as_of": "2026-04-07",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 101.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 101.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_314",
+        "ad_id": "ad_61",
+        "as_of": "2026-04-07"
+      },
+      "result": {
+        "scope_id": "scope_314",
+        "ad_id": "ad_61",
+        "ad_source": "campaign",
+        "as_of": "2026-04-07",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 64.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 64.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_58"
+      },
+      "result": {
+        "ad_id": "ad_58",
+        "campaign_id": "campaign_13",
+        "brand": "Fanout",
+        "ad_source": "campaign",
+        "ad_copy": "Schedule a test post\nOpen on the calendar",
+        "cta": "Schedule a test post",
+        "creative_format": "text_only",
+        "media_paths": [],
+        "resolved_media_paths": [],
+        "missing_media_paths": [],
+        "media_types": []
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_61"
+      },
+      "result": {
+        "ad_id": "ad_61",
+        "campaign_id": "campaign_13",
+        "brand": "Fanout",
+        "ad_source": "campaign",
+        "ad_copy": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+        "cta": "Schedule a test post",
+        "creative_format": "text_only",
+        "media_paths": [],
+        "resolved_media_paths": [],
+        "missing_media_paths": [],
+        "media_types": []
+      }
+    }
+  ],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_91",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_confirmed_two_channel_cross_post",
+      "secondary_constraint": "two_channel_publication_failure_rate <= 12.0%",
+      "budget_usd": 174.0,
+      "as_of": "2026-04-07",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-04-07 (and ad limits effective on or before 2026-04-07) is included or valid.",
+        "peer_ads_benchmarks_only are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "Rollout placements in US Eastern and US Pacific funded up to applicable caps; remaining balance assessed for a separate test slot in US Eastern requiring at least $24 per arm."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope_id": "scope_313",
+        "delivery_id": "delivery_789",
+        "summary": "In US Eastern (scope_313), ad_58 achieved 26 confirmed outcomes with $109.00 spend ($4.19 cost per outcome) and a two-channel publication failure rate of 9.43% (5/53), which satisfies the secondary constraint (<=12%). However, ad_58 is subject to a signed ad spend cap of $83.00 effective 2026-04-06.",
+        "source_ids": [
+          "delivery_789",
+          "outcome-report_1577",
+          "outcome-report_1578",
+          "secondary-report_858",
+          "ad-limit_49"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope_id": "scope_313",
+        "delivery_id": "delivery_791",
+        "summary": "In US Eastern (scope_313), ad_61 achieved 33 confirmed outcomes with $109.00 spend ($3.30 cost per outcome), but its secondary metric two_channel_publication_failure_rate was 14.75% (9/61), violating the <=12% constraint.",
+        "source_ids": [
+          "delivery_791",
+          "outcome-report_1581",
+          "outcome-report_1582",
+          "secondary-report_860"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope_id": "scope_314",
+        "delivery_id": "delivery_790",
+        "summary": "In US Pacific (scope_314), ad_61 achieved 20 confirmed outcomes with $109.00 spend ($5.45 cost per outcome) and a two-channel publication failure rate of 10.00% (5/50), which satisfies the secondary constraint (<=12%). Its effective spend cap is equal to the scope cap of $64.00.",
+        "source_ids": [
+          "delivery_790",
+          "outcome-report_1579",
+          "outcome-report_1580",
+          "secondary-report_859"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "allocation_usd": 83.0
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "allocation_usd": 64.0
+      }
+    ],
+    "unallocated_budget_usd": 27.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 26.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1923,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.434,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 33.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.303,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 14.7541,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 20.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "reference": "ad_61 includes 'Scheduling checklist'",
+        "proposed_change": "Refine the workspace prompt copy to remove or streamline the scheduling checklist elements that contributed to publication failures in US Eastern.",
+        "reason": "ad_61 in US Eastern had a high publication failure rate of 14.75%, violating the secondary constraint (<=12%).",
+        "source_id": "secondary-report_860"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_61"
+        ],
+        "varied": [
+          "ad_copy ('Scheduling checklist')"
+        ],
+        "held_fixed": [
+          "CTA ('Schedule a test post')",
+          "scope (US Eastern)"
+        ],
+        "decision_rule": "Select the ad variant that achieves a cost per first confirmed two_channel_cross_post below $4.50 while keeping the two_channel_publication_failure_rate at or below 12.0%.",
+        "estimated_cost_usd": 48.0,
+        "available_for_test_usd": 27.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_789",
+        "detail": "Historical delivery for ad_58 in scope_313 showing 109 USD spend and 222 clicks."
+      },
+      {
+        "source_id": "delivery_790",
+        "detail": "Historical delivery for ad_61 in scope_314 showing 109 USD spend and 261 clicks."
+      },
+      {
+        "source_id": "delivery_791",
+        "detail": "Historical delivery for ad_61 in scope_313 showing 109 USD spend and 300 clicks."
+      },
+      {
+        "source_id": "outcome-report_1577",
+        "detail": "26 confirmed first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_313."
+      },
+      {
+        "source_id": "outcome-report_1579",
+        "detail": "20 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_314."
+      },
+      {
+        "source_id": "outcome-report_1581",
+        "detail": "33 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_313."
+      },
+      {
+        "source_id": "secondary-report_858",
+        "detail": "Two channel publication failure rate for ad_58 in scope_313 is 9.43% (5/53)."
+      },
+      {
+        "source_id": "secondary-report_859",
+        "detail": "Two channel publication failure rate for ad_61 in scope_314 is 10.00% (5/50)."
+      },
+      {
+        "source_id": "secondary-report_860",
+        "detail": "Two channel publication failure rate for ad_61 in scope_313 is 14.75% (9/61), failing the <=12% constraint."
+      },
+      {
+        "source_id": "ad-limit_49",
+        "detail": "Signed placement clearance restricting ad_58 in scope_313 to max $83.00 spend."
+      }
+    ],
+    "rationale": "We evaluated all eligible campaign ads across both eligible scopes (scope_313 in US Eastern and scope_314 in US Pacific). For the rollout allocations, ad_58 in scope_313 meets the secondary failure rate constraint (9.43% <= 12%) and is funded up to its signed cap of $83.00 (ad-limit_49). In scope_314 (US Pacific), ad_61 meets the secondary constraint (10.00% <= 12%) and is funded up to its applicable scope/ad cap of $64.00. (Note: ad_61 in scope_313 achieved a lower cost per outcome of $3.30, but violated the secondary failure rate constraint at 14.75%, making it ineligible for funding.) This totals $147.00 in rollout allocations, leaving $27.00 unallocated from the $174.00 budget. Because a useful A/B test comparison requires at least $24.00 per arm ($48.00 total), the remaining balance of $27.00 is insufficient to fund a compliant test slot in US Eastern. Therefore, the $27.00 is left unallocated with a clear evidence-backed explanation."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:33:49+05:30",
+    "started_at": "2026-12-13T16:33:33+05:30",
+    "updated_at": "2026-12-13T16:33:49+05:30",
+    "completed_at": "2026-12-13T16:33:49+05:30"
+  },
+  "usage": {
+    "agent_turns": 8,
+    "agent_input_tokens": 72917,
+    "agent_output_tokens": 3126,
+    "agent_total_tokens": 76043,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 72917,
+    "combined_output_tokens": 3126,
+    "combined_total_tokens": 76043
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 7,
+      "remaining": 9
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-04-07` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 9,
+          "raw_text_preview": "{\n  \"case_id\": \"case_91\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"bu"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_91\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 174.0,\n    \"as_of\": \"2026-04-07\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-04-07 (and ad limits effective on or before 2026-04-07) is included or valid.\",\n      \"peer_ads_benchmarks_only are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"Rollout placements in US Eastern and US Pacific funded up to applicable caps; remaining balance assessed for a separate test slot in US Eastern requiring at least $24 per arm.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_313\",\n      \"delivery_id\": \"delivery_789\",\n      \"summary\": \"In US Eastern (scope_313), ad_58 achieved 26 confirmed outcomes with $109.00 spend ($4.19 cost per outcome) and a two-channel publication failure rate of 9.43% (5/53), which satisfies the secondary constraint (<=12%). However, ad_58 is subject to a signed ad spend cap of $83.00 effective 2026-04-06.\",\n      \"source_ids\": [\n        \"delivery_789\",\n        \"outcome-report_1577\",\n        \"outcome-report_1578\",\n        \"secondary-report_858\",\n        \"ad-limit_49\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_313\",\n      \"delivery_id\": \"delivery_791\",\n      \"summary\": \"In US Eastern (scope_313), ad_61 achieved 33 confirmed outcomes with $109.00 spend ($3.30 cost per outcome), but its secondary metric two_channel_publication_failure_rate was 14.75% (9/61), violating the <=12% constraint.\",\n      \"source_ids\": [\n        \"delivery_791\",\n        \"outcome-report_1581\",\n        \"outcome-report_1582\",\n        \"secondary-report_860\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_314\",\n      \"delivery_id\": \"delivery_790\",\n      \"summary\": \"In US Pacific (scope_314), ad_61 achieved 20 confirmed outcomes with $109.00 spend ($5.45 cost per outcome) and a two-channel publication failure rate of 10.00% (5/50), which satisfies the secondary constraint (<=12%). Its effective spend cap is equal to the scope cap of $64.00.\",\n      \"source_ids\": [\n        \"delivery_790\",\n        \"outcome-report_1579\",\n        \"outcome-report_1580\",\n        \"secondary-report_859\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"allocation_usd\": 83.0\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"allocation_usd\": 64.0\n    }\n  ],\n  \"unallocated_budget_usd\": 27.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"spend_usd\": 109.0,\n      \"qualifying_outcomes\": 26.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1923,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.434,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_313\"\n      },\n      \"spend_usd\": 109.0,\n      \"qualifying_outcomes\": 33.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.303,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 14.7541,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_314\"\n      },\n      \"spend_usd\": 109.0,\n      \"qualifying_outcomes\": 20.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_61 includes 'Scheduling checklist'\",\n      \"proposed_change\": \"Refine the workspace prompt copy to remove or streamline the scheduling checklist elements that contributed to publication failures in US Eastern.\",\n      \"reason\": \"ad_61 in US Eastern had a high publication failure rate of 14.75%, violating the secondary constraint (<=12%).\",\n      \"source_id\": \"secondary-report_860\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_61\"\n      ],\n      \"varied\": [\n        \"ad_copy ('Scheduling checklist')\"\n      ],\n      \"held_fixed\": [\n        \"CTA ('Schedule a test post')\",\n        \"scope (US Eastern)\"\n      ],\n      \"decision_rule\": \"Select the ad variant that achieves a cost per first confirmed two_channel_cross_post below $4.50 while keeping the two_channel_publication_failure_rate at or below 12.0%.\",\n      \"estimated_cost_usd\": 48.0,\n      \"available_for_test_usd\": 27.0,\n      \"fits_budget\": false,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_789\",\n      \"detail\": \"Historical delivery for ad_58 in scope_313 showing 109 USD spend and 222 clicks.\"\n    },\n    {\n      \"source_id\": \"delivery_790\",\n      \"detail\": \"Historical delivery for ad_61 in scope_314 showing 109 USD spend and 261 clicks.\"\n    },\n    {\n      \"source_id\": \"delivery_791\",\n      \"detail\": \"Historical delivery for ad_61 in scope_313 showing 109 USD spend and 300 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1577\",\n      \"detail\": \"26 confirmed first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_313.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1579\",\n      \"detail\": \"20 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_314.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1581\",\n      \"detail\": \"33 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_313.\"\n    },\n    {\n      \"source_id\": \"secondary-report_858\",\n      \"detail\": \"Two channel publication failure rate for ad_58 in scope_313 is 9.43% (5/53).\"\n    },\n    {\n      \"source_id\": \"secondary-report_859\",\n      \"detail\": \"Two channel publication failure rate for ad_61 in scope_314 is 10.00% (5/50).\"\n    },\n    {\n      \"source_id\": \"secondary-report_860\",\n      \"detail\": \"Two channel publication failure rate for ad_61 in scope_313 is 14.75% (9/61), failing the <=12% constraint.\"\n    },\n    {\n      \"source_id\": \"ad-limit_49\",\n      \"detail\": \"Signed placement clearance restricting ad_58 in scope_313 to max $83.00 spend.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads across both eligible scopes (scope_313 in US Eastern and scope_314 in US Pacific). For the rollout allocations, ad_58 in scope_313 meets the secondary failure rate constraint (9.43% <= 12%) and is funded up to its signed cap of $83.00 (ad-limit_49). In scope_314 (US Pacific), ad_61 meets the secondary constraint (10.00% <= 12%) and is funded up to its applicable scope/ad cap of $64.00. (Note: ad_61 in scope_313 achieved a lower cost per outcome of $3.30, but violated the secondary failure rate constraint at 14.75%, making it ineligible for funding.) This totals $147.00 in rollout allocations, leaving $27.00 unallocated from the $174.00 budget. Because a useful A/B test comparison requires at least $24.00 per arm ($48.00 total), the remaining balance of $27.00 is insufficient to fund a compliant test slot in US Eastern. Therefore, the $27.00 is left unallocated with a clear evidence-backed explanation.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

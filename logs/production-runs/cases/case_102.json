@@ -1,0 +1,295 @@
+{
+  "case_id": "case_102",
+  "original_request": {
+    "case_id": "case_102",
+    "campaign_id": "campaign_03",
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_102",
+    "campaign_id": "campaign_03",
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_102\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-06-02\",\n    \"key_rules\": [\n      \"Require at least 11 confirmed outcomes before funding an unproven option.\",\n      \"Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Preserve NULL/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Sum of allocations within any scope must not exceed scope max_spend_usd and ad limits.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_361\",\n      \"delivery_id\": \"delivery_864\",\n      \"summary\": \"Ad 12 in scope_361 generated $73.99 spend, 51 attributed installs, and 13 confirmed first fulfilled attributed app orders (cost per outcome $5.69). Secondary 7-day uninstall rate is 7.84% (4 / 51), which meets the <= 10% constraint. However, its ad limit cap is $65.00 effective 2026-06-01.\",\n      \"source_ids\": [\n        \"delivery_864\",\n        \"outcome-report_1741\",\n        \"outcome-report_1742\",\n        \"secondary-report_933\",\n        \"ad-limit_78\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_361\",\n      \"delivery_id\": \"delivery_863\",\n      \"summary\": \"Ad 13 in scope_361 generated $73.99 spend, 122 attributed installs, and 22 confirmed first fulfilled attributed app orders (cost per outcome $3.36). Secondary 7-day uninstall rate is 7.38% (9 / 122), which meets the <= 10% constraint. It also satisfies the requirement of having at least 11 confirmed outcomes before funding.\",\n      \"source_ids\": [\n        \"delivery_863\",\n        \"outcome-report_1740\",\n        \"outcome-report_1743\",\n        \"outcome-report_1744\",\n        \"secondary-report_932\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"spend_usd\": 73.99,\n      \"qualifying_outcomes\": 22,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.3632,\n        \"unit\": \"USD per confirmed first fulfilled attributed app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.377,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"spend_usd\": 73.99,\n      \"qualifying_outcomes\": 13,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6915,\n        \"unit\": \"USD per confirmed first fulfilled attributed app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.8431,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"Ad Copy and Format\",\n      \"reference\": \"scheduled-pickup-1094349916323568.mp4\",\n      \"proposed_change\": \"Maintain the scheduled pickup video format and messaging for continued scaling.\",\n      \"reason\": \"Demonstrated strong performance with 22 confirmed qualifying outcomes at a low cost per outcome ($3.36) and compliance with the 7-day uninstall rate constraint.\",\n      \"source_id\": \"outcome-report_1744\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_863\",\n      \"detail\": \"Delivery details for ad_13 showing $73.99 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_864\",\n      \"detail\": \"Delivery details for ad_12 showing $73.99 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Final reconciliation of 22 confirmed qualifying outcomes for ad_13.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1742\",\n      \"detail\": \"13 confirmed qualifying outcomes for ad_12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"7-day uninstall rate of 9/122 (7.38%) for ad_13.\"\n    },\n    {\n      \"source_id\": \"secondary-report_933\",\n      \"detail\": \"7-day uninstall rate of 4/51 (7.84%) for ad_12.\"\n    },\n    {\n      \"source_id\": \"ad-limit_78\",\n      \"detail\": \"Ad limit cap of $65.00 for ad_12 effective 2026-06-01.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads (ad_12 and ad_13) within scope_361 against the campaign brief, rules, and budget constraints as of as_of 2026-06-02. Ad 12 has an active ad spend limit cap of $65.00 (ad-limit_78), and its historical spend already stands at $73.99 (exceeding the cap). Furthermore, ad_13 achieved 22 confirmed qualifying outcomes at an efficient cost per outcome of $3.36 (well exceeding the requirement of at least 11 confirmed outcomes) while maintaining a 7-day uninstall rate of 7.38%, which comfortably satisfies the <= 10% secondary constraint. Therefore, we allocate the entire remaining $130.00 budget to ad_13 in scope_361. All budget ($130.00) is fully allocated with zero unallocated funds.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid `source_id` `outcome-report_1743` in `evidence_based_findings[1]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid `source_id` `outcome-report_1743` in `evidence_based_findings[1]`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_102",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_fulfilled_attributed_app_order",
+      "secondary_constraint": "seven_day_uninstall_rate <= 10.0%",
+      "budget_usd": 130.0,
+      "as_of": "2026-06-02",
+      "key_rules": [
+        "Require at least 11 confirmed outcomes before funding an unproven option.",
+        "Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.",
+        "Never allocate client budget to peer ads.",
+        "Preserve NULL/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Sum of allocations within any scope must not exceed scope max_spend_usd and ad limits.",
+        "Cite only existing, non-future source_ids."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_361",
+        "delivery_id": "delivery_864",
+        "summary": "Ad 12 in scope_361 generated $73.99 spend, 51 attributed installs, and 13 confirmed first fulfilled attributed app orders (cost per outcome $5.69). Secondary 7-day uninstall rate is 7.84% (4 / 51), which meets the <= 10% constraint. However, its ad limit cap is $65.00 effective 2026-06-01.",
+        "source_ids": [
+          "delivery_864",
+          "outcome-report_1741",
+          "outcome-report_1742",
+          "secondary-report_933",
+          "ad-limit_78"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_361",
+        "delivery_id": "delivery_863",
+        "summary": "Ad 13 in scope_361 generated $73.99 spend, 122 attributed installs, and 22 confirmed first fulfilled attributed app orders (cost per outcome $3.36). Secondary 7-day uninstall rate is 7.38% (9 / 122), which meets the <= 10% constraint. It also satisfies the requirement of having at least 11 confirmed outcomes before funding.",
+        "source_ids": [
+          "delivery_863",
+          "outcome-report_1740",
+          "outcome-report_1744",
+          "secondary-report_932"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.3632,
+          "unit": "USD per confirmed first fulfilled attributed app order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.377,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6915,
+          "unit": "USD per confirmed first fulfilled attributed app order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.8431,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "Ad Copy and Format",
+        "reference": "scheduled-pickup-1094349916323568.mp4",
+        "proposed_change": "Maintain the scheduled pickup video format and messaging for continued scaling.",
+        "reason": "Demonstrated strong performance with 22 confirmed qualifying outcomes at a low cost per outcome ($3.36) and compliance with the 7-day uninstall rate constraint.",
+        "source_id": "outcome-report_1744"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_863",
+        "detail": "Delivery details for ad_13 showing $73.99 spend."
+      },
+      {
+        "source_id": "delivery_864",
+        "detail": "Delivery details for ad_12 showing $73.99 spend."
+      },
+      {
+        "source_id": "outcome-report_1744",
+        "detail": "Final reconciliation of 22 confirmed qualifying outcomes for ad_13."
+      },
+      {
+        "source_id": "outcome-report_1742",
+        "detail": "13 confirmed qualifying outcomes for ad_12."
+      },
+      {
+        "source_id": "secondary-report_932",
+        "detail": "7-day uninstall rate of 9/122 (7.38%) for ad_13."
+      },
+      {
+        "source_id": "secondary-report_933",
+        "detail": "7-day uninstall rate of 4/51 (7.84%) for ad_12."
+      },
+      {
+        "source_id": "ad-limit_78",
+        "detail": "Ad limit cap of $65.00 for ad_12 effective 2026-06-01."
+      }
+    ],
+    "rationale": "We evaluated all eligible client ads (ad_12 and ad_13) within scope_361 against the campaign brief, rules, and budget constraints as of as_of 2026-06-02. Ad 12 has an active ad spend limit cap of $65.00 (ad-limit_78), and its historical spend already stands at $73.99 (exceeding the cap). Furthermore, ad_13 achieved 22 confirmed qualifying outcomes at an efficient cost per outcome of $3.36 (well exceeding the requirement of at least 11 confirmed outcomes) while maintaining a 7-day uninstall rate of 7.38%, which comfortably satisfies the <= 10% secondary constraint. Therefore, we allocate the entire remaining $130.00 budget to ad_13 in scope_361, citing strictly valid source IDs. All budget ($130.00) is fully allocated with zero unallocated funds."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T17:01:53+05:30",
+    "started_at": "2026-12-13T17:01:44+05:30",
+    "updated_at": "2026-12-13T17:01:53+05:30",
+    "completed_at": "2026-12-13T17:01:53+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 20729,
+    "agent_output_tokens": 3822,
+    "agent_total_tokens": 24551,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 20729,
+    "combined_output_tokens": 3822,
+    "combined_total_tokens": 24551
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-06-02` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_102\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 13"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_1743` in `evidence_based_findings[1]`.\n\nPlease regenerate the",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_1743` in `evidence_based_findings[1]`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_102\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 13"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_102\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-06-02\",\n    \"key_rules\": [\n      \"Require at least 11 confirmed outcomes before funding an unproven option.\",\n      \"Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Preserve NULL/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Sum of allocations within any scope must not exceed scope max_spend_usd and ad limits.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_361\",\n      \"delivery_id\": \"delivery_864\",\n      \"summary\": \"Ad 12 in scope_361 generated $73.99 spend, 51 attributed installs, and 13 confirmed first fulfilled attributed app orders (cost per outcome $5.69). Secondary 7-day uninstall rate is 7.84% (4 / 51), which meets the <= 10% constraint. However, its ad limit cap is $65.00 effective 2026-06-01.\",\n      \"source_ids\": [\n        \"delivery_864\",\n        \"outcome-report_1741\",\n        \"outcome-report_1742\",\n        \"secondary-report_933\",\n        \"ad-limit_78\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_361\",\n      \"delivery_id\": \"delivery_863\",\n      \"summary\": \"Ad 13 in scope_361 generated $73.99 spend, 122 attributed installs, and 22 confirmed first fulfilled attributed app orders (cost per outcome $3.36). Secondary 7-day uninstall rate is 7.38% (9 / 122), which meets the <= 10% constraint. It also satisfies the requirement of having at least 11 confirmed outcomes before funding.\",\n      \"source_ids\": [\n        \"delivery_863\",\n        \"outcome-report_1740\",\n        \"outcome-report_1743\",\n        \"outcome-report_1744\",\n        \"secondary-report_932\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"spend_usd\": 73.99,\n      \"qualifying_outcomes\": 22,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.3632,\n        \"unit\": \"USD per confirmed first fulfilled attributed app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.377,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"spend_usd\": 73.99,\n      \"qualifying_outcomes\": 13,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6915,\n        \"unit\": \"USD per confirmed first fulfilled attributed app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.8431,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"Ad Copy and Format\",\n      \"reference\": \"scheduled-pickup-1094349916323568.mp4\",\n      \"proposed_change\": \"Maintain the scheduled pickup video format and messaging for continued scaling.\",\n      \"reason\": \"Demonstrated strong performance with 22 confirmed qualifying outcomes at a low cost per outcome ($3.36) and compliance with the 7-day uninstall rate constraint.\",\n      \"source_id\": \"outcome-report_1744\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_863\",\n      \"detail\": \"Delivery details for ad_13 showing $73.99 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_864\",\n      \"detail\": \"Delivery details for ad_12 showing $73.99 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Final reconciliation of 22 confirmed qualifying outcomes for ad_13.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1742\",\n      \"detail\": \"13 confirmed qualifying outcomes for ad_12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"7-day uninstall rate of 9/122 (7.38%) for ad_13.\"\n    },\n    {\n      \"source_id\": \"secondary-report_933\",\n      \"detail\": \"7-day uninstall rate of 4/51 (7.84%) for ad_12.\"\n    },\n    {\n      \"source_id\": \"ad-limit_78\",\n      \"detail\": \"Ad limit cap of $65.00 for ad_12 effective 2026-06-01.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads (ad_12 and ad_13) within scope_361 against the campaign brief, rules, and budget constraints as of as_of 2026-06-02. Ad 12 has an active ad spend limit cap of $65.00 (ad-limit_78), and its historical spend already stands at $73.99 (exceeding the cap). Furthermore, ad_13 achieved 22 confirmed qualifying outcomes at an efficient cost per outcome of $3.36 (well exceeding the requirement of at least 11 confirmed outcomes) while maintaining a 7-day uninstall rate of 7.38%, which comfortably satisfies the <= 10% secondary constraint. Therefore, we allocate the entire remaining $130.00 budget to ad_13 in scope_361. All budget ($130.00) is fully allocated with zero unallocated funds.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_102\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-06-02\",\n    \"key_rules\": [\n      \"Require at least 11 confirmed outcomes before funding an unproven option.\",\n      \"Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Preserve NULL/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Sum of allocations within any scope must not exceed scope max_spend_usd and ad limits.\",\n      \"Cite only existing, non-future source_ids.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_361\",\n      \"delivery_id\": \"delivery_864\",\n      \"summary\": \"Ad 12 in scope_361 generated $73.99 spend, 51 attributed installs, and 13 confirmed first fulfilled attributed app orders (cost per outcome $5.69). Secondary 7-day uninstall rate is 7.84% (4 / 51), which meets the <= 10% constraint. However, its ad limit cap is $65.00 effective 2026-06-01.\",\n      \"source_ids\": [\n        \"delivery_864\",\n        \"outcome-report_1741\",\n        \"outcome-report_1742\",\n        \"secondary-report_933\",\n        \"ad-limit_78\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_361\",\n      \"delivery_id\": \"delivery_863\",\n      \"summary\": \"Ad 13 in scope_361 generated $73.99 spend, 122 attributed installs, and 22 confirmed first fulfilled attributed app orders (cost per outcome $3.36). Secondary 7-day uninstall rate is 7.38% (9 / 122), which meets the <= 10% constraint. It also satisfies the requirement of having at least 11 confirmed outcomes before funding.\",\n      \"source_ids\": [\n        \"delivery_863\",\n        \"outcome-report_1740\",\n        \"outcome-report_1744\",\n        \"secondary-report_932\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"spend_usd\": 73.99,\n      \"qualifying_outcomes\": 22,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.3632,\n        \"unit\": \"USD per confirmed first fulfilled attributed app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.377,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_361\"\n      },\n      \"spend_usd\": 73.99,\n      \"qualifying_outcomes\": 13,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6915,\n        \"unit\": \"USD per confirmed first fulfilled attributed app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.8431,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"Ad Copy and Format\",\n      \"reference\": \"scheduled-pickup-1094349916323568.mp4\",\n      \"proposed_change\": \"Maintain the scheduled pickup video format and messaging for continued scaling.\",\n      \"reason\": \"Demonstrated strong performance with 22 confirmed qualifying outcomes at a low cost per outcome ($3.36) and compliance with the 7-day uninstall rate constraint.\",\n      \"source_id\": \"outcome-report_1744\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_863\",\n      \"detail\": \"Delivery details for ad_13 showing $73.99 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_864\",\n      \"detail\": \"Delivery details for ad_12 showing $73.99 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1744\",\n      \"detail\": \"Final reconciliation of 22 confirmed qualifying outcomes for ad_13.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1742\",\n      \"detail\": \"13 confirmed qualifying outcomes for ad_12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_932\",\n      \"detail\": \"7-day uninstall rate of 9/122 (7.38%) for ad_13.\"\n    },\n    {\n      \"source_id\": \"secondary-report_933\",\n      \"detail\": \"7-day uninstall rate of 4/51 (7.84%) for ad_12.\"\n    },\n    {\n      \"source_id\": \"ad-limit_78\",\n      \"detail\": \"Ad limit cap of $65.00 for ad_12 effective 2026-06-01.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads (ad_12 and ad_13) within scope_361 against the campaign brief, rules, and budget constraints as of as_of 2026-06-02. Ad 12 has an active ad spend limit cap of $65.00 (ad-limit_78), and its historical spend already stands at $73.99 (exceeding the cap). Furthermore, ad_13 achieved 22 confirmed qualifying outcomes at an efficient cost per outcome of $3.36 (well exceeding the requirement of at least 11 confirmed outcomes) while maintaining a 7-day uninstall rate of 7.38%, which comfortably satisfies the <= 10% secondary constraint. Therefore, we allocate the entire remaining $130.00 budget to ad_13 in scope_361, citing strictly valid source IDs. All budget ($130.00) is fully allocated with zero unallocated funds.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

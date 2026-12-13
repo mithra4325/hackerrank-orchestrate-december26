@@ -1,0 +1,300 @@
+{
+  "case_id": "case_59",
+  "original_request": {
+    "case_id": "case_59",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket. Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling. Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": 135.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.55,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_59",
+    "campaign_id": "campaign_22",
+    "question": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket. Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling. Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "budget_usd": 135.0,
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.55,
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": [
+      "outcome_value_usd not fixed at request-table level; interpret unit contribution terms from request.question or ad_limits.reason without inventing numbers."
+    ]
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_59\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 8.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-07-24\",\n    \"key_rules\": [\n      \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\",\n      \"Count each paid featured tiramisu drink order once, after fulfillment.\",\n      \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\",\n      \"Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\",\n      \"Calculate net value as: total contribution minus reservation price (spend_usd), where total contribution = projected qualifying outcomes * (signed contribution per order before incentives - per-order incentive).\",\n      \"Use the settled historical secondary rate to check eligibility.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_340\",\n      \"delivery_id\": \"delivery_832\",\n      \"summary\": \"Ad 101 in scope_340 generated historical spend of $1024.20 with 160 confirmed fulfilled paid featured tiramisu drink orders (outcome-report_1668), resulting in 160 / 1024.20 = 0.1562194884 cumulative historical outcomes per ad dollar. Its secondary metric paid_pickup_cancellation_rate had 60 cancellations out of 970 orders = 6.185568% (secondary-report_901), which satisfies the <= 8.0% limit. Under ad-limit_737, the signed contribution is $9.20 per qualifying order before the $0.55 incentive ($8.65 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * 0.16207865... wait: 135 * (160/1024.2) = 21.08963...), which rounds down to 21 whole qualifying orders. Total contribution = 21 * $8.65 = $181.65. Subtracting the $135 reservation price (spend_usd) yields net value = $181.65 - $135.00 = $46.65.\",\n      \"source_ids\": [\n        \"delivery_832\",\n        \"ad-limit_737\",\n        \"outcome-report_1668\",\n        \"secondary-report_901\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_340\",\n      \"delivery_id\": \"delivery_831\",\n      \"summary\": \"Ad 102 in scope_340 generated historical spend of $1024.20 with 220 confirmed fulfilled paid featured tiramisu drink orders (outcome-report_1666), resulting in 220 / 1024.20 = 0.2148018158 cumulative historical outcomes per ad dollar. Its secondary metric paid_pickup_cancellation_rate had 47 cancellations out of 799 orders = 5.882353% (secondary-report_900), which satisfies the <= 8.0% limit. Under ad-limit_739, the signed contribution is $6.30 per qualifying order before the $0.55 incentive ($5.75 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * (220/1024.2)) = floor(28.99824...) = 28 whole qualifying orders. Total contribution = 28 * $5.75 = $161.00. Subtracting the $135 reservation price (spend_usd) yields net value = $161.00 - $135.00 = $26.00.\",\n      \"source_ids\": [\n        \"delivery_831\",\n        \"ad-limit_739\",\n        \"outcome-report_1666\",\n        \"secondary-report_900\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"spend_usd\": 135.0,\n      \"qualifying_outcomes\": 21.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.185568,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"spend_usd\": null,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 26.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.882353,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_832\",\n      \"detail\": \"Historical delivery for ad_101 showing $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_101 (160 orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"Paid pickup cancellation rate for ad_101 (60 / 970 = 6.19%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Signed account finance terms for ad_101 ($9.20 contribution per qualifying order before incentive).\"\n    },\n    {\n      \"source_id\": \"delivery_831\",\n      \"detail\": \"Historical delivery for ad_102 showing $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_102 (220 orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"Paid pickup cancellation rate for ad_102 (47 / 799 = 5.88%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Signed account finance terms for ad_102 ($6.30 contribution per qualifying order before incentive).\"\n    }\n  ],\n  \"rationale\": \"Both ad_101 and ad_102 are eligible for scope_340 and meet the secondary constraint (paid pickup cancellation rate <= 8.0%, with ad_101 at 6.19% and ad_102 at 5.88%). Following the instructions, we project whole qualifying outcomes by multiplying the $135 reservation price by historical outcomes per historical ad dollar and rounding down. For ad_101: 160 outcomes / $1024.20 spend * $135 = 21.089 outcomes, rounding down to 21 whole qualifying orders. With a signed contribution of $9.20 per order and a $0.55 per-order incentive, the net contribution per order is $8.65. Total contribution is 21 * $8.65 = $181.65. Subtracting the $135 reservation price (spend_usd) gives a net value of $46.65. For ad_102: 220 outcomes / $1024.20 spend * $135 = 28.998 outcomes, rounding down to 28 whole qualifying orders. With a signed contribution of $6.30 per order and a $0.55 per-order incentive, the net contribution per order is $5.75. Total contribution is 28 * $5.75 = $161.00. Subtracting the $135 reservation price gives a net value of $26.00. Since ad_101 yields the higher economic net value ($46.65 vs. $26.00) and both satisfy the cancellation ceiling, we allocate the full $135 budget to ad_101.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `spend_usd`=135.0 != DB spend 1024.2.",
+          "Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `qualifying_outcomes`=21.0 != DB confirmed outcomes 160."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `spend_usd`=135.0 != DB spend 1024.2.; Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `qualifying_outcomes`=21.0 != DB confirmed outcomes 160."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_59",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "secondary_constraint": "paid_pickup_cancellation_rate <= 8.0%",
+      "budget_usd": 135.0,
+      "as_of": "2026-07-24",
+      "key_rules": [
+        "Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.",
+        "Count each paid featured tiramisu drink order once, after fulfillment.",
+        "The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.",
+        "Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.",
+        "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.",
+        "Use the settled historical secondary rate to check eligibility.",
+        "In decision_metrics, report the historical spend_usd and historical confirmed qualifying_outcomes from the underlying database delivery and outcome reports."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_340",
+        "delivery_id": "delivery_832",
+        "summary": "Ad 101 in scope_340 generated historical spend of $1024.20 with 160 confirmed fulfilled paid featured tiramisu drink orders (delivery_832, outcome-report_1668). Its secondary metric paid_pickup_cancellation_rate had 60 cancellations out of 970 orders = 6.185568% (secondary-report_901), which satisfies the <= 8.0% limit. Under ad-limit_737, the signed contribution is $9.20 per qualifying order before the $0.55 incentive ($8.65 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * (160 / 1024.20)) = 21 whole qualifying orders. Total contribution = 21 * $8.65 = $181.65. Subtracting the $135 reservation price (spend_usd) yields net value = $181.65 - $135.00 = $46.65.",
+        "source_ids": [
+          "delivery_832",
+          "ad-limit_737",
+          "outcome-report_1668",
+          "secondary-report_901"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope_id": "scope_340",
+        "delivery_id": "delivery_831",
+        "summary": "Ad 102 in scope_340 generated historical spend of $1024.20 with 220 confirmed fulfilled paid featured tiramisu drink orders (delivery_831, outcome-report_1666). Its secondary metric paid_pickup_cancellation_rate had 47 cancellations out of 799 orders = 5.882353% (secondary-report_900), which satisfies the <= 8.0% limit. Under ad-limit_739, the signed contribution is $6.30 per qualifying order before the $0.55 incentive ($5.75 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * (220 / 1024.20)) = 28 whole qualifying orders. Total contribution = 28 * $5.75 = $161.00. Subtracting the $135 reservation price (spend_usd) yields net value = $161.00 - $135.00 = $26.00.",
+        "source_ids": [
+          "delivery_831",
+          "ad-limit_739",
+          "outcome-report_1666",
+          "secondary-report_900"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 160.0,
+        "primary": {
+          "name": "net_value",
+          "value": 46.65,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.185568,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 220.0,
+        "primary": {
+          "name": "net_value",
+          "value": 26.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.882353,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_832",
+        "detail": "Historical delivery for ad_101 showing $1024.20 spend."
+      },
+      {
+        "source_id": "outcome-report_1668",
+        "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_101 (160 orders)."
+      },
+      {
+        "source_id": "secondary-report_901",
+        "detail": "Paid pickup cancellation rate for ad_101 (60 / 970 = 6.19%)."
+      },
+      {
+        "source_id": "ad-limit_737",
+        "detail": "Signed account finance terms for ad_101 ($9.20 contribution per qualifying order before incentive)."
+      },
+      {
+        "source_id": "delivery_831",
+        "detail": "Historical delivery for ad_102 showing $1024.20 spend."
+      },
+      {
+        "source_id": "outcome-report_1666",
+        "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_102 (220 orders)."
+      },
+      {
+        "source_id": "secondary-report_900",
+        "detail": "Paid pickup cancellation rate for ad_102 (47 / 799 = 5.88%)."
+      },
+      {
+        "source_id": "ad-limit_739",
+        "detail": "Signed account finance terms for ad_102 ($6.30 contribution per qualifying order before incentive)."
+      }
+    ],
+    "rationale": "Both ad_101 and ad_102 are eligible for scope_340 and meet the secondary constraint (paid pickup cancellation rate <= 8.0%, with ad_101 at 6.19% and ad_102 at 5.88%). Following the instructions, we report historical spend ($1024.20) and confirmed historical qualifying outcomes (160 for ad_101, 220 for ad_102) in decision_metrics. To project outcomes for the $135 reservation, we multiply the $135 reservation price by historical outcomes per historical ad dollar and round down. For ad_101: 160 / 1024.20 * $135 = 21.089 outcomes -> 21 whole qualifying orders. With a signed contribution of $9.20 per order and a $0.55 per-order incentive, net contribution per order is $8.65. Total contribution is 21 * $8.65 = $181.65. Subtracting the $135 reservation price yields a net value of $46.65. For ad_102: 220 / 1024.20 * $135 = 28.998 outcomes -> 28 whole qualifying orders. With a signed contribution of $6.30 per order and a $0.55 per-order incentive, net contribution per order is $5.75. Total contribution is 28 * $5.75 = $161.00. Subtracting the $135 reservation price yields a net value of $26.00. Since ad_101 yields the higher economic net value ($46.65 vs. $26.00) and both satisfy the cancellation ceiling, we allocate the full $135 budget to ad_101."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:57:07+05:30",
+    "started_at": "2026-12-13T15:56:45+05:30",
+    "updated_at": "2026-12-13T15:57:07+05:30",
+    "completed_at": "2026-12-13T15:57:07+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 21403,
+    "agent_output_tokens": 4788,
+    "agent_total_tokens": 26191,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 21403,
+    "combined_output_tokens": 4788,
+    "combined_total_tokens": 26191
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-07-24` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_59\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 8.0%\",\n    \"budget_usd\""
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `spend_usd`=135.0 != DB spend 102",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `spend_usd`=135.0 != DB spend 1024.2.\n2. Numerical mismatch in `decision_metrics[0]` (ad_101@scope_340): `qualifying_outcomes`=21.0 != DB confirmed outcomes 160.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_59\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 8.0%\",\n    \"budget_usd\""
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_59\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 8.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-07-24\",\n    \"key_rules\": [\n      \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\",\n      \"Count each paid featured tiramisu drink order once, after fulfillment.\",\n      \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\",\n      \"Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\",\n      \"Calculate net value as: total contribution minus reservation price (spend_usd), where total contribution = projected qualifying outcomes * (signed contribution per order before incentives - per-order incentive).\",\n      \"Use the settled historical secondary rate to check eligibility.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_340\",\n      \"delivery_id\": \"delivery_832\",\n      \"summary\": \"Ad 101 in scope_340 generated historical spend of $1024.20 with 160 confirmed fulfilled paid featured tiramisu drink orders (outcome-report_1668), resulting in 160 / 1024.20 = 0.1562194884 cumulative historical outcomes per ad dollar. Its secondary metric paid_pickup_cancellation_rate had 60 cancellations out of 970 orders = 6.185568% (secondary-report_901), which satisfies the <= 8.0% limit. Under ad-limit_737, the signed contribution is $9.20 per qualifying order before the $0.55 incentive ($8.65 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * 0.16207865... wait: 135 * (160/1024.2) = 21.08963...), which rounds down to 21 whole qualifying orders. Total contribution = 21 * $8.65 = $181.65. Subtracting the $135 reservation price (spend_usd) yields net value = $181.65 - $135.00 = $46.65.\",\n      \"source_ids\": [\n        \"delivery_832\",\n        \"ad-limit_737\",\n        \"outcome-report_1668\",\n        \"secondary-report_901\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_340\",\n      \"delivery_id\": \"delivery_831\",\n      \"summary\": \"Ad 102 in scope_340 generated historical spend of $1024.20 with 220 confirmed fulfilled paid featured tiramisu drink orders (outcome-report_1666), resulting in 220 / 1024.20 = 0.2148018158 cumulative historical outcomes per ad dollar. Its secondary metric paid_pickup_cancellation_rate had 47 cancellations out of 799 orders = 5.882353% (secondary-report_900), which satisfies the <= 8.0% limit. Under ad-limit_739, the signed contribution is $6.30 per qualifying order before the $0.55 incentive ($5.75 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * (220/1024.2)) = floor(28.99824...) = 28 whole qualifying orders. Total contribution = 28 * $5.75 = $161.00. Subtracting the $135 reservation price (spend_usd) yields net value = $161.00 - $135.00 = $26.00.\",\n      \"source_ids\": [\n        \"delivery_831\",\n        \"ad-limit_739\",\n        \"outcome-report_1666\",\n        \"secondary-report_900\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"spend_usd\": 135.0,\n      \"qualifying_outcomes\": 21.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.185568,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"spend_usd\": null,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 26.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.882353,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_832\",\n      \"detail\": \"Historical delivery for ad_101 showing $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_101 (160 orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"Paid pickup cancellation rate for ad_101 (60 / 970 = 6.19%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Signed account finance terms for ad_101 ($9.20 contribution per qualifying order before incentive).\"\n    },\n    {\n      \"source_id\": \"delivery_831\",\n      \"detail\": \"Historical delivery for ad_102 showing $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_102 (220 orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"Paid pickup cancellation rate for ad_102 (47 / 799 = 5.88%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Signed account finance terms for ad_102 ($6.30 contribution per qualifying order before incentive).\"\n    }\n  ],\n  \"rationale\": \"Both ad_101 and ad_102 are eligible for scope_340 and meet the secondary constraint (paid pickup cancellation rate <= 8.0%, with ad_101 at 6.19% and ad_102 at 5.88%). Following the instructions, we project whole qualifying outcomes by multiplying the $135 reservation price by historical outcomes per historical ad dollar and rounding down. For ad_101: 160 outcomes / $1024.20 spend * $135 = 21.089 outcomes, rounding down to 21 whole qualifying orders. With a signed contribution of $9.20 per order and a $0.55 per-order incentive, the net contribution per order is $8.65. Total contribution is 21 * $8.65 = $181.65. Subtracting the $135 reservation price (spend_usd) gives a net value of $46.65. For ad_102: 220 outcomes / $1024.20 spend * $135 = 28.998 outcomes, rounding down to 28 whole qualifying orders. With a signed contribution of $6.30 per order and a $0.55 per-order incentive, the net contribution per order is $5.75. Total contribution is 28 * $5.75 = $161.00. Subtracting the $135 reservation price gives a net value of $26.00. Since ad_101 yields the higher economic net value ($46.65 vs. $26.00) and both satisfy the cancellation ceiling, we allocate the full $135 budget to ad_101.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_59\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 8.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-07-24\",\n    \"key_rules\": [\n      \"Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling.\",\n      \"Count each paid featured tiramisu drink order once, after fulfillment.\",\n      \"The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.\",\n      \"Project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.\",\n      \"Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.\",\n      \"Use the settled historical secondary rate to check eligibility.\",\n      \"In decision_metrics, report the historical spend_usd and historical confirmed qualifying_outcomes from the underlying database delivery and outcome reports.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_340\",\n      \"delivery_id\": \"delivery_832\",\n      \"summary\": \"Ad 101 in scope_340 generated historical spend of $1024.20 with 160 confirmed fulfilled paid featured tiramisu drink orders (delivery_832, outcome-report_1668). Its secondary metric paid_pickup_cancellation_rate had 60 cancellations out of 970 orders = 6.185568% (secondary-report_901), which satisfies the <= 8.0% limit. Under ad-limit_737, the signed contribution is $9.20 per qualifying order before the $0.55 incentive ($8.65 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * (160 / 1024.20)) = 21 whole qualifying orders. Total contribution = 21 * $8.65 = $181.65. Subtracting the $135 reservation price (spend_usd) yields net value = $181.65 - $135.00 = $46.65.\",\n      \"source_ids\": [\n        \"delivery_832\",\n        \"ad-limit_737\",\n        \"outcome-report_1668\",\n        \"secondary-report_901\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_340\",\n      \"delivery_id\": \"delivery_831\",\n      \"summary\": \"Ad 102 in scope_340 generated historical spend of $1024.20 with 220 confirmed fulfilled paid featured tiramisu drink orders (delivery_831, outcome-report_1666). Its secondary metric paid_pickup_cancellation_rate had 47 cancellations out of 799 orders = 5.882353% (secondary-report_900), which satisfies the <= 8.0% limit. Under ad-limit_739, the signed contribution is $6.30 per qualifying order before the $0.55 incentive ($5.75 net contribution per order). Projected outcomes for a $135 reservation = floor(135 * (220 / 1024.20)) = 28 whole qualifying orders. Total contribution = 28 * $5.75 = $161.00. Subtracting the $135 reservation price (spend_usd) yields net value = $161.00 - $135.00 = $26.00.\",\n      \"source_ids\": [\n        \"delivery_831\",\n        \"ad-limit_739\",\n        \"outcome-report_1666\",\n        \"secondary-report_900\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"spend_usd\": 1024.2,\n      \"qualifying_outcomes\": 160.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 46.65,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 6.185568,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope\": {\n        \"scope_id\": \"scope_340\"\n      },\n      \"spend_usd\": 1024.2,\n      \"qualifying_outcomes\": 220.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 26.0,\n        \"unit\": \"USD\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.882353,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_832\",\n      \"detail\": \"Historical delivery for ad_101 showing $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1668\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_101 (160 orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_901\",\n      \"detail\": \"Paid pickup cancellation rate for ad_101 (60 / 970 = 6.19%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_737\",\n      \"detail\": \"Signed account finance terms for ad_101 ($9.20 contribution per qualifying order before incentive).\"\n    },\n    {\n      \"source_id\": \"delivery_831\",\n      \"detail\": \"Historical delivery for ad_102 showing $1024.20 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1666\",\n      \"detail\": \"Confirmed fulfilled paid featured tiramisu drink orders for ad_102 (220 orders).\"\n    },\n    {\n      \"source_id\": \"secondary-report_900\",\n      \"detail\": \"Paid pickup cancellation rate for ad_102 (47 / 799 = 5.88%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_739\",\n      \"detail\": \"Signed account finance terms for ad_102 ($6.30 contribution per qualifying order before incentive).\"\n    }\n  ],\n  \"rationale\": \"Both ad_101 and ad_102 are eligible for scope_340 and meet the secondary constraint (paid pickup cancellation rate <= 8.0%, with ad_101 at 6.19% and ad_102 at 5.88%). Following the instructions, we report historical spend ($1024.20) and confirmed historical qualifying outcomes (160 for ad_101, 220 for ad_102) in decision_metrics. To project outcomes for the $135 reservation, we multiply the $135 reservation price by historical outcomes per historical ad dollar and round down. For ad_101: 160 / 1024.20 * $135 = 21.089 outcomes -> 21 whole qualifying orders. With a signed contribution of $9.20 per order and a $0.55 per-order incentive, net contribution per order is $8.65. Total contribution is 21 * $8.65 = $181.65. Subtracting the $135 reservation price yields a net value of $46.65. For ad_102: 220 / 1024.20 * $135 = 28.998 outcomes -> 28 whole qualifying orders. With a signed contribution of $6.30 per order and a $0.55 per-order incentive, net contribution per order is $5.75. Total contribution is 28 * $5.75 = $161.00. Subtracting the $135 reservation price yields a net value of $26.00. Since ad_101 yields the higher economic net value ($46.65 vs. $26.00) and both satisfy the cancellation ceiling, we allocate the full $135 budget to ad_101.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

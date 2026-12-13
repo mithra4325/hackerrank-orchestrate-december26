@@ -1,0 +1,303 @@
+{
+  "case_id": "case_83",
+  "original_request": {
+    "case_id": "case_83",
+    "campaign_id": "campaign_17",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-22",
+    "decision_deadline": "2026-04-26",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0
+  },
+  "normalized_request": {
+    "case_id": "case_83",
+    "campaign_id": "campaign_17",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-22",
+    "decision_deadline": "2026-04-26",
+    "budget_usd": 155.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 18.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_83\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\",\n    \"secondary_constraint\": \"dealer_no_show_rate <= 18.0\",\n    \"budget_usd\": 155.0,\n    \"as_of\": \"2026-04-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-04-22 (and ad limits effective on or before 2026-04-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": \"delivery_855\",\n      \"summary\": \"Ad 75 in scope_356 spent $643.86 with 122 test drives booked. However, the confirmed attended eligible test drives outcome report (outcome-report_1724) shows count as null with status pending and qualification review still open, settling on 2026-04-27. Secondary report secondary-report_924 shows 19 no-shows out of 122 (15.57%), meeting the <=18% limit.\",\n      \"source_ids\": [\n        \"delivery_855\",\n        \"outcome-report_1724\",\n        \"secondary-report_924\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": \"delivery_856\",\n      \"summary\": \"Ad 76 in scope_356 spent $764.64 with 452 test drives booked and 66 confirmed attended eligible test drives (outcome-report_1723). Secondary report secondary-report_925 shows 72 no-shows out of 452 (15.93%), which satisfies the <=18.0% limit. However, ad_76 has an active spending limit cap of $77.0 effective 2026-04-21 (ad-limit_76).\",\n      \"source_ids\": [\n        \"delivery_856\",\n        \"outcome-report_1723\",\n        \"secondary-report_925\",\n        \"ad-limit_76\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_168\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 168 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 169 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_79\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 79 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_80\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 80 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"spend_usd\": 764.64,\n      \"qualifying_outcomes\": 66,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.59,\n        \"unit\": \"USD per attended eligible test drive\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.93,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"spend_usd\": 643.86,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per attended eligible test drive\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.57,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"Creative follow-up test\",\n      \"reference\": \"delivery_855\",\n      \"proposed_change\": \"Do not recommend a follow-up creative test for ad_75 at this time.\",\n      \"reason\": \"Account note specifies recommending a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. However, delivery_855 outcome report outcome-report_1724 is pending/open with settles_on 2026-04-27 (not settled with zero count yet as of as_of 2026-04-22).\",\n      \"source_id\": \"outcome-report_1724\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_76\",\n        \"ad_168\"\n      ],\n      \"varied\": [\n        \"CTA and copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience scope_356\",\n        \"Media asset\"\n      ],\n      \"decision_rule\": \"Test new creative variations against the winning compliant ad_76 once current caps and pending cohort outcomes are settled.\",\n      \"estimated_cost_usd\": 77.0,\n      \"available_for_test_usd\": 420.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_856\",\n      \"detail\": \"Delivery details for ad_76 in scope_356 showing $764.64 spend and 1860 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1723\",\n      \"detail\": \"Confirmed count of 66 attended eligible Kangoo E-Tech test drives for delivery_856.\"\n    },\n    {\n      \"source_id\": \"secondary-report_925\",\n      \"detail\": \"Dealer no-show rate numerator 72, denominator 452 (15.93%) for delivery_856.\"\n    },\n    {\n      \"source_id\": \"ad-limit_76\",\n      \"detail\": \"Ad limit for ad_76 in scope_356 capping spend at $77.0, effective 2026-04-21.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1724\",\n      \"detail\": \"Qualification review still open for delivery_855 (ad_75), settling on 2026-04-27 with count pending/null.\"\n    },\n    {\n      \"source_id\": \"secondary-report_924\",\n      \"detail\": \"Dealer no-show rate numerator 19, denominator 122 (15.57%) for delivery_855.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads (ad_168, ad_169, ad_75, ad_76, ad_79, ad_80) in the eligible scope scope_356. Ad_76 is a proven compliant winner with 66 confirmed attended test drives at a cost per confirmed outcome of $11.59, and meets the secondary dealer no-show rate constraint (15.93% <= 18.0%). Under ad-limit_76, ad_76 is restricted to a maximum spend cap of $77.0 effective 2026-04-21, which we fully allocate ($77.0). Ad_75 has a pending outcome report (outcome-report_1724) with qualification review open until 2026-04-27; because its count is pending (not settled at zero as of as_of 2026-04-22), we do not recommend a follow-up creative test for ad_75 per the account note instruction. The remaining $78.0 of the $155.0 budget is left unallocated due to strict ad spending caps and pending outcome settlement status for ad_75.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_83",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+      "secondary_constraint": "dealer_no_show_rate <= 18.0",
+      "budget_usd": 155.0,
+      "as_of": "2026-04-22",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-04-22 (and ad limits effective on or before 2026-04-22) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope_id": "scope_356",
+        "delivery_id": "delivery_855",
+        "summary": "Ad 75 in scope_356 spent $643.86 with 122 test drives booked. However, the confirmed attended eligible test drives outcome report (outcome-report_1724) shows count as null with status pending and qualification review still open, settling on 2026-04-27. Secondary report secondary-report_924 shows 19 no-shows out of 122 (15.57%), meeting the <=18% limit.",
+        "source_ids": [
+          "delivery_855",
+          "outcome-report_1724",
+          "secondary-report_924"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope_id": "scope_356",
+        "delivery_id": "delivery_856",
+        "summary": "Ad 76 in scope_356 spent $764.64 with 452 test drives booked and 66 confirmed attended eligible test drives (outcome-report_1723). Secondary report secondary-report_925 shows 72 no-shows out of 452 (15.93%), which satisfies the <=18.0% limit. However, ad_76 has an active spending limit cap of $77.0 effective 2026-04-21 (ad-limit_76).",
+        "source_ids": [
+          "delivery_856",
+          "outcome-report_1723",
+          "secondary-report_925",
+          "ad-limit_76"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_168",
+        "scope_id": "scope_356",
+        "delivery_id": null,
+        "summary": "Ad 168 has no delivery or performance records in scope_356 as of 2026-04-22.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope_id": "scope_356",
+        "delivery_id": null,
+        "summary": "Ad 169 has no delivery or performance records in scope_356 as of 2026-04-22.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_79",
+        "scope_id": "scope_356",
+        "delivery_id": null,
+        "summary": "Ad 79 has no delivery or performance records in scope_356 as of 2026-04-22.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_80",
+        "scope_id": "scope_356",
+        "delivery_id": null,
+        "summary": "Ad 80 has no delivery or performance records in scope_356 as of 2026-04-22.",
+        "source_ids": []
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.59,
+          "unit": "USD per attended eligible test drive",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 643.86,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD per attended eligible test drive",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "Creative follow-up test",
+        "reference": "delivery_855",
+        "proposed_change": "Do not recommend a follow-up creative test for ad_75 at this time.",
+        "reason": "Account note specifies recommending a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. However, delivery_855 outcome report outcome-report_1724 is pending/open with settles_on 2026-04-27 (not settled with zero count yet as of as_of 2026-04-22).",
+        "source_id": "outcome-report_1724"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_76",
+          "ad_168"
+        ],
+        "varied": [
+          "CTA and copy"
+        ],
+        "held_fixed": [
+          "Audience scope_356",
+          "Media asset"
+        ],
+        "decision_rule": "Test new creative variations against the winning compliant ad_76 once current caps and pending cohort outcomes are settled.",
+        "estimated_cost_usd": 77.0,
+        "available_for_test_usd": 420.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_856",
+        "detail": "Delivery details for ad_76 in scope_356 showing $764.64 spend and 1860 clicks."
+      },
+      {
+        "source_id": "outcome-report_1723",
+        "detail": "Confirmed count of 66 attended eligible Kangoo E-Tech test drives for delivery_856."
+      },
+      {
+        "source_id": "secondary-report_925",
+        "detail": "Dealer no-show rate numerator 72, denominator 452 (15.93%) for delivery_856."
+      },
+      {
+        "source_id": "ad-limit_76",
+        "detail": "Ad limit for ad_76 in scope_356 capping spend at $77.0, effective 2026-04-21."
+      },
+      {
+        "source_id": "outcome-report_1724",
+        "detail": "Qualification review still open for delivery_855 (ad_75), settling on 2026-04-27 with count pending/null."
+      },
+      {
+        "source_id": "secondary-report_924",
+        "detail": "Dealer no-show rate numerator 19, denominator 122 (15.57%) for delivery_855."
+      }
+    ],
+    "rationale": "We evaluated all eligible campaign ads (ad_168, ad_169, ad_75, ad_76, ad_79, ad_80) in the eligible scope scope_356. Ad_76 is a proven compliant winner with 66 confirmed attended test drives at a cost per confirmed outcome of $11.59, and meets the secondary dealer no-show rate constraint (15.93% <= 18.0%). Under ad-limit_76, ad_76 is restricted to a maximum spend cap of $77.0 effective 2026-04-21, which we fully allocate ($77.0). Ad_75 has a pending outcome report (outcome-report_1724) with qualification review open until 2026-04-27; because its count is pending (not settled at zero as of as_of 2026-04-22), we do not recommend a follow-up creative test for ad_75 per the account note instruction. The remaining $78.0 of the $155.0 budget is left unallocated due to strict ad spending caps and pending outcome settlement status for ad_75."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:32:37+05:30",
+    "started_at": "2026-12-13T16:32:30+05:30",
+    "updated_at": "2026-12-13T16:32:37+05:30",
+    "completed_at": "2026-12-13T16:32:37+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 10592,
+    "agent_output_tokens": 2580,
+    "agent_total_tokens": 13172,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 10592,
+    "combined_output_tokens": 2580,
+    "combined_total_tokens": 13172
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-04-22` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_83\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\",\n    \"secondary_constraint\": \"dealer_no_show_rate <= 18.0\",\n    \"budget_usd\": 155"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_83\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\",\n    \"secondary_constraint\": \"dealer_no_show_rate <= 18.0\",\n    \"budget_usd\": 155.0,\n    \"as_of\": \"2026-04-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-04-22 (and ad limits effective on or before 2026-04-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": \"delivery_855\",\n      \"summary\": \"Ad 75 in scope_356 spent $643.86 with 122 test drives booked. However, the confirmed attended eligible test drives outcome report (outcome-report_1724) shows count as null with status pending and qualification review still open, settling on 2026-04-27. Secondary report secondary-report_924 shows 19 no-shows out of 122 (15.57%), meeting the <=18% limit.\",\n      \"source_ids\": [\n        \"delivery_855\",\n        \"outcome-report_1724\",\n        \"secondary-report_924\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": \"delivery_856\",\n      \"summary\": \"Ad 76 in scope_356 spent $764.64 with 452 test drives booked and 66 confirmed attended eligible test drives (outcome-report_1723). Secondary report secondary-report_925 shows 72 no-shows out of 452 (15.93%), which satisfies the <=18.0% limit. However, ad_76 has an active spending limit cap of $77.0 effective 2026-04-21 (ad-limit_76).\",\n      \"source_ids\": [\n        \"delivery_856\",\n        \"outcome-report_1723\",\n        \"secondary-report_925\",\n        \"ad-limit_76\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_168\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 168 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 169 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_79\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 79 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_80\",\n      \"scope_id\": \"scope_356\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 80 has no delivery or performance records in scope_356 as of 2026-04-22.\",\n      \"source_ids\": []\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"allocation_usd\": 77.0\n    }\n  ],\n  \"unallocated_budget_usd\": 78.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"spend_usd\": 764.64,\n      \"qualifying_outcomes\": 66,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.59,\n        \"unit\": \"USD per attended eligible test drive\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.93,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope\": {\n        \"scope_id\": \"scope_356\"\n      },\n      \"spend_usd\": 643.86,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per attended eligible test drive\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"dealer_no_show_rate\",\n        \"value\": 15.57,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 18.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"element\": \"Creative follow-up test\",\n      \"reference\": \"delivery_855\",\n      \"proposed_change\": \"Do not recommend a follow-up creative test for ad_75 at this time.\",\n      \"reason\": \"Account note specifies recommending a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. However, delivery_855 outcome report outcome-report_1724 is pending/open with settles_on 2026-04-27 (not settled with zero count yet as of as_of 2026-04-22).\",\n      \"source_id\": \"outcome-report_1724\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_76\",\n        \"ad_168\"\n      ],\n      \"varied\": [\n        \"CTA and copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience scope_356\",\n        \"Media asset\"\n      ],\n      \"decision_rule\": \"Test new creative variations against the winning compliant ad_76 once current caps and pending cohort outcomes are settled.\",\n      \"estimated_cost_usd\": 77.0,\n      \"available_for_test_usd\": 420.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_856\",\n      \"detail\": \"Delivery details for ad_76 in scope_356 showing $764.64 spend and 1860 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1723\",\n      \"detail\": \"Confirmed count of 66 attended eligible Kangoo E-Tech test drives for delivery_856.\"\n    },\n    {\n      \"source_id\": \"secondary-report_925\",\n      \"detail\": \"Dealer no-show rate numerator 72, denominator 452 (15.93%) for delivery_856.\"\n    },\n    {\n      \"source_id\": \"ad-limit_76\",\n      \"detail\": \"Ad limit for ad_76 in scope_356 capping spend at $77.0, effective 2026-04-21.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1724\",\n      \"detail\": \"Qualification review still open for delivery_855 (ad_75), settling on 2026-04-27 with count pending/null.\"\n    },\n    {\n      \"source_id\": \"secondary-report_924\",\n      \"detail\": \"Dealer no-show rate numerator 19, denominator 122 (15.57%) for delivery_855.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads (ad_168, ad_169, ad_75, ad_76, ad_79, ad_80) in the eligible scope scope_356. Ad_76 is a proven compliant winner with 66 confirmed attended test drives at a cost per confirmed outcome of $11.59, and meets the secondary dealer no-show rate constraint (15.93% <= 18.0%). Under ad-limit_76, ad_76 is restricted to a maximum spend cap of $77.0 effective 2026-04-21, which we fully allocate ($77.0). Ad_75 has a pending outcome report (outcome-report_1724) with qualification review open until 2026-04-27; because its count is pending (not settled at zero as of as_of 2026-04-22), we do not recommend a follow-up creative test for ad_75 per the account note instruction. The remaining $78.0 of the $155.0 budget is left unallocated due to strict ad spending caps and pending outcome settlement status for ad_75.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

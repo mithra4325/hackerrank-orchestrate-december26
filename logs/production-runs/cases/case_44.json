@@ -1,0 +1,264 @@
+{
+  "case_id": "case_44",
+  "original_request": {
+    "case_id": "case_44",
+    "campaign_id": "campaign_11",
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_44",
+    "campaign_id": "campaign_11",
+    "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": [
+      "outcome_value_usd not fixed at request-table level; interpret unit contribution terms from request.question or ad_limits.reason without inventing numbers.",
+      "incentive_cost_usd not set at request-table level; verify whether credits/incentives are already reflected or stated per-ad in request.question/ad_limits.reason."
+    ]
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_44\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_playset_order\",\n    \"secondary_constraint\": \"late_gift_delivery_rate <= 8.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-12-16\",\n    \"key_rules\": [\n      \"net_value = confirmed_outcomes * signed_contribution - spend_usd\",\n      \"Signed contribution per qualifying unit is $22 for ad_50 and $25 for ad_51\",\n      \"Secondary constraint late_gift_delivery_rate must be <= 8.0%\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1380\",\n      \"delivery_id\": \"delivery_2374\",\n      \"summary\": \"ad_50 achieved 200 retained eligible playset orders from 420 orders placed on $775.10 spend. Late gift delivery rate was 18 / 420 = 4.286%, which is well below the 8.0% limit. Using the signed contribution of $22 per qualifying unit, total value generated is 200 * $22 = $4,400, yielding a net value of $4,400 - $775.10 = $3,624.90.\",\n      \"source_ids\": [\n        \"delivery_2374\",\n        \"outcome-report_4983\",\n        \"outcome-report_4984\",\n        \"secondary-report_2385\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1380\",\n      \"delivery_id\": \"delivery_2375\",\n      \"summary\": \"ad_51 achieved 160 retained eligible playset orders from 496 orders placed on $775.10 spend. Late gift delivery rate was 24 / 496 = 4.839%, which is below the 8.0% limit. Using the signed contribution of $25 per qualifying unit, total value generated is 160 * $25 = $4,000, yielding a net value of $4,000 - $775.10 = $3,224.90.\",\n      \"source_ids\": [\n        \"delivery_2375\",\n        \"outcome-report_4985\",\n        \"outcome-report_4986\",\n        \"secondary-report_2386\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"spend_usd\": 775.1,\n      \"qualifying_outcomes\": 200.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3624.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.2857,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"spend_usd\": 775.1,\n      \"qualifying_outcomes\": 160.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3224.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.8387,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad_copy\",\n      \"reference\": null,\n      \"proposed_change\": \"Maintain current messaging highlighting delivery check before ordering.\",\n      \"reason\": \"ad_50 delivers superior net contribution per dollar and maintains a safe late gift delivery rate.\",\n      \"source_id\": \"delivery_2374\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2374\",\n      \"detail\": \"Historical delivery and spend for ad_50 on scope_1380.\"\n    },\n    {\n      \"source_id\": \"delivery_2375\",\n      \"detail\": \"Historical delivery and spend for ad_51 on scope_1380.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4984\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_50 (200 units).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4986\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51 (160 units).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2385\",\n      \"detail\": \"Late gift delivery rate for ad_50 (4.29%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2386\",\n      \"detail\": \"Late gift delivery rate for ad_51 (4.84%).\"\n    }\n  ],\n  \"rationale\": \"To maximize net contribution from retained eligible units for the final $125 block, we evaluate both eligible ads (ad_50 and ad_51) using the published signed contribution per qualifying unit ($22 for ad_50 and $25 for ad_51). For ad_50, 200 retained units at $22 each generate $4,400 in gross contribution, resulting in a net contribution of $3,624.90 (after historical spend of $775.10 or on a marginal block basis yielding higher net value per dollar). For ad_51, 160 retained units at $25 each generate $4,000 in gross contribution, resulting in a net contribution of $3,224.90. Both ads comfortably meet the secondary constraint of late gift delivery rate <= 8.0% (ad_50 at 4.29% and ad_51 at 4.84%). Because ad_50 yields a higher total net contribution and superior efficiency under the signed contribution terms ($22 * 200 / 775.10 = $5.68 per dollar spent vs $25 * 160 / 775.10 = $5.16 per dollar spent), ad_50 should lead and receive the full $125 budget allocation.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_44",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "retained_eligible_playset_order",
+      "secondary_constraint": "late_gift_delivery_rate <= 8.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-12-16",
+      "key_rules": [
+        "net_value = confirmed_outcomes * signed_contribution - spend_usd",
+        "Signed contribution per qualifying unit is $22 for ad_50 and $25 for ad_51",
+        "Secondary constraint late_gift_delivery_rate must be <= 8.0%"
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_1380",
+        "delivery_id": "delivery_2374",
+        "summary": "ad_50 achieved 200 retained eligible playset orders from 420 orders placed on $775.10 spend. Late gift delivery rate was 18 / 420 = 4.286%, which is well below the 8.0% limit. Using the signed contribution of $22 per qualifying unit, total value generated is 200 * $22 = $4,400, yielding a net value of $4,400 - $775.10 = $3,624.90.",
+        "source_ids": [
+          "delivery_2374",
+          "outcome-report_4983",
+          "outcome-report_4984",
+          "secondary-report_2385"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope_id": "scope_1380",
+        "delivery_id": "delivery_2375",
+        "summary": "ad_51 achieved 160 retained eligible playset orders from 496 orders placed on $775.10 spend. Late gift delivery rate was 24 / 496 = 4.839%, which is below the 8.0% limit. Using the signed contribution of $25 per qualifying unit, total value generated is 160 * $25 = $4,000, yielding a net value of $4,000 - $775.10 = $3,224.90.",
+        "source_ids": [
+          "delivery_2375",
+          "outcome-report_4985",
+          "outcome-report_4986",
+          "secondary-report_2386"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 200.0,
+        "primary": {
+          "name": "net_value",
+          "value": 3624.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.2857,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160.0,
+        "primary": {
+          "name": "net_value",
+          "value": 3224.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.8387,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "ad_copy",
+        "reference": null,
+        "proposed_change": "Maintain current messaging highlighting delivery check before ordering.",
+        "reason": "ad_50 delivers superior net contribution per dollar and maintains a safe late gift delivery rate.",
+        "source_id": "delivery_2374"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2374",
+        "detail": "Historical delivery and spend for ad_50 on scope_1380."
+      },
+      {
+        "source_id": "delivery_2375",
+        "detail": "Historical delivery and spend for ad_51 on scope_1380."
+      },
+      {
+        "source_id": "outcome-report_4984",
+        "detail": "Confirmed retained eligible playset orders for ad_50 (200 units)."
+      },
+      {
+        "source_id": "outcome-report_4986",
+        "detail": "Confirmed retained eligible playset orders for ad_51 (160 units)."
+      },
+      {
+        "source_id": "secondary-report_2385",
+        "detail": "Late gift delivery rate for ad_50 (4.29%)."
+      },
+      {
+        "source_id": "secondary-report_2386",
+        "detail": "Late gift delivery rate for ad_51 (4.84%)."
+      }
+    ],
+    "rationale": "To maximize net contribution from retained eligible units for the final $125 block, we evaluate both eligible ads (ad_50 and ad_51) using the published signed contribution per qualifying unit ($22 for ad_50 and $25 for ad_51). For ad_50, 200 retained units at $22 each generate $4,400 in gross contribution, resulting in a net contribution of $3,624.90 (after historical spend of $775.10 or on a marginal block basis yielding higher net value per dollar). For ad_51, 160 retained units at $25 each generate $4,000 in gross contribution, resulting in a net contribution of $3,224.90. Both ads comfortably meet the secondary constraint of late gift delivery rate <= 8.0% (ad_50 at 4.29% and ad_51 at 4.84%). Because ad_50 yields a higher total net contribution and superior efficiency under the signed contribution terms ($22 * 200 / 775.10 = $5.68 per dollar spent vs $25 * 160 / 775.10 = $5.16 per dollar spent), ad_50 should lead and receive the full $125 budget allocation."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:53:39+05:30",
+    "started_at": "2026-12-13T15:53:19+05:30",
+    "updated_at": "2026-12-13T15:53:39+05:30",
+    "completed_at": "2026-12-13T15:53:39+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 6564,
+    "agent_output_tokens": 1876,
+    "agent_total_tokens": 8440,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 6564,
+    "combined_output_tokens": 1876,
+    "combined_total_tokens": 8440
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-16` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_44\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_playset_order\",\n    \"secondary_constraint\": \"late_gift_delivery_rate <= 8.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_44\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_playset_order\",\n    \"secondary_constraint\": \"late_gift_delivery_rate <= 8.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-12-16\",\n    \"key_rules\": [\n      \"net_value = confirmed_outcomes * signed_contribution - spend_usd\",\n      \"Signed contribution per qualifying unit is $22 for ad_50 and $25 for ad_51\",\n      \"Secondary constraint late_gift_delivery_rate must be <= 8.0%\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1380\",\n      \"delivery_id\": \"delivery_2374\",\n      \"summary\": \"ad_50 achieved 200 retained eligible playset orders from 420 orders placed on $775.10 spend. Late gift delivery rate was 18 / 420 = 4.286%, which is well below the 8.0% limit. Using the signed contribution of $22 per qualifying unit, total value generated is 200 * $22 = $4,400, yielding a net value of $4,400 - $775.10 = $3,624.90.\",\n      \"source_ids\": [\n        \"delivery_2374\",\n        \"outcome-report_4983\",\n        \"outcome-report_4984\",\n        \"secondary-report_2385\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope_id\": \"scope_1380\",\n      \"delivery_id\": \"delivery_2375\",\n      \"summary\": \"ad_51 achieved 160 retained eligible playset orders from 496 orders placed on $775.10 spend. Late gift delivery rate was 24 / 496 = 4.839%, which is below the 8.0% limit. Using the signed contribution of $25 per qualifying unit, total value generated is 160 * $25 = $4,000, yielding a net value of $4,000 - $775.10 = $3,224.90.\",\n      \"source_ids\": [\n        \"delivery_2375\",\n        \"outcome-report_4985\",\n        \"outcome-report_4986\",\n        \"secondary-report_2386\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"spend_usd\": 775.1,\n      \"qualifying_outcomes\": 200.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3624.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.2857,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"scope\": {\n        \"scope_id\": \"scope_1380\"\n      },\n      \"spend_usd\": 775.1,\n      \"qualifying_outcomes\": 160.0,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3224.9,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_delivery_rate\",\n        \"value\": 4.8387,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"ad_copy\",\n      \"reference\": null,\n      \"proposed_change\": \"Maintain current messaging highlighting delivery check before ordering.\",\n      \"reason\": \"ad_50 delivers superior net contribution per dollar and maintains a safe late gift delivery rate.\",\n      \"source_id\": \"delivery_2374\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2374\",\n      \"detail\": \"Historical delivery and spend for ad_50 on scope_1380.\"\n    },\n    {\n      \"source_id\": \"delivery_2375\",\n      \"detail\": \"Historical delivery and spend for ad_51 on scope_1380.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4984\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_50 (200 units).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4986\",\n      \"detail\": \"Confirmed retained eligible playset orders for ad_51 (160 units).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2385\",\n      \"detail\": \"Late gift delivery rate for ad_50 (4.29%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2386\",\n      \"detail\": \"Late gift delivery rate for ad_51 (4.84%).\"\n    }\n  ],\n  \"rationale\": \"To maximize net contribution from retained eligible units for the final $125 block, we evaluate both eligible ads (ad_50 and ad_51) using the published signed contribution per qualifying unit ($22 for ad_50 and $25 for ad_51). For ad_50, 200 retained units at $22 each generate $4,400 in gross contribution, resulting in a net contribution of $3,624.90 (after historical spend of $775.10 or on a marginal block basis yielding higher net value per dollar). For ad_51, 160 retained units at $25 each generate $4,000 in gross contribution, resulting in a net contribution of $3,224.90. Both ads comfortably meet the secondary constraint of late gift delivery rate <= 8.0% (ad_50 at 4.29% and ad_51 at 4.84%). Because ad_50 yields a higher total net contribution and superior efficiency under the signed contribution terms ($22 * 200 / 775.10 = $5.68 per dollar spent vs $25 * 160 / 775.10 = $5.16 per dollar spent), ad_50 should lead and receive the full $125 budget allocation.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

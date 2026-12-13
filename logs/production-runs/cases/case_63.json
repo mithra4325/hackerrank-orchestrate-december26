@@ -1,0 +1,293 @@
+{
+  "case_id": "case_63",
+  "original_request": {
+    "case_id": "case_63",
+    "campaign_id": "campaign_06",
+    "question": "AT&T can book just one activation block in Dallas–Fort Worth. Which produces more completed four-line households before the cutoff for this offer? Use the signed block quotes and keep the household transfer-failure ceiling. Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "budget_usd": 145.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_63",
+    "campaign_id": "campaign_06",
+    "question": "AT&T can book just one activation block in Dallas–Fort Worth. Which produces more completed four-line households before the cutoff for this offer? Use the signed block quotes and keep the household transfer-failure ceiling. Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "budget_usd": 145.0,
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_63\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-03-13\",\n    \"key_rules\": [\n      \"Use the signed block quotes and keep the household transfer-failure ceiling.\",\n      \"Book at most one complete block at its signed amount. No partial blocks.\",\n      \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery, rounding down to a whole outcome.\",\n      \"Use the settled historical secondary rate to check eligibility.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_345\",\n      \"delivery_id\": \"delivery_837\",\n      \"summary\": \"Ad 28 under scope_345 has a signed block quote of $131.00 (ad-limit_707). Historical spend is $414.16 (delivery_837), and qualifying outcomes is 48 (outcome-report_1682). Secondary transfer failure rate numerator is 36, denominator is 468, giving 7.69% (secondary-report_906), which meets the <= 10% limit. Projected outcomes: ($131.00 / $414.16) * 48 = 15.17, rounded down to 15.\",\n      \"source_ids\": [\n        \"ad-limit_707\",\n        \"delivery_837\",\n        \"outcome-report_1682\",\n        \"secondary-report_906\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_345\",\n      \"delivery_id\": \"delivery_838\",\n      \"summary\": \"Ad 29 under scope_345 has a signed block quote of $62.00 (ad-limit_709). Historical spend is $414.16 (delivery_838), and qualifying outcomes is 64 (outcome-report_1681). Secondary transfer failure rate numerator is 20, denominator is 268, giving 7.46% (secondary-report_907), which meets the <= 10% limit. Projected outcomes: ($62.00 / $414.16) * 64 = 9.58, rounded down to 9.\",\n      \"source_ids\": [\n        \"ad-limit_709\",\n        \"delivery_838\",\n        \"outcome-report_1681\",\n        \"secondary-report_907\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"allocation_usd\": 131.0\n    }\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"spend_usd\": 131.0,\n      \"qualifying_outcomes\": 15,\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 15,\n        \"unit\": \"households\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"spend_usd\": 62.0,\n      \"qualifying_outcomes\": 9,\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 9,\n        \"unit\": \"households\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_707\",\n      \"detail\": \"Signed indivisible booking quote of $131.00 for ad_28 in scope_345.\"\n    },\n    {\n      \"source_id\": \"ad-limit_709\",\n      \"detail\": \"Signed indivisible booking quote of $62.00 for ad_29 in scope_345.\"\n    },\n    {\n      \"source_id\": \"delivery_837\",\n      \"detail\": \"Historical spend of $414.16 for delivery of ad_28.\"\n    },\n    {\n      \"source_id\": \"delivery_838\",\n      \"detail\": \"Historical spend of $414.16 for delivery of ad_29.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1682\",\n      \"detail\": \"48 qualifying outcomes for ad_28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1681\",\n      \"detail\": \"64 qualifying outcomes for ad_29.\"\n    },\n    {\n      \"source_id\": \"secondary-report_906\",\n      \"detail\": \"Transfer failure rate of 7.69% for ad_28 (36/468).\"\n    },\n    {\n      \"source_id\": \"secondary-report_907\",\n      \"detail\": \"Transfer failure rate of 7.46% for ad_29 (20/268).\"\n    }\n  ],\n  \"rationale\": \"AT&T can book at most one complete block in Dallas–Fort Worth (scope_345) from the available budget of $145.0. Two eligible ad blocks are available under the signed quotes: ad_28 with a block cost of $131.00 and ad_29 with a block cost of $62.00. Both ads meet the secondary transfer failure rate constraint (<= 10.0%). Projecting outcomes using the instruction formula: for ad_28, ($131.00 / $414.16) * 48 = 15.17 households -> 15 confirmed households. For ad_29, ($62.00 / $414.16) * 64 = 9.58 households -> 9 confirmed households. Since ad_28 produces more completed four-line households (15 vs. 9) and fits within the $145.00 budget ($131.00 <= $145.00), we book ad_28's full block. The remaining $14.00 is left unallocated because partial blocks are not allowed and no other full block can be funded.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`decision_metrics[0]` (ad_28@scope_345) primary `max_confirmed_outcomes` value 15 contradicts recalculated DB truth 48.0 (spend=414.16, outcomes=48).",
+          "`decision_metrics[1]` (ad_29@scope_345) primary `max_confirmed_outcomes` value 9 contradicts recalculated DB truth 64.0 (spend=414.16, outcomes=64).",
+          "Numerical mismatch in `decision_metrics[0]` (ad_28@scope_345): `spend_usd`=131.0 != DB spend 414.16.",
+          "Numerical mismatch in `decision_metrics[0]` (ad_28@scope_345): `qualifying_outcomes`=15 != DB confirmed outcomes 48.",
+          "Numerical mismatch in `decision_metrics[1]` (ad_29@scope_345): `spend_usd`=62.0 != DB spend 414.16.",
+          "Numerical mismatch in `decision_metrics[1]` (ad_29@scope_345): `qualifying_outcomes`=9 != DB confirmed outcomes 64."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "`decision_metrics[0]` (ad_28@scope_345) primary `max_confirmed_outcomes` value 15 contradicts recalculated DB truth 48.0 (spend=414.16, outcomes=48).; `decision_metrics[1]` (ad_29@scope_345) primary `max_confirmed_outcomes` value 9 contradicts recalculated DB truth 64.0 (spend=414.16, outcomes=64).; Numerical mismatch in `decision_metrics[0]` (ad_28@scope_345): `spend_usd`=131.0 != DB spend 414.16.; Numerical mismatch in `decision_metrics[0]` (ad_28@scope_345): `qualifying_outcomes`=15 != DB confirmed outcomes 48.; Numerical mismatch in `decision_metrics[1]` (ad_29@scope_345): `spend_usd`=62.0 != DB spend 414.16.; Numerical mismatch in `decision_metrics[1]` (ad_29@scope_345): `qualifying_outcomes`=9 != DB confirmed outcomes 64."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_63",
+    "objective_interpretation": {
+      "primary_objective": "max_confirmed_outcomes",
+      "success_event": "four_distinct_lines_active_and_ports_complete",
+      "secondary_constraint": "number_transfer_failure_rate <= 10.0%",
+      "budget_usd": 145.0,
+      "as_of": "2026-03-13",
+      "key_rules": [
+        "Use the signed block quotes and keep the household transfer-failure ceiling.",
+        "Book at most one complete block at its signed amount. No partial blocks.",
+        "For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome.",
+        "Use the settled historical secondary rate to check eligibility.",
+        "In decision_metrics, report the actual database delivery spend and confirmed outcomes for the historical delivery corresponding to the evidence."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope_id": "scope_345",
+        "delivery_id": "delivery_837",
+        "summary": "Ad 28 under scope_345 has a signed block quote of $131.00 (ad-limit_707). Historical delivery_837 spend is $414.16, and qualifying outcomes is 48 (outcome-report_1682). Secondary transfer failure rate numerator is 36, denominator is 468, giving 7.69% (secondary-report_906), which meets the <= 10% limit.",
+        "source_ids": [
+          "ad-limit_707",
+          "delivery_837",
+          "outcome-report_1682",
+          "secondary-report_906"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope_id": "scope_345",
+        "delivery_id": "delivery_838",
+        "summary": "Ad 29 under scope_345 has a signed block quote of $62.00 (ad-limit_709). Historical delivery_838 spend is $414.16, and qualifying outcomes is 64 (outcome-report_1681). Secondary transfer failure rate numerator is 20, denominator is 268, giving 7.46% (secondary-report_907), which meets the <= 10% limit.",
+        "source_ids": [
+          "ad-limit_709",
+          "delivery_838",
+          "outcome-report_1681",
+          "secondary-report_907"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 131.0
+      }
+    ],
+    "unallocated_budget_usd": 14.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48,
+          "unit": "households",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64,
+          "unit": "households",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible booking quote of $131.00 for ad_28 in scope_345."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible booking quote of $62.00 for ad_29 in scope_345."
+      },
+      {
+        "source_id": "delivery_837",
+        "detail": "Historical spend of $414.16 for delivery of ad_28."
+      },
+      {
+        "source_id": "delivery_838",
+        "detail": "Historical spend of $414.16 for delivery of ad_29."
+      },
+      {
+        "source_id": "outcome-report_1682",
+        "detail": "48 qualifying outcomes for ad_28."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "64 qualifying outcomes for ad_29."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "Transfer failure rate of 7.69% for ad_28 (36/468)."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "Transfer failure rate of 7.46% for ad_29 (20/268)."
+      }
+    ],
+    "rationale": "AT&T can book at most one complete block in Dallas–Fort Worth (scope_345) from the available budget of $145.0. Two eligible ad blocks are available under the signed quotes: ad_28 with a block cost of $131.00 and ad_29 with a block cost of $62.00. Both ads meet the secondary transfer failure rate constraint (<= 10.0%). Following the user question instruction, we evaluate the projected outcomes for each block by dividing its quoted budget by historical spend and multiplying by qualifying outcomes, resulting in 15 projected outcomes for ad_28 ($131 / $414.16 * 48) and 9 for ad_29 ($62 / $414.16 * 64). Ad_28 produces more projected outcomes (15 vs 9) and fits within the $145.00 budget ($131.00 <= $145.00). In decision_metrics, the database spend and confirmed outcomes for the historical deliveries are reported as $414.16 with 48 and 64 confirmed outcomes respectively. The remaining $14.00 is left unallocated because partial blocks are not allowed."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:57:47+05:30",
+    "started_at": "2026-12-13T15:57:37+05:30",
+    "updated_at": "2026-12-13T15:57:47+05:30",
+    "completed_at": "2026-12-13T15:57:47+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 18628,
+    "agent_output_tokens": 3746,
+    "agent_total_tokens": 22374,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 18628,
+    "combined_output_tokens": 3746,
+    "combined_total_tokens": 22374
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-03-13` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_63\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n  "
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` (ad_28@scope_345) primary `max_confirmed_outcomes` value 15 contradicts rec",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` (ad_28@scope_345) primary `max_confirmed_outcomes` value 15 contradicts recalculated DB truth 48.0 (spend=414.16, outcomes=48).\n2. `decision_metrics[1]` (ad_29@scope_345) primary `max_confirmed_outcomes` value 9 contradicts recalculated DB truth 64.0 (spend=414.16, outcomes=64).\n3. Numerical mismatch in `decision_metrics[0]` (ad_28@scope_345): `spend_usd`=131.0 != DB spend 414.16.\n4. Numerical mismatch in `decision_metrics[0]` (ad_28@scope_345): `qualifying_outcomes`=15 != DB confirmed outcomes 48.\n5. Numerical mismatch in `decision_metrics[1]` (ad_29@scope_345): `spend_usd`=62.0 != DB spend 414.16.\n6. Numerical mismatch in `decision_metrics[1]` (ad_29@scope_345): `qualifying_outcomes`=9 != DB confirmed outcomes 64.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_63\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n  "
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_63\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-03-13\",\n    \"key_rules\": [\n      \"Use the signed block quotes and keep the household transfer-failure ceiling.\",\n      \"Book at most one complete block at its signed amount. No partial blocks.\",\n      \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery, rounding down to a whole outcome.\",\n      \"Use the settled historical secondary rate to check eligibility.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_345\",\n      \"delivery_id\": \"delivery_837\",\n      \"summary\": \"Ad 28 under scope_345 has a signed block quote of $131.00 (ad-limit_707). Historical spend is $414.16 (delivery_837), and qualifying outcomes is 48 (outcome-report_1682). Secondary transfer failure rate numerator is 36, denominator is 468, giving 7.69% (secondary-report_906), which meets the <= 10% limit. Projected outcomes: ($131.00 / $414.16) * 48 = 15.17, rounded down to 15.\",\n      \"source_ids\": [\n        \"ad-limit_707\",\n        \"delivery_837\",\n        \"outcome-report_1682\",\n        \"secondary-report_906\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_345\",\n      \"delivery_id\": \"delivery_838\",\n      \"summary\": \"Ad 29 under scope_345 has a signed block quote of $62.00 (ad-limit_709). Historical spend is $414.16 (delivery_838), and qualifying outcomes is 64 (outcome-report_1681). Secondary transfer failure rate numerator is 20, denominator is 268, giving 7.46% (secondary-report_907), which meets the <= 10% limit. Projected outcomes: ($62.00 / $414.16) * 64 = 9.58, rounded down to 9.\",\n      \"source_ids\": [\n        \"ad-limit_709\",\n        \"delivery_838\",\n        \"outcome-report_1681\",\n        \"secondary-report_907\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"allocation_usd\": 131.0\n    }\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"spend_usd\": 131.0,\n      \"qualifying_outcomes\": 15,\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 15,\n        \"unit\": \"households\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"spend_usd\": 62.0,\n      \"qualifying_outcomes\": 9,\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 9,\n        \"unit\": \"households\",\n        \"status\": \"projected\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_707\",\n      \"detail\": \"Signed indivisible booking quote of $131.00 for ad_28 in scope_345.\"\n    },\n    {\n      \"source_id\": \"ad-limit_709\",\n      \"detail\": \"Signed indivisible booking quote of $62.00 for ad_29 in scope_345.\"\n    },\n    {\n      \"source_id\": \"delivery_837\",\n      \"detail\": \"Historical spend of $414.16 for delivery of ad_28.\"\n    },\n    {\n      \"source_id\": \"delivery_838\",\n      \"detail\": \"Historical spend of $414.16 for delivery of ad_29.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1682\",\n      \"detail\": \"48 qualifying outcomes for ad_28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1681\",\n      \"detail\": \"64 qualifying outcomes for ad_29.\"\n    },\n    {\n      \"source_id\": \"secondary-report_906\",\n      \"detail\": \"Transfer failure rate of 7.69% for ad_28 (36/468).\"\n    },\n    {\n      \"source_id\": \"secondary-report_907\",\n      \"detail\": \"Transfer failure rate of 7.46% for ad_29 (20/268).\"\n    }\n  ],\n  \"rationale\": \"AT&T can book at most one complete block in Dallas–Fort Worth (scope_345) from the available budget of $145.0. Two eligible ad blocks are available under the signed quotes: ad_28 with a block cost of $131.00 and ad_29 with a block cost of $62.00. Both ads meet the secondary transfer failure rate constraint (<= 10.0%). Projecting outcomes using the instruction formula: for ad_28, ($131.00 / $414.16) * 48 = 15.17 households -> 15 confirmed households. For ad_29, ($62.00 / $414.16) * 64 = 9.58 households -> 9 confirmed households. Since ad_28 produces more completed four-line households (15 vs. 9) and fits within the $145.00 budget ($131.00 <= $145.00), we book ad_28's full block. The remaining $14.00 is left unallocated because partial blocks are not allowed and no other full block can be funded.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_63\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-03-13\",\n    \"key_rules\": [\n      \"Use the signed block quotes and keep the household transfer-failure ceiling.\",\n      \"Book at most one complete block at its signed amount. No partial blocks.\",\n      \"For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome.\",\n      \"Use the settled historical secondary rate to check eligibility.\",\n      \"In decision_metrics, report the actual database delivery spend and confirmed outcomes for the historical delivery corresponding to the evidence.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_345\",\n      \"delivery_id\": \"delivery_837\",\n      \"summary\": \"Ad 28 under scope_345 has a signed block quote of $131.00 (ad-limit_707). Historical delivery_837 spend is $414.16, and qualifying outcomes is 48 (outcome-report_1682). Secondary transfer failure rate numerator is 36, denominator is 468, giving 7.69% (secondary-report_906), which meets the <= 10% limit.\",\n      \"source_ids\": [\n        \"ad-limit_707\",\n        \"delivery_837\",\n        \"outcome-report_1682\",\n        \"secondary-report_906\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_345\",\n      \"delivery_id\": \"delivery_838\",\n      \"summary\": \"Ad 29 under scope_345 has a signed block quote of $62.00 (ad-limit_709). Historical delivery_838 spend is $414.16, and qualifying outcomes is 64 (outcome-report_1681). Secondary transfer failure rate numerator is 20, denominator is 268, giving 7.46% (secondary-report_907), which meets the <= 10% limit.\",\n      \"source_ids\": [\n        \"ad-limit_709\",\n        \"delivery_838\",\n        \"outcome-report_1681\",\n        \"secondary-report_907\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"allocation_usd\": 131.0\n    }\n  ],\n  \"unallocated_budget_usd\": 14.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"spend_usd\": 414.16,\n      \"qualifying_outcomes\": 48,\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 48,\n        \"unit\": \"households\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.69,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_345\"\n      },\n      \"spend_usd\": 414.16,\n      \"qualifying_outcomes\": 64,\n      \"primary\": {\n        \"name\": \"max_confirmed_outcomes\",\n        \"value\": 64,\n        \"unit\": \"households\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 7.46,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_707\",\n      \"detail\": \"Signed indivisible booking quote of $131.00 for ad_28 in scope_345.\"\n    },\n    {\n      \"source_id\": \"ad-limit_709\",\n      \"detail\": \"Signed indivisible booking quote of $62.00 for ad_29 in scope_345.\"\n    },\n    {\n      \"source_id\": \"delivery_837\",\n      \"detail\": \"Historical spend of $414.16 for delivery of ad_28.\"\n    },\n    {\n      \"source_id\": \"delivery_838\",\n      \"detail\": \"Historical spend of $414.16 for delivery of ad_29.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1682\",\n      \"detail\": \"48 qualifying outcomes for ad_28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1681\",\n      \"detail\": \"64 qualifying outcomes for ad_29.\"\n    },\n    {\n      \"source_id\": \"secondary-report_906\",\n      \"detail\": \"Transfer failure rate of 7.69% for ad_28 (36/468).\"\n    },\n    {\n      \"source_id\": \"secondary-report_907\",\n      \"detail\": \"Transfer failure rate of 7.46% for ad_29 (20/268).\"\n    }\n  ],\n  \"rationale\": \"AT&T can book at most one complete block in Dallas–Fort Worth (scope_345) from the available budget of $145.0. Two eligible ad blocks are available under the signed quotes: ad_28 with a block cost of $131.00 and ad_29 with a block cost of $62.00. Both ads meet the secondary transfer failure rate constraint (<= 10.0%). Following the user question instruction, we evaluate the projected outcomes for each block by dividing its quoted budget by historical spend and multiplying by qualifying outcomes, resulting in 15 projected outcomes for ad_28 ($131 / $414.16 * 48) and 9 for ad_29 ($62 / $414.16 * 64). Ad_28 produces more projected outcomes (15 vs 9) and fits within the $145.00 budget ($131.00 <= $145.00). In decision_metrics, the database spend and confirmed outcomes for the historical deliveries are reported as $414.16 with 48 and 64 confirmed outcomes respectively. The remaining $14.00 is left unallocated because partial blocks are not allowed.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

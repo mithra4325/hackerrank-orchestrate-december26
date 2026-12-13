@@ -1,0 +1,262 @@
+{
+  "case_id": "case_73",
+  "original_request": {
+    "case_id": "case_73",
+    "campaign_id": "campaign_29",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "normalized_request": {
+    "case_id": "case_73",
+    "campaign_id": "campaign_29",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_73\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-10-10\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-10 (and ad limits effective on or before 2026-10-10) is included or valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Respect secondary constraints as hard limits.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_1100\",\n      \"delivery_id\": \"delivery_1985\",\n      \"summary\": \"Ad 135 in scope_1100 generated 373.04 USD spend with 76 confirmed outcomes (first_submitted_review_of_passing_agent_change), yielding a cost per outcome of $4.91. Secondary metric first_exercise_test_failure_rate is 10.0% (16/160), which meets the <= 12% constraint.\",\n      \"source_ids\": [\n        \"delivery_1985\",\n        \"outcome-report_4172\",\n        \"secondary-report_2050\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_1100\",\n      \"delivery_id\": \"delivery_1986\",\n      \"summary\": \"Ad 136 in scope_1100 generated 373.04 USD spend with 60 confirmed outcomes, yielding a cost per outcome of $6.22. Secondary metric first_exercise_test_failure_rate is 9.80% (20/204), which meets the <= 12% constraint.\",\n      \"source_ids\": [\n        \"delivery_1986\",\n        \"outcome-report_4174\",\n        \"secondary-report_2051\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_1099\",\n      \"delivery_id\": \"delivery_1988\",\n      \"summary\": \"Scope_1099 is ineligible (eligible = 0), so no budget can be allocated there, even though delivery_1988 provides a reference extract.\",\n      \"source_ids\": [\n        \"delivery_1988\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"spend_usd\": 373.04,\n      \"qualifying_outcomes\": 76,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.91,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"spend_usd\": 373.04,\n      \"qualifying_outcomes\": 60,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.22,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad_copy_and_cta\",\n      \"reference\": \"delivery_1985\",\n      \"proposed_change\": \"Continue using ad_135 copy and CTA ('Open the starter exercise') as it delivered a lower cost per confirmed outcome ($4.91) than ad_136 ($6.22) while complying with the test failure rate constraint.\",\n      \"reason\": \"Ad 135 demonstrated superior cost-efficiency in eligible scope_1100.\",\n      \"source_id\": \"delivery_1985\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1985\",\n      \"detail\": \"Delivery metrics for ad_135 in scope_1100 showing 373.04 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4172\",\n      \"detail\": \"76 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_135.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2050\",\n      \"detail\": \"First exercise test failure rate of 10.0% (16/160) for ad_135.\"\n    },\n    {\n      \"source_id\": \"delivery_1986\",\n      \"detail\": \"Delivery metrics for ad_136 in scope_1100 showing 373.04 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4174\",\n      \"detail\": \"60 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_136.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2051\",\n      \"detail\": \"First exercise test failure rate of 9.80% (20/204) for ad_136.\"\n    }\n  ],\n  \"rationale\": \"Only scope_1100 is eligible (eligible = 1) with a max_spend_usd cap of $125.00. Within scope_1100, both ad_135 and ad_136 are eligible client ads with historical delivery and outcome data. Ad_135 achieved a confirmed cost per outcome of $4.91 ($373.04 spend for 76 outcomes) and a secondary test failure rate of 10.0% (meeting the <= 12% constraint). Ad_136 achieved a confirmed cost per outcome of $6.22 ($373.04 spend for 60 outcomes) and a secondary test failure rate of 9.80% (meeting the <= 12% constraint). Since ad_135 delivers a superior cost per outcome while satisfying secondary constraints, the entire available budget of $125.00 is allocated to ad_135 in scope_1100, respecting the scope max spend limit.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_73",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_submitted_review_of_passing_agent_change",
+      "secondary_constraint": "first_exercise_test_failure_rate <= 12.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-10-10",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-10-10 (and ad limits effective on or before 2026-10-10) is included or valid.",
+        "Never allocate client budget to peer ads.",
+        "Respect secondary constraints as hard limits."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope_id": "scope_1100",
+        "delivery_id": "delivery_1985",
+        "summary": "Ad 135 in scope_1100 generated 373.04 USD spend with 76 confirmed outcomes (first_submitted_review_of_passing_agent_change), yielding a cost per outcome of $4.91. Secondary metric first_exercise_test_failure_rate is 10.0% (16/160), which meets the <= 12% constraint.",
+        "source_ids": [
+          "delivery_1985",
+          "outcome-report_4172",
+          "secondary-report_2050"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope_id": "scope_1100",
+        "delivery_id": "delivery_1986",
+        "summary": "Ad 136 in scope_1100 generated 373.04 USD spend with 60 confirmed outcomes, yielding a cost per outcome of $6.22. Secondary metric first_exercise_test_failure_rate is 9.80% (20/204), which meets the <= 12% constraint.",
+        "source_ids": [
+          "delivery_1986",
+          "outcome-report_4174",
+          "secondary-report_2051"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope_id": "scope_1099",
+        "delivery_id": "delivery_1988",
+        "summary": "Scope_1099 is ineligible (eligible = 0), so no budget can be allocated there, even though delivery_1988 provides a reference extract.",
+        "source_ids": [
+          "delivery_1988"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD per outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD per outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "ad_copy_and_cta",
+        "reference": "delivery_1985",
+        "proposed_change": "Continue using ad_135 copy and CTA ('Open the starter exercise') as it delivered a lower cost per confirmed outcome ($4.91) than ad_136 ($6.22) while complying with the test failure rate constraint.",
+        "reason": "Ad 135 demonstrated superior cost-efficiency in eligible scope_1100.",
+        "source_id": "delivery_1985"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1985",
+        "detail": "Delivery metrics for ad_135 in scope_1100 showing 373.04 USD spend."
+      },
+      {
+        "source_id": "outcome-report_4172",
+        "detail": "76 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_135."
+      },
+      {
+        "source_id": "secondary-report_2050",
+        "detail": "First exercise test failure rate of 10.0% (16/160) for ad_135."
+      },
+      {
+        "source_id": "delivery_1986",
+        "detail": "Delivery metrics for ad_136 in scope_1100 showing 373.04 USD spend."
+      },
+      {
+        "source_id": "outcome-report_4174",
+        "detail": "60 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_136."
+      },
+      {
+        "source_id": "secondary-report_2051",
+        "detail": "First exercise test failure rate of 9.80% (20/204) for ad_136."
+      }
+    ],
+    "rationale": "Only scope_1100 is eligible (eligible = 1) with a max_spend_usd cap of $125.00. Within scope_1100, both ad_135 and ad_136 are eligible client ads with historical delivery and outcome data. Ad_135 achieved a confirmed cost per outcome of $4.91 ($373.04 spend for 76 outcomes) and a secondary test failure rate of 10.0% (meeting the <= 12% constraint). Ad_136 achieved a confirmed cost per outcome of $6.22 ($373.04 spend for 60 outcomes) and a secondary test failure rate of 9.80% (meeting the <= 12% constraint). Since ad_135 delivers a superior cost per outcome while satisfying secondary constraints, the entire available budget of $125.00 is allocated to ad_135 in scope_1100, respecting the scope max spend limit."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:13:31+05:30",
+    "started_at": "2026-12-13T16:13:26+05:30",
+    "updated_at": "2026-12-13T16:13:31+05:30",
+    "completed_at": "2026-12-13T16:13:31+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7991,
+    "agent_output_tokens": 1954,
+    "agent_total_tokens": 9945,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7991,
+    "combined_output_tokens": 1954,
+    "combined_total_tokens": 9945
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-10-10` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_73\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n   "
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_73\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-10-10\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-10 (and ad limits effective on or before 2026-10-10) is included or valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Respect secondary constraints as hard limits.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_1100\",\n      \"delivery_id\": \"delivery_1985\",\n      \"summary\": \"Ad 135 in scope_1100 generated 373.04 USD spend with 76 confirmed outcomes (first_submitted_review_of_passing_agent_change), yielding a cost per outcome of $4.91. Secondary metric first_exercise_test_failure_rate is 10.0% (16/160), which meets the <= 12% constraint.\",\n      \"source_ids\": [\n        \"delivery_1985\",\n        \"outcome-report_4172\",\n        \"secondary-report_2050\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_1100\",\n      \"delivery_id\": \"delivery_1986\",\n      \"summary\": \"Ad 136 in scope_1100 generated 373.04 USD spend with 60 confirmed outcomes, yielding a cost per outcome of $6.22. Secondary metric first_exercise_test_failure_rate is 9.80% (20/204), which meets the <= 12% constraint.\",\n      \"source_ids\": [\n        \"delivery_1986\",\n        \"outcome-report_4174\",\n        \"secondary-report_2051\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_1099\",\n      \"delivery_id\": \"delivery_1988\",\n      \"summary\": \"Scope_1099 is ineligible (eligible = 0), so no budget can be allocated there, even though delivery_1988 provides a reference extract.\",\n      \"source_ids\": [\n        \"delivery_1988\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"spend_usd\": 373.04,\n      \"qualifying_outcomes\": 76,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.91,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.0,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_1100\"\n      },\n      \"spend_usd\": 373.04,\n      \"qualifying_outcomes\": 60,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.22,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"ad_copy_and_cta\",\n      \"reference\": \"delivery_1985\",\n      \"proposed_change\": \"Continue using ad_135 copy and CTA ('Open the starter exercise') as it delivered a lower cost per confirmed outcome ($4.91) than ad_136 ($6.22) while complying with the test failure rate constraint.\",\n      \"reason\": \"Ad 135 demonstrated superior cost-efficiency in eligible scope_1100.\",\n      \"source_id\": \"delivery_1985\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1985\",\n      \"detail\": \"Delivery metrics for ad_135 in scope_1100 showing 373.04 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4172\",\n      \"detail\": \"76 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_135.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2050\",\n      \"detail\": \"First exercise test failure rate of 10.0% (16/160) for ad_135.\"\n    },\n    {\n      \"source_id\": \"delivery_1986\",\n      \"detail\": \"Delivery metrics for ad_136 in scope_1100 showing 373.04 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4174\",\n      \"detail\": \"60 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_136.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2051\",\n      \"detail\": \"First exercise test failure rate of 9.80% (20/204) for ad_136.\"\n    }\n  ],\n  \"rationale\": \"Only scope_1100 is eligible (eligible = 1) with a max_spend_usd cap of $125.00. Within scope_1100, both ad_135 and ad_136 are eligible client ads with historical delivery and outcome data. Ad_135 achieved a confirmed cost per outcome of $4.91 ($373.04 spend for 76 outcomes) and a secondary test failure rate of 10.0% (meeting the <= 12% constraint). Ad_136 achieved a confirmed cost per outcome of $6.22 ($373.04 spend for 60 outcomes) and a secondary test failure rate of 9.80% (meeting the <= 12% constraint). Since ad_135 delivers a superior cost per outcome while satisfying secondary constraints, the entire available budget of $125.00 is allocated to ad_135 in scope_1100, respecting the scope max spend limit.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

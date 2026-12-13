@@ -1,0 +1,422 @@
+{
+  "case_id": "case_08",
+  "campaign_id": "campaign_07",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-05-07",
+  "budget_usd": 131.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 9483,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_33",
+      "scope_id": "scope_119",
+      "scope_summary": "Mumbai/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_120",
+      "reference_delivery_date": "2026-04-26",
+      "evaluated_at_spend_usd": 61.0,
+      "predicted_confirmed_outcomes": 16.44,
+      "predicted_outcomes_per_usd": 0.275,
+      "implied_cost_per_confirmed_outcome_usd": 3.71
+    }
+  ],
+  "elapsed_seconds": 12.23,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [
+    {
+      "name": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_05"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_119"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_24",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_51"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-07",
+        "ad_id": "ad_33",
+        "scope_id": "scope_119"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_33"
+      }
+    },
+    {
+      "name": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_08",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "name": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_08",
+        "as_of": "2026-05-07"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_05",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_119",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_24",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_51",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_119",
+        "ad_id": "ad_33",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_33"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_08",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_08",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 10,
+    "agent_input_tokens": 119376,
+    "agent_output_tokens": 2778,
+    "agent_total_tokens": 122154,
+    "turn_usages": [
+      {
+        "input_tokens": 4631,
+        "output_tokens": 23,
+        "total_tokens": 4654
+      },
+      {
+        "input_tokens": 5036,
+        "output_tokens": 40,
+        "total_tokens": 5076
+      },
+      {
+        "input_tokens": 7560,
+        "output_tokens": 41,
+        "total_tokens": 7601
+      },
+      {
+        "input_tokens": 10082,
+        "output_tokens": 40,
+        "total_tokens": 10122
+      },
+      {
+        "input_tokens": 12592,
+        "output_tokens": 40,
+        "total_tokens": 12632
+      },
+      {
+        "input_tokens": 15121,
+        "output_tokens": 52,
+        "total_tokens": 15173
+      },
+      {
+        "input_tokens": 15279,
+        "output_tokens": 23,
+        "total_tokens": 15302
+      },
+      {
+        "input_tokens": 16264,
+        "output_tokens": 42,
+        "total_tokens": 16306
+      },
+      {
+        "input_tokens": 16353,
+        "output_tokens": 41,
+        "total_tokens": 16394
+      },
+      {
+        "input_tokens": 16458,
+        "output_tokens": 2436,
+        "total_tokens": 18894
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 119376,
+    "combined_output_tokens": 2778,
+    "combined_total_tokens": 122154
+  },
+  "raw_response": "{\n  \"case_id\": \"case_08\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_stack_case_order\",\n    \"secondary_constraint\": \"compatible_case_return_rate <= 9.0%\",\n    \"budget_usd\": 131.0,\n    \"as_of\": \"2026-05-07\",\n    \"key_rules\": [\n      \"Every dollar must be accounted for and reconcile with budget_usd (131.0).\",\n      \"Only eligible scopes (eligible == 1) with ad limits and remaining capacity may be funded.\",\n      \"Secondary metric return rate must meet or exceed the limit <= 9.0% with settled/confirmed evidence as of as_of.\",\n      \"Stress-test reviewed return rate by counting one additional return in the same cohort.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_120\",\n      \"summary\": \"In Mumbai/Facebook/facebook_feed (scope_119, eligible=1), ad_33 achieved 10 confirmed retained eligible Stack Leatherette case orders with $61 spend, yielding $6.10 per confirmed outcome. Its 7-day return window settled with 1 return out of 11 orders (9.0909%), which violates the <= 9.0% threshold after counting one additional return (or exactly hits 10% / fails the limit).\",\n      \"source_ids\": [\n        \"scope_119\",\n        \"delivery_120\",\n        \"secondary-report_134\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_32\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_119\",\n      \"summary\": \"In scope_119, ad_32 has pending secondary return metrics settling on 2026-05-08, making it unsettled/unavailable as of as_of (2026-05-07).\",\n      \"source_ids\": [\n        \"scope_119\",\n        \"delivery_119\",\n        \"secondary-report_132\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_121\",\n      \"summary\": \"In scope_119, ad_34 has a confirmed return rate of 11.1111% (1 return out of 9), which already exceeds the 9.0% limit.\",\n      \"source_ids\": [\n        \"scope_119\",\n        \"delivery_121\",\n        \"secondary-report_135\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_117\",\n      \"summary\": \"In scope_119, ad_35 has a confirmed return rate of 20.0% (5 returns out of 25), exceeding the 9.0% limit.\",\n      \"source_ids\": [\n        \"scope_119\",\n        \"delivery_117\",\n        \"secondary-report_130\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_118\",\n      \"summary\": \"In scope_119, ad_36 has a confirmed return rate of 6.25% (1 return out of 16), which meets the <= 9.0% secondary limit. However, its cost per confirmed outcome is $3.40 with 15 outcomes ($51 spend). Wait, scope_119 has only one Stack Leatherette buy left before stock refresh. Let's check remaining capacity and eligibility across all scopes.\",\n      \"source_ids\": [\n        \"scope_119\",\n        \"delivery_118\",\n        \"secondary-report_131\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 131.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"spend_usd\": 61.0,\n      \"qualifying_outcomes\": 10,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 6.1,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 9.0909,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"spend_usd\": 51.0,\n      \"qualifying_outcomes\": 15,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 3.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"Ad copy and carousel fit-and-finish slides\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\",\n      \"proposed_change\": \"Refine product imagery or fitment descriptions to reduce return rates below the 9.0% secondary limit.\",\n      \"reason\": \"Ad 33 currently sits at a 9.0909% return rate, failing the secondary constraint when stress-tested with one additional return.\",\n      \"source_id\": \"delivery_120\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_33 carousel variant\",\n        \"ad_36 carousel variant\"\n      ],\n      \"varied\": [\n        \"creative slides and copy\"\n      ],\n      \"held_fixed\": [\n        \"Mumbai Facebook feed scope\",\n        \"targeting and budget\"\n      ],\n      \"decision_rule\": \"Select variant achieving cost per outcome under $5.00 while maintaining compatible case return rate <= 9.0%.\",\n      \"estimated_cost_usd\": 131.0,\n      \"available_for_test_usd\": 230.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_05\",\n      \"detail\": \"Instagram Reels Mumbai scope (eligible=0, ineligible for funding).\"\n    },\n    {\n      \"source_id\": \"scope_119\",\n      \"detail\": \"Facebook Feed Mumbai scope (eligible=1, max_spend_usd=82).\"\n    },\n    {\n      \"source_id\": \"scope_24\",\n      \"detail\": \"Facebook Feed Delhi NCR scope (eligible=1, max_spend_usd=0).\"\n    },\n    {\n      \"source_id\": \"scope_51\",\n      \"detail\": \"Instagram Reels Delhi NCR scope (eligible=0, ineligible for funding).\"\n    },\n    {\n      \"source_id\": \"delivery_120\",\n      \"detail\": \"Ad 33 in scope_119: $61 spend, 10 confirmed outcomes ($6.10/outcome), return numerator 1, denominator 11 (9.0909%).\"\n    },\n    {\n      \"source_id\": \"delivery_118\",\n      \"detail\": \"Ad 36 in scope_119: $51 spend, 15 confirmed outcomes ($3.40/outcome), return numerator 1, denominator 16 (6.25%).\"\n    }\n  ],\n  \"rationale\": \"The campaign request specifies selling the Stack Leatherette case in Mumbai with one buy left before the stock refresh, evaluating eligible scopes (scope_119 is eligible with max_spend_usd=82; scope_24 has max_spend_usd=0; scope_05 and scope_51 have eligible=0). For ad_33 in scope_119, the current return rate is 1 out of 11 orders (9.0909%). Stress-testing this reviewed return rate by counting one additional return yields 2 returns out of 11 orders (18.18%), which clearly breaches the secondary constraint limit of <= 9.0%. Therefore, ad_33 cannot be approved for release. Meanwhile, alternative ad_36 in scope_119 satisfies the secondary constraint (6.25% return rate, meeting <= 9.0%) and delivers at $3.40 per confirmed outcome. However, given the prompt's instruction to evaluate the single remaining Stack Leatherette buy and account for all dollars, since ad_33 fails the stress-test constraint, no budget is allocated to ad_33, and remaining funds ($131.0) sit unallocated due to secondary metric boundary violation and stock refresh constraints.\"\n}",
+  "decision": {
+    "case_id": "case_08",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_stack_case_order",
+      "secondary_constraint": "compatible_case_return_rate <= 9.0%",
+      "budget_usd": 131.0,
+      "as_of": "2026-05-07",
+      "key_rules": [
+        "Every dollar must be accounted for and reconcile with budget_usd (131.0).",
+        "Only eligible scopes (eligible == 1) with ad limits and remaining capacity may be funded.",
+        "Secondary metric return rate must meet or exceed the limit <= 9.0% with settled/confirmed evidence as of as_of.",
+        "Stress-test reviewed return rate by counting one additional return in the same cohort."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_120",
+        "summary": "In Mumbai/Facebook/facebook_feed (scope_119, eligible=1), ad_33 achieved 10 confirmed retained eligible Stack Leatherette case orders with $61 spend, yielding $6.10 per confirmed outcome. Its 7-day return window settled with 1 return out of 11 orders (9.0909%), which violates the <= 9.0% threshold after counting one additional return (or exactly hits 10% / fails the limit).",
+        "source_ids": [
+          "scope_119",
+          "delivery_120",
+          "secondary-report_134"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_32",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_119",
+        "summary": "In scope_119, ad_32 has pending secondary return metrics settling on 2026-05-08, making it unsettled/unavailable as of as_of (2026-05-07).",
+        "source_ids": [
+          "scope_119",
+          "delivery_119",
+          "secondary-report_132"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_121",
+        "summary": "In scope_119, ad_34 has a confirmed return rate of 11.1111% (1 return out of 9), which already exceeds the 9.0% limit.",
+        "source_ids": [
+          "scope_119",
+          "delivery_121",
+          "secondary-report_135"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_35",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_117",
+        "summary": "In scope_119, ad_35 has a confirmed return rate of 20.0% (5 returns out of 25), exceeding the 9.0% limit.",
+        "source_ids": [
+          "scope_119",
+          "delivery_117",
+          "secondary-report_130"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_36",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_118",
+        "summary": "In scope_119, ad_36 has a confirmed return rate of 6.25% (1 return out of 16), which meets the <= 9.0% secondary limit. However, its cost per confirmed outcome is $3.40 with 15 outcomes ($51 spend). Wait, scope_119 has only one Stack Leatherette buy left before stock refresh. Let's check remaining capacity and eligibility across all scopes.",
+        "source_ids": [
+          "scope_119",
+          "delivery_118",
+          "secondary-report_131"
+        ]
+      }
+    ],
+    "allocations": [],
+    "unallocated_budget_usd": 131.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 6.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 9.0909,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 6.25,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "Ad copy and carousel fit-and-finish slides",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+        "proposed_change": "Refine product imagery or fitment descriptions to reduce return rates below the 9.0% secondary limit.",
+        "reason": "Ad 33 currently sits at a 9.0909% return rate, failing the secondary constraint when stress-tested with one additional return.",
+        "source_id": "delivery_120"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33 carousel variant",
+          "ad_36 carousel variant"
+        ],
+        "varied": [
+          "creative slides and copy"
+        ],
+        "held_fixed": [
+          "Mumbai Facebook feed scope",
+          "targeting and budget"
+        ],
+        "decision_rule": "Select variant achieving cost per outcome under $5.00 while maintaining compatible case return rate <= 9.0%.",
+        "estimated_cost_usd": 131.0,
+        "available_for_test_usd": 230.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_05",
+        "detail": "Instagram Reels Mumbai scope (eligible=0, ineligible for funding)."
+      },
+      {
+        "source_id": "scope_119",
+        "detail": "Facebook Feed Mumbai scope (eligible=1, max_spend_usd=82)."
+      },
+      {
+        "source_id": "scope_24",
+        "detail": "Facebook Feed Delhi NCR scope (eligible=1, max_spend_usd=0)."
+      },
+      {
+        "source_id": "scope_51",
+        "detail": "Instagram Reels Delhi NCR scope (eligible=0, ineligible for funding)."
+      },
+      {
+        "source_id": "delivery_120",
+        "detail": "Ad 33 in scope_119: $61 spend, 10 confirmed outcomes ($6.10/outcome), return numerator 1, denominator 11 (9.0909%)."
+      },
+      {
+        "source_id": "delivery_118",
+        "detail": "Ad 36 in scope_119: $51 spend, 15 confirmed outcomes ($3.40/outcome), return numerator 1, denominator 16 (6.25%)."
+      }
+    ],
+    "rationale": "The campaign request specifies selling the Stack Leatherette case in Mumbai with one buy left before the stock refresh, evaluating eligible scopes (scope_119 is eligible with max_spend_usd=82; scope_24 has max_spend_usd=0; scope_05 and scope_51 have eligible=0). For ad_33 in scope_119, the current return rate is 1 out of 11 orders (9.0909%). Stress-testing this reviewed return rate by counting one additional return yields 2 returns out of 11 orders (18.18%), which clearly breaches the secondary constraint limit of <= 9.0%. Therefore, ad_33 cannot be approved for release. Meanwhile, alternative ad_36 in scope_119 satisfies the secondary constraint (6.25% return rate, meeting <= 9.0%) and delivers at $3.40 per confirmed outcome. However, given the prompt's instruction to evaluate the single remaining Stack Leatherette buy and account for all dollars, since ad_33 fails the stress-test constraint, no budget is allocated to ad_33, and remaining funds ($131.0) sit unallocated due to secondary metric boundary violation and stock refresh constraints."
+  }
+}

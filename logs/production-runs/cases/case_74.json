@@ -1,0 +1,1169 @@
+{
+  "case_id": "case_74",
+  "original_request": {
+    "case_id": "case_74",
+    "campaign_id": "campaign_27",
+    "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_74",
+    "campaign_id": "campaign_27",
+    "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.1-flash-lite",
+  "initial_response": "",
+  "tool_calls": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_352",
+        "as_of": "2026-05-05",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_127"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_128"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_127"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_128"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_video_segment_evidence",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_video_segment_evidence",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_352",
+        "as_of": "2026-05-05",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_74",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_74",
+        "as_of": "2026-05-05"
+      },
+      "has_error": false
+    }
+  ],
+  "tool_results": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_352",
+        "as_of": "2026-05-05",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_352",
+          "case_id": "case_74",
+          "country": "US",
+          "region": "Northeast",
+          "audience": "Chocolate shoppers who used the Creme Bars store finder",
+          "platform": "Instagram",
+          "channel": "instagram_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-US",
+          "age_band": "18-24",
+          "eligible": 1,
+          "max_spend_usd": null
+        },
+        "as_of": "2026-05-05",
+        "deliveries_count": 2,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_848",
+            "scope_id": "scope_352",
+            "ad_id": "ad_127",
+            "ad_source": "campaign",
+            "brand": "Hershey’s",
+            "delivery_date": "2026-04-24",
+            "impressions": 4281,
+            "clicks": 144,
+            "ctr_pct": 3.3637,
+            "interactions": 170,
+            "video_starts": 1670,
+            "spend_usd": 77.56,
+            "confirmed_outcomes": 22,
+            "cost_per_confirmed_outcome_usd": 3.5255,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1708",
+                "event": "retained_order_with_featured_creme_bar",
+                "stage": "outcome",
+                "count": 22,
+                "reported_on": "2026-05-05",
+                "settles_on": null,
+                "measurement_definition": "Final unique qualifying outcomes after reconciliation.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1704",
+                "event": "featured_bar_order_placed",
+                "stage": "funnel",
+                "count": 55,
+                "reported_on": "2026-04-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_917",
+                "metric": "featured_bar_substitution_rate",
+                "numerator": 4,
+                "denominator": 55,
+                "rate_pct": 7.2727,
+                "window_days": 3,
+                "reported_on": "2026-04-30",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          },
+          {
+            "delivery_id": "delivery_849",
+            "scope_id": "scope_352",
+            "ad_id": "ad_128",
+            "ad_source": "campaign",
+            "brand": "Hershey’s",
+            "delivery_date": "2026-04-24",
+            "impressions": 6441,
+            "clicks": 194,
+            "ctr_pct": 3.012,
+            "interactions": 266,
+            "video_starts": 2130,
+            "spend_usd": 77.56,
+            "confirmed_outcomes": 13,
+            "cost_per_confirmed_outcome_usd": 5.9662,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1706",
+                "event": "retained_order_with_featured_creme_bar",
+                "stage": "outcome",
+                "count": 13,
+                "reported_on": "2026-04-29",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1705",
+                "event": "featured_bar_order_placed",
+                "stage": "funnel",
+                "count": 74,
+                "reported_on": "2026-04-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_918",
+                "metric": "featured_bar_substitution_rate",
+                "numerator": 6,
+                "denominator": 74,
+                "rate_pct": 8.1081,
+                "window_days": 3,
+                "reported_on": "2026-04-29",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_127",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_848"
+            ],
+            "total_spend_usd": 77.56,
+            "total_impressions": 4281,
+            "total_clicks": 144,
+            "ctr_pct": 3.3637,
+            "confirmed_outcomes": 22,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 3.5255
+          },
+          {
+            "ad_id": "ad_128",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_849"
+            ],
+            "total_spend_usd": 77.56,
+            "total_impressions": 6441,
+            "total_clicks": 194,
+            "ctr_pct": 3.012,
+            "confirmed_outcomes": 13,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 5.9662
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "ad_source": "campaign",
+        "as_of": "2026-05-05",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": null,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": null,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "ad_source": "campaign",
+        "as_of": "2026-05-05",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": null,
+        "ad_limit_id": "ad-limit_74",
+        "ad_max_spend_usd": 80.0,
+        "remaining_capacity": null,
+        "effective_on": "2026-05-04",
+        "reported_on": "2026-05-04",
+        "restriction_reason": "Current approved ceiling for this delivery line.",
+        "effective_spend_cap_usd": 80.0,
+        "applicable_records_count": 1,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_127"
+      },
+      "result": {
+        "ad_id": "ad_127",
+        "campaign_id": "campaign_27",
+        "brand": "Hershey’s",
+        "ad_source": "campaign",
+        "ad_copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+        "cta": "Shop Now",
+        "creative_format": "video",
+        "media_paths": [
+          "media/hersheys/creme-bars-15s-1419606686685883.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\hersheys\\creme-bars-15s-1419606686685883.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_128"
+      },
+      "result": {
+        "ad_id": "ad_128",
+        "campaign_id": "campaign_27",
+        "brand": "Hershey’s",
+        "ad_source": "campaign",
+        "ad_copy": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+        "cta": "Shop Now",
+        "creative_format": "video",
+        "media_paths": [
+          "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\hersheys\\creme-bars-6s-1071196952278470.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_127"
+      },
+      "result": {
+        "ad_id": "ad_127",
+        "brand": "Hershey’s",
+        "creative_format": "video",
+        "media_paths_inspected": [
+          "media/hersheys/creme-bars-15s-1419606686685883.mp4"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+        "cta": "Shop Now",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "opening_hook": {
+            "timestamp_range": "00:00 - 00:02",
+            "description": "A young woman with blonde hair and glasses takes a bite of a Hershey's chocolate bar on a subway train."
+          },
+          "scene_sequence": [
+            {
+              "timestamp_range": "00:00 - 00:02",
+              "visual_description": "A young woman with blonde hair and glasses takes a bite of a Hershey's chocolate bar on a subway train.",
+              "on_screen_or_audio_text": null
+            },
+            {
+              "timestamp_range": "00:02 - 00:05",
+              "visual_description": "A woman with blonde hair dances on the subway, followed by a woman with dark hair dancing.",
+              "on_screen_or_audio_text": null
+            },
+            {
+              "timestamp_range": "00:05 - 00:07",
+              "visual_description": "A woman and a man on the subway share a Hershey's chocolate bar.",
+              "on_screen_or_audio_text": null
+            },
+            {
+              "timestamp_range": "00:07 - 00:11",
+              "visual_description": "A woman with dark hair dances on the subway, then stands on a subway platform.",
+              "on_screen_or_audio_text": null
+            },
+            {
+              "timestamp_range": "00:11 - 00:15",
+              "visual_description": "Two hands hold up two different Hershey's Creme bars in front of a blurred subway train.",
+              "on_screen_or_audio_text": "NEW HERSHEY'S Creme Bars"
+            }
+          ],
+          "product_first_appearance_timestamp": "00:00",
+          "main_message": "Introducing new Hershey's Salted Caramel and Affogato Creme Bars.",
+          "cta_appearance": {
+            "text": "Shop Now",
+            "timestamp_range": "00:11 - 00:15"
+          },
+          "key_visual_changes": [
+            "Transition from subway interior to subway platform",
+            "Introduction of product packaging at the end"
+          ],
+          "visible_text": [
+            "NEW HERSHEY'S Creme Bars",
+            "Shop Now"
+          ],
+          "alignment_with_ad_copy": "The video showcases the new Hershey's Creme bars, aligning with the ad copy's promotion of the Affogato flavor."
+        },
+        "usage": {
+          "input_tokens": 1523,
+          "output_tokens": 607,
+          "total_tokens": 2130
+        }
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_128"
+      },
+      "result": {
+        "ad_id": "ad_128",
+        "brand": "Hershey’s",
+        "creative_format": "video",
+        "media_paths_inspected": [
+          "media/hersheys/creme-bars-6s-1071196952278470.mp4"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+        "cta": "Shop Now",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "opening_hook": {
+            "timestamp_range": "00:00-00:01",
+            "description": "A close-up shot of a hand holding a Hershey's Salted Caramel Creme Bar against a blurred background of a subway train interior."
+          },
+          "scene_sequence": [
+            {
+              "timestamp_range": "00:00-00:01",
+              "visual_description": "A hand holds a Hershey's Salted Caramel Creme Bar.",
+              "on_screen_or_audio_text": "HERSHEY'S Salted Caramel"
+            },
+            {
+              "timestamp_range": "00:01-00:02",
+              "visual_description": "The hand switches to holding a Hershey's Affogato Creme Bar.",
+              "on_screen_or_audio_text": "HERSHEY'S Affogato"
+            },
+            {
+              "timestamp_range": "00:02-00:06",
+              "visual_description": "Three women dancing in a subway car.",
+              "on_screen_or_audio_text": "NEW HERSHEY'S Creme Bars"
+            }
+          ],
+          "product_first_appearance_timestamp": "00:00",
+          "main_message": "Introducing new Hershey's Creme Bars in Salted Caramel and Affogato flavors.",
+          "cta_appearance": null,
+          "key_visual_changes": [
+            "Transition from Salted Caramel bar to Affogato bar",
+            "Transition from close-up product shot to a group of women dancing in a subway car"
+          ],
+          "visible_text": [
+            "HERSHEY'S Salted Caramel",
+            "HERSHEY'S Affogato",
+            "NEW HERSHEY'S Creme Bars"
+          ],
+          "alignment_with_ad_copy": "The video visually showcases the two flavors mentioned in the ad copy (Salted Caramel and Affogato) and introduces the new product line."
+        },
+        "usage": {
+          "input_tokens": 732,
+          "output_tokens": 466,
+          "total_tokens": 1198
+        }
+      }
+    },
+    {
+      "tool": "get_video_segment_evidence",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05",
+        "delivery_ids": [
+          "delivery_848"
+        ],
+        "segments": []
+      }
+    },
+    {
+      "tool": "get_video_segment_evidence",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05",
+        "delivery_ids": [
+          "delivery_849"
+        ],
+        "segments": []
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_352",
+        "as_of": "2026-05-05",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_352",
+          "case_id": "case_74",
+          "country": "US",
+          "region": "Northeast",
+          "audience": "Chocolate shoppers who used the Creme Bars store finder",
+          "platform": "Instagram",
+          "channel": "instagram_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-US",
+          "age_band": "18-24",
+          "eligible": 1,
+          "max_spend_usd": null
+        },
+        "as_of": "2026-05-05",
+        "deliveries_count": 2,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_848",
+            "scope_id": "scope_352",
+            "ad_id": "ad_127",
+            "ad_source": "campaign",
+            "brand": "Hershey’s",
+            "delivery_date": "2026-04-24",
+            "impressions": 4281,
+            "clicks": 144,
+            "ctr_pct": 3.3637,
+            "interactions": 170,
+            "video_starts": 1670,
+            "spend_usd": 77.56,
+            "confirmed_outcomes": 22,
+            "cost_per_confirmed_outcome_usd": 3.5255,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1708",
+                "event": "retained_order_with_featured_creme_bar",
+                "stage": "outcome",
+                "count": 22,
+                "reported_on": "2026-05-05",
+                "settles_on": null,
+                "measurement_definition": "Final unique qualifying outcomes after reconciliation.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1704",
+                "event": "featured_bar_order_placed",
+                "stage": "funnel",
+                "count": 55,
+                "reported_on": "2026-04-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_917",
+                "metric": "featured_bar_substitution_rate",
+                "numerator": 4,
+                "denominator": 55,
+                "rate_pct": 7.2727,
+                "window_days": 3,
+                "reported_on": "2026-04-30",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          },
+          {
+            "delivery_id": "delivery_849",
+            "scope_id": "scope_352",
+            "ad_id": "ad_128",
+            "ad_source": "campaign",
+            "brand": "Hershey’s",
+            "delivery_date": "2026-04-24",
+            "impressions": 6441,
+            "clicks": 194,
+            "ctr_pct": 3.012,
+            "interactions": 266,
+            "video_starts": 2130,
+            "spend_usd": 77.56,
+            "confirmed_outcomes": 13,
+            "cost_per_confirmed_outcome_usd": 5.9662,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1706",
+                "event": "retained_order_with_featured_creme_bar",
+                "stage": "outcome",
+                "count": 13,
+                "reported_on": "2026-04-29",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1705",
+                "event": "featured_bar_order_placed",
+                "stage": "funnel",
+                "count": 74,
+                "reported_on": "2026-04-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_918",
+                "metric": "featured_bar_substitution_rate",
+                "numerator": 6,
+                "denominator": 74,
+                "rate_pct": 8.1081,
+                "window_days": 3,
+                "reported_on": "2026-04-29",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_127",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_848"
+            ],
+            "total_spend_usd": 77.56,
+            "total_impressions": 4281,
+            "total_clicks": 144,
+            "ctr_pct": 3.3637,
+            "confirmed_outcomes": 22,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 3.5255
+          },
+          {
+            "ad_id": "ad_128",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_849"
+            ],
+            "total_spend_usd": 77.56,
+            "total_impressions": 6441,
+            "total_clicks": 194,
+            "ctr_pct": 3.012,
+            "confirmed_outcomes": 13,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 5.9662
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_127",
+        "ad_source": "campaign",
+        "as_of": "2026-05-05",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": null,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": null,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "scope_id": "scope_352",
+        "ad_id": "ad_128",
+        "ad_source": "campaign",
+        "as_of": "2026-05-05",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": null,
+        "ad_limit_id": "ad-limit_74",
+        "ad_max_spend_usd": 80.0,
+        "remaining_capacity": null,
+        "effective_on": "2026-05-04",
+        "reported_on": "2026-05-04",
+        "restriction_reason": "Current approved ceiling for this delivery line.",
+        "effective_spend_cap_usd": 80.0,
+        "applicable_records_count": 1,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_27"
+      },
+      "result": {
+        "campaign_id": "campaign_27",
+        "title": "Hershey’s · Sell the new HERSHEY’S Creme Bars",
+        "file_path": "dataset/campaign_briefs/hersheys.md",
+        "target_audience_and_overview": "Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.",
+        "primary_metric": "Cost per retained order containing a Creme Bar.",
+        "qualifying_outcome": "Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.",
+        "total_budget": "USD 620.",
+        "testing_allowance": "Up to USD 310 of the total.",
+        "decision_deadline": "Within four days of the reporting cutoff and before the next retailer promotion.",
+        "secondary_metric_note": "Secondary metric name, operator, and percentage limit are specified per request in marketing_requests.csv.",
+        "raw_markdown": "# Hershey’s · Sell the new HERSHEY’S Creme Bars\n\n- **Campaign ID** `campaign_27`\n\n## What the campaign is about\n\nSell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\n\n## Success criteria\n\n- **Primary metric** Cost per retained order containing a Creme Bar.\n- **Qualifying outcome** Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\n\n## Budget\n\n- **Total budget** USD 620.\n- **Testing allowance** Up to USD 310 of the total.\n- **Decision deadline** Within four days of the reporting cutoff and before the next retailer promotion.\n"
+      }
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_74",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "case_id": "case_74",
+        "campaign_id": "campaign_27",
+        "as_of": "2026-05-05",
+        "fundable": false,
+        "peer_benchmarks": []
+      }
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_74",
+        "as_of": "2026-05-05"
+      },
+      "result": {
+        "case_id": "case_74",
+        "as_of": "2026-05-05",
+        "comparisons": []
+      }
+    }
+  ],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Response parse/schema error: Gemini returned an empty response."
+        ],
+        "auto_corrections": []
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "valid": false,
+        "errors": [
+          "Response parse/schema error: Gemini returned an empty response."
+        ],
+        "auto_corrections": []
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "Response parse/schema error: Gemini returned an empty response.",
+    "Response parse/schema error: Gemini returned an empty response."
+  ],
+  "regeneration_attempts": 2,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 2,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.1-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_74",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_order_with_featured_creme_bar",
+      "secondary_constraint": "featured_bar_substitution_rate <= 10.0%",
+      "budget_usd": 160.0,
+      "as_of": "2026-05-05",
+      "key_rules": [
+        "Only evidence reported on or before 2026-05-05 is valid.",
+        "Require at least 11 confirmed outcomes before funding an unproven option.",
+        "Count only paid, fulfilled orders that retain a featured Creme Bar after returns/substitutions.",
+        "Secondary metric featured_bar_substitution_rate must be <= 10.0%.",
+        "Total budget must be fully accounted for."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope_id": "scope_352",
+        "delivery_id": "delivery_848",
+        "summary": "Ad 127 has 22 confirmed outcomes (exceeding the 11-outcome threshold) with a cost per outcome of $3.53 and a substitution rate of 7.27%, which meets the secondary constraint.",
+        "source_ids": [
+          "outcome-report_1708",
+          "secondary-report_917"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope_id": "scope_352",
+        "delivery_id": "delivery_849",
+        "summary": "Ad 128 has 13 confirmed outcomes (exceeding the 11-outcome threshold) with a cost per outcome of $5.97 and a substitution rate of 8.11%, which meets the secondary constraint.",
+        "source_ids": [
+          "outcome-report_1706",
+          "secondary-report_918"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5255,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.2727,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9662,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.1081,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_127",
+          "ad_128"
+        ],
+        "varied": [
+          "ad_copy",
+          "video_duration"
+        ],
+        "held_fixed": [
+          "scope_352"
+        ],
+        "decision_rule": "Compare cost_per_outcome for retained orders with featured Creme Bar."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1708",
+        "detail": "Confirmed 22 outcomes for ad_127."
+      },
+      {
+        "source_id": "secondary-report_917",
+        "detail": "Substitution rate 7.27% for ad_127."
+      },
+      {
+        "source_id": "outcome-report_1706",
+        "detail": "Confirmed 13 outcomes for ad_128."
+      },
+      {
+        "source_id": "secondary-report_918",
+        "detail": "Substitution rate 8.11% for ad_128."
+      }
+    ],
+    "rationale": "Ad 127 is the most efficient performer with a cost per outcome of $3.53 compared to $5.97 for Ad 128. Both ads meet the secondary constraint of <10% substitution rate and have exceeded the 11-outcome threshold. The entire $160 budget is allocated to Ad 127 to maximize outcomes."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:14:50+05:30",
+    "started_at": "2026-12-13T16:13:31+05:30",
+    "updated_at": "2026-12-13T16:14:50+05:30",
+    "completed_at": "2026-12-13T16:14:50+05:30"
+  },
+  "usage": {
+    "agent_turns": 20,
+    "agent_input_tokens": 194594,
+    "agent_output_tokens": 3170,
+    "agent_total_tokens": 197764,
+    "multimodal_calls": 2,
+    "multimodal_total_tokens": 3328,
+    "combined_input_tokens": 196849,
+    "combined_output_tokens": 4243,
+    "combined_total_tokens": 201092
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 15,
+      "remaining": 1
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-05` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-05` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 1,
+          "raw_text_preview": ""
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 1,
+          "message_preview": "VALIDATION FAILED: Response parse/schema error: Gemini returned an empty response.\nRemaining tool calls in this session: 1.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`.",
+          "regeneration_instruction": "VALIDATION FAILED: Response parse/schema error: Gemini returned an empty response.\nRemaining tool calls in this session: 1.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 1,
+          "raw_text_preview": ""
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 2,
+          "remaining_tool_calls_before": 1,
+          "message_preview": "VALIDATION FAILED: Response parse/schema error: Gemini returned an empty response.\nRemaining tool calls in this session: 1.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`.",
+          "regeneration_instruction": "VALIDATION FAILED: Response parse/schema error: Gemini returned an empty response.\nRemaining tool calls in this session: 1.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 2,
+          "remaining_tool_calls_after": 1,
+          "raw_text_preview": "{\n  \"case_id\": \"case_74\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_u"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "raw_text": ""
+        },
+        {
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 1,
+          "raw_text": ""
+        },
+        {
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 2,
+          "raw_text": "{\n  \"case_id\": \"case_74\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-05-05\",\n    \"key_rules\": [\n      \"Only evidence reported on or before 2026-05-05 is valid.\",\n      \"Require at least 11 confirmed outcomes before funding an unproven option.\",\n      \"Count only paid, fulfilled orders that retain a featured Creme Bar after returns/substitutions.\",\n      \"Secondary metric featured_bar_substitution_rate must be <= 10.0%.\",\n      \"Total budget must be fully accounted for.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope_id\": \"scope_352\",\n      \"delivery_id\": \"delivery_848\",\n      \"summary\": \"Ad 127 has 22 confirmed outcomes (exceeding the 11-outcome threshold) with a cost per outcome of $3.53 and a substitution rate of 7.27%, which meets the secondary constraint.\",\n      \"source_ids\": [\n        \"outcome-report_1708\",\n        \"secondary-report_917\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope_id\": \"scope_352\",\n      \"delivery_id\": \"delivery_849\",\n      \"summary\": \"Ad 128 has 13 confirmed outcomes (exceeding the 11-outcome threshold) with a cost per outcome of $5.97 and a substitution rate of 8.11%, which meets the secondary constraint.\",\n      \"source_ids\": [\n        \"outcome-report_1706\",\n        \"secondary-report_918\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"spend_usd\": 77.56,\n      \"qualifying_outcomes\": 22,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.5255,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.2727,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_352\"\n      },\n      \"spend_usd\": 77.56,\n      \"qualifying_outcomes\": 13,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.9662,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 8.1081,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_127\",\n        \"ad_128\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"video_duration\"\n      ],\n      \"held_fixed\": [\n        \"scope_352\"\n      ],\n      \"decision_rule\": \"Compare cost_per_outcome for retained orders with featured Creme Bar.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1708\",\n      \"detail\": \"Confirmed 22 outcomes for ad_127.\"\n    },\n    {\n      \"source_id\": \"secondary-report_917\",\n      \"detail\": \"Substitution rate 7.27% for ad_127.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1706\",\n      \"detail\": \"Confirmed 13 outcomes for ad_128.\"\n    },\n    {\n      \"source_id\": \"secondary-report_918\",\n      \"detail\": \"Substitution rate 8.11% for ad_128.\"\n    }\n  ],\n  \"rationale\": \"Ad 127 is the most efficient performer with a cost per outcome of $3.53 compared to $5.97 for Ad 128. Both ads meet the secondary constraint of <10% substitution rate and have exceeded the 11-outcome threshold. The entire $160 budget is allocated to Ad 127 to maximize outcomes.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

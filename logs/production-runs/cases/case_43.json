@@ -1,0 +1,266 @@
+{
+  "case_id": "case_43",
+  "original_request": {
+    "case_id": "case_43",
+    "campaign_id": "campaign_09",
+    "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_43",
+    "campaign_id": "campaign_09",
+    "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_fold8_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_43\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_fold8_switcher_order\",\n    \"secondary_constraint\": \"eligible_fold8_return_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-03-24\",\n    \"key_rules\": [\n      \"Require at least 9 confirmed outcomes before funding an unproven option.\",\n      \"Count one paid and fulfilled Fold8 switcher order per eligible household if kept through return window.\",\n      \"Preserve NULL/pending/unavailable status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Ad limits effective_on <= as_of and reported_on <= as_of.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope_id\": \"scope_333\",\n      \"delivery_id\": \"delivery_820\",\n      \"summary\": \"Ad 41 delivered 4,901 impressions and 146 clicks for $82.98. It generated 56 orders placed (outcome-report_1639), with 20 confirmed retained outcomes reported on 2026-03-24 after reconciliation (outcome-report_1643). The secondary metric (eligible_fold8_return_rate) has numerator 4 and denominator 56, giving 7.14%, which satisfies the <= 10.0% limit.\",\n      \"source_ids\": [\n        \"delivery_820\",\n        \"outcome-report_1639\",\n        \"outcome-report_1643\",\n        \"secondary-report_889\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope_id\": \"scope_333\",\n      \"delivery_id\": \"delivery_821\",\n      \"summary\": \"Ad 42 delivered 8,662 impressions and 252 clicks for $82.98, capped at $80.00 by ad-limit_71. It generated 81 orders placed (outcome-report_1640) and 11 confirmed retained outcomes (outcome-report_1641). The secondary metric return rate is numerator 6, denominator 81, giving 7.41%, which satisfies the <= 10.0% limit.\",\n      \"source_ids\": [\n        \"delivery_821\",\n        \"ad-limit_71\",\n        \"outcome-report_1640\",\n        \"outcome-report_1641\",\n        \"secondary-report_890\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"spend_usd\": 82.98,\n      \"qualifying_outcomes\": 20,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.15,\n        \"unit\": \"USD per retained order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"spend_usd\": 82.98,\n      \"qualifying_outcomes\": 11,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.54,\n        \"unit\": \"USD per retained order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"Ad copy and video focus on group chat continuity during switching\",\n      \"reference\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\",\n      \"proposed_change\": \"Maintain focus on group chat messaging persistence as it achieved a significantly lower confirmed cost per outcome ($4.15) than ad_42 ($7.54).\",\n      \"reason\": \"Ad 41 achieved 20 confirmed retained outcomes with a 7.14% return rate, comfortably meeting the <= 10% secondary constraint and outperforming ad_42.\",\n      \"source_id\": \"delivery_820\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_43\"\n      ],\n      \"varied\": [\n        \"Ad copy variations emphasizing team switching vs group chat continuity\"\n      ],\n      \"held_fixed\": [\n        \"Scope\",\n        \"Platform\",\n        \"Visual media asset\"\n      ],\n      \"decision_rule\": \"If ad_41 maintains a lower cost per confirmed retained outcome than ad_43 while keeping return rate <= 10%, allocate scaling budget to ad_41.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_820\",\n      \"detail\": \"Delivery metrics for ad_41 showing spend of $82.98 and 146 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1643\",\n      \"detail\": \"20 confirmed unique qualifying outcomes for delivery_820 reported on 2026-03-24.\"\n    },\n    {\n      \"source_id\": \"secondary-report_889\",\n      \"detail\": \"Return rate numerator 4, denominator 56 for delivery_820 (7.14%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_71\",\n      \"detail\": \"Ad spend cap of $80.00 for ad_42 effective 2026-03-23.\"\n    }\n  ],\n  \"rationale\": \"All $160.00 of the requested budget is allocated to ad_41 in scope_333. Ad 41 successfully surpassed the rule requiring at least 9 confirmed outcomes (achieving 20 confirmed retained Fold8 switcher orders, reported on 2026-03-24 via outcome-report_1643) with a return rate of 7.14% (well below the 10.0% limit). Its cost per confirmed outcome is $4.15 ($82.98 spend / 20 outcomes), which significantly outperforms ad_42 ($7.54 per outcome, and subject to an $80.00 ad spend limit per ad-limit_71). Scaling ad_41 fully exhausts the remaining $160 budget for the day while strictly adhering to all secondary constraints and spending limits.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_43",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_fold8_switcher_order",
+      "secondary_constraint": "eligible_fold8_return_rate <= 10.0%",
+      "budget_usd": 160.0,
+      "as_of": "2026-03-24",
+      "key_rules": [
+        "Require at least 9 confirmed outcomes before funding an unproven option.",
+        "Count one paid and fulfilled Fold8 switcher order per eligible household if kept through return window.",
+        "Preserve NULL/pending/unavailable status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Ad limits effective_on <= as_of and reported_on <= as_of."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope_id": "scope_333",
+        "delivery_id": "delivery_820",
+        "summary": "Ad 41 delivered 4,901 impressions and 146 clicks for $82.98. It generated 56 orders placed (outcome-report_1639), with 20 confirmed retained outcomes reported on 2026-03-24 after reconciliation (outcome-report_1643). The secondary metric (eligible_fold8_return_rate) has numerator 4 and denominator 56, giving 7.14%, which satisfies the <= 10.0% limit.",
+        "source_ids": [
+          "delivery_820",
+          "outcome-report_1639",
+          "outcome-report_1643",
+          "secondary-report_889"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope_id": "scope_333",
+        "delivery_id": "delivery_821",
+        "summary": "Ad 42 delivered 8,662 impressions and 252 clicks for $82.98, capped at $80.00 by ad-limit_71. It generated 81 orders placed (outcome-report_1640) and 11 confirmed retained outcomes (outcome-report_1641). The secondary metric return rate is numerator 6, denominator 81, giving 7.41%, which satisfies the <= 10.0% limit.",
+        "source_ids": [
+          "delivery_821",
+          "ad-limit_71",
+          "outcome-report_1640",
+          "outcome-report_1641",
+          "secondary-report_890"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.15,
+          "unit": "USD per retained order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD per retained order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "Ad copy and video focus on group chat continuity during switching",
+        "reference": "media/samsung/fold8-keep-group-chats-1127073049896464.mp4",
+        "proposed_change": "Maintain focus on group chat messaging persistence as it achieved a significantly lower confirmed cost per outcome ($4.15) than ad_42 ($7.54).",
+        "reason": "Ad 41 achieved 20 confirmed retained outcomes with a 7.14% return rate, comfortably meeting the <= 10% secondary constraint and outperforming ad_42.",
+        "source_id": "delivery_820"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41",
+          "ad_43"
+        ],
+        "varied": [
+          "Ad copy variations emphasizing team switching vs group chat continuity"
+        ],
+        "held_fixed": [
+          "Scope",
+          "Platform",
+          "Visual media asset"
+        ],
+        "decision_rule": "If ad_41 maintains a lower cost per confirmed retained outcome than ad_43 while keeping return rate <= 10%, allocate scaling budget to ad_41."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_820",
+        "detail": "Delivery metrics for ad_41 showing spend of $82.98 and 146 clicks."
+      },
+      {
+        "source_id": "outcome-report_1643",
+        "detail": "20 confirmed unique qualifying outcomes for delivery_820 reported on 2026-03-24."
+      },
+      {
+        "source_id": "secondary-report_889",
+        "detail": "Return rate numerator 4, denominator 56 for delivery_820 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_71",
+        "detail": "Ad spend cap of $80.00 for ad_42 effective 2026-03-23."
+      }
+    ],
+    "rationale": "All $160.00 of the requested budget is allocated to ad_41 in scope_333. Ad 41 successfully surpassed the rule requiring at least 9 confirmed outcomes (achieving 20 confirmed retained Fold8 switcher orders, reported on 2026-03-24 via outcome-report_1643) with a return rate of 7.14% (well below the 10.0% limit). Its cost per confirmed outcome is $4.15 ($82.98 spend / 20 outcomes), which significantly outperforms ad_42 ($7.54 per outcome, and subject to an $80.00 ad spend limit per ad-limit_71). Scaling ad_41 fully exhausts the remaining $160 budget for the day while strictly adhering to all secondary constraints and spending limits."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:53:19+05:30",
+    "started_at": "2026-12-13T15:53:13+05:30",
+    "updated_at": "2026-12-13T15:53:19+05:30",
+    "completed_at": "2026-12-13T15:53:19+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 9292,
+    "agent_output_tokens": 1937,
+    "agent_total_tokens": 11229,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 9292,
+    "combined_output_tokens": 1937,
+    "combined_total_tokens": 11229
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-03-24` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_43\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_fold8_switcher_order\",\n    \"secondary_constraint\": \"eligible_fold8_return_rate <= 10.0%\",\n    \"budget_usd\":"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_43\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_fold8_switcher_order\",\n    \"secondary_constraint\": \"eligible_fold8_return_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-03-24\",\n    \"key_rules\": [\n      \"Require at least 9 confirmed outcomes before funding an unproven option.\",\n      \"Count one paid and fulfilled Fold8 switcher order per eligible household if kept through return window.\",\n      \"Preserve NULL/pending/unavailable status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Ad limits effective_on <= as_of and reported_on <= as_of.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope_id\": \"scope_333\",\n      \"delivery_id\": \"delivery_820\",\n      \"summary\": \"Ad 41 delivered 4,901 impressions and 146 clicks for $82.98. It generated 56 orders placed (outcome-report_1639), with 20 confirmed retained outcomes reported on 2026-03-24 after reconciliation (outcome-report_1643). The secondary metric (eligible_fold8_return_rate) has numerator 4 and denominator 56, giving 7.14%, which satisfies the <= 10.0% limit.\",\n      \"source_ids\": [\n        \"delivery_820\",\n        \"outcome-report_1639\",\n        \"outcome-report_1643\",\n        \"secondary-report_889\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope_id\": \"scope_333\",\n      \"delivery_id\": \"delivery_821\",\n      \"summary\": \"Ad 42 delivered 8,662 impressions and 252 clicks for $82.98, capped at $80.00 by ad-limit_71. It generated 81 orders placed (outcome-report_1640) and 11 confirmed retained outcomes (outcome-report_1641). The secondary metric return rate is numerator 6, denominator 81, giving 7.41%, which satisfies the <= 10.0% limit.\",\n      \"source_ids\": [\n        \"delivery_821\",\n        \"ad-limit_71\",\n        \"outcome-report_1640\",\n        \"outcome-report_1641\",\n        \"secondary-report_890\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"spend_usd\": 82.98,\n      \"qualifying_outcomes\": 20,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.15,\n        \"unit\": \"USD per retained order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"scope\": {\n        \"scope_id\": \"scope_333\"\n      },\n      \"spend_usd\": 82.98,\n      \"qualifying_outcomes\": 11,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.54,\n        \"unit\": \"USD per retained order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_fold8_return_rate\",\n        \"value\": 7.41,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"Ad copy and video focus on group chat continuity during switching\",\n      \"reference\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\",\n      \"proposed_change\": \"Maintain focus on group chat messaging persistence as it achieved a significantly lower confirmed cost per outcome ($4.15) than ad_42 ($7.54).\",\n      \"reason\": \"Ad 41 achieved 20 confirmed retained outcomes with a 7.14% return rate, comfortably meeting the <= 10% secondary constraint and outperforming ad_42.\",\n      \"source_id\": \"delivery_820\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_41\",\n        \"ad_43\"\n      ],\n      \"varied\": [\n        \"Ad copy variations emphasizing team switching vs group chat continuity\"\n      ],\n      \"held_fixed\": [\n        \"Scope\",\n        \"Platform\",\n        \"Visual media asset\"\n      ],\n      \"decision_rule\": \"If ad_41 maintains a lower cost per confirmed retained outcome than ad_43 while keeping return rate <= 10%, allocate scaling budget to ad_41.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_820\",\n      \"detail\": \"Delivery metrics for ad_41 showing spend of $82.98 and 146 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1643\",\n      \"detail\": \"20 confirmed unique qualifying outcomes for delivery_820 reported on 2026-03-24.\"\n    },\n    {\n      \"source_id\": \"secondary-report_889\",\n      \"detail\": \"Return rate numerator 4, denominator 56 for delivery_820 (7.14%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_71\",\n      \"detail\": \"Ad spend cap of $80.00 for ad_42 effective 2026-03-23.\"\n    }\n  ],\n  \"rationale\": \"All $160.00 of the requested budget is allocated to ad_41 in scope_333. Ad 41 successfully surpassed the rule requiring at least 9 confirmed outcomes (achieving 20 confirmed retained Fold8 switcher orders, reported on 2026-03-24 via outcome-report_1643) with a return rate of 7.14% (well below the 10.0% limit). Its cost per confirmed outcome is $4.15 ($82.98 spend / 20 outcomes), which significantly outperforms ad_42 ($7.54 per outcome, and subject to an $80.00 ad spend limit per ad-limit_71). Scaling ad_41 fully exhausts the remaining $160 budget for the day while strictly adhering to all secondary constraints and spending limits.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

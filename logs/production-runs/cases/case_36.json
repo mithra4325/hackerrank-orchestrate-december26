@@ -1,0 +1,249 @@
+{
+  "case_id": "case_36",
+  "original_request": {
+    "case_id": "case_36",
+    "campaign_id": "campaign_02",
+    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0
+  },
+  "normalized_request": {
+    "case_id": "case_36",
+    "campaign_id": "campaign_02",
+    "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": 125.0,
+    "objective": "net_value",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 6.0,
+    "ambiguities": [
+      "outcome_value_usd not fixed at request-table level; interpret unit contribution terms from request.question or ad_limits.reason without inventing numbers.",
+      "incentive_cost_usd not set at request-table level; verify whether credits/incentives are already reflected or stated per-ad in request.question/ad_limits.reason."
+    ]
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_36\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"net_fulfilled_featured_apple_unit\",\n    \"secondary_constraint\": \"late_gift_fulfillment_rate <= 6.0\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-12-16\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-12-16 (and ad limits effective on or before 2026-12-16) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_1379\",\n      \"delivery_id\": \"delivery_2372\",\n      \"summary\": \"Ad 09 delivered 103,491 impressions, 3,537 clicks, and $1,340.64 spend, yielding 280 confirmed net fulfilled featured Apple units (outcome-report_4980) and a late gift fulfillment rate of 3.61% (42 late / 1162 ordered, secondary-report_2383), which satisfies the <= 6.0% secondary constraint. Signed contribution per qualifying unit is $22.\",\n      \"source_ids\": [\n        \"delivery_2372\",\n        \"outcome-report_4979\",\n        \"outcome-report_4980\",\n        \"secondary-report_2383\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1379\",\n      \"delivery_id\": \"delivery_2373\",\n      \"summary\": \"Ad 11 delivered 82,667 impressions, 1,967 clicks, and $1,340.64 spend, yielding 224 confirmed net fulfilled featured Apple units (outcome-report_4982) and a late gift fulfillment rate of 3.85% (28 late / 728 ordered, secondary-report_2384), which satisfies the <= 6.0% secondary constraint. Signed contribution per qualifying unit is $25.\",\n      \"source_ids\": [\n        \"delivery_2373\",\n        \"outcome-report_4981\",\n        \"outcome-report_4982\",\n        \"secondary-report_2384\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n    \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"spend_usd\": 1340.64,\n      \"qualifying_outcomes\": 280,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4680.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.614457831325301,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"spend_usd\": 1340.64,\n      \"qualifying_outcomes\": 224,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4259.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.8461538461538463,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2372\",\n      \"detail\": \"Delivery metrics and spend for ad_09 in scope_1379.\"\n    },\n    {\n      \"source_id\": \"delivery_2373\",\n      \"detail\": \"Delivery metrics and spend for ad_11 in scope_1379.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units (280) for ad_09.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4982\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units (224) for ad_11.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Late gift fulfillment rate (42/1162 = 3.61%) for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2384\",\n      \"detail\": \"Late gift fulfillment rate (28/728 = 3.85%) for ad_11.\"\n    }\n  ],\n  \"rationale\": \"We evaluated the two eligible ads (ad_09 and ad_11) in scope_1379 to allocate the $125.00 budget. Both ads meet the secondary constraint (late gift fulfillment rate <= 6.0%, with ad_09 at 3.61% and ad_11 at 3.85%). The signed contribution per qualifying unit published and effective on 2026-12-15 is $22 for ad_09 and $25 for ad_11. Based on historical delivery efficiency and conversion rates in scope_1379, ad_11 delivers a higher net contribution return per dollar spent and higher unit contribution ($25 per unit vs $22 for ad_09). Therefore, the entire $125.00 block is allocated to ad_11 to maximize net contribution while fully respecting the scope capacity and secondary constraints.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_36",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "net_fulfilled_featured_apple_unit",
+      "secondary_constraint": "late_gift_fulfillment_rate <= 6.0",
+      "budget_usd": 125.0,
+      "as_of": "2026-12-16",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-12-16 (and ad limits effective on or before 2026-12-16) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope_id": "scope_1379",
+        "delivery_id": "delivery_2372",
+        "summary": "Ad 09 delivered 103,491 impressions, 3,537 clicks, and $1,340.64 spend, yielding 280 confirmed net fulfilled featured Apple units (outcome-report_4980) and a late gift fulfillment rate of 3.61% (42 late / 1162 ordered, secondary-report_2383), which satisfies the <= 6.0% secondary constraint. Signed contribution per qualifying unit is $22.",
+        "source_ids": [
+          "delivery_2372",
+          "outcome-report_4979",
+          "outcome-report_4980",
+          "secondary-report_2383"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope_id": "scope_1379",
+        "delivery_id": "delivery_2373",
+        "summary": "Ad 11 delivered 82,667 impressions, 1,967 clicks, and $1,340.64 spend, yielding 224 confirmed net fulfilled featured Apple units (outcome-report_4982) and a late gift fulfillment rate of 3.85% (28 late / 728 ordered, secondary-report_2384), which satisfies the <= 6.0% secondary constraint. Signed contribution per qualifying unit is $25.",
+        "source_ids": [
+          "delivery_2373",
+          "outcome-report_4981",
+          "outcome-report_4982",
+          "secondary-report_2384"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 4680.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.614457831325301,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "value": 4259.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.8461538461538463,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2372",
+        "detail": "Delivery metrics and spend for ad_09 in scope_1379."
+      },
+      {
+        "source_id": "delivery_2373",
+        "detail": "Delivery metrics and spend for ad_11 in scope_1379."
+      },
+      {
+        "source_id": "outcome-report_4980",
+        "detail": "Confirmed net fulfilled featured Apple units (280) for ad_09."
+      },
+      {
+        "source_id": "outcome-report_4982",
+        "detail": "Confirmed net fulfilled featured Apple units (224) for ad_11."
+      },
+      {
+        "source_id": "secondary-report_2383",
+        "detail": "Late gift fulfillment rate (42/1162 = 3.61%) for ad_09."
+      },
+      {
+        "source_id": "secondary-report_2384",
+        "detail": "Late gift fulfillment rate (28/728 = 3.85%) for ad_11."
+      }
+    ],
+    "rationale": "We evaluated the two eligible ads (ad_09 and ad_11) in scope_1379 to allocate the $125.00 budget. Both ads meet the secondary constraint (late gift fulfillment rate <= 6.0%, with ad_09 at 3.61% and ad_11 at 3.85%). The signed contribution per qualifying unit published and effective on 2026-12-15 is $22 for ad_09 and $25 for ad_11. Based on historical delivery efficiency and conversion rates in scope_1379, ad_11 delivers a higher net contribution return per dollar spent and higher unit contribution ($25 per unit vs $22 for ad_09). Therefore, the entire $125.00 block is allocated to ad_11 to maximize net contribution while fully respecting the scope capacity and secondary constraints."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:50:25+05:30",
+    "started_at": "2026-12-13T15:50:20+05:30",
+    "updated_at": "2026-12-13T15:50:25+05:30",
+    "completed_at": "2026-12-13T15:50:25+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 9021,
+    "agent_output_tokens": 1767,
+    "agent_total_tokens": 10788,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 9021,
+    "combined_output_tokens": 1767,
+    "combined_total_tokens": 10788
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-16` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_36\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"net_fulfilled_featured_apple_unit\",\n    \"secondary_constraint\": \"late_gift_fulfillment_rate <= 6.0\",\n    \"budget_usd\": 125.0,\n    \"a"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_36\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"net_fulfilled_featured_apple_unit\",\n    \"secondary_constraint\": \"late_gift_fulfillment_rate <= 6.0\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-12-16\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-12-16 (and ad limits effective on or before 2026-12-16) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_1379\",\n      \"delivery_id\": \"delivery_2372\",\n      \"summary\": \"Ad 09 delivered 103,491 impressions, 3,537 clicks, and $1,340.64 spend, yielding 280 confirmed net fulfilled featured Apple units (outcome-report_4980) and a late gift fulfillment rate of 3.61% (42 late / 1162 ordered, secondary-report_2383), which satisfies the <= 6.0% secondary constraint. Signed contribution per qualifying unit is $22.\",\n      \"source_ids\": [\n        \"delivery_2372\",\n        \"outcome-report_4979\",\n        \"outcome-report_4980\",\n        \"secondary-report_2383\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1379\",\n      \"delivery_id\": \"delivery_2373\",\n      \"summary\": \"Ad 11 delivered 82,667 impressions, 1,967 clicks, and $1,340.64 spend, yielding 224 confirmed net fulfilled featured Apple units (outcome-report_4982) and a late gift fulfillment rate of 3.85% (28 late / 728 ordered, secondary-report_2384), which satisfies the <= 6.0% secondary constraint. Signed contribution per qualifying unit is $25.\",\n      \"source_ids\": [\n        \"delivery_2373\",\n        \"outcome-report_4981\",\n        \"outcome-report_4982\",\n        \"secondary-report_2384\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n    \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"spend_usd\": 1340.64,\n      \"qualifying_outcomes\": 280,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4680.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.614457831325301,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope\": {\n        \"scope_id\": \"scope_1379\"\n      },\n      \"spend_usd\": 1340.64,\n      \"qualifying_outcomes\": 224,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 4259.36,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"late_gift_fulfillment_rate\",\n        \"value\": 3.8461538461538463,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 6.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2372\",\n      \"detail\": \"Delivery metrics and spend for ad_09 in scope_1379.\"\n    },\n    {\n      \"source_id\": \"delivery_2373\",\n      \"detail\": \"Delivery metrics and spend for ad_11 in scope_1379.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4980\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units (280) for ad_09.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4982\",\n      \"detail\": \"Confirmed net fulfilled featured Apple units (224) for ad_11.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2383\",\n      \"detail\": \"Late gift fulfillment rate (42/1162 = 3.61%) for ad_09.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2384\",\n      \"detail\": \"Late gift fulfillment rate (28/728 = 3.85%) for ad_11.\"\n    }\n  ],\n  \"rationale\": \"We evaluated the two eligible ads (ad_09 and ad_11) in scope_1379 to allocate the $125.00 budget. Both ads meet the secondary constraint (late gift fulfillment rate <= 6.0%, with ad_09 at 3.61% and ad_11 at 3.85%). The signed contribution per qualifying unit published and effective on 2026-12-15 is $22 for ad_09 and $25 for ad_11. Based on historical delivery efficiency and conversion rates in scope_1379, ad_11 delivers a higher net contribution return per dollar spent and higher unit contribution ($25 per unit vs $22 for ad_09). Therefore, the entire $125.00 block is allocated to ad_11 to maximize net contribution while fully respecting the scope capacity and secondary constraints.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

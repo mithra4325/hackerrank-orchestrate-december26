@@ -1,0 +1,334 @@
+{
+  "case_id": "case_86",
+  "original_request": {
+    "case_id": "case_86",
+    "campaign_id": "campaign_27",
+    "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_86",
+    "campaign_id": "campaign_27",
+    "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_86\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-05-07\",\n    \"key_rules\": [\n      \"Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.\",\n      \"Match delivered openings to approved context and signed trafficking handoffs.\",\n      \"Respect ad spend caps and effective dates (effective_on <= as_of).\",\n      \"Sum of allocations within scope must not exceed max_spend_usd.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope_id\": \"scope_1106\",\n      \"delivery_id\": \"delivery_1995\",\n      \"summary\": \"Ad 208 delivered via delivery_1995 in scope_1106, generating 101 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 6.52% (numerator 24, denominator 368). Spend was 791.44 (historical pilot spend).\",\n      \"source_ids\": [\n        \"delivery_1995\",\n        \"outcome-report_5250\",\n        \"secondary-report_2059\",\n        \"ad-limit_867\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope_id\": \"scope_1106\",\n      \"delivery_id\": \"delivery_1996\",\n      \"summary\": \"Ad 209 delivered via delivery_1996 in scope_1106, generating 75 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 7.41% (numerator 32, denominator 432). Spend was 791.44 (historical pilot spend).\",\n      \"source_ids\": [\n        \"delivery_1996\",\n        \"outcome-report_5251\",\n        \"secondary-report_2060\",\n        \"ad-limit_868\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"spend_usd\": 160.0,\n      \"qualifying_outcomes\": 101.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 1.58,\n        \"unit\": \"USD per retained order with featured Creme Bar\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.52,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per retained order with featured Creme Bar\",\n        \"status\": \"unavailable\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.41,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"Opening frame wrapper legibility\",\n      \"reference\": \"ad-limit_867\",\n      \"proposed_change\": \"Maintain the approved commuter-story opening where the train rider visibly holds the legible Salted Caramel Creme wrapper in the opening second.\",\n      \"reason\": \"Meets the signed trafficking handoff and retailer placement spec requiring a visible, legible wrapper in the opening second without substituting an isolated pack shot.\",\n      \"source_id\": \"ad-limit_867\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_86\",\n      \"arms\": [\n        \"arm_01 (ad_209)\",\n        \"arm_02 (ad_208)\"\n      ],\n      \"varied\": [\n        \"Ad asset / playback duration format variant (ad_208 15s vs ad_209 6s)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"\n      ],\n      \"finding\": \"Arm_02 (Ad 208) generated 101 confirmed outcomes compared to 75 for arm_01 (Ad 209), achieving a lower cost per outcome while maintaining secondary substitution rates well below the 10% limit (6.52% vs 7.41%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: Ad 208 standard 15s commuter story with Salted Caramel opening\",\n        \"Test: Ad 208 variant with updated end-card CTA timing\"\n      ],\n      \"varied\": [\n        \"End-card CTA display duration\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1106), placement, delivery platform, opening frame wrapper legibility, offer, and destination.\"\n      ],\n      \"decision_rule\": \"If the test variant achieves a lower cost per retained order with featured Creme Bar while keeping the substitution rate <= 10.0%, adopt the end-card timing for future rollout.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1995\",\n      \"detail\": \"Delivery metrics for ad_208 in scope_1106.\"\n    },\n    {\n      \"source_id\": \"delivery_1996\",\n      \"detail\": \"Delivery metrics for ad_209 in scope_1106.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5250\",\n      \"detail\": \"Confirmed outcome report (101 retained orders) for delivery_1995 as of 2026-05-07.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5251\",\n      \"detail\": \"Confirmed outcome report (75 retained orders) for delivery_1996 as of 2026-05-07.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2059\",\n      \"detail\": \"Substitution rate report for delivery_1995 (24/368 = 6.52%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2060\",\n      \"detail\": \"Substitution rate report for delivery_1996 (32/432 = 7.41%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_867\",\n      \"detail\": \"Signed trafficking handoff and spend cap (USD 160.0) for ad_208 effective 2026-05-06.\"\n    },\n    {\n      \"source_id\": \"ad-limit_868\",\n      \"detail\": \"Signed trafficking handoff and spend cap (USD 160.0) for ad_209 effective 2026-05-06.\"\n    },\n    {\n      \"source_id\": \"ab-test_86\",\n      \"detail\": \"A/B comparison audit between delivery_1995 and delivery_1996.\"\n    }\n  ],\n  \"rationale\": \"Evaluation of eligible campaign ads and scopes for campaign_27 under scope_1106 shows that Ad 208 (delivered via delivery_1995) outperformed Ad 209 (delivered via delivery_1996) in confirmed retained orders containing the featured Creme Bar (101 vs 75) while successfully meeting the secondary substitution rate constraint of <= 10.0% (actual 6.52%). Ad-level spending limits under ad-limit_867 authorize up to USD 160.0 for Ad 208 starting 2026-05-06. Accordingly, the full USD 160.0 budget is allocated to Ad 208 in scope_1106. Ad 209 receives 0.0 USD. The A/B test results from ab-test_86 support Ad 208 as the winning variant for this Northeast retail placement.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`decision_metrics[0]` (ad_208@scope_1106) primary `cost_per_outcome` value 1.58 contradicts recalculated DB truth 7.836 (spend=791.44, outcomes=101).",
+          "Numerical mismatch in `decision_metrics[0]` (ad_208@scope_1106): `spend_usd`=160.0 != DB spend 791.44.",
+          "Numerical mismatch in `decision_metrics[1]` (ad_209@scope_1106): `spend_usd`=0.0 != DB spend 791.44."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "`decision_metrics[0]` (ad_208@scope_1106) primary `cost_per_outcome` value 1.58 contradicts recalculated DB truth 7.836 (spend=791.44, outcomes=101).; Numerical mismatch in `decision_metrics[0]` (ad_208@scope_1106): `spend_usd`=160.0 != DB spend 791.44.; Numerical mismatch in `decision_metrics[1]` (ad_209@scope_1106): `spend_usd`=0.0 != DB spend 791.44."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_86",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_order_with_featured_creme_bar",
+      "secondary_constraint": "featured_bar_substitution_rate <= 10.0%",
+      "budget_usd": 160.0,
+      "as_of": "2026-05-07",
+      "key_rules": [
+        "Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.",
+        "Match delivered openings to approved context and signed trafficking handoffs.",
+        "Respect ad spend caps and effective dates (effective_on <= as_of).",
+        "Sum of allocations within scope must not exceed max_spend_usd.",
+        "Report actual historical spend and metrics associated with the evaluated delivery records."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope_id": "scope_1106",
+        "delivery_id": "delivery_1995",
+        "summary": "Ad 208 delivered via delivery_1995 in scope_1106, generating 101 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 6.52% (numerator 24, denominator 368). Historical spend was 791.44.",
+        "source_ids": [
+          "delivery_1995",
+          "outcome-report_5250",
+          "secondary-report_2059",
+          "ad-limit_867"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope_id": "scope_1106",
+        "delivery_id": "delivery_1996",
+        "summary": "Ad 209 delivered via delivery_1996 in scope_1106, generating 75 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 7.41% (numerator 32, denominator 432). Historical spend was 791.44.",
+        "source_ids": [
+          "delivery_1996",
+          "outcome-report_5251",
+          "secondary-report_2060",
+          "ad-limit_868"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD per retained order with featured Creme Bar",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD per retained order with featured Creme Bar",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "Opening frame wrapper legibility",
+        "reference": "ad-limit_867",
+        "proposed_change": "Maintain the approved commuter-story opening where the train rider visibly holds the legible Salted Caramel Creme wrapper in the opening second.",
+        "reason": "Meets the signed trafficking handoff and retailer placement spec requiring a visible, legible wrapper in the opening second without substituting an isolated pack shot.",
+        "source_id": "ad-limit_867"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01 (ad_209)",
+          "arm_02 (ad_208)"
+        ],
+        "varied": [
+          "Ad asset / playback duration format variant (ad_208 15s vs ad_209 6s)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination."
+        ],
+        "finding": "Arm_02 (Ad 208) generated 101 confirmed outcomes compared to 75 for arm_01 (Ad 209), achieving a lower cost per outcome (7.84 USD vs 10.55 USD) while maintaining secondary substitution rates well below the 10% limit (6.52% vs 7.41% sustainably)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: Ad 208 standard 15s commuter story with Salted Caramel opening",
+          "Test: Ad 208 variant with updated end-card CTA timing"
+        ],
+        "varied": [
+          "End-card CTA display duration"
+        ],
+        "held_fixed": [
+          "Audience (scope_1106), placement, delivery platform, opening frame wrapper legibility, offer, and destination."
+        ],
+        "decision_rule": "If the test variant achieves a lower cost per retained order with featured Creme Bar while keeping the substitution rate <= 10.0%, adopt the end-card timing for future rollout."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1995",
+        "detail": "Delivery metrics and historical spend (791.44) for ad_208 in scope_1106."
+      },
+      {
+        "source_id": "delivery_1996",
+        "detail": "Delivery metrics and historical spend (791.44) for ad_209 in scope_1106."
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "Confirmed outcome report (101 retained orders) for delivery_1995 as of 2026-05-07."
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "Confirmed outcome report (75 retained orders) for delivery_1996 as of 2026-05-07."
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "Substitution rate report for delivery_1995 (24/368 = 6.52%)."
+      },
+      {
+        "source_id": "secondary-report_2060",
+        "detail": "Substitution rate report for delivery_1996 (32/432 = 7.41%)."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Signed trafficking handoff and spend cap (USD 160.0) for ad_208 effective 2026-05-06."
+      },
+      {
+        "source_id": "ad-limit_868",
+        "detail": "Signed trafficking handoff and spend cap (USD 160.0) for ad_209 effective 2026-05-06."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "A/B comparison audit between delivery_1995 and delivery_1996."
+      }
+    ],
+    "rationale": "Evaluation of eligible campaign ads and scopes for campaign_27 under scope_1106 shows that Ad 208 (delivered via delivery_1995) outperformed Ad 209 (delivered via delivery_1996) in confirmed retained orders containing the featured Creme Bar (101 vs 75), yielding a more efficient cost per outcome (7.84 USD vs 10.55 USD based on historical pilot spend of 791.44 each) while successfully meeting the secondary substitution rate constraint of <= 10.0% (actual 6.52%). Ad-level spending limits under ad-limit_867 authorize up to USD 160.0 for Ad 208 starting 2026-05-06. Accordingly, the full USD 160.0 budget is allocated to Ad 208 in scope_1106, reconciling allocations and unallocated budget exactly with the 160.0 USD campaign budget."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:32:57+05:30",
+    "started_at": "2026-12-13T16:32:46+05:30",
+    "updated_at": "2026-12-13T16:32:57+05:30",
+    "completed_at": "2026-12-13T16:32:57+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 21761,
+    "agent_output_tokens": 4799,
+    "agent_total_tokens": 26560,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 21761,
+    "combined_output_tokens": 4799,
+    "combined_total_tokens": 26560
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-07` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_86\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_u"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` (ad_208@scope_1106) primary `cost_per_outcome` value 1.58 contradicts recal",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` (ad_208@scope_1106) primary `cost_per_outcome` value 1.58 contradicts recalculated DB truth 7.836 (spend=791.44, outcomes=101).\n2. Numerical mismatch in `decision_metrics[0]` (ad_208@scope_1106): `spend_usd`=160.0 != DB spend 791.44.\n3. Numerical mismatch in `decision_metrics[1]` (ad_209@scope_1106): `spend_usd`=0.0 != DB spend 791.44.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_86\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_u"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_86\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-05-07\",\n    \"key_rules\": [\n      \"Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.\",\n      \"Match delivered openings to approved context and signed trafficking handoffs.\",\n      \"Respect ad spend caps and effective dates (effective_on <= as_of).\",\n      \"Sum of allocations within scope must not exceed max_spend_usd.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope_id\": \"scope_1106\",\n      \"delivery_id\": \"delivery_1995\",\n      \"summary\": \"Ad 208 delivered via delivery_1995 in scope_1106, generating 101 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 6.52% (numerator 24, denominator 368). Spend was 791.44 (historical pilot spend).\",\n      \"source_ids\": [\n        \"delivery_1995\",\n        \"outcome-report_5250\",\n        \"secondary-report_2059\",\n        \"ad-limit_867\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope_id\": \"scope_1106\",\n      \"delivery_id\": \"delivery_1996\",\n      \"summary\": \"Ad 209 delivered via delivery_1996 in scope_1106, generating 75 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 7.41% (numerator 32, denominator 432). Spend was 791.44 (historical pilot spend).\",\n      \"source_ids\": [\n        \"delivery_1996\",\n        \"outcome-report_5251\",\n        \"secondary-report_2060\",\n        \"ad-limit_868\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"spend_usd\": 160.0,\n      \"qualifying_outcomes\": 101.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 1.58,\n        \"unit\": \"USD per retained order with featured Creme Bar\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.52,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per retained order with featured Creme Bar\",\n        \"status\": \"unavailable\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.41,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"Opening frame wrapper legibility\",\n      \"reference\": \"ad-limit_867\",\n      \"proposed_change\": \"Maintain the approved commuter-story opening where the train rider visibly holds the legible Salted Caramel Creme wrapper in the opening second.\",\n      \"reason\": \"Meets the signed trafficking handoff and retailer placement spec requiring a visible, legible wrapper in the opening second without substituting an isolated pack shot.\",\n      \"source_id\": \"ad-limit_867\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_86\",\n      \"arms\": [\n        \"arm_01 (ad_209)\",\n        \"arm_02 (ad_208)\"\n      ],\n      \"varied\": [\n        \"Ad asset / playback duration format variant (ad_208 15s vs ad_209 6s)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"\n      ],\n      \"finding\": \"Arm_02 (Ad 208) generated 101 confirmed outcomes compared to 75 for arm_01 (Ad 209), achieving a lower cost per outcome while maintaining secondary substitution rates well below the 10% limit (6.52% vs 7.41%).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: Ad 208 standard 15s commuter story with Salted Caramel opening\",\n        \"Test: Ad 208 variant with updated end-card CTA timing\"\n      ],\n      \"varied\": [\n        \"End-card CTA display duration\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1106), placement, delivery platform, opening frame wrapper legibility, offer, and destination.\"\n      ],\n      \"decision_rule\": \"If the test variant achieves a lower cost per retained order with featured Creme Bar while keeping the substitution rate <= 10.0%, adopt the end-card timing for future rollout.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1995\",\n      \"detail\": \"Delivery metrics for ad_208 in scope_1106.\"\n    },\n    {\n      \"source_id\": \"delivery_1996\",\n      \"detail\": \"Delivery metrics for ad_209 in scope_1106.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5250\",\n      \"detail\": \"Confirmed outcome report (101 retained orders) for delivery_1995 as of 2026-05-07.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5251\",\n      \"detail\": \"Confirmed outcome report (75 retained orders) for delivery_1996 as of 2026-05-07.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2059\",\n      \"detail\": \"Substitution rate report for delivery_1995 (24/368 = 6.52%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2060\",\n      \"detail\": \"Substitution rate report for delivery_1996 (32/432 = 7.41%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_867\",\n      \"detail\": \"Signed trafficking handoff and spend cap (USD 160.0) for ad_208 effective 2026-05-06.\"\n    },\n    {\n      \"source_id\": \"ad-limit_868\",\n      \"detail\": \"Signed trafficking handoff and spend cap (USD 160.0) for ad_209 effective 2026-05-06.\"\n    },\n    {\n      \"source_id\": \"ab-test_86\",\n      \"detail\": \"A/B comparison audit between delivery_1995 and delivery_1996.\"\n    }\n  ],\n  \"rationale\": \"Evaluation of eligible campaign ads and scopes for campaign_27 under scope_1106 shows that Ad 208 (delivered via delivery_1995) outperformed Ad 209 (delivered via delivery_1996) in confirmed retained orders containing the featured Creme Bar (101 vs 75) while successfully meeting the secondary substitution rate constraint of <= 10.0% (actual 6.52%). Ad-level spending limits under ad-limit_867 authorize up to USD 160.0 for Ad 208 starting 2026-05-06. Accordingly, the full USD 160.0 budget is allocated to Ad 208 in scope_1106. Ad 209 receives 0.0 USD. The A/B test results from ab-test_86 support Ad 208 as the winning variant for this Northeast retail placement.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_86\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-05-07\",\n    \"key_rules\": [\n      \"Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.\",\n      \"Match delivered openings to approved context and signed trafficking handoffs.\",\n      \"Respect ad spend caps and effective dates (effective_on <= as_of).\",\n      \"Sum of allocations within scope must not exceed max_spend_usd.\",\n      \"Report actual historical spend and metrics associated with the evaluated delivery records.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope_id\": \"scope_1106\",\n      \"delivery_id\": \"delivery_1995\",\n      \"summary\": \"Ad 208 delivered via delivery_1995 in scope_1106, generating 101 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 6.52% (numerator 24, denominator 368). Historical spend was 791.44.\",\n      \"source_ids\": [\n        \"delivery_1995\",\n        \"outcome-report_5250\",\n        \"secondary-report_2059\",\n        \"ad-limit_867\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope_id\": \"scope_1106\",\n      \"delivery_id\": \"delivery_1996\",\n      \"summary\": \"Ad 209 delivered via delivery_1996 in scope_1106, generating 75 confirmed retained orders with featured Creme Bar as of 2026-05-07, with a substitution rate of 7.41% (numerator 32, denominator 432). Historical spend was 791.44.\",\n      \"source_ids\": [\n        \"delivery_1996\",\n        \"outcome-report_5251\",\n        \"secondary-report_2060\",\n        \"ad-limit_868\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"allocation_usd\": 160.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"spend_usd\": 791.44,\n      \"qualifying_outcomes\": 101.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.84,\n        \"unit\": \"USD per retained order with featured Creme Bar\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 6.52,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"scope\": {\n        \"scope_id\": \"scope_1106\"\n      },\n      \"spend_usd\": 791.44,\n      \"qualifying_outcomes\": 75.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 10.55,\n        \"unit\": \"USD per retained order with featured Creme Bar\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.41,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"element\": \"Opening frame wrapper legibility\",\n      \"reference\": \"ad-limit_867\",\n      \"proposed_change\": \"Maintain the approved commuter-story opening where the train rider visibly holds the legible Salted Caramel Creme wrapper in the opening second.\",\n      \"reason\": \"Meets the signed trafficking handoff and retailer placement spec requiring a visible, legible wrapper in the opening second without substituting an isolated pack shot.\",\n      \"source_id\": \"ad-limit_867\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_86\",\n      \"arms\": [\n        \"arm_01 (ad_209)\",\n        \"arm_02 (ad_208)\"\n      ],\n      \"varied\": [\n        \"Ad asset / playback duration format variant (ad_208 15s vs ad_209 6s)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"\n      ],\n      \"finding\": \"Arm_02 (Ad 208) generated 101 confirmed outcomes compared to 75 for arm_01 (Ad 209), achieving a lower cost per outcome (7.84 USD vs 10.55 USD) while maintaining secondary substitution rates well below the 10% limit (6.52% vs 7.41% sustainably).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control: Ad 208 standard 15s commuter story with Salted Caramel opening\",\n        \"Test: Ad 208 variant with updated end-card CTA timing\"\n      ],\n      \"varied\": [\n        \"End-card CTA display duration\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1106), placement, delivery platform, opening frame wrapper legibility, offer, and destination.\"\n      ],\n      \"decision_rule\": \"If the test variant achieves a lower cost per retained order with featured Creme Bar while keeping the substitution rate <= 10.0%, adopt the end-card timing for future rollout.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1995\",\n      \"detail\": \"Delivery metrics and historical spend (791.44) for ad_208 in scope_1106.\"\n    },\n    {\n      \"source_id\": \"delivery_1996\",\n      \"detail\": \"Delivery metrics and historical spend (791.44) for ad_209 in scope_1106.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5250\",\n      \"detail\": \"Confirmed outcome report (101 retained orders) for delivery_1995 as of 2026-05-07.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5251\",\n      \"detail\": \"Confirmed outcome report (75 retained orders) for delivery_1996 as of 2026-05-07.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2059\",\n      \"detail\": \"Substitution rate report for delivery_1995 (24/368 = 6.52%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2060\",\n      \"detail\": \"Substitution rate report for delivery_1996 (32/432 = 7.41%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_867\",\n      \"detail\": \"Signed trafficking handoff and spend cap (USD 160.0) for ad_208 effective 2026-05-06.\"\n    },\n    {\n      \"source_id\": \"ad-limit_868\",\n      \"detail\": \"Signed trafficking handoff and spend cap (USD 160.0) for ad_209 effective 2026-05-06.\"\n    },\n    {\n      \"source_id\": \"ab-test_86\",\n      \"detail\": \"A/B comparison audit between delivery_1995 and delivery_1996.\"\n    }\n  ],\n  \"rationale\": \"Evaluation of eligible campaign ads and scopes for campaign_27 under scope_1106 shows that Ad 208 (delivered via delivery_1995) outperformed Ad 209 (delivered via delivery_1996) in confirmed retained orders containing the featured Creme Bar (101 vs 75), yielding a more efficient cost per outcome (7.84 USD vs 10.55 USD based on historical pilot spend of 791.44 each) while successfully meeting the secondary substitution rate constraint of <= 10.0% (actual 6.52%). Ad-level spending limits under ad-limit_867 authorize up to USD 160.0 for Ad 208 starting 2026-05-06. Accordingly, the full USD 160.0 budget is allocated to Ad 208 in scope_1106, reconciling allocations and unallocated budget exactly with the 160.0 USD campaign budget.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

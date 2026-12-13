@@ -1,0 +1,494 @@
+{
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-06-05",
+  "strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "api_error": null,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "inspected_ad_ids": [],
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 8274,
+    "agent_output_tokens": 3468,
+    "agent_total_tokens": 11742,
+    "turn_usages": [
+      {
+        "input_tokens": 8274,
+        "output_tokens": 3468,
+        "total_tokens": 11742
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 8274,
+    "combined_output_tokens": 3468,
+    "combined_total_tokens": 11742
+  },
+  "deterministic_audit": {
+    "valid_json": true,
+    "budget_usd": 180.0,
+    "allocated_sum_usd": 165.0,
+    "unallocated_budget_usd": 15.0,
+    "budget_reconciles": true,
+    "funded_pairs": [
+      "ad_13@scope_29",
+      "ad_12@scope_110"
+    ],
+    "total_eligible_pairs_count": 4,
+    "considered_eligible_pairs_count": 4,
+    "all_eligible_considered": true,
+    "missed_eligible_pairs": [],
+    "missed_compliant_fundable_pairs": [],
+    "unfunded_compliant_scopes": [],
+    "constraint_violations": [],
+    "passed_all_constraints": true
+  },
+  "decision": {
+    "case_id": "case_01",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_fulfilled_attributed_app_order",
+      "secondary_constraint": "seven_day_uninstall_rate <= 10.0%",
+      "budget_usd": 180.0,
+      "as_of": "2026-06-05",
+      "key_rules": [
+        "Count one first paid app order per new customer after an ad-attributed install once fulfilled.",
+        "Check scope spend caps and ad limits with effective_on <= as_of and reported_on <= as_of.",
+        "Pending secondary metrics or unsettled outcomes cannot be treated as confirmed or used to fund new spend until settled.",
+        "Every dollar of the $180 budget must be accounted for."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_110",
+        "delivery_id": "delivery_01",
+        "summary": "Boston feed test (ad_13 video) spent $72.00, generated 12 confirmed first fulfilled app orders, resulting in $6.00 cost per confirmed outcome. Secondary 7-day uninstall rate was reported as 3/25 (12.0%), which violates the <=10.0% constraint.",
+        "source_ids": [
+          "delivery_01",
+          "outcome-report_02",
+          "secondary-report_01"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_110",
+        "delivery_id": "delivery_02",
+        "summary": "Boston feed test (ad_12 text) spent $72.00, generated 8 confirmed first fulfilled app orders, resulting in $9.00 cost per confirmed outcome. Secondary 7-day uninstall rate was reported as 1/25 (4.0%), fully meeting the <=10.0% constraint.",
+        "source_ids": [
+          "delivery_02",
+          "outcome-report_04",
+          "secondary-report_02"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_29",
+        "delivery_id": "delivery_03",
+        "summary": "Seattle feed test (ad_13 video) spent $90.00, generated 15 confirmed first fulfilled app orders ($6.00 cost per outcome). Secondary 7-day uninstall rate was 1/30 (3.33%), meeting the <=10.0% constraint.",
+        "source_ids": [
+          "delivery_03",
+          "outcome-report_06",
+          "secondary-report_03"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_29",
+        "delivery_id": "delivery_04",
+        "summary": "Seattle feed test (ad_12 text) spent $90.00, generated 9 confirmed first fulfilled app orders ($10.00 cost per outcome). Its secondary 7-day uninstall rate numerator/rate is pending settlement on 2026-06-08, so its compliance cannot be confirmed as of 2026-06-05.",
+        "source_ids": [
+          "delivery_04",
+          "outcome-report_08",
+          "secondary-report_04"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "allocation_usd": 110.0
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 15.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 15.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 8.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 12.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 9.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening_shot_timestamp",
+        "reference": "video-segment_01",
+        "proposed_change": "Test an opening shot adjustment focusing specifically on the 00:03-00:04 timestamp window where CTA clicks peaked (36 clicks compared to 14 clicks in 00:00-00:03).",
+        "reason": "Video segment metrics show that engagement and CTA clicks spike significantly in the 3:00 to 4:00 ms window.",
+        "source_id": "video-segment_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "attachment type (video vs text-only)"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA label",
+          "offer",
+          "audience",
+          "placement",
+          "delivery dates",
+          "total arm spend"
+        ],
+        "finding": "In Boston, the video ad (ad_13) achieved a lower cost per outcome ($6.00 vs $9.00) but violated the secondary uninstall rate limit (12.0% > 10.0%). The text ad (ad_12) met the secondary constraint (4.0%) with an acceptable cost per outcome ($9.00)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original video opening (00:00 - 00:03)",
+          "Arm B: Hook-optimized video opening starting directly at 00:03 - 00:04"
+        ],
+        "varied": [
+          "First 3 seconds of video startup / visual sequence"
+        ],
+        "held_fixed": [
+          "Remaining video body",
+          "Audio voiceover",
+          "Caption text",
+          "CTA",
+          "Targeting audience",
+          "Placement"
+        ],
+        "finding": "Decision rule: If Arm B achieves a higher CTA click rate and lower cost per attributed order within the secondary uninstall rate limit <= 10.0%, adopt the modified opening shot for subsequent scaling."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_01",
+        "detail": "Boston delivery for ad_13 ($72 spend, 1040 video starts)."
+      },
+      {
+        "source_id": "delivery_02",
+        "detail": "Boston delivery for ad_12 ($72 spend)."
+      },
+      {
+        "source_id": "delivery_03",
+        "detail": "Seattle delivery for ad_13 ($90 spend, 1180 video starts)."
+      },
+      {
+        "source_id": "delivery_04",
+        "detail": "Seattle delivery for ad_12 ($90 spend)."
+      },
+      {
+        "source_id": "ad-limit_01",
+        "detail": "Boston ad limit for ad_12 granting up to $55.0 remaining capacity on 2026-06-05."
+      },
+      {
+        "source_id": "outcome-report_02",
+        "detail": "ad_13 in scope_110 generated 12 confirmed first fulfilled app orders."
+      },
+      {
+        "source_id": "outcome-report_04",
+        "detail": "ad_12 in scope_110 generated 8 confirmed first fulfilled app orders."
+      },
+      {
+        "source_id": "outcome-report_06",
+        "detail": "ad_13 in scope_29 generated 15 confirmed first fulfilled app orders."
+      },
+      {
+        "source_id": "outcome-report_08",
+        "detail": "ad_12 in scope_29 generated 9 confirmed first fulfilled app orders."
+      },
+      {
+        "source_id": "secondary-report_01",
+        "detail": "ad_13 in scope_110 7-day uninstall rate reported as 3/25 (12.0%), violating the <=10.0% constraint."
+      },
+      {
+        "source_id": "secondary-report_02",
+        "detail": "ad_12 in scope_110 7-day uninstall rate reported as 1/25 (4.0%), meeting the constraint."
+      },
+      {
+        "source_id": "secondary-report_03",
+        "detail": "ad_13 in scope_29 7-day uninstall rate reported as 1/30 (3.33%), meeting the constraint."
+      },
+      {
+        "source_id": "secondary-report_04",
+        "detail": "ad_12 in scope_29 7-day uninstall rate reported as pending settlement on 2026-06-08."
+      },
+      {
+        "source_id": "video-segment_01",
+        "detail": "Video segment metrics showing CTR/CTA click spikes between 00:03 and 00:04."
+      }
+    ],
+    "rationale": "Budget allocation of $180 is distributed based on confirmed performance, secondary metric compliance, and active spending caps as of 2026-06-05. In Seattle (scope_29), ad_13 (video) achieved a strong cost per confirmed outcome ($6.00) with a confirmed 7-day uninstall rate of 3.33% (meeting the <=10.0% limit); scope_29 has remaining capacity up to its $110 max spend cap, so we allocate the full remaining $110.00 to ad_13 in Seattle. In Boston (scope_110), ad_13 violated the secondary uninstall rate constraint (12.0%), disqualifying it from further funding. ad_12 (text) in Boston met the secondary constraint (4.0%) with a confirmed cost per outcome of $9.00 and an explicit ad limit remaining capacity of $55.00 effective on 2026-06-05; thus, we allocate $55.00 to ad_12 in Boston. The pending Seattle text ad result (ad_12 in scope_29, delivery_04) has its 7-day uninstall rate settling on 2026-06-08 (after today's cutoff of 2026-06-05), meaning its secondary compliance cannot be confirmed today and it cannot receive funding. The remaining $15.00 ($180 - $110 - $55) is left unallocated due to strict adherence to scope spending caps and ad limit capacities."
+  },
+  "raw_text": null,
+  "sample_reference": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "allocation_usd": 55
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "allocation_usd": 110
+      }
+    ],
+    "unallocated_budget_usd": 15.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "reference": "00:03–00:04",
+        "proposed_change": "Open with the phone shot and the on-screen line “Order ahead in the app.”",
+        "reason": "The phone shot gives viewers a clear next step. Test it up front and measure completed orders.",
+        "source_id": "video-segment_02"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video attached versus text only"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement",
+          "spend"
+        ],
+        "finding": "Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current opening",
+          "order ahead shown first"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "Seattle audience",
+          "copy",
+          "CTA",
+          "offer",
+          "placement"
+        ],
+        "decision_rule": "Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle."
+      }
+    ]
+  }
+}

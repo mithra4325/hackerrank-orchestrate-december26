@@ -1,0 +1,306 @@
+{
+  "case_id": "case_64",
+  "original_request": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_64\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_first_sandbox_campaign_published\",\n    \"secondary_constraint\": \"first_sandbox_publish_failure_rate <= 10.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-27\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-27 (and ad limits effective on or before 2026-08-27) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_1089\",\n      \"delivery_id\": \"delivery_1971\",\n      \"summary\": \"Ad 131 in scope_1089 spent $294.12, generated 36 confirmed outcomes (verified_first_sandbox_campaign_published) out of 204 drafts, resulting in a cost per outcome of $8.17. The secondary metric first_sandbox_publish_failure_rate was 16 / 204 = 7.84%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1971\",\n        \"outcome-report_4141\",\n        \"outcome-report_4142\",\n        \"secondary-report_2038\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_1089\",\n      \"delivery_id\": \"delivery_1972\",\n      \"summary\": \"Ad 132 in scope_1089 spent $294.12, generated 36 confirmed outcomes out of 252 drafts, resulting in a cost per outcome of $8.17. The secondary metric first_sandbox_publish_failure_rate was 16 / 252 = 6.35%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1972\",\n        \"outcome-report_4143\",\n        \"outcome-report_4144\",\n        \"secondary-report_2039\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"spend_usd\": 294.12,\n      \"qualifying_outcomes\": 36,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.84,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"spend_usd\": 294.12,\n      \"qualifying_outcomes\": 36,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.35,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"copy_and_creative\",\n      \"reference\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\",\n      \"proposed_change\": \"Keep the views-without-conversions creative and copy visible, and ensure the draft-to-publish step appears after the high-level benefit or clearly integrates the hook.\",\n      \"reason\": \"Placement approval and performance evidence require the shipped creative to use views-without-conversions creative and copy, which achieves a lower failure rate (6.35%) compared to ad_131 (7.84%) while maintaining an identical cost per confirmed outcome ($8.17).\",\n      \"source_id\": \"delivery_1972\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"scope_id\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Select the ad variant that achieves a lower failure rate while keeping cost_per_outcome equal or lower.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1971\",\n      \"detail\": \"Delivery metrics and spend for ad_131 in scope_1089.\"\n    },\n    {\n      \"source_id\": \"delivery_1972\",\n      \"detail\": \"Delivery metrics and spend for ad_132 in scope_1089.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4141\",\n      \"detail\": \"Draft creation count for ad_131.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4142\",\n      \"detail\": \"Verified first sandbox campaign published count for ad_131.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4143\",\n      \"detail\": \"Draft creation count for ad_132.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4144\",\n      \"detail\": \"Verified first sandbox campaign published count for ad_132.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2038\",\n      \"detail\": \"First sandbox publish failure rate numerator and denominator for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2039\",\n      \"detail\": \"First sandbox publish failure rate numerator and denominator for ad_132.\"\n    }\n  ],\n  \"rationale\": \"Both ad_131 and ad_132 achieved an identical cost per confirmed outcome of $8.17 in scope_1089. However, ad_132 (using the views-without-conversions creative and copy) achieved a superior secondary metric performance with a first sandbox publish failure rate of 6.35%, compared to 7.84% for ad_131, comfortably satisfying the <= 10.0% constraint. Furthermore, placement approval requirements specify using views-without-conversions creative and copy. Therefore, the entire $120.00 budget is allocated to ad_132 in scope_1089.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_64",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "verified_first_sandbox_campaign_published",
+      "secondary_constraint": "first_sandbox_publish_failure_rate <= 10.0%",
+      "budget_usd": 120.0,
+      "as_of": "2026-08-27",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-08-27 (and ad limits effective on or before 2026-08-27) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope_id": "scope_1089",
+        "delivery_id": "delivery_1971",
+        "summary": "Ad 131 in scope_1089 spent $294.12, generated 36 confirmed outcomes (verified_first_sandbox_campaign_published) out of 204 drafts, resulting in a cost per outcome of $8.17. The secondary metric first_sandbox_publish_failure_rate was 16 / 204 = 7.84%, which satisfies the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1971",
+          "outcome-report_4141",
+          "outcome-report_4142",
+          "secondary-report_2038"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope_id": "scope_1089",
+        "delivery_id": "delivery_1972",
+        "summary": "Ad 132 in scope_1089 spent $294.12, generated 36 confirmed outcomes out of 252 drafts, resulting in a cost per outcome of $8.17. The secondary metric first_sandbox_publish_failure_rate was 16 / 252 = 6.35%, which satisfies the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1972",
+          "outcome-report_4143",
+          "outcome-report_4144",
+          "secondary-report_2039"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "copy_and_creative",
+        "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+        "proposed_change": "Keep the views-without-conversions creative and copy visible, and ensure the draft-to-publish step appears after the high-level benefit or clearly integrates the hook.",
+        "reason": "Placement approval and performance evidence require the shipped creative to use views-without-conversions creative and copy, which achieves a lower failure rate (6.35%) compared to ad_131 (7.84%) while maintaining an identical cost per confirmed outcome ($8.17).",
+        "source_id": "delivery_1972"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_132"
+        ],
+        "varied": [
+          "ad_copy",
+          "media_path"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "cta"
+        ],
+        "decision_rule": "Select the ad variant that achieves a lower failure rate while keeping cost_per_outcome equal or lower."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1971",
+        "detail": "Delivery metrics and spend for ad_131 in scope_1089."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "Delivery metrics and spend for ad_132 in scope_1089."
+      },
+      {
+        "source_id": "outcome-report_4141",
+        "detail": "Draft creation count for ad_131."
+      },
+      {
+        "source_id": "outcome-report_4142",
+        "detail": "Verified first sandbox campaign published count for ad_131."
+      },
+      {
+        "source_id": "outcome-report_4143",
+        "detail": "Draft creation count for ad_132."
+      },
+      {
+        "source_id": "outcome-report_4144",
+        "detail": "Verified first sandbox campaign published count for ad_132."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "First sandbox publish failure rate numerator and denominator for ad_131."
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "First sandbox publish failure rate numerator and denominator for ad_132."
+      }
+    ],
+    "rationale": "Both ad_131 and ad_132 achieved an identical cost per confirmed outcome of $8.17 in scope_1089. However, ad_132 (using the views-without-conversions creative and copy) achieved a superior secondary metric performance with a first sandbox publish failure rate of 6.35%, compared to 7.84% for ad_131, comfortably satisfying the <= 10.0% constraint. Furthermore, placement approval requirements specify using views-without-conversions creative and copy. Therefore, the entire $120.00 budget is allocated to ad_132 in scope_1089."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:59:35+05:30",
+    "started_at": "2026-12-13T16:08:35+05:30",
+    "updated_at": "2026-12-13T16:08:53+05:30",
+    "completed_at": "2026-12-13T16:08:53+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7936,
+    "agent_output_tokens": 2040,
+    "agent_total_tokens": 9976,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7936,
+    "combined_output_tokens": 2040,
+    "combined_total_tokens": 9976
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-08-27` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_64\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_first_sandbox_campaign_published\",\n    \"secondary_constraint\": \"first_sandbox_publish_failure_rate <= 10.0%\",\n    \"b"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_64\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_first_sandbox_campaign_published\",\n    \"secondary_constraint\": \"first_sandbox_publish_failure_rate <= 10.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-27\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-27 (and ad limits effective on or before 2026-08-27) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_1089\",\n      \"delivery_id\": \"delivery_1971\",\n      \"summary\": \"Ad 131 in scope_1089 spent $294.12, generated 36 confirmed outcomes (verified_first_sandbox_campaign_published) out of 204 drafts, resulting in a cost per outcome of $8.17. The secondary metric first_sandbox_publish_failure_rate was 16 / 204 = 7.84%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1971\",\n        \"outcome-report_4141\",\n        \"outcome-report_4142\",\n        \"secondary-report_2038\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_1089\",\n      \"delivery_id\": \"delivery_1972\",\n      \"summary\": \"Ad 132 in scope_1089 spent $294.12, generated 36 confirmed outcomes out of 252 drafts, resulting in a cost per outcome of $8.17. The secondary metric first_sandbox_publish_failure_rate was 16 / 252 = 6.35%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1972\",\n        \"outcome-report_4143\",\n        \"outcome-report_4144\",\n        \"secondary-report_2039\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"spend_usd\": 294.12,\n      \"qualifying_outcomes\": 36,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 7.84,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope\": {\n        \"scope_id\": \"scope_1089\"\n      },\n      \"spend_usd\": 294.12,\n      \"qualifying_outcomes\": 36,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.17,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_sandbox_publish_failure_rate\",\n        \"value\": 6.35,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"copy_and_creative\",\n      \"reference\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\",\n      \"proposed_change\": \"Keep the views-without-conversions creative and copy visible, and ensure the draft-to-publish step appears after the high-level benefit or clearly integrates the hook.\",\n      \"reason\": \"Placement approval and performance evidence require the shipped creative to use views-without-conversions creative and copy, which achieves a lower failure rate (6.35%) compared to ad_131 (7.84%) while maintaining an identical cost per confirmed outcome ($8.17).\",\n      \"source_id\": \"delivery_1972\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_131\",\n        \"ad_132\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"scope_id\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Select the ad variant that achieves a lower failure rate while keeping cost_per_outcome equal or lower.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1971\",\n      \"detail\": \"Delivery metrics and spend for ad_131 in scope_1089.\"\n    },\n    {\n      \"source_id\": \"delivery_1972\",\n      \"detail\": \"Delivery metrics and spend for ad_132 in scope_1089.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4141\",\n      \"detail\": \"Draft creation count for ad_131.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4142\",\n      \"detail\": \"Verified first sandbox campaign published count for ad_131.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4143\",\n      \"detail\": \"Draft creation count for ad_132.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4144\",\n      \"detail\": \"Verified first sandbox campaign published count for ad_132.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2038\",\n      \"detail\": \"First sandbox publish failure rate numerator and denominator for ad_131.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2039\",\n      \"detail\": \"First sandbox publish failure rate numerator and denominator for ad_132.\"\n    }\n  ],\n  \"rationale\": \"Both ad_131 and ad_132 achieved an identical cost per confirmed outcome of $8.17 in scope_1089. However, ad_132 (using the views-without-conversions creative and copy) achieved a superior secondary metric performance with a first sandbox publish failure rate of 6.35%, compared to 7.84% for ad_131, comfortably satisfying the <= 10.0% constraint. Furthermore, placement approval requirements specify using views-without-conversions creative and copy. Therefore, the entire $120.00 budget is allocated to ad_132 in scope_1089.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 2,
+    "prior_attempts": [
+      {
+        "attempt_number": 1,
+        "model": "models/gemini-3.5-flash",
+        "failure_reason": "API failure (models/gemini-3.5-flash): Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h30m24.568073509s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '77424s'}]}}",
+        "validation_errors": [
+          "`decision_metrics[1].primary` must be an object.; `decision_metrics[1].secondary` must be an object.",
+          "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "Numerical mismatch in `decision_metrics[0]` (ad_132@scope_1089): `spend_usd`=120.0 != DB spend 294.12.",
+          "Response parse/schema error: Gemini returned an empty response.",
+          "Response parse/schema error: Gemini returned an empty response.",
+          "API failure (models/gemini-3.6-flash): Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h30m24.740917083s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '77424s'}]}}",
+          "API failure (models/gemini-3.5-flash): Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h30m24.568073509s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '77424s'}]}}"
+        ],
+        "regeneration_attempts": 3,
+        "api_retries_count": 4,
+        "timestamp": "2026-12-13T15:59:35+05:30"
+      }
+    ]
+  }
+}

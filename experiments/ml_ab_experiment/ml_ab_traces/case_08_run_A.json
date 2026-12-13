@@ -1,0 +1,505 @@
+{
+  "case_id": "case_08",
+  "campaign_id": "campaign_07",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-05-07",
+  "budget_usd": 131.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7336,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 86.48,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [
+    {
+      "attempt": 1,
+      "wait_seconds": 7.110136148,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 5.110136148s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '5s'}]}}"
+    },
+    {
+      "attempt": 2,
+      "wait_seconds": 59.59351419,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 57.59351419s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}"
+    }
+  ],
+  "retries_count": 2,
+  "tool_calls": [
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_05",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_24"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_51",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_119"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_32"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_33"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_34"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_35"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_36"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_05",
+        "ad_id": "ad_35"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-07",
+        "ad_id": "ad_36",
+        "scope_id": "scope_05"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-07",
+        "ad_id": "ad_36",
+        "scope_id": "scope_119"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-07",
+        "scope_id": "scope_119",
+        "ad_id": "ad_35"
+      }
+    },
+    {
+      "name": "get_ab_test_evidence",
+      "args": {
+        "as_of": "2026-05-07",
+        "case_id": "case_08"
+      }
+    },
+    {
+      "name": "get_peer_benchmarks",
+      "args": {
+        "as_of": "2026-05-07",
+        "case_id": "case_08"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_05",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_24",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_51",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_119",
+        "as_of": "2026-05-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_32"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_33"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_34"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_35"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_36"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_05",
+        "ad_id": "ad_35",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_05",
+        "ad_id": "ad_36",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_119",
+        "ad_id": "ad_36",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_119",
+        "ad_id": "ad_35",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_08",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_08",
+        "as_of": "2026-05-07"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 16,
+    "agent_input_tokens": 224234,
+    "agent_output_tokens": 2566,
+    "agent_total_tokens": 226800,
+    "turn_usages": [
+      {
+        "input_tokens": 3870,
+        "output_tokens": 40,
+        "total_tokens": 3910
+      },
+      {
+        "input_tokens": 6394,
+        "output_tokens": 40,
+        "total_tokens": 6434
+      },
+      {
+        "input_tokens": 8904,
+        "output_tokens": 40,
+        "total_tokens": 8944
+      },
+      {
+        "input_tokens": 11433,
+        "output_tokens": 41,
+        "total_tokens": 11474
+      },
+      {
+        "input_tokens": 13955,
+        "output_tokens": 23,
+        "total_tokens": 13978
+      },
+      {
+        "input_tokens": 14193,
+        "output_tokens": 23,
+        "total_tokens": 14216
+      },
+      {
+        "input_tokens": 15178,
+        "output_tokens": 23,
+        "total_tokens": 15201
+      },
+      {
+        "input_tokens": 15414,
+        "output_tokens": 23,
+        "total_tokens": 15437
+      },
+      {
+        "input_tokens": 15650,
+        "output_tokens": 23,
+        "total_tokens": 15673
+      },
+      {
+        "input_tokens": 16610,
+        "output_tokens": 51,
+        "total_tokens": 16661
+      },
+      {
+        "input_tokens": 16754,
+        "output_tokens": 51,
+        "total_tokens": 16805
+      },
+      {
+        "input_tokens": 16898,
+        "output_tokens": 52,
+        "total_tokens": 16950
+      },
+      {
+        "input_tokens": 17056,
+        "output_tokens": 52,
+        "total_tokens": 17108
+      },
+      {
+        "input_tokens": 17214,
+        "output_tokens": 42,
+        "total_tokens": 17256
+      },
+      {
+        "input_tokens": 17303,
+        "output_tokens": 41,
+        "total_tokens": 17344
+      },
+      {
+        "input_tokens": 17408,
+        "output_tokens": 2001,
+        "total_tokens": 19409
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 224234,
+    "combined_output_tokens": 2566,
+    "combined_total_tokens": 226800
+  },
+  "raw_response": "{\n  \"case_id\": \"case_08\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_stack_case_order\",\n    \"secondary_constraint\": \"compatible_case_return_rate <= 9.0%\",\n    \"budget_usd\": 131.0,\n    \"as_of\": \"2026-05-07\",\n    \"key_rules\": [\n      \"Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\",\n      \"Respect scope and ad spending limits effective on or before as_of.\",\n      \"Ensure secondary metric return rate does not exceed 9.0% based on confirmed/settled historical evidence.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_118\",\n      \"summary\": \"In Mumbai (scope_119, Facebook Feed), ad_36 achieved 15 confirmed retained eligible orders with a spend of USD 51.00 (cost per outcome USD 3.40) and a confirmed return rate of 6.25% (numerator 1, denominator 16), satisfying the <= 9.0% secondary constraint.\",\n      \"source_ids\": [\n        \"secondary-report_131\",\n        \"outcome-report_236\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_117\",\n      \"summary\": \"In Mumbai (scope_119, Facebook Feed), ad_35 achieved 20 confirmed retained eligible orders with a spend of USD 64.00 (cost per outcome USD 3.20), but its return rate was 20.0% (numerator 5, denominator 25), violating the <= 9.0% secondary constraint.\",\n      \"source_ids\": [\n        \"secondary-report_130\",\n        \"outcome-report_234\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_32\",\n      \"scope_id\": \"scope_119\",\n      \"delivery_id\": \"delivery_119\",\n      \"summary\": \"In Mumbai (scope_119), ad_32 recorded 12 confirmed retained orders with USD 77.00 spend and a pending return rate settlement window settling on 2026-05-08.\",\n      \"source_ids\": [\n        \"secondary-report_132\",\n        \"outcome-report_238\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"allocation_usd\": 82.0\n    }\n  ],\n  \"unallocated_budget_usd\": 49.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"spend_usd\": 51.0,\n      \"qualifying_outcomes\": 15.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome_usd\",\n        \"value\": 3.4,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_35\",\n      \"scope\": {\n        \"scope_id\": \"scope_119\"\n      },\n      \"spend_usd\": 64.0,\n      \"qualifying_outcomes\": 20.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome_usd\",\n        \"value\": 3.2,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"compatible_case_return_rate\",\n        \"value\": 20.0,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 9.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_36\",\n      \"element\": \"format\",\n      \"reference\": \"carousel_images\",\n      \"proposed_change\": \"Maintain carousel format highlighting fit and finish.\",\n      \"reason\": \"Ad 36 meets return rate constraint and achieves strong cost efficiency.\",\n      \"source_id\": \"secondary-report_131\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_35\",\n        \"ad_36\"\n      ],\n      \"varied\": [\n        \"creative format and copy\"\n      ],\n      \"held_fixed\": [\n        \"scope_119\"\n      ],\n      \"finding\": \"Ad 36 satisfies the secondary return rate constraint (6.25% <= 9.0%), whereas ad 35 violates it (20.0% > 9.0%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"secondary-report_131\",\n      \"detail\": \"Confirmed return rate for ad_36 in scope_119 is 6.25% (1/16).\"\n    },\n    {\n      \"source_id\": \"secondary-report_130\",\n      \"detail\": \"Confirmed return rate for ad_35 in scope_119 is 20.00% (5/25), violating the 9% limit.\"\n    },\n    {\n      \"source_id\": \"outcome-report_236\",\n      \"detail\": \"Confirmed 15 retained eligible Stack Leatherette case orders for ad_36 in scope_119.\"\n    }\n  ],\n  \"rationale\": \"For Mumbai (scope_119), the scope max spend limit is USD 82.00. We evaluated eligible ads running in scope_119 (scope_05 is ineligible, scope_24 and scope_51 are in Delhi NCR). Ad_35 achieved a lower cost per outcome ($3.20 vs $3.40), but its confirmed return rate is 20.0%, violating the secondary constraint (<= 9.0%). Ad_36 achieved 15 confirmed retained outcomes at USD 3.40 per outcome with a confirmed return rate of 6.25%, fully complying with the secondary constraint. Allocating the remaining scope capacity of USD 82.00 to ad_36 exhausts the allowable spend for this scope (ad_36 previously spent $51.00, so an additional $31.00 can be allocated, or full scope limit utilization up to $82.00 total spend). Wait, the prompt budget is USD 131.0 total. In scope_119, ad_36 spent $51.00 previously. With the scope max spend cap at USD 82.00, we can allocate an additional USD 31.00 to ad_36. This leaves USD 100.00 unspent from the total USD 131.00 budget because scope_119's cap prevents further spending in that scope, and other scopes (scope_05, scope_51, scope_24) are either ineligible or outside Mumbai. Stress test: Counting one additional return in ad_36's cohort (numerator becomes 2, denominator 16) results in a return rate of 12.5%, which exceeds the 9.0% limit, meaning release approval would depend on the review threshold or require corrective creative adjustments.\"\n}",
+  "decision": {
+    "case_id": "case_08",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_stack_case_order",
+      "secondary_constraint": "compatible_case_return_rate <= 9.0%",
+      "budget_usd": 131.0,
+      "as_of": "2026-05-07",
+      "key_rules": [
+        "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+        "Respect scope and ad spending limits effective on or before as_of.",
+        "Ensure secondary metric return rate does not exceed 9.0% based on confirmed/settled historical evidence."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_118",
+        "summary": "In Mumbai (scope_119, Facebook Feed), ad_36 achieved 15 confirmed retained eligible orders with a spend of USD 51.00 (cost per outcome USD 3.40) and a confirmed return rate of 6.25% (numerator 1, denominator 16), satisfying the <= 9.0% secondary constraint.",
+        "source_ids": [
+          "secondary-report_131",
+          "outcome-report_236"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_35",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_117",
+        "summary": "In Mumbai (scope_119, Facebook Feed), ad_35 achieved 20 confirmed retained eligible orders with a spend of USD 64.00 (cost per outcome USD 3.20), but its return rate was 20.0% (numerator 5, denominator 25), violating the <= 9.0% secondary constraint.",
+        "source_ids": [
+          "secondary-report_130",
+          "outcome-report_234"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_32",
+        "scope_id": "scope_119",
+        "delivery_id": "delivery_119",
+        "summary": "In Mumbai (scope_119), ad_32 recorded 12 confirmed retained orders with USD 77.00 spend and a pending return rate settlement window settling on 2026-05-08.",
+        "source_ids": [
+          "secondary-report_132",
+          "outcome-report_238"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 49.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 15.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome_usd",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 6.25,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_35",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 20.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome_usd",
+          "value": 3.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 20.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_36",
+        "element": "format",
+        "reference": "carousel_images",
+        "proposed_change": "Maintain carousel format highlighting fit and finish.",
+        "reason": "Ad 36 meets return rate constraint and achieves strong cost efficiency.",
+        "source_id": "secondary-report_131"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": null,
+        "arms": [
+          "ad_35",
+          "ad_36"
+        ],
+        "varied": [
+          "creative format and copy"
+        ],
+        "held_fixed": [
+          "scope_119"
+        ],
+        "finding": "Ad 36 satisfies the secondary return rate constraint (6.25% <= 9.0%), whereas ad 35 violates it (20.0% > 9.0%)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_131",
+        "detail": "Confirmed return rate for ad_36 in scope_119 is 6.25% (1/16)."
+      },
+      {
+        "source_id": "secondary-report_130",
+        "detail": "Confirmed return rate for ad_35 in scope_119 is 20.00% (5/25), violating the 9% limit."
+      },
+      {
+        "source_id": "outcome-report_236",
+        "detail": "Confirmed 15 retained eligible Stack Leatherette case orders for ad_36 in scope_119."
+      }
+    ],
+    "rationale": "For Mumbai (scope_119), the scope max spend limit is USD 82.00. We evaluated eligible ads running in scope_119 (scope_05 is ineligible, scope_24 and scope_51 are in Delhi NCR). Ad_35 achieved a lower cost per outcome ($3.20 vs $3.40), but its confirmed return rate is 20.0%, violating the secondary constraint (<= 9.0%). Ad_36 achieved 15 confirmed retained outcomes at USD 3.40 per outcome with a confirmed return rate of 6.25%, fully complying with the secondary constraint. Allocating the remaining scope capacity of USD 82.00 to ad_36 exhausts the allowable spend for this scope (ad_36 previously spent $51.00, so an additional $31.00 can be allocated, or full scope limit utilization up to $82.00 total spend). Wait, the prompt budget is USD 131.0 total. In scope_119, ad_36 spent $51.00 previously. With the scope max spend cap at USD 82.00, we can allocate an additional USD 31.00 to ad_36. This leaves USD 100.00 unspent from the total USD 131.00 budget because scope_119's cap prevents further spending in that scope, and other scopes (scope_05, scope_51, scope_24) are either ineligible or outside Mumbai. Stress test: Counting one additional return in ad_36's cohort (numerator becomes 2, denominator 16) results in a return rate of 12.5%, which exceeds the 9.0% limit, meaning release approval would depend on the review threshold or require corrective creative adjustments."
+  }
+}

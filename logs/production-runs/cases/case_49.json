@@ -1,0 +1,279 @@
+{
+  "case_id": "case_49",
+  "original_request": {
+    "case_id": "case_49",
+    "campaign_id": "campaign_16",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_49",
+    "campaign_id": "campaign_16",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_49\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-05-22 (and ad limits effective on or before 2026-05-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_666\",\n      \"delivery_id\": \"delivery_1335\",\n      \"summary\": \"In scope_666 (Parbhani), ad_72 generated 382.88 USD spend, 316 directions taps, 64 verified eligible in-store purchases (cost per confirmed outcome = $382.88 / 64 = $5.98), and a secondary metric (invalid_campaign_code_rate) of 24 / 316 = 7.59%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1335\",\n        \"outcome-report_2810\",\n        \"outcome-report_2811\",\n        \"secondary-report_1404\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_667\",\n      \"delivery_id\": \"delivery_1336\",\n      \"summary\": \"In ineligible scope_667 (Parbhani desktop), ad_72 generated 382.88 USD spend, 344 directions taps, 32 verified eligible in-store purchases, and invalid campaign code rate of 28 / 344 = 8.14%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1336\",\n        \"outcome-report_2812\",\n        \"outcome-report_2813\",\n        \"secondary-report_1405\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_668\",\n      \"delivery_id\": \"delivery_1337\",\n      \"summary\": \"In scope_668 (Nashik), ad_71 generated 382.88 USD spend, 296 directions taps, 44 verified eligible in-store purchases (cost per confirmed outcome = $382.88 / 44 = $8.70), and secondary invalid campaign code rate of 20 / 296 = 6.76%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1337\",\n        \"outcome-report_2814\",\n        \"outcome-report_2815\",\n        \"secondary-report_1406\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_669\",\n      \"delivery_id\": \"delivery_1338\",\n      \"summary\": \"In ineligible scope_669 (Nashik desktop), ad_71 generated 382.88 USD spend, 612 directions taps, 56 verified eligible in-store purchases, and invalid campaign code rate of 48 / 612 = 7.84%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1338\",\n        \"outcome-report_2816\",\n        \"outcome-report_2817\",\n        \"secondary-report_1407\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"spend_usd\": 382.88,\n      \"qualifying_outcomes\": 64,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.98,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.59,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_668\"\n      },\n      \"spend_usd\": 382.88,\n      \"qualifying_outcomes\": 44,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.70,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 6.76,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"Targeting and Copy\",\n      \"reference\": \"ad_72 / scope_666\",\n      \"proposed_change\": \"Maintain local Parbhani-focused messaging highlighting nearby treats and parlour visits.\",\n      \"reason\": \"Achieved the lowest confirmed cost per verified eligible in-store purchase ($5.98) while complying fully with the invalid campaign code rate constraint.\",\n      \"source_id\": \"outcome-report_2811\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1335\",\n      \"detail\": \"Delivery details for ad_72 in scope_666 showing 382.88 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2811\",\n      \"detail\": \"64 confirmed verified_eligible_in_store_purchase outcomes for delivery_1335.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1404\",\n      \"detail\": \"Invalid campaign code rate numerator 24, denominator 316 (7.59%) for delivery_1335.\"\n    },\n    {\n      \"source_id\": \"delivery_1337\",\n      \"detail\": \"Delivery details for ad_71 in scope_668 showing 382.88 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2815\",\n      \"detail\": \"44 confirmed verified_eligible_in_store_purchase outcomes for delivery_1337.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1406\",\n      \"detail\": \"Invalid campaign code rate numerator 20, denominator 296 (6.76%) for delivery_1337.\"\n    }\n  ],\n  \"rationale\": \"Among the eligible scopes (scope_666 in Parbhani and scope_668 in Nashik), both ad_72 (in scope_666) and ad_71 (in scope_668) meet the secondary constraint (invalid campaign code rate <= 10.0%, with rates of 7.59% and 6.76% respectively). Evaluating primary objective performance (cost per verified eligible in-store purchase), ad_72 in scope_666 achieved a cost per confirmed outcome of $5.98 ($382.88 spend for 64 confirmed purchases), whereas ad_71 in scope_668 achieved $8.70 ($382.88 spend for 44 confirmed purchases). Therefore, scope_666 with ad_72 is the most efficient qualified delivery option. Allocating the full $150.00 budget to ad_72 in scope_666 maximizes qualified delivery efficiency while respecting scope capacity caps and all constraints.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_49",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "verified_eligible_in_store_purchase",
+      "secondary_constraint": "invalid_campaign_code_rate <= 10.0%",
+      "budget_usd": 150.0,
+      "as_of": "2026-05-22",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-05-22 (and ad limits effective on or before 2026-05-22) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope_id": "scope_666",
+        "delivery_id": "delivery_1335",
+        "summary": "In scope_666 (Parbhani), ad_72 generated 382.88 USD spend, 316 directions taps, 64 verified eligible in-store purchases (cost per confirmed outcome = $382.88 / 64 = $5.98), and a secondary metric (invalid_campaign_code_rate) of 24 / 316 = 7.59%, which satisfies the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1335",
+          "outcome-report_2810",
+          "outcome-report_2811",
+          "secondary-report_1404"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope_id": "scope_667",
+        "delivery_id": "delivery_1336",
+        "summary": "In ineligible scope_667 (Parbhani desktop), ad_72 generated 382.88 USD spend, 344 directions taps, 32 verified eligible in-store purchases, and invalid campaign code rate of 28 / 344 = 8.14%. Scope is ineligible (eligible == 0).",
+        "source_ids": [
+          "delivery_1336",
+          "outcome-report_2812",
+          "outcome-report_2813",
+          "secondary-report_1405"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_668",
+        "delivery_id": "delivery_1337",
+        "summary": "In scope_668 (Nashik), ad_71 generated 382.88 USD spend, 296 directions taps, 44 verified eligible in-store purchases (cost per confirmed outcome = $382.88 / 44 = $8.70), and secondary invalid campaign code rate of 20 / 296 = 6.76%, which satisfies the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1337",
+          "outcome-report_2814",
+          "outcome-report_2815",
+          "secondary-report_1406"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_669",
+        "delivery_id": "delivery_1338",
+        "summary": "In ineligible scope_669 (Nashik desktop), ad_71 generated 382.88 USD spend, 612 directions taps, 56 verified eligible in-store purchases, and invalid campaign code rate of 48 / 612 = 7.84%. Scope is ineligible (eligible == 0).",
+        "source_ids": [
+          "delivery_1338",
+          "outcome-report_2816",
+          "outcome-report_2817",
+          "secondary-report_1407"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.98,
+          "unit": "USD per verified_eligible_in_store_purchase",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_668"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.7,
+          "unit": "USD per verified_eligible_in_store_purchase",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "Targeting and Copy",
+        "reference": "ad_72 / scope_666",
+        "proposed_change": "Maintain local Parbhani-focused messaging highlighting nearby treats and parlour visits.",
+        "reason": "Achieved the lowest confirmed cost per verified eligible in-store purchase ($5.98) while complying fully with the invalid campaign code rate constraint.",
+        "source_id": "outcome-report_2811"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1335",
+        "detail": "Delivery details for ad_72 in scope_666 showing 382.88 USD spend."
+      },
+      {
+        "source_id": "outcome-report_2811",
+        "detail": "64 confirmed verified_eligible_in_store_purchase outcomes for delivery_1335."
+      },
+      {
+        "source_id": "secondary-report_1404",
+        "detail": "Invalid campaign code rate numerator 24, denominator 316 (7.59%) for delivery_1335."
+      },
+      {
+        "source_id": "delivery_1337",
+        "detail": "Delivery details for ad_71 in scope_668 showing 382.88 USD spend."
+      },
+      {
+        "source_id": "outcome-report_2815",
+        "detail": "44 confirmed verified_eligible_in_store_purchase outcomes for delivery_1337."
+      },
+      {
+        "source_id": "secondary-report_1406",
+        "detail": "Invalid campaign code rate numerator 20, denominator 296 (6.76%) for delivery_1337."
+      }
+    ],
+    "rationale": "Among the eligible scopes (scope_666 in Parbhani and scope_668 in Nashik), both ad_72 (in scope_666) and ad_71 (in scope_668) meet the secondary constraint (invalid campaign code rate <= 10.0%, with rates of 7.59% and 6.76% respectively). Evaluating primary objective performance (cost per verified eligible in-store purchase), ad_72 in scope_666 achieved a cost per confirmed outcome of $5.98 ($382.88 spend for 64 confirmed purchases), whereas ad_71 in scope_668 achieved $8.70 ($382.88 spend for 44 confirmed purchases). Therefore, scope_666 with ad_72 is the most efficient qualified delivery option. Allocating the full $150.00 budget to ad_72 in scope_666 maximizes qualified delivery efficiency while respecting scope capacity caps and all constraints."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:54:38+05:30",
+    "started_at": "2026-12-13T15:54:30+05:30",
+    "updated_at": "2026-12-13T15:54:38+05:30",
+    "completed_at": "2026-12-13T15:54:38+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7899,
+    "agent_output_tokens": 2295,
+    "agent_total_tokens": 10194,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7899,
+    "combined_output_tokens": 2295,
+    "combined_total_tokens": 10194
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-22` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_49\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 15"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_49\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-05-22 (and ad limits effective on or before 2026-05-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_666\",\n      \"delivery_id\": \"delivery_1335\",\n      \"summary\": \"In scope_666 (Parbhani), ad_72 generated 382.88 USD spend, 316 directions taps, 64 verified eligible in-store purchases (cost per confirmed outcome = $382.88 / 64 = $5.98), and a secondary metric (invalid_campaign_code_rate) of 24 / 316 = 7.59%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1335\",\n        \"outcome-report_2810\",\n        \"outcome-report_2811\",\n        \"secondary-report_1404\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_667\",\n      \"delivery_id\": \"delivery_1336\",\n      \"summary\": \"In ineligible scope_667 (Parbhani desktop), ad_72 generated 382.88 USD spend, 344 directions taps, 32 verified eligible in-store purchases, and invalid campaign code rate of 28 / 344 = 8.14%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1336\",\n        \"outcome-report_2812\",\n        \"outcome-report_2813\",\n        \"secondary-report_1405\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_668\",\n      \"delivery_id\": \"delivery_1337\",\n      \"summary\": \"In scope_668 (Nashik), ad_71 generated 382.88 USD spend, 296 directions taps, 44 verified eligible in-store purchases (cost per confirmed outcome = $382.88 / 44 = $8.70), and secondary invalid campaign code rate of 20 / 296 = 6.76%, which satisfies the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1337\",\n        \"outcome-report_2814\",\n        \"outcome-report_2815\",\n        \"secondary-report_1406\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_669\",\n      \"delivery_id\": \"delivery_1338\",\n      \"summary\": \"In ineligible scope_669 (Nashik desktop), ad_71 generated 382.88 USD spend, 612 directions taps, 56 verified eligible in-store purchases, and invalid campaign code rate of 48 / 612 = 7.84%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1338\",\n        \"outcome-report_2816\",\n        \"outcome-report_2817\",\n        \"secondary-report_1407\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_666\"\n      },\n      \"spend_usd\": 382.88,\n      \"qualifying_outcomes\": 64,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.98,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.59,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_668\"\n      },\n      \"spend_usd\": 382.88,\n      \"qualifying_outcomes\": 44,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.70,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 6.76,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"Targeting and Copy\",\n      \"reference\": \"ad_72 / scope_666\",\n      \"proposed_change\": \"Maintain local Parbhani-focused messaging highlighting nearby treats and parlour visits.\",\n      \"reason\": \"Achieved the lowest confirmed cost per verified eligible in-store purchase ($5.98) while complying fully with the invalid campaign code rate constraint.\",\n      \"source_id\": \"outcome-report_2811\"\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1335\",\n      \"detail\": \"Delivery details for ad_72 in scope_666 showing 382.88 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2811\",\n      \"detail\": \"64 confirmed verified_eligible_in_store_purchase outcomes for delivery_1335.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1404\",\n      \"detail\": \"Invalid campaign code rate numerator 24, denominator 316 (7.59%) for delivery_1335.\"\n    },\n    {\n      \"source_id\": \"delivery_1337\",\n      \"detail\": \"Delivery details for ad_71 in scope_668 showing 382.88 USD spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2815\",\n      \"detail\": \"44 confirmed verified_eligible_in_store_purchase outcomes for delivery_1337.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1406\",\n      \"detail\": \"Invalid campaign code rate numerator 20, denominator 296 (6.76%) for delivery_1337.\"\n    }\n  ],\n  \"rationale\": \"Among the eligible scopes (scope_666 in Parbhani and scope_668 in Nashik), both ad_72 (in scope_666) and ad_71 (in scope_668) meet the secondary constraint (invalid campaign code rate <= 10.0%, with rates of 7.59% and 6.76% respectively). Evaluating primary objective performance (cost per verified eligible in-store purchase), ad_72 in scope_666 achieved a cost per confirmed outcome of $5.98 ($382.88 spend for 64 confirmed purchases), whereas ad_71 in scope_668 achieved $8.70 ($382.88 spend for 44 confirmed purchases). Therefore, scope_666 with ad_72 is the most efficient qualified delivery option. Allocating the full $150.00 budget to ad_72 in scope_666 maximizes qualified delivery efficiency while respecting scope capacity caps and all constraints.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

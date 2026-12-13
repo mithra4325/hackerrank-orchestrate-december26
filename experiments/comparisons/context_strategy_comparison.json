@@ -1,0 +1,1218 @@
+{
+  "model": "models/gemini-3.5-flash-lite",
+  "max_tool_calls": 16,
+  "cases": [
+    "case_01",
+    "case_02",
+    "case_03",
+    "case_12",
+    "case_32"
+  ],
+  "approach_A": {
+    "runs": 5,
+    "api_or_parse_errors": 0,
+    "passed_all_constraints": 3,
+    "budget_reconciled": 5,
+    "all_eligible_considered": 4,
+    "inspect_creative_runs": 0,
+    "total_tool_calls": 0,
+    "avg_tool_calls": 0.0,
+    "total_agent_turns": 5,
+    "total_input_tokens": 59835,
+    "total_output_tokens": 14221,
+    "total_tokens": 74056,
+    "total_multimodal_tokens": 0
+  },
+  "approach_B": {
+    "runs": 5,
+    "api_or_parse_errors": 1,
+    "passed_all_constraints": 3,
+    "budget_reconciled": 4,
+    "all_eligible_considered": 2,
+    "inspect_creative_runs": 2,
+    "total_tool_calls": 49,
+    "avg_tool_calls": 9.8,
+    "total_agent_turns": 56,
+    "total_input_tokens": 520353,
+    "total_output_tokens": 13528,
+    "total_tokens": 533881,
+    "total_multimodal_tokens": 5046
+  },
+  "runs": [
+    {
+      "case_id": "case_01",
+      "campaign_id": "campaign_03",
+      "objective": "cost_per_outcome",
+      "budget_usd": 180.0,
+      "strategy": "A",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 19929,
+      "tool_calls_count": 0,
+      "tool_sequence": [],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 8274,
+        "agent_output_tokens": 3468,
+        "agent_total_tokens": 11742,
+        "turn_usages": [
+          {
+            "input_tokens": 8274,
+            "output_tokens": 3468,
+            "total_tokens": 11742
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 8274,
+        "combined_output_tokens": 3468,
+        "combined_total_tokens": 11742
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_13",
+          "scope": {
+            "scope_id": "scope_29"
+          },
+          "allocation_usd": 110.0
+        },
+        {
+          "ad_variant_id": "ad_12",
+          "scope": {
+            "scope_id": "scope_110"
+          },
+          "allocation_usd": 55.0
+        }
+      ],
+      "unallocated_budget_usd": 15.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 180.0,
+        "allocated_sum_usd": 165.0,
+        "unallocated_budget_usd": 15.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_13@scope_29",
+          "ad_12@scope_110"
+        ],
+        "total_eligible_pairs_count": 4,
+        "considered_eligible_pairs_count": 4,
+        "all_eligible_considered": true,
+        "missed_eligible_pairs": [],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [],
+        "passed_all_constraints": true
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_12",
+          "scope": {
+            "scope_id": "scope_110"
+          },
+          "allocation_usd": 55
+        },
+        {
+          "ad_variant_id": "ad_13",
+          "scope": {
+            "scope_id": "scope_29"
+          },
+          "allocation_usd": 110
+        }
+      ],
+      "sample_reference_unallocated_usd": 15.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_01_approach_A.json"
+    },
+    {
+      "case_id": "case_01",
+      "campaign_id": "campaign_03",
+      "objective": "cost_per_outcome",
+      "budget_usd": 180.0,
+      "strategy": "B",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 7770,
+      "tool_calls_count": 12,
+      "tool_sequence": [
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_creative_details",
+        "get_creative_details",
+        "get_ab_test_evidence",
+        "get_video_segment_evidence",
+        "get_video_segment_evidence",
+        "inspect_creative"
+      ],
+      "inspect_creative_used": true,
+      "inspected_ad_ids": [
+        "ad_13"
+      ],
+      "usage": {
+        "agent_turns": 14,
+        "agent_input_tokens": 92625,
+        "agent_output_tokens": 4646,
+        "agent_total_tokens": 97271,
+        "turn_usages": [
+          {
+            "input_tokens": 3955,
+            "output_tokens": 41,
+            "total_tokens": 3996
+          },
+          {
+            "input_tokens": 5038,
+            "output_tokens": 40,
+            "total_tokens": 5078
+          },
+          {
+            "input_tokens": 6134,
+            "output_tokens": 52,
+            "total_tokens": 6186
+          },
+          {
+            "input_tokens": 6383,
+            "output_tokens": 52,
+            "total_tokens": 6435
+          },
+          {
+            "input_tokens": 6541,
+            "output_tokens": 51,
+            "total_tokens": 6592
+          },
+          {
+            "input_tokens": 6699,
+            "output_tokens": 51,
+            "total_tokens": 6750
+          },
+          {
+            "input_tokens": 6857,
+            "output_tokens": 23,
+            "total_tokens": 6880
+          },
+          {
+            "input_tokens": 6998,
+            "output_tokens": 23,
+            "total_tokens": 7021
+          },
+          {
+            "input_tokens": 7223,
+            "output_tokens": 42,
+            "total_tokens": 7265
+          },
+          {
+            "input_tokens": 8333,
+            "output_tokens": 54,
+            "total_tokens": 8387
+          },
+          {
+            "input_tokens": 8456,
+            "output_tokens": 53,
+            "total_tokens": 8509
+          },
+          {
+            "input_tokens": 9075,
+            "output_tokens": 21,
+            "total_tokens": 9096
+          },
+          {
+            "input_tokens": 1104,
+            "output_tokens": 669,
+            "total_tokens": 1773
+          },
+          {
+            "input_tokens": 9829,
+            "output_tokens": 3474,
+            "total_tokens": 13303
+          }
+        ],
+        "multimodal_calls": 1,
+        "multimodal_input_tokens": 1104,
+        "multimodal_output_tokens": 669,
+        "multimodal_total_tokens": 1773,
+        "combined_input_tokens": 93729,
+        "combined_output_tokens": 5315,
+        "combined_total_tokens": 99044
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_13",
+          "scope": {
+            "scope_id": "scope_29"
+          },
+          "allocation_usd": 20.0
+        }
+      ],
+      "unallocated_budget_usd": 160.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 180.0,
+        "allocated_sum_usd": 20.0,
+        "unallocated_budget_usd": 160.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_13@scope_29"
+        ],
+        "total_eligible_pairs_count": 4,
+        "considered_eligible_pairs_count": 4,
+        "all_eligible_considered": true,
+        "missed_eligible_pairs": [],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [
+          "scope_110"
+        ],
+        "constraint_violations": [],
+        "passed_all_constraints": true
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_12",
+          "scope": {
+            "scope_id": "scope_110"
+          },
+          "allocation_usd": 55
+        },
+        {
+          "ad_variant_id": "ad_13",
+          "scope": {
+            "scope_id": "scope_29"
+          },
+          "allocation_usd": 110
+        }
+      ],
+      "sample_reference_unallocated_usd": 15.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_01_approach_B.json"
+    },
+    {
+      "case_id": "case_02",
+      "campaign_id": "campaign_01",
+      "objective": "cost_per_outcome",
+      "budget_usd": 171.0,
+      "strategy": "A",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 35846,
+      "tool_calls_count": 0,
+      "tool_sequence": [],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 14247,
+        "agent_output_tokens": 3411,
+        "agent_total_tokens": 17658,
+        "turn_usages": [
+          {
+            "input_tokens": 14247,
+            "output_tokens": 3411,
+            "total_tokens": 17658
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 14247,
+        "combined_output_tokens": 3411,
+        "combined_total_tokens": 17658
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_05",
+          "scope": {
+            "scope_id": "scope_54"
+          },
+          "allocation_usd": 52.0
+        },
+        {
+          "ad_variant_id": "ad_04",
+          "scope": {
+            "scope_id": "scope_40"
+          },
+          "allocation_usd": 75.0
+        },
+        {
+          "ad_variant_id": "ad_01",
+          "scope": {
+            "scope_id": "scope_40"
+          },
+          "allocation_usd": 44.0
+        }
+      ],
+      "unallocated_budget_usd": 0.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 171.0,
+        "allocated_sum_usd": 171.0,
+        "unallocated_budget_usd": 0.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_05@scope_54",
+          "ad_04@scope_40",
+          "ad_01@scope_40"
+        ],
+        "total_eligible_pairs_count": 10,
+        "considered_eligible_pairs_count": 10,
+        "all_eligible_considered": true,
+        "missed_eligible_pairs": [],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [
+          "exceeds_scope_cap:scope_40:119.0>77.0"
+        ],
+        "passed_all_constraints": false
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_05",
+          "scope": {
+            "scope_id": "scope_54"
+          },
+          "allocation_usd": 77
+        },
+        {
+          "ad_variant_id": "ad_04",
+          "scope": {
+            "scope_id": "scope_40"
+          },
+          "allocation_usd": 77
+        }
+      ],
+      "sample_reference_unallocated_usd": 17.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_02_approach_A.json"
+    },
+    {
+      "case_id": "case_02",
+      "campaign_id": "campaign_01",
+      "objective": "cost_per_outcome",
+      "budget_usd": 171.0,
+      "strategy": "B",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 7276,
+      "tool_calls_count": 0,
+      "tool_sequence": [],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 3871,
+        "agent_output_tokens": 885,
+        "agent_total_tokens": 4756,
+        "turn_usages": [
+          {
+            "input_tokens": 3871,
+            "output_tokens": 885,
+            "total_tokens": 4756
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 3871,
+        "combined_output_tokens": 885,
+        "combined_total_tokens": 4756
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_01",
+          "scope": {
+            "scope_id": "scope_35"
+          },
+          "allocation_usd": 171.0
+        }
+      ],
+      "unallocated_budget_usd": 0.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 171.0,
+        "allocated_sum_usd": 171.0,
+        "unallocated_budget_usd": 0.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_01@scope_35"
+        ],
+        "total_eligible_pairs_count": 10,
+        "considered_eligible_pairs_count": 1,
+        "all_eligible_considered": false,
+        "missed_eligible_pairs": [
+          "ad_01@scope_40",
+          "ad_01@scope_54",
+          "ad_02@scope_54",
+          "ad_03@scope_40",
+          "ad_03@scope_54",
+          "ad_04@scope_40",
+          "ad_04@scope_54",
+          "ad_05@scope_40",
+          "ad_05@scope_54"
+        ],
+        "missed_compliant_fundable_pairs": [
+          "ad_01@scope_40",
+          "ad_03@scope_54",
+          "ad_04@scope_40",
+          "ad_05@scope_54"
+        ],
+        "unfunded_compliant_scopes": [
+          "scope_40",
+          "scope_54"
+        ],
+        "constraint_violations": [
+          "ineligible_scope_funded:scope_35",
+          "exceeds_effective_cap:ad_01@scope_35:171.0>0.0",
+          "no_historical_delivery_in_scope:ad_01@scope_35"
+        ],
+        "passed_all_constraints": false
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_05",
+          "scope": {
+            "scope_id": "scope_54"
+          },
+          "allocation_usd": 77
+        },
+        {
+          "ad_variant_id": "ad_04",
+          "scope": {
+            "scope_id": "scope_40"
+          },
+          "allocation_usd": 77
+        }
+      ],
+      "sample_reference_unallocated_usd": 17.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_02_approach_B.json"
+    },
+    {
+      "case_id": "case_03",
+      "campaign_id": "campaign_02",
+      "objective": "max_confirmed_outcomes",
+      "budget_usd": 185.0,
+      "strategy": "A",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 35730,
+      "tool_calls_count": 0,
+      "tool_sequence": [],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 14068,
+        "agent_output_tokens": 2440,
+        "agent_total_tokens": 16508,
+        "turn_usages": [
+          {
+            "input_tokens": 14068,
+            "output_tokens": 2440,
+            "total_tokens": 16508
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 14068,
+        "combined_output_tokens": 2440,
+        "combined_total_tokens": 16508
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_145",
+          "scope": {
+            "scope_id": "scope_76"
+          },
+          "allocation_usd": 73.0
+        }
+      ],
+      "unallocated_budget_usd": 112.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 185.0,
+        "allocated_sum_usd": 73.0,
+        "unallocated_budget_usd": 112.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_145@scope_76"
+        ],
+        "total_eligible_pairs_count": 10,
+        "considered_eligible_pairs_count": 5,
+        "all_eligible_considered": false,
+        "missed_eligible_pairs": [
+          "ad_06@scope_115",
+          "ad_07@scope_115",
+          "ad_08@scope_115",
+          "ad_09@scope_115",
+          "ad_11@scope_115"
+        ],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [
+          "no_historical_delivery_in_scope:ad_145@scope_76"
+        ],
+        "passed_all_constraints": false
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_06",
+          "scope": {
+            "scope_id": "scope_76"
+          },
+          "allocation_usd": 73
+        }
+      ],
+      "sample_reference_unallocated_usd": 112.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_03_approach_A.json"
+    },
+    {
+      "case_id": "case_03",
+      "campaign_id": "campaign_02",
+      "objective": "max_confirmed_outcomes",
+      "budget_usd": 185.0,
+      "strategy": "B",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 7583,
+      "tool_calls_count": 16,
+      "tool_sequence": [
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_ad_limits",
+        "get_creative_details",
+        "get_creative_details",
+        "get_creative_details",
+        "get_creative_details",
+        "get_creative_details",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ab_test_evidence",
+        "get_peer_benchmarks"
+      ],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 16,
+        "agent_input_tokens": 209932,
+        "agent_output_tokens": 615,
+        "agent_total_tokens": 210547,
+        "turn_usages": [
+          {
+            "input_tokens": 3907,
+            "output_tokens": 41,
+            "total_tokens": 3948
+          },
+          {
+            "input_tokens": 6385,
+            "output_tokens": 41,
+            "total_tokens": 6426
+          },
+          {
+            "input_tokens": 8871,
+            "output_tokens": 40,
+            "total_tokens": 8911
+          },
+          {
+            "input_tokens": 11350,
+            "output_tokens": 40,
+            "total_tokens": 11390
+          },
+          {
+            "input_tokens": 13827,
+            "output_tokens": 51,
+            "total_tokens": 13878
+          },
+          {
+            "input_tokens": 13983,
+            "output_tokens": 23,
+            "total_tokens": 14006
+          },
+          {
+            "input_tokens": 14232,
+            "output_tokens": 23,
+            "total_tokens": 14255
+          },
+          {
+            "input_tokens": 14462,
+            "output_tokens": 23,
+            "total_tokens": 14485
+          },
+          {
+            "input_tokens": 14685,
+            "output_tokens": 23,
+            "total_tokens": 14708
+          },
+          {
+            "input_tokens": 14925,
+            "output_tokens": 23,
+            "total_tokens": 14948
+          },
+          {
+            "input_tokens": 15172,
+            "output_tokens": 51,
+            "total_tokens": 15223
+          },
+          {
+            "input_tokens": 15328,
+            "output_tokens": 51,
+            "total_tokens": 15379
+          },
+          {
+            "input_tokens": 15484,
+            "output_tokens": 51,
+            "total_tokens": 15535
+          },
+          {
+            "input_tokens": 15640,
+            "output_tokens": 51,
+            "total_tokens": 15691
+          },
+          {
+            "input_tokens": 15796,
+            "output_tokens": 42,
+            "total_tokens": 15838
+          },
+          {
+            "input_tokens": 15885,
+            "output_tokens": 41,
+            "total_tokens": 15926
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 209932,
+        "combined_output_tokens": 615,
+        "combined_total_tokens": 210547
+      },
+      "allocations": [],
+      "unallocated_budget_usd": null,
+      "audit": {
+        "valid_json": false,
+        "parse_error": "Gemini returned an empty response.",
+        "budget_usd": 185.0,
+        "allocated_sum_usd": 0.0,
+        "unallocated_budget_usd": null,
+        "budget_reconciles": false,
+        "funded_pairs": [],
+        "total_eligible_pairs_count": 10,
+        "considered_eligible_pairs_count": 0,
+        "all_eligible_considered": false,
+        "missed_eligible_pairs": [
+          "ad_06@scope_115",
+          "ad_06@scope_76",
+          "ad_07@scope_115",
+          "ad_07@scope_76",
+          "ad_08@scope_115",
+          "ad_08@scope_76",
+          "ad_09@scope_115",
+          "ad_09@scope_76",
+          "ad_11@scope_115",
+          "ad_11@scope_76"
+        ],
+        "missed_compliant_fundable_pairs": [
+          "ad_06@scope_76"
+        ],
+        "unfunded_compliant_scopes": [
+          "scope_76"
+        ],
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "passed_all_constraints": false
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_06",
+          "scope": {
+            "scope_id": "scope_76"
+          },
+          "allocation_usd": 73
+        }
+      ],
+      "sample_reference_unallocated_usd": 112.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_03_approach_B.json"
+    },
+    {
+      "case_id": "case_12",
+      "campaign_id": "campaign_11",
+      "objective": "net_value",
+      "budget_usd": 125.0,
+      "strategy": "A",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 39773,
+      "tool_calls_count": 0,
+      "tool_sequence": [],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 16340,
+        "agent_output_tokens": 2921,
+        "agent_total_tokens": 19261,
+        "turn_usages": [
+          {
+            "input_tokens": 16340,
+            "output_tokens": 2921,
+            "total_tokens": 19261
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 16340,
+        "combined_output_tokens": 2921,
+        "combined_total_tokens": 19261
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_46"
+          },
+          "allocation_usd": 73.0
+        },
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_101"
+          },
+          "allocation_usd": 52.0
+        }
+      ],
+      "unallocated_budget_usd": 0.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 125.0,
+        "allocated_sum_usd": 125.0,
+        "unallocated_budget_usd": 0.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_53@scope_46",
+          "ad_53@scope_101"
+        ],
+        "total_eligible_pairs_count": 8,
+        "considered_eligible_pairs_count": 8,
+        "all_eligible_considered": true,
+        "missed_eligible_pairs": [],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [],
+        "passed_all_constraints": true
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_101"
+          },
+          "allocation_usd": 75
+        },
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_46"
+          },
+          "allocation_usd": 50
+        }
+      ],
+      "sample_reference_unallocated_usd": 0.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_12_approach_A.json"
+    },
+    {
+      "case_id": "case_12",
+      "campaign_id": "campaign_11",
+      "objective": "net_value",
+      "budget_usd": 125.0,
+      "strategy": "B",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 7419,
+      "tool_calls_count": 12,
+      "tool_sequence": [
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_ad_limits",
+        "get_creative_details",
+        "get_creative_details",
+        "get_creative_details",
+        "get_creative_details"
+      ],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 13,
+        "agent_input_tokens": 144907,
+        "agent_output_tokens": 2488,
+        "agent_total_tokens": 147395,
+        "turn_usages": [
+          {
+            "input_tokens": 3894,
+            "output_tokens": 41,
+            "total_tokens": 3935
+          },
+          {
+            "input_tokens": 5984,
+            "output_tokens": 41,
+            "total_tokens": 6025
+          },
+          {
+            "input_tokens": 8075,
+            "output_tokens": 40,
+            "total_tokens": 8115
+          },
+          {
+            "input_tokens": 10156,
+            "output_tokens": 40,
+            "total_tokens": 10196
+          },
+          {
+            "input_tokens": 12240,
+            "output_tokens": 52,
+            "total_tokens": 12292
+          },
+          {
+            "input_tokens": 12398,
+            "output_tokens": 52,
+            "total_tokens": 12450
+          },
+          {
+            "input_tokens": 12556,
+            "output_tokens": 51,
+            "total_tokens": 12607
+          },
+          {
+            "input_tokens": 12712,
+            "output_tokens": 51,
+            "total_tokens": 12763
+          },
+          {
+            "input_tokens": 12868,
+            "output_tokens": 23,
+            "total_tokens": 12891
+          },
+          {
+            "input_tokens": 13124,
+            "output_tokens": 23,
+            "total_tokens": 13147
+          },
+          {
+            "input_tokens": 13379,
+            "output_tokens": 23,
+            "total_tokens": 13402
+          },
+          {
+            "input_tokens": 13635,
+            "output_tokens": 23,
+            "total_tokens": 13658
+          },
+          {
+            "input_tokens": 13886,
+            "output_tokens": 2028,
+            "total_tokens": 15914
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 144907,
+        "combined_output_tokens": 2488,
+        "combined_total_tokens": 147395
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_101"
+          },
+          "allocation_usd": 61.0
+        },
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_46"
+          },
+          "allocation_usd": 64.0
+        }
+      ],
+      "unallocated_budget_usd": 0.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 125.0,
+        "allocated_sum_usd": 125.0,
+        "unallocated_budget_usd": 0.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_53@scope_101",
+          "ad_53@scope_46"
+        ],
+        "total_eligible_pairs_count": 8,
+        "considered_eligible_pairs_count": 4,
+        "all_eligible_considered": false,
+        "missed_eligible_pairs": [
+          "ad_50@scope_101",
+          "ad_50@scope_46",
+          "ad_52@scope_101",
+          "ad_52@scope_46"
+        ],
+        "missed_compliant_fundable_pairs": [
+          "ad_50@scope_101",
+          "ad_50@scope_46"
+        ],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [],
+        "passed_all_constraints": true
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_101"
+          },
+          "allocation_usd": 75
+        },
+        {
+          "ad_variant_id": "ad_53",
+          "scope": {
+            "scope_id": "scope_46"
+          },
+          "allocation_usd": 50
+        }
+      ],
+      "sample_reference_unallocated_usd": 0.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_12_approach_B.json"
+    },
+    {
+      "case_id": "case_32",
+      "campaign_id": "campaign_22",
+      "objective": "cost_per_outcome",
+      "budget_usd": 40.0,
+      "strategy": "A",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 15532,
+      "tool_calls_count": 0,
+      "tool_sequence": [],
+      "inspect_creative_used": false,
+      "inspected_ad_ids": [],
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 6906,
+        "agent_output_tokens": 1981,
+        "agent_total_tokens": 8887,
+        "turn_usages": [
+          {
+            "input_tokens": 6906,
+            "output_tokens": 1981,
+            "total_tokens": 8887
+          }
+        ],
+        "multimodal_calls": 0,
+        "multimodal_input_tokens": 0,
+        "multimodal_output_tokens": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 6906,
+        "combined_output_tokens": 1981,
+        "combined_total_tokens": 8887
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_102",
+          "scope": {
+            "scope_id": "scope_123"
+          },
+          "allocation_usd": 40.0
+        }
+      ],
+      "unallocated_budget_usd": 0.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 40.0,
+        "allocated_sum_usd": 40.0,
+        "unallocated_budget_usd": 0.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_102@scope_123"
+        ],
+        "total_eligible_pairs_count": 2,
+        "considered_eligible_pairs_count": 2,
+        "all_eligible_considered": true,
+        "missed_eligible_pairs": [],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [],
+        "passed_all_constraints": true
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_102",
+          "scope": {
+            "scope_id": "scope_123"
+          },
+          "allocation_usd": 40
+        }
+      ],
+      "sample_reference_unallocated_usd": 0.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_32_approach_A.json"
+    },
+    {
+      "case_id": "case_32",
+      "campaign_id": "campaign_22",
+      "objective": "cost_per_outcome",
+      "budget_usd": 40.0,
+      "strategy": "B",
+      "model": "models/gemini-3.5-flash-lite",
+      "api_error": null,
+      "prompt_chars": 7282,
+      "tool_calls_count": 9,
+      "tool_sequence": [
+        "get_ab_test_evidence",
+        "get_creative_details",
+        "get_creative_details",
+        "get_scope_performance",
+        "get_scope_performance",
+        "get_ad_limits",
+        "get_ad_limits",
+        "inspect_creative",
+        "inspect_creative"
+      ],
+      "inspect_creative_used": true,
+      "inspected_ad_ids": [
+        "ad_101",
+        "ad_102"
+      ],
+      "usage": {
+        "agent_turns": 12,
+        "agent_input_tokens": 65444,
+        "agent_output_tokens": 3422,
+        "agent_total_tokens": 68866,
+        "turn_usages": [
+          {
+            "input_tokens": 3862,
+            "output_tokens": 42,
+            "total_tokens": 3904
+          },
+          {
+            "input_tokens": 5030,
+            "output_tokens": 24,
+            "total_tokens": 5054
+          },
+          {
+            "input_tokens": 5276,
+            "output_tokens": 24,
+            "total_tokens": 5300
+          },
+          {
+            "input_tokens": 5522,
+            "output_tokens": 53,
+            "total_tokens": 5575
+          },
+          {
+            "input_tokens": 6190,
+            "output_tokens": 53,
+            "total_tokens": 6243
+          },
+          {
+            "input_tokens": 6858,
+            "output_tokens": 53,
+            "total_tokens": 6911
+          },
+          {
+            "input_tokens": 7018,
+            "output_tokens": 53,
+            "total_tokens": 7071
+          },
+          {
+            "input_tokens": 7178,
+            "output_tokens": 22,
+            "total_tokens": 7200
+          },
+          {
+            "input_tokens": 1235,
+            "output_tokens": 391,
+            "total_tokens": 1626
+          },
+          {
+            "input_tokens": 7731,
+            "output_tokens": 22,
+            "total_tokens": 7753
+          },
+          {
+            "input_tokens": 1235,
+            "output_tokens": 412,
+            "total_tokens": 1647
+          },
+          {
+            "input_tokens": 8309,
+            "output_tokens": 2273,
+            "total_tokens": 10582
+          }
+        ],
+        "multimodal_calls": 2,
+        "multimodal_input_tokens": 2470,
+        "multimodal_output_tokens": 803,
+        "multimodal_total_tokens": 3273,
+        "combined_input_tokens": 67914,
+        "combined_output_tokens": 4225,
+        "combined_total_tokens": 72139
+      },
+      "allocations": [
+        {
+          "ad_variant_id": "ad_102",
+          "scope": {
+            "scope_id": "scope_123"
+          },
+          "allocation_usd": 40.0
+        }
+      ],
+      "unallocated_budget_usd": 0.0,
+      "audit": {
+        "valid_json": true,
+        "budget_usd": 40.0,
+        "allocated_sum_usd": 40.0,
+        "unallocated_budget_usd": 0.0,
+        "budget_reconciles": true,
+        "funded_pairs": [
+          "ad_102@scope_123"
+        ],
+        "total_eligible_pairs_count": 2,
+        "considered_eligible_pairs_count": 2,
+        "all_eligible_considered": true,
+        "missed_eligible_pairs": [],
+        "missed_compliant_fundable_pairs": [],
+        "unfunded_compliant_scopes": [],
+        "constraint_violations": [],
+        "passed_all_constraints": true
+      },
+      "sample_reference_allocations": [
+        {
+          "ad_variant_id": "ad_102",
+          "scope": {
+            "scope_id": "scope_123"
+          },
+          "allocation_usd": 40
+        }
+      ],
+      "sample_reference_unallocated_usd": 0.0,
+      "trace_file": "code/evaluation/context_strategy_traces/case_32_approach_B.json"
+    }
+  ]
+}

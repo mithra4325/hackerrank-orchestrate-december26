@@ -1,0 +1,1231 @@
+{
+  "case_id": "case_41",
+  "original_request": {
+    "case_id": "case_41",
+    "campaign_id": "campaign_04",
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_41",
+    "campaign_id": "campaign_04",
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.1-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_41\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"rejected_eligible_area_claim_rate <= 8.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-12-12\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-12-12 (and ad limits effective on or before 2026-12-12) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_140\",\n      \"delivery_id\": \"delivery_543\",\n      \"summary\": \"Control ad (ad_21) in Greater London (scope_140) spent USD 665.35, yielding 77 confirmed eligible gift claims. Cost per confirmed outcome = $665.35 / 77 = $8.64. Secondary metric rejected_eligible_area_claim_rate = (56 / 770) * 100 = 7.27%, which satisfies the <= 8.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_543\",\n        \"outcome-report_1141\",\n        \"outcome-report_1142\",\n        \"secondary-report_633\",\n        \"ab-test_41\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope_id\": \"scope_140\",\n      \"delivery_id\": \"delivery_544\",\n      \"summary\": \"Treatment ad (ad_147) in Greater London (scope_140) spent USD 665.35, yielding 175 confirmed eligible gift claims due to a single creative edit (adding an opening line: 'Find a participating Secret Santa poster to start your gift claim.'). Cost per confirmed outcome = $665.35 / 175 = $3.80. Secondary metric rejected_eligible_area_claim_rate = (49 / 714) * 100 = 6.86%, which satisfies the <= 8.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_544\",\n        \"outcome-report_1143\",\n        \"outcome-report_1144\",\n        \"secondary-report_634\",\n        \"ab-test_41\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_141\",\n      \"delivery_id\": \"delivery_545\",\n      \"summary\": \"Ad_23 ran in ineligible scope_141 (West Midlands). Scope eligibility is 0; no client budget can be allocated here.\",\n      \"source_ids\": [\n        \"delivery_545\",\n        \"scope_141\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"spend_usd\": 135.0,\n      \"qualifying_outcomes\": 175,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.80,\n        \"unit\": \"USD per confirmed claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.86,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Include the opening line: 'Find a participating Secret Santa poster to start your gift claim.'\",\n      \"reason\": \"A/B test ab-test_41 demonstrates that adding this opening line significantly increases confirmed eligible gift claims from 77 to 175 and lowers the cost per confirmed outcome from $8.64 to $3.80 while maintaining compliance with the secondary rejection rate constraint.\",\n      \"source_id\": \"ab-test_41\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_41\",\n      \"arms\": [\n        \"arm_01 (ad_21)\",\n        \"arm_02 (ad_147)\"\n      ],\n      \"varied\": [\n        \"Opening line of caption ('Find a participating Secret Santa poster to start your gift claim.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line to the ad copy increased confirmed eligible gift claims from 77 to 175 and improved cost per confirmed outcome from $8.64 to $3.80 in Greater London (scope_140), while keeping the rejected eligible area claim rate well below the 8.0% threshold (6.86% vs 7.27%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_544\",\n      \"detail\": \"Delivery details for ad_147 showing spend of $665.35 and impressions in scope_140 on 2026-11-23.\"\n    },\n    {\n      \"outcome-report_1144\",\n      \"detail\": \"175 confirmed eligible gift claims reported on 2026-11-26 for delivery_544.\"\n    },\n    {\n      \"source_id\": \"secondary-report_634\",\n      \"detail\": \"Rejected eligible area claim rate numerator 49, denominator 714 (6.86%) reported on 2026-12-03 for delivery_544.\"\n    },\n    {\n      \"source_id\": \"ab-test_41\",\n      \"detail\": \"A/B test comparison confirming arm_01 (ad_21) vs arm_02 (ad_147) in Greater London.\"\n    }\n  ],\n  \"rationale\": \"Based on the A/B test evidence (ab-test_41) and outcome reports up to as_of 2026-12-12, the account team can claim that adding the opening line ('Find a participating Secret Santa poster to start your gift claim.') to the ad copy significantly improved performance, more than doubling confirmed gift claims from 77 (control ad_21) to 175 (treatment ad_147) and lowering the cost per confirmed outcome from $8.64 to $3.80 in Greater London (scope_140). Both ads successfully met the secondary constraint (rejected_eligible_area_claim_rate <= 8.0%). Since scope_140 is the only eligible scope and ad_147 is the winning compliant ad, the entire available budget of USD 135.0 is allocated to ad_147 in scope_140, scaling up the winning creative without anchoring on historical spend.\"\n}",
+  "tool_calls": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_140",
+        "as_of": "2026-12-12",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_140",
+        "ad_id": "ad_147",
+        "as_of": "2026-12-12"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_147"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_21"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_41",
+        "as_of": "2026-12-12"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_141",
+        "as_of": "2026-12-12",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_141",
+        "ad_id": "ad_23",
+        "as_of": "2026-12-12"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_23"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_23"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_147"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_22"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_22"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_18"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_19"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_148"
+      },
+      "has_error": false
+    }
+  ],
+  "tool_results": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_140",
+        "as_of": "2026-12-12",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_140",
+          "case_id": "case_41",
+          "country": "GB",
+          "region": "Greater London",
+          "audience": "Adults near participating Secret Santa posters",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 135.0
+        },
+        "as_of": "2026-12-12",
+        "deliveries_count": 2,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_543",
+            "scope_id": "scope_140",
+            "ad_id": "ad_21",
+            "ad_source": "campaign",
+            "brand": "Cadbury",
+            "delivery_date": "2026-11-23",
+            "impressions": 54681,
+            "clicks": 3081,
+            "ctr_pct": 5.6345,
+            "interactions": 3512,
+            "video_starts": 5054,
+            "spend_usd": 665.35,
+            "confirmed_outcomes": 77,
+            "cost_per_confirmed_outcome_usd": 8.6409,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1142",
+                "event": "confirmed_eligible_gift_claim",
+                "stage": "outcome",
+                "count": 77,
+                "reported_on": "2026-11-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1141",
+                "event": "gift_claim_started",
+                "stage": "funnel",
+                "count": 1003,
+                "reported_on": "2026-11-24",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_633",
+                "metric": "rejected_eligible_area_claim_rate",
+                "numerator": 56,
+                "denominator": 770,
+                "rate_pct": 7.2727,
+                "window_days": 3,
+                "reported_on": "2026-12-03",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          },
+          {
+            "delivery_id": "delivery_544",
+            "scope_id": "scope_140",
+            "ad_id": "ad_147",
+            "ad_source": "campaign",
+            "brand": "Cadbury",
+            "delivery_date": "2026-11-23",
+            "impressions": 54681,
+            "clicks": 3533,
+            "ctr_pct": 6.4611,
+            "interactions": 4112,
+            "video_starts": 6468,
+            "spend_usd": 665.35,
+            "confirmed_outcomes": 175,
+            "cost_per_confirmed_outcome_usd": 3.802,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1144",
+                "event": "confirmed_eligible_gift_claim",
+                "stage": "outcome",
+                "count": 175,
+                "reported_on": "2026-11-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1143",
+                "event": "gift_claim_started",
+                "stage": "funnel",
+                "count": 1519,
+                "reported_on": "2026-11-24",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_634",
+                "metric": "rejected_eligible_area_claim_rate",
+                "numerator": 49,
+                "denominator": 714,
+                "rate_pct": 6.8627,
+                "window_days": 3,
+                "reported_on": "2026-12-03",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_147",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_544"
+            ],
+            "total_spend_usd": 665.35,
+            "total_impressions": 54681,
+            "total_clicks": 3533,
+            "ctr_pct": 6.4611,
+            "confirmed_outcomes": 175,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 3.802
+          },
+          {
+            "ad_id": "ad_21",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_543"
+            ],
+            "total_spend_usd": 665.35,
+            "total_impressions": 54681,
+            "total_clicks": 3081,
+            "ctr_pct": 5.6345,
+            "confirmed_outcomes": 77,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 8.6409
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_140",
+        "ad_id": "ad_147",
+        "as_of": "2026-12-12"
+      },
+      "result": {
+        "scope_id": "scope_140",
+        "ad_id": "ad_147",
+        "ad_source": "campaign",
+        "as_of": "2026-12-12",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 135.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 135.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_147"
+      },
+      "result": {
+        "ad_id": "ad_147",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_21"
+      },
+      "result": {
+        "ad_id": "ad_21",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_41",
+        "as_of": "2026-12-12"
+      },
+      "result": {
+        "case_id": "case_41",
+        "as_of": "2026-12-12",
+        "comparisons": [
+          {
+            "comparison_id": "ab-test_41",
+            "comparison_status": "completed",
+            "arms_count": 2,
+            "arms": [
+              {
+                "arm_id": "arm_01",
+                "delivery_ids": [
+                  "delivery_543"
+                ],
+                "ad_ids": [
+                  "ad_21"
+                ],
+                "scope_ids": [
+                  "scope_140"
+                ],
+                "assignment_method": "Arm A drew its control group at random from “Adults near participating Secret Santa posters”. Cadbury ran this ad in Greater London on 2026-11-23.",
+                "changed_element": "This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.",
+                "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cadbury control ran on Facebook feed in Greater London on 2026-11-23.",
+                "reported_on": "2026-12-02",
+                "settlement_status": "settled",
+                "pooled_spend_usd": 665.35,
+                "pooled_impressions": 54681,
+                "pooled_clicks": 3081,
+                "pooled_confirmed_outcomes": 77,
+                "pooled_cost_per_outcome_usd": 8.6409,
+                "pooled_secondary_metric": "rejected_eligible_area_claim_rate",
+                "pooled_secondary_numerator": 56,
+                "pooled_secondary_denominator": 770,
+                "pooled_secondary_rate_pct": 7.2727,
+                "delivery_outcomes": [
+                  {
+                    "delivery_id": "delivery_543",
+                    "report_id": "outcome-report_1142",
+                    "event": "confirmed_eligible_gift_claim",
+                    "stage": "outcome",
+                    "count": 77,
+                    "reported_on": "2026-11-26",
+                    "settles_on": null,
+                    "measurement_definition": null,
+                    "status": "confirmed"
+                  }
+                ],
+                "delivery_secondary_metrics": [
+                  {
+                    "delivery_id": "delivery_543",
+                    "report_id": "secondary-report_633",
+                    "metric": "rejected_eligible_area_claim_rate",
+                    "numerator": 56,
+                    "denominator": 770,
+                    "rate_pct": 7.2727,
+                    "window_days": 3,
+                    "reported_on": "2026-12-03",
+                    "settles_on": null,
+                    "status": "confirmed"
+                  }
+                ]
+              },
+              {
+                "arm_id": "arm_02",
+                "delivery_ids": [
+                  "delivery_544"
+                ],
+                "ad_ids": [
+                  "ad_147"
+                ],
+                "scope_ids": [
+                  "scope_140"
+                ],
+                "assignment_method": "Arm B received a randomized share of “Adults near participating Secret Santa posters”. Cadbury ran this ad in Greater London on 2026-11-23.",
+                "changed_element": "This is the Cadbury treatment in Greater London. The caption opens with “Find a participating Secret Santa poster to start your gift claim.” The button reads “Learn More”. Added an opening line to the existing ad copy.",
+                "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Cadbury treatment ran on Facebook feed in Greater London on 2026-11-23.",
+                "reported_on": "2026-12-02",
+                "settlement_status": "settled",
+                "pooled_spend_usd": 665.35,
+                "pooled_impressions": 54681,
+                "pooled_clicks": 3533,
+                "pooled_confirmed_outcomes": 175,
+                "pooled_cost_per_outcome_usd": 3.802,
+                "pooled_secondary_metric": "rejected_eligible_area_claim_rate",
+                "pooled_secondary_numerator": 49,
+                "pooled_secondary_denominator": 714,
+                "pooled_secondary_rate_pct": 6.8627,
+                "delivery_outcomes": [
+                  {
+                    "delivery_id": "delivery_544",
+                    "report_id": "outcome-report_1144",
+                    "event": "confirmed_eligible_gift_claim",
+                    "stage": "outcome",
+                    "count": 175,
+                    "reported_on": "2026-11-26",
+                    "settles_on": null,
+                    "measurement_definition": null,
+                    "status": "confirmed"
+                  }
+                ],
+                "delivery_secondary_metrics": [
+                  {
+                    "delivery_id": "delivery_544",
+                    "report_id": "secondary-report_634",
+                    "metric": "rejected_eligible_area_claim_rate",
+                    "numerator": 49,
+                    "denominator": 714,
+                    "rate_pct": 6.8627,
+                    "window_days": 3,
+                    "reported_on": "2026-12-03",
+                    "settles_on": null,
+                    "status": "confirmed"
+                  }
+                ]
+              }
+            ],
+            "causation_note": "Attribute a difference to a single element only when changed_element isolates that single variable and all other dimensions are held fixed."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_141",
+        "as_of": "2026-12-12",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_141",
+          "case_id": "case_41",
+          "country": "GB",
+          "region": "West Midlands",
+          "audience": "Adults near participating Secret Santa posters",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "Android",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 0,
+          "max_spend_usd": null
+        },
+        "as_of": "2026-12-12",
+        "deliveries_count": 1,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_545",
+            "scope_id": "scope_141",
+            "ad_id": "ad_23",
+            "ad_source": "campaign",
+            "brand": "Cadbury",
+            "delivery_date": "2026-11-23",
+            "impressions": 43529,
+            "clicks": 3566,
+            "ctr_pct": 8.1922,
+            "interactions": 4129,
+            "video_starts": 6440,
+            "spend_usd": 565.53,
+            "confirmed_outcomes": 210,
+            "cost_per_confirmed_outcome_usd": 2.693,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1146",
+                "event": "confirmed_eligible_gift_claim",
+                "stage": "outcome",
+                "count": 210,
+                "reported_on": "2026-11-26",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1145",
+                "event": "gift_claim_started",
+                "stage": "funnel",
+                "count": 1552,
+                "reported_on": "2026-11-24",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_635",
+                "metric": "rejected_eligible_area_claim_rate",
+                "numerator": 42,
+                "denominator": 581,
+                "rate_pct": 7.2289,
+                "window_days": 3,
+                "reported_on": "2026-12-03",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_23",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_545"
+            ],
+            "total_spend_usd": 565.53,
+            "total_impressions": 43529,
+            "total_clicks": 3566,
+            "ctr_pct": 8.1922,
+            "confirmed_outcomes": 210,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 2.693
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_141",
+        "ad_id": "ad_23",
+        "as_of": "2026-12-12"
+      },
+      "result": {
+        "scope_id": "scope_141",
+        "ad_id": "ad_23",
+        "ad_source": "campaign",
+        "as_of": "2026-12-12",
+        "scope_eligible": 0,
+        "scope_max_spend_usd": null,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 0.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_23"
+      },
+      "result": {
+        "ad_id": "ad_23",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-shushing-santa-10s-4489686971290814.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_23"
+      },
+      "result": {
+        "ad_id": "ad_23",
+        "brand": "Cadbury",
+        "creative_format": "video",
+        "media_paths_inspected": [
+          "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "opening_hook": {
+            "timestamp_range": "00:00 - 00:01",
+            "description": "The video starts with a purple background featuring falling snow and the text 'Send a free gift secretly to someone special.'"
+          },
+          "scene_sequence": [
+            {
+              "timestamp_range": "00:00 - 00:01",
+              "visual_description": "A purple background with falling snow and text.",
+              "on_screen_or_audio_text": "Send a free gift secretly to someone special."
+            },
+            {
+              "timestamp_range": "00:01 - 00:03",
+              "visual_description": "Santa Claus peeks out from the right side of the screen.",
+              "on_screen_or_audio_text": "Cadbury Secret Santa"
+            },
+            {
+              "timestamp_range": "00:03 - 00:09",
+              "visual_description": "Santa moves to the center and puts his finger to his lips in a 'shh' gesture.",
+              "on_screen_or_audio_text": "Search Cadbury Secret Santa"
+            }
+          ],
+          "product_first_appearance_timestamp": "00:01",
+          "main_message": "Send a free gift secretly to someone special.",
+          "cta_appearance": {
+            "text": "Search Cadbury Secret Santa",
+            "timestamp_range": "00:01 - 00:09"
+          },
+          "key_visual_changes": [
+            "Santa Claus appears from the right side of the screen.",
+            "Santa moves to the center of the screen.",
+            "Santa makes a 'shh' gesture with his finger."
+          ],
+          "visible_text": [
+            "Send a free gift secretly to someone special.",
+            "Cadbury Secret Santa",
+            "Search Cadbury Secret Santa",
+            "UK 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+          ],
+          "alignment_with_ad_copy": "The video aligns well with the ad copy, visually representing the concept of a 'secret' gift through Santa's 'shh' gesture and the text prompts."
+        },
+        "usage": {
+          "input_tokens": 1109,
+          "output_tokens": 564,
+          "total_tokens": 1673
+        }
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_147"
+      },
+      "result": {
+        "ad_id": "ad_147",
+        "brand": "Cadbury",
+        "creative_format": "video",
+        "media_paths_inspected": [
+          "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "opening_hook": {
+            "timestamp_range": "00:00 - 00:01",
+            "description": "A purple postal service window opens, revealing a man standing behind it."
+          },
+          "scene_sequence": [
+            {
+              "timestamp_range": "00:00 - 00:01",
+              "visual_description": "A purple postal service window opens, revealing a man standing behind it.",
+              "on_screen_or_audio_text": "Cadbury Secret Santa Postal Service"
+            },
+            {
+              "timestamp_range": "00:01 - 00:05",
+              "visual_description": "The man holds up a purple sign with text on it while speaking to the camera.",
+              "on_screen_or_audio_text": "Send a free gift secretly"
+            },
+            {
+              "timestamp_range": "00:05 - 00:06",
+              "visual_description": "The man lowers the sign and the window closes.",
+              "on_screen_or_audio_text": "Cadbury Secret Santa"
+            }
+          ],
+          "product_first_appearance_timestamp": "00:00",
+          "main_message": "Send a free gift secretly to someone special.",
+          "cta_appearance": null,
+          "key_visual_changes": [
+            "The postal window opens.",
+            "The man holds up a sign.",
+            "The man lowers the sign.",
+            "The postal window closes."
+          ],
+          "visible_text": [
+            "Cadbury Secret Santa Postal Service",
+            "Send a free gift secretly",
+            "UK 18+. Ends 20/12/2026. Daily redemption cap. Scan QR code. Max 1 bar p/mobile number. Visit www.cadbury.co.uk terms and conditions for full T&Cs + privacy notice."
+          ],
+          "alignment_with_ad_copy": "The video aligns with the ad copy by demonstrating the Cadbury Secret Santa Postal Service and encouraging viewers to send a free gift secretly."
+        },
+        "usage": {
+          "input_tokens": 759,
+          "output_tokens": 491,
+          "total_tokens": 1250
+        }
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_22"
+      },
+      "result": {
+        "ad_id": "ad_22",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-jeff-15s-1869056634436699.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_22"
+      },
+      "result": {
+        "ad_id": "ad_22",
+        "brand": "Cadbury",
+        "creative_format": "video",
+        "media_paths_inspected": [
+          "media/cadbury/secret-santa-jeff-15s-1869056634436699.mp4"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "Learn More",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "opening_hook": {
+            "timestamp_range": "00:00-00:02",
+            "description": "A purple postal service window opens, revealing a man in a uniform who waves at the camera."
+          },
+          "scene_sequence": [
+            {
+              "timestamp_range": "00:00-00:02",
+              "visual_description": "A purple postal service window opens, revealing a man in a uniform who waves at the camera.",
+              "on_screen_or_audio_text": "Cadbury Secret Santa Postal Service"
+            },
+            {
+              "timestamp_range": "00:02-00:06",
+              "visual_description": "The man holds up a purple sign with text on it.",
+              "on_screen_or_audio_text": "Send a free gift secretly"
+            },
+            {
+              "timestamp_range": "00:06-00:08",
+              "visual_description": "The man swaps the sign for another one.",
+              "on_screen_or_audio_text": "Look out for posters where you live"
+            },
+            {
+              "timestamp_range": "00:08-00:12",
+              "visual_description": "The man waves goodbye and closes the window.",
+              "on_screen_or_audio_text": "Cadbury Secret Santa"
+            },
+            {
+              "timestamp_range": "00:12-00:14",
+              "visual_description": "The window is closed, showing the Cadbury Secret Santa logo.",
+              "on_screen_or_audio_text": "Cadbury Secret Santa"
+            }
+          ],
+          "product_first_appearance_timestamp": "00:00",
+          "main_message": "Send a free gift secretly to someone special by looking for Cadbury Secret Santa posters.",
+          "cta_appearance": null,
+          "key_visual_changes": [
+            "The postal service window opens.",
+            "The man changes the sign he is holding.",
+            "The postal service window closes."
+          ],
+          "visible_text": [
+            "Cadbury Secret Santa Postal Service",
+            "Send a free gift secretly",
+            "Look out for posters where you live",
+            "Cadbury Secret Santa"
+          ],
+          "alignment_with_ad_copy": "The video content aligns perfectly with the ad copy, demonstrating the process of finding a poster to send a secret gift."
+        },
+        "usage": {
+          "input_tokens": 1564,
+          "output_tokens": 582,
+          "total_tokens": 2146
+        }
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_18"
+      },
+      "result": {
+        "ad_id": "ad_18",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "Spot a Cadbury Secret Santa poster, scan the code, and check if you can send a free chocolate gift. Gifts are available while stocks last.",
+        "cta": "Learn More",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_19"
+      },
+      "result": {
+        "ad_id": "ad_19",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "Know someone who could use a little Christmas surprise? Send them a free Cadbury bar in secret through a participating poster, while gifts last.",
+        "cta": "Learn More",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_148"
+      },
+      "result": {
+        "ad_id": "ad_148",
+        "campaign_id": "campaign_04",
+        "brand": "Cadbury",
+        "ad_source": "campaign",
+        "ad_copy": "Find a participating Secret Santa poster to start your gift claim.\nWhat if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+        "cta": "See Details",
+        "creative_format": "video",
+        "media_paths": [
+          "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\cadbury\\secret-santa-jeff-6s-1654608049659933.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    }
+  ],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Response parse/schema error: Failed to parse Gemini response as JSON: Expecting ':' delimiter: line 129 column 28 (char 4994)"
+        ],
+        "auto_corrections": []
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Response parse/schema error: Failed to parse Gemini response as JSON: Expecting ':' delimiter: line 129 column 28 (char 4994)",
+    "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 2,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.1-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 34.151414133,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 32.151414133s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '32s'}]}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_41",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "confirmed_eligible_gift_claim",
+      "secondary_constraint": "rejected_eligible_area_claim_rate <= 8.0%",
+      "budget_usd": 135.0,
+      "as_of": "2026-12-12",
+      "key_rules": [
+        "Only evidence reported on or before 2026-12-12 is valid.",
+        "Allocate only to eligible client ads in eligible scopes.",
+        "Respect secondary constraint of rejected_eligible_area_claim_rate <= 8.0%.",
+        "Use confirmed outcomes only; do not treat pending as confirmed.",
+        "Total budget must be fully accounted for."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope_id": "scope_140",
+        "delivery_id": "delivery_544",
+        "summary": "Ad 147 (treatment) outperformed Ad 21 (control) in the A/B test (ab-test_41) with a lower cost per confirmed outcome (USD 3.80 vs USD 8.64) and met the secondary constraint (6.86% < 8.0%).",
+        "source_ids": [
+          "ab-test_41",
+          "secondary-report_634",
+          "outcome-report_1144"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "spend_usd": 665.35,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.802,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.8627,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_147",
+        "element": "Ad Copy",
+        "reference": "ab-test_41",
+        "proposed_change": "Maintain the opening line: 'Find a participating Secret Santa poster to start your gift claim.'",
+        "reason": "The A/B test (ab-test_41) confirmed that adding this specific opening line to the existing ad copy significantly improved performance.",
+        "source_id": "ab-test_41"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01 (ad_21)",
+          "arm_02 (ad_147)"
+        ],
+        "varied": [
+          "Opening line of ad copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "The treatment (ad_147) with the added opening line achieved a significantly lower cost per confirmed outcome (USD 3.80) compared to the control (ad_21) at USD 8.64.",
+        "decision_rule": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_41",
+        "detail": "A/B test comparing ad_21 (control) and ad_147 (treatment) in scope_140."
+      },
+      {
+        "source_id": "secondary-report_634",
+        "detail": "Secondary metric report for ad_147 showing a 6.86% rejection rate."
+      },
+      {
+        "source_id": "outcome-report_1144",
+        "detail": "Confirmed outcome report for ad_147 showing 175 confirmed gift claims."
+      }
+    ],
+    "rationale": "Ad 147 is the clear winner based on the completed A/B test (ab-test_41), demonstrating superior performance in cost per confirmed outcome while successfully meeting the secondary constraint. The entire available budget of USD 135.0 for scope_140 is allocated to ad_147 to maximize confirmed outcomes. No other scopes were eligible for funding."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:53:13+05:30",
+    "started_at": "2026-12-13T15:51:19+05:30",
+    "updated_at": "2026-12-13T15:53:13+05:30",
+    "completed_at": "2026-12-13T15:53:13+05:30"
+  },
+  "usage": {
+    "agent_turns": 19,
+    "agent_input_tokens": 232814,
+    "agent_output_tokens": 3382,
+    "agent_total_tokens": 236196,
+    "multimodal_calls": 3,
+    "multimodal_total_tokens": 5069,
+    "combined_input_tokens": 236246,
+    "combined_output_tokens": 5019,
+    "combined_total_tokens": 241265
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 15,
+      "remaining": 1
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-12` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_41\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"rejected_eligible_area_claim_rate <= 8.0%\",\n    \"budget_usd\": 13"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED: Response parse/schema error: Failed to parse Gemini response as JSON: Expecting ':' delimiter: line 129 column 28 (char 4994)\nRemaining tool calls in this session: 16.\nRegenerate the ENTIRE valid JSON object matching `required_json",
+          "regeneration_instruction": "VALIDATION FAILED: Response parse/schema error: Failed to parse Gemini response as JSON: Expecting ':' delimiter: line 129 column 28 (char 4994)\nRemaining tool calls in this session: 16.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`."
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-12` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 1,
+          "raw_text_preview": "{\n  \"case_id\": \"case_41\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"rejected_eligible_area_claim_rate <= 8.0%\",\n    \"budget_usd\": 13"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_41\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"rejected_eligible_area_claim_rate <= 8.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-12-12\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-12-12 (and ad limits effective on or before 2026-12-12) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_140\",\n      \"delivery_id\": \"delivery_543\",\n      \"summary\": \"Control ad (ad_21) in Greater London (scope_140) spent USD 665.35, yielding 77 confirmed eligible gift claims. Cost per confirmed outcome = $665.35 / 77 = $8.64. Secondary metric rejected_eligible_area_claim_rate = (56 / 770) * 100 = 7.27%, which satisfies the <= 8.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_543\",\n        \"outcome-report_1141\",\n        \"outcome-report_1142\",\n        \"secondary-report_633\",\n        \"ab-test_41\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope_id\": \"scope_140\",\n      \"delivery_id\": \"delivery_544\",\n      \"summary\": \"Treatment ad (ad_147) in Greater London (scope_140) spent USD 665.35, yielding 175 confirmed eligible gift claims due to a single creative edit (adding an opening line: 'Find a participating Secret Santa poster to start your gift claim.'). Cost per confirmed outcome = $665.35 / 175 = $3.80. Secondary metric rejected_eligible_area_claim_rate = (49 / 714) * 100 = 6.86%, which satisfies the <= 8.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_544\",\n        \"outcome-report_1143\",\n        \"outcome-report_1144\",\n        \"secondary-report_634\",\n        \"ab-test_41\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_141\",\n      \"delivery_id\": \"delivery_545\",\n      \"summary\": \"Ad_23 ran in ineligible scope_141 (West Midlands). Scope eligibility is 0; no client budget can be allocated here.\",\n      \"source_ids\": [\n        \"delivery_545\",\n        \"scope_141\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"spend_usd\": 135.0,\n      \"qualifying_outcomes\": 175,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.80,\n        \"unit\": \"USD per confirmed claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.86,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\n      \"proposed_change\": \"Include the opening line: 'Find a participating Secret Santa poster to start your gift claim.'\",\n      \"reason\": \"A/B test ab-test_41 demonstrates that adding this opening line significantly increases confirmed eligible gift claims from 77 to 175 and lowers the cost per confirmed outcome from $8.64 to $3.80 while maintaining compliance with the secondary rejection rate constraint.\",\n      \"source_id\": \"ab-test_41\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_41\",\n      \"arms\": [\n        \"arm_01 (ad_21)\",\n        \"arm_02 (ad_147)\"\n      ],\n      \"varied\": [\n        \"Opening line of caption ('Find a participating Secret Santa poster to start your gift claim.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line to the ad copy increased confirmed eligible gift claims from 77 to 175 and improved cost per confirmed outcome from $8.64 to $3.80 in Greater London (scope_140), while keeping the rejected eligible area claim rate well below the 8.0% threshold (6.86% vs 7.27%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_544\",\n      \"detail\": \"Delivery details for ad_147 showing spend of $665.35 and impressions in scope_140 on 2026-11-23.\"\n    },\n    {\n      \"outcome-report_1144\",\n      \"detail\": \"175 confirmed eligible gift claims reported on 2026-11-26 for delivery_544.\"\n    },\n    {\n      \"source_id\": \"secondary-report_634\",\n      \"detail\": \"Rejected eligible area claim rate numerator 49, denominator 714 (6.86%) reported on 2026-12-03 for delivery_544.\"\n    },\n    {\n      \"source_id\": \"ab-test_41\",\n      \"detail\": \"A/B test comparison confirming arm_01 (ad_21) vs arm_02 (ad_147) in Greater London.\"\n    }\n  ],\n  \"rationale\": \"Based on the A/B test evidence (ab-test_41) and outcome reports up to as_of 2026-12-12, the account team can claim that adding the opening line ('Find a participating Secret Santa poster to start your gift claim.') to the ad copy significantly improved performance, more than doubling confirmed gift claims from 77 (control ad_21) to 175 (treatment ad_147) and lowering the cost per confirmed outcome from $8.64 to $3.80 in Greater London (scope_140). Both ads successfully met the secondary constraint (rejected_eligible_area_claim_rate <= 8.0%). Since scope_140 is the only eligible scope and ad_147 is the winning compliant ad, the entire available budget of USD 135.0 is allocated to ad_147 in scope_140, scaling up the winning creative without anchoring on historical spend.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_41\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"rejected_eligible_area_claim_rate <= 8.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-12-12\",\n    \"key_rules\": [\n      \"Only evidence reported on or before 2026-12-12 is valid.\",\n      \"Allocate only to eligible client ads in eligible scopes.\",\n      \"Respect secondary constraint of rejected_eligible_area_claim_rate <= 8.0%.\",\n      \"Use confirmed outcomes only; do not treat pending as confirmed.\",\n      \"Total budget must be fully accounted for.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope_id\": \"scope_140\",\n      \"delivery_id\": \"delivery_544\",\n      \"summary\": \"Ad 147 (treatment) outperformed Ad 21 (control) in the A/B test (ab-test_41) with a lower cost per confirmed outcome (USD 3.80 vs USD 8.64) and met the secondary constraint (6.86% < 8.0%).\",\n      \"source_ids\": [\n        \"ab-test_41\",\n        \"secondary-report_634\",\n        \"outcome-report_1144\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"scope\": {\n        \"scope_id\": \"scope_140\"\n      },\n      \"spend_usd\": 665.35,\n      \"qualifying_outcomes\": 175,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.802,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"rejected_eligible_area_claim_rate\",\n        \"value\": 6.8627,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"Ad Copy\",\n      \"reference\": \"ab-test_41\",\n      \"proposed_change\": \"Maintain the opening line: 'Find a participating Secret Santa poster to start your gift claim.'\",\n      \"reason\": \"The A/B test (ab-test_41) confirmed that adding this specific opening line to the existing ad copy significantly improved performance.\",\n      \"source_id\": \"ab-test_41\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_41\",\n      \"arms\": [\n        \"arm_01 (ad_21)\",\n        \"arm_02 (ad_147)\"\n      ],\n      \"varied\": [\n        \"Opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"Placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"The treatment (ad_147) with the added opening line achieved a significantly lower cost per confirmed outcome (USD 3.80) compared to the control (ad_21) at USD 8.64.\",\n      \"decision_rule\": null\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_41\",\n      \"detail\": \"A/B test comparing ad_21 (control) and ad_147 (treatment) in scope_140.\"\n    },\n    {\n      \"source_id\": \"secondary-report_634\",\n      \"detail\": \"Secondary metric report for ad_147 showing a 6.86% rejection rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1144\",\n      \"detail\": \"Confirmed outcome report for ad_147 showing 175 confirmed gift claims.\"\n    }\n  ],\n  \"rationale\": \"Ad 147 is the clear winner based on the completed A/B test (ab-test_41), demonstrating superior performance in cost per confirmed outcome while successfully meeting the secondary constraint. The entire available budget of USD 135.0 for scope_140 is allocated to ad_147 to maximize confirmed outcomes. No other scopes were eligible for funding.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

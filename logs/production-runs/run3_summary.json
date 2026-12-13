@@ -1,0 +1,346 @@
+{
+  "run_dir": "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\code\\runs\\production",
+  "probe": {
+    "available": true,
+    "checked_at": "2026-12-13T16:30:43+05:30",
+    "model": "models/gemini-3.5-flash-lite",
+    "error_category": null,
+    "error": null,
+    "usage": {
+      "input_tokens": 11,
+      "output_tokens": 5,
+      "total_tokens": 16
+    }
+  },
+  "halted_reason": null,
+  "attempted_in_this_call": 15,
+  "attempted_details": [
+    {
+      "case_id": "case_75",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 12,
+      "usage": {
+        "agent_turns": 15,
+        "agent_input_tokens": 141373,
+        "agent_output_tokens": 3230,
+        "agent_total_tokens": 144603,
+        "multimodal_calls": 2,
+        "multimodal_total_tokens": 3299,
+        "combined_input_tokens": 143838,
+        "combined_output_tokens": 4064,
+        "combined_total_tokens": 147902
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_81",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 1,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 6670,
+        "agent_output_tokens": 1811,
+        "agent_total_tokens": 8481,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 6670,
+        "combined_output_tokens": 1811,
+        "combined_total_tokens": 8481
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_82",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 1,
+      "api_retries": 0,
+      "tool_calls": 4,
+      "usage": {
+        "agent_turns": 6,
+        "agent_input_tokens": 62579,
+        "agent_output_tokens": 4523,
+        "agent_total_tokens": 67102,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 62579,
+        "combined_output_tokens": 4523,
+        "combined_total_tokens": 67102
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_83",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 10592,
+        "agent_output_tokens": 2580,
+        "agent_total_tokens": 13172,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 10592,
+        "combined_output_tokens": 2580,
+        "combined_total_tokens": 13172
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_85",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 7480,
+        "agent_output_tokens": 2719,
+        "agent_total_tokens": 10199,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 7480,
+        "combined_output_tokens": 2719,
+        "combined_total_tokens": 10199
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_86",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 1,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 2,
+        "agent_input_tokens": 21761,
+        "agent_output_tokens": 4799,
+        "agent_total_tokens": 26560,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 21761,
+        "combined_output_tokens": 4799,
+        "combined_total_tokens": 26560
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_87",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 9220,
+        "agent_output_tokens": 1648,
+        "agent_total_tokens": 10868,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 9220,
+        "combined_output_tokens": 1648,
+        "combined_total_tokens": 10868
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_88",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 2,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 3,
+        "agent_input_tokens": 32579,
+        "agent_output_tokens": 8505,
+        "agent_total_tokens": 41084,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 32579,
+        "combined_output_tokens": 8505,
+        "combined_total_tokens": 41084
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_89",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 8419,
+        "agent_output_tokens": 2576,
+        "agent_total_tokens": 10995,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 8419,
+        "combined_output_tokens": 2576,
+        "combined_total_tokens": 10995
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_90",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 11018,
+        "agent_output_tokens": 2138,
+        "agent_total_tokens": 13156,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 11018,
+        "combined_output_tokens": 2138,
+        "combined_total_tokens": 13156
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_91",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 7,
+      "usage": {
+        "agent_turns": 8,
+        "agent_input_tokens": 72917,
+        "agent_output_tokens": 3126,
+        "agent_total_tokens": 76043,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 72917,
+        "combined_output_tokens": 3126,
+        "combined_total_tokens": 76043
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_93",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 1,
+      "api_retries": 0,
+      "tool_calls": 3,
+      "usage": {
+        "agent_turns": 7,
+        "agent_input_tokens": 55744,
+        "agent_output_tokens": 5500,
+        "agent_total_tokens": 61244,
+        "multimodal_calls": 2,
+        "multimodal_total_tokens": 2972,
+        "combined_input_tokens": 58226,
+        "combined_output_tokens": 5990,
+        "combined_total_tokens": 64216
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_94",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 7900,
+        "agent_output_tokens": 2328,
+        "agent_total_tokens": 10228,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 7900,
+        "combined_output_tokens": 2328,
+        "combined_total_tokens": 10228
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_99",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 1,
+      "tool_calls": 14,
+      "usage": {
+        "agent_turns": 15,
+        "agent_input_tokens": 145787,
+        "agent_output_tokens": 2980,
+        "agent_total_tokens": 148767,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 145787,
+        "combined_output_tokens": 2980,
+        "combined_total_tokens": 148767
+      },
+      "failure_reason": null
+    },
+    {
+      "case_id": "case_100",
+      "status": "completed",
+      "model": "models/gemini-3.5-flash-lite",
+      "regeneration_attempts": 0,
+      "api_retries": 0,
+      "tool_calls": 0,
+      "usage": {
+        "agent_turns": 1,
+        "agent_input_tokens": 7770,
+        "agent_output_tokens": 2624,
+        "agent_total_tokens": 10394,
+        "multimodal_calls": 0,
+        "multimodal_total_tokens": 0,
+        "combined_input_tokens": 7770,
+        "combined_output_tokens": 2624,
+        "combined_total_tokens": 10394
+      },
+      "failure_reason": null
+    }
+  ],
+  "csv_export": {
+    "output_csv_path": "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\output.csv",
+    "expected_total_cases": 500,
+    "exported_completed_rows": 49,
+    "is_full_500_complete": false,
+    "revalidation_failures": {},
+    "csv_validation": {
+      "valid": true,
+      "file_exists": true,
+      "csv_path": "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\output.csv",
+      "header_errors": [],
+      "coverage_errors": [],
+      "row_errors": {},
+      "validated_rows": 49,
+      "failed_rows_count": 0
+    }
+  },
+  "checkpoint_counts": {
+    "completed": 49,
+    "failed": 0,
+    "pending": 451
+  },
+  "token_totals": {
+    "combined_input_tokens": 1799262,
+    "combined_output_tokens": 170802,
+    "combined_total_tokens": 1970064
+  }
+}

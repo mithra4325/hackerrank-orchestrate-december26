@@ -1,0 +1,724 @@
+{
+  "selection_seed": 42,
+  "selection_method": "uniform_random_without_replacement_over_eligible_held_out_pool",
+  "candidate_pool_size": 24,
+  "excluded_sample_cases": [
+    {
+      "case_id": "case_01",
+      "campaign_id": "campaign_03",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_02",
+      "campaign_id": "campaign_01",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_03",
+      "campaign_id": "campaign_02",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_10",
+      "campaign_id": "campaign_09",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_15",
+      "campaign_id": "campaign_14",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_16",
+      "campaign_id": "campaign_15",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_18",
+      "campaign_id": "campaign_17",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_20",
+      "campaign_id": "campaign_19",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_21",
+      "campaign_id": "campaign_20",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_22",
+      "campaign_id": "campaign_21",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_33",
+      "campaign_id": "campaign_19",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_34",
+      "campaign_id": "campaign_03",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    },
+    {
+      "case_id": "case_637",
+      "campaign_id": "campaign_30",
+      "reason": "no_eligible_client_held_out_test_delivery_at_or_before_as_of"
+    }
+  ],
+  "frozen_ml_info": {
+    "model_version": "2.0.0-zero-leakage",
+    "split_protocol": "grouped_random_70_15_15",
+    "random_seed": 42,
+    "outcomes_algorithm": "hist_gradient_boosting",
+    "outcomes_config": "hgb_d6_lr05",
+    "outcomes_val_mae": 24.2757,
+    "outcomes_test_mae": 23.3839,
+    "outcomes_test_rmse": 36.828,
+    "rate_algorithm": "hist_gradient_boosting",
+    "rate_config": "hgb_d6_lr05",
+    "rate_val_mae": 0.0577,
+    "rate_test_mae": 0.055,
+    "rate_test_rmse": 0.071,
+    "artifact_sha256": {
+      "model_metadata.json": "e5764391a6f36eca8e9445fde43745b708b15a4455b0ef312696ee5b9ad1e822",
+      "outcomes_model.joblib": "0f13d33f25a45bb6bdfee534273ef5c93961a175bd65c34bcb7e24995c38feab",
+      "rate_model.joblib": "9bc7bc911e6939e4c1dc799222911510c5fbbb128796fc690c8671bfe9d70c39",
+      "ml_final_test_predictions.csv": "b8d92d8dc8355f4fdbf2fdddc48e4cbcfda6e8dc93406cdc45e33e9aa61f1afd"
+    }
+  },
+  "selected_cases": [
+    {
+      "case_id": "case_04",
+      "campaign_id": "campaign_03",
+      "objective": "cost_per_outcome",
+      "budget_usd": 165.0,
+      "as_of": "2026-05-26",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_16",
+          "scope_id": "scope_103",
+          "scope_summary": "Boston/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_58",
+          "reference_delivery_date": "2026-05-14",
+          "evaluated_at_spend_usd": 55.0,
+          "predicted_confirmed_outcomes": 7.7,
+          "predicted_outcomes_per_usd": 0.2499,
+          "implied_cost_per_confirmed_outcome_usd": 7.14
+        },
+        {
+          "ad_id": "ad_13",
+          "scope_id": "scope_69",
+          "scope_summary": "Seattle/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_48",
+          "reference_delivery_date": "2026-05-15",
+          "evaluated_at_spend_usd": 62.0,
+          "predicted_confirmed_outcomes": 15.97,
+          "predicted_outcomes_per_usd": 0.2924,
+          "implied_cost_per_confirmed_outcome_usd": 3.88
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 5,
+        "same_campaign_deliveries_in_train": 53,
+        "same_campaign_post_asof_deliveries_in_train": 3,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_05",
+      "campaign_id": "campaign_04",
+      "objective": "cost_per_outcome",
+      "budget_usd": 182.0,
+      "as_of": "2026-12-07",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_19",
+          "scope_id": "scope_117",
+          "scope_summary": "West Midlands/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_77",
+          "reference_delivery_date": "2026-11-26",
+          "evaluated_at_spend_usd": 57.0,
+          "predicted_confirmed_outcomes": 16.75,
+          "predicted_outcomes_per_usd": 0.29,
+          "implied_cost_per_confirmed_outcome_usd": 3.4
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 13,
+        "same_case_deliveries_in_val": 5,
+        "same_campaign_deliveries_in_train": 51,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_06",
+      "campaign_id": "campaign_05",
+      "objective": "cost_per_outcome",
+      "budget_usd": 160.0,
+      "as_of": "2026-02-04",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_24",
+          "scope_id": "scope_104",
+          "scope_summary": "Canada/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_95",
+          "reference_delivery_date": "2026-01-22",
+          "evaluated_at_spend_usd": 71.0,
+          "predicted_confirmed_outcomes": 26.52,
+          "predicted_outcomes_per_usd": 0.2589,
+          "implied_cost_per_confirmed_outcome_usd": 2.68
+        },
+        {
+          "ad_id": "ad_24",
+          "scope_id": "scope_02",
+          "scope_summary": "United States/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_85",
+          "reference_delivery_date": "2026-01-24",
+          "evaluated_at_spend_usd": 56.0,
+          "predicted_confirmed_outcomes": 13.14,
+          "predicted_outcomes_per_usd": 0.308,
+          "implied_cost_per_confirmed_outcome_usd": 4.26
+        },
+        {
+          "ad_id": "ad_25",
+          "scope_id": "scope_02",
+          "scope_summary": "United States/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_87",
+          "reference_delivery_date": "2026-01-24",
+          "evaluated_at_spend_usd": 63.0,
+          "predicted_confirmed_outcomes": 7.91,
+          "predicted_outcomes_per_usd": 0.2371,
+          "implied_cost_per_confirmed_outcome_usd": 7.96
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 2,
+        "same_campaign_deliveries_in_train": 44,
+        "same_campaign_post_asof_deliveries_in_train": 16,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_07",
+      "campaign_id": "campaign_06",
+      "objective": "cost_per_outcome",
+      "budget_usd": 200.0,
+      "as_of": "2026-03-10",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_30",
+          "scope_id": "scope_48",
+          "scope_summary": "Houston/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_112",
+          "reference_delivery_date": "2026-02-25",
+          "evaluated_at_spend_usd": 62.0,
+          "predicted_confirmed_outcomes": 12.04,
+          "predicted_outcomes_per_usd": 0.2029,
+          "implied_cost_per_confirmed_outcome_usd": 5.15
+        },
+        {
+          "ad_id": "ad_29",
+          "scope_id": "scope_92",
+          "scope_summary": "Dallas–Fort Worth/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_103",
+          "reference_delivery_date": "2026-02-26",
+          "evaluated_at_spend_usd": 73.0,
+          "predicted_confirmed_outcomes": 15.61,
+          "predicted_outcomes_per_usd": 0.1928,
+          "implied_cost_per_confirmed_outcome_usd": 4.68
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 2,
+        "same_campaign_deliveries_in_train": 49,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_08",
+      "campaign_id": "campaign_07",
+      "objective": "cost_per_outcome",
+      "budget_usd": 131.0,
+      "as_of": "2026-05-07",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_33",
+          "scope_id": "scope_119",
+          "scope_summary": "Mumbai/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_120",
+          "reference_delivery_date": "2026-04-26",
+          "evaluated_at_spend_usd": 61.0,
+          "predicted_confirmed_outcomes": 16.44,
+          "predicted_outcomes_per_usd": 0.275,
+          "implied_cost_per_confirmed_outcome_usd": 3.71
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 40,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_11",
+      "campaign_id": "campaign_10",
+      "objective": "cost_per_outcome",
+      "budget_usd": 200.0,
+      "as_of": "2026-08-07",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_49",
+          "scope_id": "scope_17",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_172",
+          "reference_delivery_date": "2026-07-25",
+          "evaluated_at_spend_usd": 68.0,
+          "predicted_confirmed_outcomes": 13.28,
+          "predicted_outcomes_per_usd": 0.199,
+          "implied_cost_per_confirmed_outcome_usd": 5.12
+        },
+        {
+          "ad_id": "ad_48",
+          "scope_id": "scope_17",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_169",
+          "reference_delivery_date": "2026-07-27",
+          "evaluated_at_spend_usd": 81.0,
+          "predicted_confirmed_outcomes": 17.58,
+          "predicted_outcomes_per_usd": 0.176,
+          "implied_cost_per_confirmed_outcome_usd": 4.61
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 8,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 40,
+        "same_campaign_post_asof_deliveries_in_train": 3,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_12",
+      "campaign_id": "campaign_11",
+      "objective": "net_value",
+      "budget_usd": 125.0,
+      "as_of": "2026-12-16",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_51",
+          "scope_id": "scope_46",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_185",
+          "reference_delivery_date": "2026-12-03",
+          "evaluated_at_spend_usd": 58.0,
+          "predicted_confirmed_outcomes": 17.25,
+          "predicted_outcomes_per_usd": 0.2316,
+          "implied_cost_per_confirmed_outcome_usd": 3.36
+        },
+        {
+          "ad_id": "ad_52",
+          "scope_id": "scope_46",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_187",
+          "reference_delivery_date": "2026-12-05",
+          "evaluated_at_spend_usd": 80.0,
+          "predicted_confirmed_outcomes": 14.6,
+          "predicted_outcomes_per_usd": 0.203,
+          "implied_cost_per_confirmed_outcome_usd": 5.48
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 13,
+        "same_case_deliveries_in_val": 0,
+        "same_campaign_deliveries_in_train": 57,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_13",
+      "campaign_id": "campaign_12",
+      "objective": "cost_per_outcome",
+      "budget_usd": 200.0,
+      "as_of": "2026-01-19",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_55",
+          "scope_id": "scope_105",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_202",
+          "reference_delivery_date": "2026-01-08",
+          "evaluated_at_spend_usd": 77.0,
+          "predicted_confirmed_outcomes": 12.5,
+          "predicted_outcomes_per_usd": 0.1209,
+          "implied_cost_per_confirmed_outcome_usd": 6.16
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 44,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_14",
+      "campaign_id": "campaign_13",
+      "objective": "cost_per_outcome",
+      "budget_usd": 160.0,
+      "as_of": "2026-04-01",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_62",
+          "scope_id": "scope_57",
+          "scope_summary": "US Pacific/Fanout/workspace_prompt",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_229",
+          "reference_delivery_date": "2026-03-20",
+          "evaluated_at_spend_usd": 79.0,
+          "predicted_confirmed_outcomes": 14.31,
+          "predicted_outcomes_per_usd": 0.1653,
+          "implied_cost_per_confirmed_outcome_usd": 5.52
+        },
+        {
+          "ad_id": "ad_61",
+          "scope_id": "scope_57",
+          "scope_summary": "US Pacific/Fanout/workspace_prompt",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_231",
+          "reference_delivery_date": "2026-03-21",
+          "evaluated_at_spend_usd": 62.0,
+          "predicted_confirmed_outcomes": 15.17,
+          "predicted_outcomes_per_usd": 0.2248,
+          "implied_cost_per_confirmed_outcome_usd": 4.09
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 43,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_23",
+      "campaign_id": "campaign_22",
+      "objective": "cost_per_outcome",
+      "budget_usd": 137.0,
+      "as_of": "2026-07-19",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_101",
+          "scope_id": "scope_79",
+          "scope_summary": "Los Angeles/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_373",
+          "reference_delivery_date": "2026-07-06",
+          "evaluated_at_spend_usd": 64.0,
+          "predicted_confirmed_outcomes": 14.19,
+          "predicted_outcomes_per_usd": 0.2194,
+          "implied_cost_per_confirmed_outcome_usd": 4.51
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 6,
+        "same_campaign_deliveries_in_train": 50,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_27",
+      "campaign_id": "campaign_26",
+      "objective": "net_value",
+      "budget_usd": 197.0,
+      "as_of": "2026-06-27",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_124",
+          "scope_id": "scope_07",
+          "scope_summary": "Massachusetts/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_445",
+          "reference_delivery_date": "2026-06-13",
+          "evaluated_at_spend_usd": 68.0,
+          "predicted_confirmed_outcomes": 13.6,
+          "predicted_outcomes_per_usd": 0.2166,
+          "implied_cost_per_confirmed_outcome_usd": 5.0
+        },
+        {
+          "ad_id": "ad_123",
+          "scope_id": "scope_07",
+          "scope_summary": "Massachusetts/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_446",
+          "reference_delivery_date": "2026-06-13",
+          "evaluated_at_spend_usd": 52.0,
+          "predicted_confirmed_outcomes": 13.46,
+          "predicted_outcomes_per_usd": 0.2981,
+          "implied_cost_per_confirmed_outcome_usd": 3.86
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 1,
+        "same_campaign_deliveries_in_train": 55,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_30",
+      "campaign_id": "campaign_29",
+      "objective": "cost_per_outcome",
+      "budget_usd": 188.0,
+      "as_of": "2026-10-21",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_137",
+          "scope_id": "scope_27",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_486",
+          "reference_delivery_date": "2026-10-08",
+          "evaluated_at_spend_usd": 55.0,
+          "predicted_confirmed_outcomes": 16.92,
+          "predicted_outcomes_per_usd": 0.2971,
+          "implied_cost_per_confirmed_outcome_usd": 3.25
+        },
+        {
+          "ad_id": "ad_135",
+          "scope_id": "scope_27",
+          "scope_summary": "Northeast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_485",
+          "reference_delivery_date": "2026-10-09",
+          "evaluated_at_spend_usd": 66.0,
+          "predicted_confirmed_outcomes": 15.34,
+          "predicted_outcomes_per_usd": 0.2304,
+          "implied_cost_per_confirmed_outcome_usd": 4.3
+        },
+        {
+          "ad_id": "ad_137",
+          "scope_id": "scope_71",
+          "scope_summary": "West Coast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_496",
+          "reference_delivery_date": "2026-10-10",
+          "evaluated_at_spend_usd": 56.0,
+          "predicted_confirmed_outcomes": 16.96,
+          "predicted_outcomes_per_usd": 0.2836,
+          "implied_cost_per_confirmed_outcome_usd": 3.3
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 9,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 41,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_31",
+      "campaign_id": "campaign_30",
+      "objective": "cost_per_outcome",
+      "budget_usd": 151.0,
+      "as_of": "2026-11-26",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_139",
+          "scope_id": "scope_61",
+          "scope_summary": "West Coast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_510",
+          "reference_delivery_date": "2026-11-13",
+          "evaluated_at_spend_usd": 60.0,
+          "predicted_confirmed_outcomes": 16.0,
+          "predicted_outcomes_per_usd": 0.2407,
+          "implied_cost_per_confirmed_outcome_usd": 3.75
+        },
+        {
+          "ad_id": "ad_140",
+          "scope_id": "scope_61",
+          "scope_summary": "West Coast/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_511",
+          "reference_delivery_date": "2026-11-14",
+          "evaluated_at_spend_usd": 69.0,
+          "predicted_confirmed_outcomes": 14.74,
+          "predicted_outcomes_per_usd": 0.2188,
+          "implied_cost_per_confirmed_outcome_usd": 4.68
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 8,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 32,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_32",
+      "campaign_id": "campaign_22",
+      "objective": "cost_per_outcome",
+      "budget_usd": 40.0,
+      "as_of": "2026-07-12",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_102",
+          "scope_id": "scope_123",
+          "scope_summary": "Los Angeles/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_517",
+          "reference_delivery_date": "2026-07-02",
+          "evaluated_at_spend_usd": 36.0,
+          "predicted_confirmed_outcomes": 19.39,
+          "predicted_outcomes_per_usd": 0.3289,
+          "implied_cost_per_confirmed_outcome_usd": 1.86
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 1,
+        "same_case_deliveries_in_val": 0,
+        "same_campaign_deliveries_in_train": 50,
+        "same_campaign_post_asof_deliveries_in_train": 1,
+        "complete_case_level_isolation": false
+      }
+    },
+    {
+      "case_id": "case_35",
+      "campaign_id": "campaign_17",
+      "objective": "cost_per_outcome",
+      "budget_usd": 70.0,
+      "as_of": "2026-04-15",
+      "eligible_held_out_predictions": [
+        {
+          "ad_id": "ad_75",
+          "scope_id": "scope_126",
+          "scope_summary": "West Midlands/Facebook/facebook_feed",
+          "held_out_test_record": true,
+          "reference_delivery_id": "delivery_521",
+          "reference_delivery_date": "2026-04-05",
+          "evaluated_at_spend_usd": 45.0,
+          "predicted_confirmed_outcomes": 14.08,
+          "predicted_outcomes_per_usd": 0.2619,
+          "implied_cost_per_confirmed_outcome_usd": 3.2
+        }
+      ],
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 1,
+        "same_case_deliveries_in_val": 0,
+        "same_campaign_deliveries_in_train": 46,
+        "same_campaign_post_asof_deliveries_in_train": 2,
+        "complete_case_level_isolation": false
+      }
+    }
+  ],
+  "selected_case_ids": [
+    "case_04",
+    "case_05",
+    "case_06",
+    "case_07",
+    "case_08",
+    "case_11",
+    "case_12",
+    "case_13",
+    "case_14",
+    "case_23",
+    "case_27",
+    "case_30",
+    "case_31",
+    "case_32",
+    "case_35"
+  ]
+}

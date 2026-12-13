@@ -1,0 +1,562 @@
+{
+  "case_id": "case_27",
+  "campaign_id": "campaign_26",
+  "objective": "net_value",
+  "as_of": "2026-06-27",
+  "budget_usd": 197.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7379,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 13.76,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [
+    {
+      "name": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_07",
+        "as_of": "2026-06-27"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-06-27",
+        "scope_id": "scope_120"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_26",
+        "as_of": "2026-06-27"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_49",
+        "as_of": "2026-06-27"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_123",
+        "scope_id": "scope_26",
+        "as_of": "2026-06-27"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-06-27",
+        "ad_id": "ad_124",
+        "scope_id": "scope_26"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-06-27",
+        "ad_id": "ad_125",
+        "scope_id": "scope_26"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_26",
+        "ad_id": "ad_126",
+        "as_of": "2026-06-27"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_123",
+        "scope_id": "scope_07",
+        "as_of": "2026-06-27"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-06-27",
+        "ad_id": "ad_124",
+        "scope_id": "scope_07"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_07",
+        "as_of": "2026-06-27",
+        "ad_id": "ad_125"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_126",
+        "as_of": "2026-06-27",
+        "scope_id": "scope_07"
+      }
+    },
+    {
+      "name": "get_ab_test_evidence",
+      "args": {
+        "as_of": "2026-06-27",
+        "case_id": "case_27"
+      }
+    },
+    {
+      "name": "get_peer_benchmarks",
+      "args": {
+        "as_of": "2026-06-27",
+        "case_id": "case_27"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_123"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_124"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_125"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_126"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_26"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_07",
+        "as_of": "2026-06-27",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_120",
+        "as_of": "2026-06-27",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_26",
+        "as_of": "2026-06-27",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_49",
+        "as_of": "2026-06-27",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_26",
+        "ad_id": "ad_123",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_26",
+        "ad_id": "ad_124",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_26",
+        "ad_id": "ad_125",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_26",
+        "ad_id": "ad_126",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_07",
+        "ad_id": "ad_123",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_07",
+        "ad_id": "ad_124",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_07",
+        "ad_id": "ad_125",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_07",
+        "ad_id": "ad_126",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_27",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_27",
+        "as_of": "2026-06-27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_123"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_124"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_125"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_126"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 7,
+    "agent_input_tokens": 77557,
+    "agent_output_tokens": 3750,
+    "agent_total_tokens": 81307,
+    "turn_usages": [
+      {
+        "input_tokens": 3869,
+        "output_tokens": 23,
+        "total_tokens": 3892
+      },
+      {
+        "input_tokens": 4277,
+        "output_tokens": 161,
+        "total_tokens": 4438
+      },
+      {
+        "input_tokens": 12599,
+        "output_tokens": 416,
+        "total_tokens": 13015
+      },
+      {
+        "input_tokens": 13849,
+        "output_tokens": 42,
+        "total_tokens": 13891
+      },
+      {
+        "input_tokens": 13938,
+        "output_tokens": 41,
+        "total_tokens": 13979
+      },
+      {
+        "input_tokens": 14043,
+        "output_tokens": 96,
+        "total_tokens": 14139
+      },
+      {
+        "input_tokens": 14982,
+        "output_tokens": 2971,
+        "total_tokens": 17953
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 77557,
+    "combined_output_tokens": 3750,
+    "combined_total_tokens": 81307
+  },
+  "raw_response": "{\n  \"case_id\": \"case_27\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_coastal_collection_order\",\n    \"secondary_constraint\": \"coastal_collection_return_rate <= 7.0%\",\n    \"budget_usd\": 197.0,\n    \"as_of\": \"2026-06-27\",\n    \"key_rules\": [\n      \"Only allocate budget to eligible client campaign scopes (scope_07 for Massachusetts and scope_26 for New York). Scopes scope_120 and scope_49 are ineligible (eligible == 0).\",\n      \"Respect secondary metric constraint: coastal_collection_return_rate must be <= 7.0% with confirmed status.\",\n      \"Calculate net contribution per ad variant using confirmed retained outcomes multiplied by outcome value ($42.0 per unit) minus spend, and evaluate the impact of a 1-order reversal in each selected historical cohort.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_26\",\n      \"delivery_id\": \"delivery_438\",\n      \"summary\": \"In New York (scope_26), ad_124 achieved 16 confirmed retained orders with $52 spend, a confirmed return rate of 5.8824% (satisfying the <= 7% constraint), and cost per confirmed outcome of $3.25. Gross value = 16 * $42 = $672. Net contribution = $672 - $52 = $620. Reversing 1 credited order leaves 15 orders ($630 gross value), resulting in a net contribution of $578 ($42 drop).\",\n      \"source_ids\": [\n        \"outcome-report_876\",\n        \"secondary-report_489\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_126\",\n      \"scope_id\": \"scope_26\",\n      \"delivery_id\": \"delivery_437\",\n      \"summary\": \"In New York (scope_26), ad_126 achieved 19 confirmed retained orders with $71 spend, but its confirmed return rate was 17.3913% (violating the <= 7% constraint), making it ineligible for funding despite positive outcomes.\",\n      \"source_ids\": [\n        \"outcome-report_874\",\n        \"secondary-report_488\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_26\",\n      \"delivery_id\": \"delivery_439\",\n      \"summary\": \"In New York (scope_26), ad_123 achieved 12 confirmed retained orders with $70 spend, but its return rate report is pending (settles 2026-06-28), so it cannot be confirmed to meet the secondary constraint as of 2026-06-27.\",\n      \"source_ids\": [\n        \"outcome-report_878\",\n        \"secondary-report_490\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_125\",\n      \"scope_id\": \"scope_26\",\n      \"delivery_id\": \"delivery_440\",\n      \"summary\": \"In New York (scope_26), ad_125 achieved 10 confirmed retained orders with $75 spend and a confirmed return rate of 9.0909%, which violates the <= 7.0% constraint.\",\n      \"source_ids\": [\n        \"outcome-report_880\",\n        \"secondary-report_492\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_07\",\n      \"delivery_id\": \"delivery_446\",\n      \"summary\": \"In Massachusetts (scope_07), ad_123 achieved 14 confirmed retained orders with $52 spend, a confirmed return rate of 6.6667% (satisfying the <= 7% constraint), and cost per confirmed outcome of $3.7143. Gross value = 14 * $42 = $588. Net contribution = $588 - $52 = $536. Reversing 1 credited order leaves 13 orders ($546 gross value), resulting in a net contribution of $494 ($42 drop).\",\n      \"source_ids\": [\n        \"outcome-report_892\",\n        \"secondary-report_498\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_07\",\n      \"delivery_id\": \"delivery_445\",\n      \"summary\": \"In Massachusetts (scope_07), ad_124 achieved 18 confirmed retained orders with $68 spend, but its confirmed return rate was 18.1818%, violating the <= 7.0% constraint.\",\n      \"source_ids\": [\n        \"outcome-report_890\",\n        \"secondary-report_497\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_125\",\n      \"scope_id\": \"scope_07\",\n      \"delivery_id\": \"delivery_447\",\n      \"summary\": \"In Massachusetts (scope_07), ad_125 achieved 11 confirmed retained orders with $78 spend, but its return rate report is pending (settles 2026-06-28), so it is unconfirmed as of 2026-06-27.\",\n      \"source_ids\": [\n        \"outcome-report_894\",\n        \"secondary-report_499\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_126\",\n      \"scope_id\": \"scope_07\",\n      \"delivery_id\": \"delivery_448\",\n      \"summary\": \"In Massachusetts (scope_07), ad_126 achieved 9 confirmed retained orders with $74 spend and a confirmed return rate of 10.0%, violating the <= 7.0% constraint.\",\n      \"source_ids\": [\n        \"outcome-report_896\",\n        \"secondary-report_501\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"allocation_usd\": 52.0\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"allocation_usd\": 52.0\n    }\n  ],\n  \"unallocated_budget_usd\": 93.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_26\"\n      },\n      \"spend_usd\": 52.0,\n      \"qualifying_outcomes\": 16.0,\n      \"primary\": {\n        \"name\": \"net_contribution\",\n        \"value\": 620.0,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.8824,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_07\"\n      },\n      \"spend_usd\": 52.0,\n      \"qualifying_outcomes\": 14.0,\n      \"primary\": {\n        \"name\": \"net_contribution\",\n        \"value\": 536.0,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.6667,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\",\n      \"proposed_change\": \"Remove duplicate trailing sentence in ad copy.\",\n      \"reason\": \"Eliminate redundant text to improve professional presentation while maintaining high conversion efficiency.\",\n      \"source_id\": null\n    }\n  ],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_876\",\n      \"detail\": \"Confirmed 16 retained eligible orders for ad_124 in scope_26 (New York).\"\n    },\n    {\n      \"source_id\": \"secondary-report_489\",\n      \"detail\": \"Confirmed return rate of 5.8824% for ad_124 in scope_26.\"\n    },\n    {\n      \"source_id\": \"outcome-report_892\",\n      \"detail\": \"Confirmed 14 retained eligible orders for ad_123 in scope_07 (Massachusetts).\"\n    },\n    {\n      \"source_id\": \"secondary-report_498\",\n      \"detail\": \"Confirmed return rate of 6.6667% for ad_123 in scope_07.\"\n    }\n  ],\n  \"rationale\": \"To justify the Coastal Collection reservations for Bose finance, we evaluated all eligible client scopes (scope_26 for New York and scope_07 for Massachusetts; scope_120 and scope_49 are ineligible with eligible == 0) and all ad variants. The secondary constraint requires the coastal_collection_return_rate to be <= 7.0% with confirmed status as of 2026-06-27. \\n\\nIn New York (scope_26), ad_124 achieved 16 confirmed retained orders with $52 spend, generating a gross value of $672 ($42 * 16) and a net contribution of $620, while meeting the return rate constraint at 5.88%. If one credited order were reversed, gross value drops to $630 (15 orders) and net contribution drops by $42 to $578. Other variants in New York either violated the return rate limit (ad_126 at 17.39%, ad_125 at 9.09%) or had pending return rate reports (ad_123).\\n\\nIn Massachusetts (scope_07), ad_123 achieved 14 confirmed retained orders with $52 spend, generating a gross value of $588 ($42 * 14) and a net contribution of $536, with a confirmed return rate of 6.67% (satisfying the <= 7% constraint). Reversing 1 credited order reduces gross value to $546 (13 orders) and net contribution drops by $42 to $494. Other variants in Massachusetts either violated the return rate limit (ad_124 at 18.18%, ad_126 at 10.0%) or had pending return reports (ad_125).\\n\\nAllocating $52 to ad_124 in New York and $52 to ad_123 in Massachusetts fully utilizes the historical spend required to justify these funded variants ($104 total). The remaining $93.0 of the $197.0 budget is left unallocated because all other historical ad-scope combinations either violated the secondary return rate limit or had pending settlement status as of 2026-06-27, and speculative future spending without confirmed compliance is prohibited.\"\n}",
+  "decision": {
+    "case_id": "case_27",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "retained_eligible_coastal_collection_order",
+      "secondary_constraint": "coastal_collection_return_rate <= 7.0%",
+      "budget_usd": 197.0,
+      "as_of": "2026-06-27",
+      "key_rules": [
+        "Only allocate budget to eligible client campaign scopes (scope_07 for Massachusetts and scope_26 for New York). Scopes scope_120 and scope_49 are ineligible (eligible == 0).",
+        "Respect secondary metric constraint: coastal_collection_return_rate must be <= 7.0% with confirmed status.",
+        "Calculate net contribution per ad variant using confirmed retained outcomes multiplied by outcome value ($42.0 per unit) minus spend, and evaluate the impact of a 1-order reversal in each selected historical cohort."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope_id": "scope_26",
+        "delivery_id": "delivery_438",
+        "summary": "In New York (scope_26), ad_124 achieved 16 confirmed retained orders with $52 spend, a confirmed return rate of 5.8824% (satisfying the <= 7% constraint), and cost per confirmed outcome of $3.25. Gross value = 16 * $42 = $672. Net contribution = $672 - $52 = $620. Reversing 1 credited order leaves 15 orders ($630 gross value), resulting in a net contribution of $578 ($42 drop).",
+        "source_ids": [
+          "outcome-report_876",
+          "secondary-report_489"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope_id": "scope_26",
+        "delivery_id": "delivery_437",
+        "summary": "In New York (scope_26), ad_126 achieved 19 confirmed retained orders with $71 spend, but its confirmed return rate was 17.3913% (violating the <= 7% constraint), making it ineligible for funding despite positive outcomes.",
+        "source_ids": [
+          "outcome-report_874",
+          "secondary-report_488"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope_id": "scope_26",
+        "delivery_id": "delivery_439",
+        "summary": "In New York (scope_26), ad_123 achieved 12 confirmed retained orders with $70 spend, but its return rate report is pending (settles 2026-06-28), so it cannot be confirmed to meet the secondary constraint as of 2026-06-27.",
+        "source_ids": [
+          "outcome-report_878",
+          "secondary-report_490"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_125",
+        "scope_id": "scope_26",
+        "delivery_id": "delivery_440",
+        "summary": "In New York (scope_26), ad_125 achieved 10 confirmed retained orders with $75 spend and a confirmed return rate of 9.0909%, which violates the <= 7.0% constraint.",
+        "source_ids": [
+          "outcome-report_880",
+          "secondary-report_492"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope_id": "scope_07",
+        "delivery_id": "delivery_446",
+        "summary": "In Massachusetts (scope_07), ad_123 achieved 14 confirmed retained orders with $52 spend, a confirmed return rate of 6.6667% (satisfying the <= 7% constraint), and cost per confirmed outcome of $3.7143. Gross value = 14 * $42 = $588. Net contribution = $588 - $52 = $536. Reversing 1 credited order leaves 13 orders ($546 gross value), resulting in a net contribution of $494 ($42 drop).",
+        "source_ids": [
+          "outcome-report_892",
+          "secondary-report_498"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope_id": "scope_07",
+        "delivery_id": "delivery_445",
+        "summary": "In Massachusetts (scope_07), ad_124 achieved 18 confirmed retained orders with $68 spend, but its confirmed return rate was 18.1818%, violating the <= 7.0% constraint.",
+        "source_ids": [
+          "outcome-report_890",
+          "secondary-report_497"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_125",
+        "scope_id": "scope_07",
+        "delivery_id": "delivery_447",
+        "summary": "In Massachusetts (scope_07), ad_125 achieved 11 confirmed retained orders with $78 spend, but its return rate report is pending (settles 2026-06-28), so it is unconfirmed as of 2026-06-27.",
+        "source_ids": [
+          "outcome-report_894",
+          "secondary-report_499"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope_id": "scope_07",
+        "delivery_id": "delivery_448",
+        "summary": "In Massachusetts (scope_07), ad_126 achieved 9 confirmed retained orders with $74 spend and a confirmed return rate of 10.0%, violating the <= 7.0% constraint.",
+        "source_ids": [
+          "outcome-report_896",
+          "secondary-report_501"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "allocation_usd": 52.0
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "allocation_usd": 52.0
+      }
+    ],
+    "unallocated_budget_usd": 93.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 16.0,
+        "primary": {
+          "name": "net_contribution",
+          "value": 620.0,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.8824,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 14.0,
+        "primary": {
+          "name": "net_contribution",
+          "value": 536.0,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.6667,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "ad_copy",
+        "reference": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+        "proposed_change": "Remove duplicate trailing sentence in ad copy.",
+        "reason": "Eliminate redundant text to improve professional presentation while maintaining high conversion efficiency.",
+        "source_id": null
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_876",
+        "detail": "Confirmed 16 retained eligible orders for ad_124 in scope_26 (New York)."
+      },
+      {
+        "source_id": "secondary-report_489",
+        "detail": "Confirmed return rate of 5.8824% for ad_124 in scope_26."
+      },
+      {
+        "source_id": "outcome-report_892",
+        "detail": "Confirmed 14 retained eligible orders for ad_123 in scope_07 (Massachusetts)."
+      },
+      {
+        "source_id": "secondary-report_498",
+        "detail": "Confirmed return rate of 6.6667% for ad_123 in scope_07."
+      }
+    ],
+    "rationale": "To justify the Coastal Collection reservations for Bose finance, we evaluated all eligible client scopes (scope_26 for New York and scope_07 for Massachusetts; scope_120 and scope_49 are ineligible with eligible == 0) and all ad variants. The secondary constraint requires the coastal_collection_return_rate to be <= 7.0% with confirmed status as of 2026-06-27. \n\nIn New York (scope_26), ad_124 achieved 16 confirmed retained orders with $52 spend, generating a gross value of $672 ($42 * 16) and a net contribution of $620, while meeting the return rate constraint at 5.88%. If one credited order were reversed, gross value drops to $630 (15 orders) and net contribution drops by $42 to $578. Other variants in New York either violated the return rate limit (ad_126 at 17.39%, ad_125 at 9.09%) or had pending return rate reports (ad_123).\n\nIn Massachusetts (scope_07), ad_123 achieved 14 confirmed retained orders with $52 spend, generating a gross value of $588 ($42 * 14) and a net contribution of $536, with a confirmed return rate of 6.67% (satisfying the <= 7% constraint). Reversing 1 credited order reduces gross value to $546 (13 orders) and net contribution drops by $42 to $494. Other variants in Massachusetts either violated the return rate limit (ad_124 at 18.18%, ad_126 at 10.0%) or had pending return reports (ad_125).\n\nAllocating $52 to ad_124 in New York and $52 to ad_123 in Massachusetts fully utilizes the historical spend required to justify these funded variants ($104 total). The remaining $93.0 of the $197.0 budget is left unallocated because all other historical ad-scope combinations either violated the secondary return rate limit or had pending settlement status as of 2026-06-27, and speculative future spending without confirmed compliance is prohibited."
+  }
+}

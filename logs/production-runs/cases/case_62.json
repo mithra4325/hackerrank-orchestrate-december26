@@ -1,0 +1,286 @@
+{
+  "case_id": "case_62",
+  "original_request": {
+    "case_id": "case_62",
+    "campaign_id": "campaign_29",
+    "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-07",
+    "decision_deadline": "2026-10-10",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "normalized_request": {
+    "case_id": "case_62",
+    "campaign_id": "campaign_29",
+    "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+    "as_of": "2026-10-07",
+    "decision_deadline": "2026-10-10",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_62\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-10-07\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-07 (and ad limits effective on or before 2026-10-07) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_674\",\n      \"delivery_id\": \"delivery_1345\",\n      \"summary\": \"Ad 135 in scope_674 has an ad limit of max_spend_usd = 0.0 effective on 2026-10-06 due to updated operations approval for worker slots being local and non-transferable. Therefore, remaining capacity and available spend for ad_135 in scope_674 is 0 USD.\",\n      \"source_ids\": [\n        \"ad-limit_138\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_675\",\n      \"delivery_id\": \"delivery_1346\",\n      \"summary\": \"Ad 136 in scope_675 has an approved backup capacity limit of max_spend_usd = 62.0 effective on 2026-10-06. Historical performance shows 80 confirmed qualifying outcomes with 60 test failures out of 580 denominator (secondary metric failure rate = 10.34%, which passes the <= 12% constraint).\",\n      \"source_ids\": [\n        \"ad-limit_140\",\n        \"delivery_1346\",\n        \"outcome-report_2835\",\n        \"secondary-report_1415\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_674\"\n      },\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"unavailable\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"unavailable\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": null\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"spend_usd\": 447.55,\n      \"qualifying_outcomes\": 80,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_137\",\n      \"detail\": \"Provisional allocation before review of worker slots for the assigned tests and review exercise on scope_674 / ad_135.\"\n    },\n    {\n      \"source_id\": \"ad-limit_138\",\n      \"detail\": \"Updated operations approval for worker slots for ad_135 in scope_674 sets max_spend_usd to 0.0 effective 2026-10-06.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Approved local backup capacity for ad_136 in scope_675 sets max_spend_usd to 62.0 effective 2026-10-06.\"\n    },\n    {\n      \"source_id\": \"delivery_1346\",\n      \"detail\": \"Delivery records for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed 80 first submitted reviews of passing agent change for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1415\",\n      \"detail\": \"Secondary report for ad_136 in scope_675 showing 60 failures / 580 denominator (10.34%).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads and scopes against spending limits, capacity, and secondary constraints as of 2026-10-07. For scope_674 (ad_135), the ad limit was explicitly updated to max_spend_usd = 0.0 on 2026-10-06 due to localized worker slot availability restrictions, leaving 0 capacity. For scope_675 (ad_136), an approved backup capacity limit of USD 62.0 is in effect (effective_on 2026-10-06). Ad 136 in scope_675 meets the secondary constraint with a first exercise test failure rate of 10.34% (below the 12.0% limit) and achieves a confirmed cost per outcome of $5.59 ($447.55 spend for 80 confirmed outcomes historically). We therefore allocate the maximum available verified capacity of $62.0 to ad_136 in scope_675. The remaining $63.0 of the $125.0 budget cannot be allocated because ad_135 has zero capacity due to operational limits, and scope_675 has reached its ad limit cap of $62.0.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid/unverified `source_id` in `evidence_refs[0]`: `ad-limit_137` does not exist in campaign `campaign_29` / case `case_62` by `2026-10-07`.",
+          "Numerical mismatch in `decision_metrics[0]` (ad_135@scope_674): `spend_usd`=0.0 != DB spend 447.55."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid/unverified `source_id` in `evidence_refs[0]`: `ad-limit_137` does not exist in campaign `campaign_29` / case `case_62` by `2026-10-07`.; Numerical mismatch in `decision_metrics[0]` (ad_135@scope_674): `spend_usd`=0.0 != DB spend 447.55."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_62",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_submitted_review_of_passing_agent_change",
+      "secondary_constraint": "first_exercise_test_failure_rate <= 12.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-10-07",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-10-07 (and ad limits effective on or before 2026-10-07) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope_id": "scope_674",
+        "delivery_id": "delivery_1345",
+        "summary": "Ad 135 in scope_674 has historical spend of 447.55 USD and generated 110 confirmed qualifying outcomes. However, ad limit ad-limit_138 sets max_spend_usd to 0.0 effective 2026-10-06 due to local worker slot availability restrictions.",
+        "source_ids": [
+          "delivery_1345",
+          "ad-limit_138"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope_id": "scope_675",
+        "delivery_id": "delivery_1346",
+        "summary": "Ad 136 in scope_675 has historical spend of 447.55 USD, generated 80 confirmed qualifying outcomes, and has an approved backup capacity limit (ad-limit_140) of max_spend_usd = 62.0 effective on 2026-10-06. The secondary metric first_exercise_test_failure_rate is 10.34% (60/580), which passes the <= 12% constraint.",
+        "source_ids": [
+          "delivery_1346",
+          "ad-limit_140",
+          "outcome-report_2835",
+          "secondary-report_1415"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_674"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.72,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_138",
+        "detail": "Updated operations approval for worker slots for ad_135 in scope_674 sets max_spend_usd to 0.0 effective 2026-10-06."
+      },
+      {
+        "source_id": "ad-limit_140",
+        "detail": "Approved local backup capacity for ad_136 in scope_675 sets max_spend_usd to 62.0 effective 2026-10-06."
+      },
+      {
+        "source_id": "delivery_1345",
+        "detail": "Delivery records for ad_135 in scope_674 showing historical spend of 447.55 USD."
+      },
+      {
+        "source_id": "delivery_1346",
+        "detail": "Delivery records for ad_136 in scope_675 showing historical spend of 447.55 USD."
+      },
+      {
+        "source_id": "outcome-report_2833",
+        "detail": "Confirmed 110 first submitted reviews of passing agent change for ad_135 in scope_674."
+      },
+      {
+        "source_id": "outcome-report_2835",
+        "detail": "Confirmed 80 first submitted reviews of passing agent change for ad_136 in scope_675."
+      },
+      {
+        "source_id": "secondary-report_1414",
+        "detail": "Secondary report for ad_135 in scope_674 showing test failure rate of 9.72% (70/720)."
+      },
+      {
+        "source_id": "secondary-report_1415",
+        "detail": "Secondary report for ad_136 in scope_675 showing test failure rate of 10.34% (60/580)."
+      }
+    ],
+    "rationale": "We evaluated all eligible campaign ads and scopes against spending limits, capacity, and secondary constraints as of 2026-10-07. For scope_674 (ad_135), the ad limit was explicitly updated to max_spend_usd = 0.0 on 2026-10-06 due to localized worker slot availability restrictions (ad-limit_138), leaving 0 capacity. For scope_675 (ad_136), an approved backup capacity limit of USD 62.0 is in effect (ad-limit_140). Ad 136 in scope_675 meets the secondary constraint with a first exercise test failure rate of 10.34% (below the 12.0% limit) and achieves a confirmed cost per outcome of $5.59 ($447.55 historical spend for 80 confirmed outcomes). We therefore allocate the maximum available verified capacity of $62.0 to ad_136 in scope_675. The remaining $63.0 of the $125.0 budget cannot be allocated because ad_135 has zero capacity due to operational limits, and scope_675 has reached its ad limit cap of $62.0."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:57:37+05:30",
+    "started_at": "2026-12-13T15:57:27+05:30",
+    "updated_at": "2026-12-13T15:57:37+05:30",
+    "completed_at": "2026-12-13T15:57:37+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 16765,
+    "agent_output_tokens": 3757,
+    "agent_total_tokens": 20522,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 16765,
+    "combined_output_tokens": 3757,
+    "combined_total_tokens": 20522
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-10-07` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_62\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n   "
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid/unverified `source_id` in `evidence_refs[0]`: `ad-limit_137` does not exist in campaign `",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid/unverified `source_id` in `evidence_refs[0]`: `ad-limit_137` does not exist in campaign `campaign_29` / case `case_62` by `2026-10-07`.\n2. Numerical mismatch in `decision_metrics[0]` (ad_135@scope_674): `spend_usd`=0.0 != DB spend 447.55.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_62\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n   "
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_62\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-10-07\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-07 (and ad limits effective on or before 2026-10-07) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_674\",\n      \"delivery_id\": \"delivery_1345\",\n      \"summary\": \"Ad 135 in scope_674 has an ad limit of max_spend_usd = 0.0 effective on 2026-10-06 due to updated operations approval for worker slots being local and non-transferable. Therefore, remaining capacity and available spend for ad_135 in scope_674 is 0 USD.\",\n      \"source_ids\": [\n        \"ad-limit_138\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_675\",\n      \"delivery_id\": \"delivery_1346\",\n      \"summary\": \"Ad 136 in scope_675 has an approved backup capacity limit of max_spend_usd = 62.0 effective on 2026-10-06. Historical performance shows 80 confirmed qualifying outcomes with 60 test failures out of 580 denominator (secondary metric failure rate = 10.34%, which passes the <= 12% constraint).\",\n      \"source_ids\": [\n        \"ad-limit_140\",\n        \"delivery_1346\",\n        \"outcome-report_2835\",\n        \"secondary-report_1415\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_674\"\n      },\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"unavailable\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"unavailable\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": null\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"spend_usd\": 447.55,\n      \"qualifying_outcomes\": 80,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_137\",\n      \"detail\": \"Provisional allocation before review of worker slots for the assigned tests and review exercise on scope_674 / ad_135.\"\n    },\n    {\n      \"source_id\": \"ad-limit_138\",\n      \"detail\": \"Updated operations approval for worker slots for ad_135 in scope_674 sets max_spend_usd to 0.0 effective 2026-10-06.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Approved local backup capacity for ad_136 in scope_675 sets max_spend_usd to 62.0 effective 2026-10-06.\"\n    },\n    {\n      \"source_id\": \"delivery_1346\",\n      \"detail\": \"Delivery records for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed 80 first submitted reviews of passing agent change for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1415\",\n      \"detail\": \"Secondary report for ad_136 in scope_675 showing 60 failures / 580 denominator (10.34%).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads and scopes against spending limits, capacity, and secondary constraints as of 2026-10-07. For scope_674 (ad_135), the ad limit was explicitly updated to max_spend_usd = 0.0 on 2026-10-06 due to localized worker slot availability restrictions, leaving 0 capacity. For scope_675 (ad_136), an approved backup capacity limit of USD 62.0 is in effect (effective_on 2026-10-06). Ad 136 in scope_675 meets the secondary constraint with a first exercise test failure rate of 10.34% (below the 12.0% limit) and achieves a confirmed cost per outcome of $5.59 ($447.55 spend for 80 confirmed outcomes historically). We therefore allocate the maximum available verified capacity of $62.0 to ad_136 in scope_675. The remaining $63.0 of the $125.0 budget cannot be allocated because ad_135 has zero capacity due to operational limits, and scope_675 has reached its ad limit cap of $62.0.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_62\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"first_exercise_test_failure_rate <= 12.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-10-07\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-07 (and ad limits effective on or before 2026-10-07) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope_id\": \"scope_674\",\n      \"delivery_id\": \"delivery_1345\",\n      \"summary\": \"Ad 135 in scope_674 has historical spend of 447.55 USD and generated 110 confirmed qualifying outcomes. However, ad limit ad-limit_138 sets max_spend_usd to 0.0 effective 2026-10-06 due to local worker slot availability restrictions.\",\n      \"source_ids\": [\n        \"delivery_1345\",\n        \"ad-limit_138\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope_id\": \"scope_675\",\n      \"delivery_id\": \"delivery_1346\",\n      \"summary\": \"Ad 136 in scope_675 has historical spend of 447.55 USD, generated 80 confirmed qualifying outcomes, and has an approved backup capacity limit (ad-limit_140) of max_spend_usd = 62.0 effective on 2026-10-06. The secondary metric first_exercise_test_failure_rate is 10.34% (60/580), which passes the <= 12% constraint.\",\n      \"source_ids\": [\n        \"delivery_1346\",\n        \"ad-limit_140\",\n        \"outcome-report_2835\",\n        \"secondary-report_1415\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"allocation_usd\": 62.0\n    }\n  ],\n  \"unallocated_budget_usd\": 63.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"scope\": {\n        \"scope_id\": \"scope_674\"\n      },\n      \"spend_usd\": 447.55,\n      \"qualifying_outcomes\": 110,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.07,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 9.72,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_136\",\n      \"scope\": {\n        \"scope_id\": \"scope_675\"\n      },\n      \"spend_usd\": 447.55,\n      \"qualifying_outcomes\": 80,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.59,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_exercise_test_failure_rate\",\n        \"value\": 10.34,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_138\",\n      \"detail\": \"Updated operations approval for worker slots for ad_135 in scope_674 sets max_spend_usd to 0.0 effective 2026-10-06.\"\n    },\n    {\n      \"source_id\": \"ad-limit_140\",\n      \"detail\": \"Approved local backup capacity for ad_136 in scope_675 sets max_spend_usd to 62.0 effective 2026-10-06.\"\n    },\n    {\n      \"source_id\": \"delivery_1345\",\n      \"detail\": \"Delivery records for ad_135 in scope_674 showing historical spend of 447.55 USD.\"\n    },\n    {\n      \"source_id\": \"delivery_1346\",\n      \"detail\": \"Delivery records for ad_136 in scope_675 showing historical spend of 447.55 USD.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2833\",\n      \"detail\": \"Confirmed 110 first submitted reviews of passing agent change for ad_135 in scope_674.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2835\",\n      \"detail\": \"Confirmed 80 first submitted reviews of passing agent change for ad_136 in scope_675.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1414\",\n      \"detail\": \"Secondary report for ad_135 in scope_674 showing test failure rate of 9.72% (70/720).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1415\",\n      \"detail\": \"Secondary report for ad_136 in scope_675 showing test failure rate of 10.34% (60/580).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign ads and scopes against spending limits, capacity, and secondary constraints as of 2026-10-07. For scope_674 (ad_135), the ad limit was explicitly updated to max_spend_usd = 0.0 on 2026-10-06 due to localized worker slot availability restrictions (ad-limit_138), leaving 0 capacity. For scope_675 (ad_136), an approved backup capacity limit of USD 62.0 is in effect (ad-limit_140). Ad 136 in scope_675 meets the secondary constraint with a first exercise test failure rate of 10.34% (below the 12.0% limit) and achieves a confirmed cost per outcome of $5.59 ($447.55 historical spend for 80 confirmed outcomes). We therefore allocate the maximum available verified capacity of $62.0 to ad_136 in scope_675. The remaining $63.0 of the $125.0 budget cannot be allocated because ad_135 has zero capacity due to operational limits, and scope_675 has reached its ad limit cap of $62.0.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

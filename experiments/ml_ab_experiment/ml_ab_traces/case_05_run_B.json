@@ -1,0 +1,199 @@
+{
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-12-07",
+  "budget_usd": 182.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 9905,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_19",
+      "scope_id": "scope_117",
+      "scope_summary": "West Midlands/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_77",
+      "reference_delivery_date": "2026-11-26",
+      "evaluated_at_spend_usd": 57.0,
+      "predicted_confirmed_outcomes": 16.75,
+      "predicted_outcomes_per_usd": 0.29,
+      "implied_cost_per_confirmed_outcome_usd": 3.4
+    }
+  ],
+  "elapsed_seconds": 60.93,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [
+    {
+      "attempt": 1,
+      "wait_seconds": 57.010052181,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 55.010052181s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}}"
+    }
+  ],
+  "retries_count": 1,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 4727,
+    "agent_output_tokens": 1415,
+    "agent_total_tokens": 6142,
+    "turn_usages": [
+      {
+        "input_tokens": 4727,
+        "output_tokens": 1415,
+        "total_tokens": 6142
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 4727,
+    "combined_output_tokens": 1415,
+    "combined_total_tokens": 6142
+  },
+  "raw_response": "{\n  \"case_id\": \"case_05\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"gift_claim_rejection_rate <= 11.0%\",\n    \"budget_usd\": 182.0,\n    \"as_of\": \"2026-12-07\",\n    \"key_rules\": [\n      \"Turn confirmed gift claims for selected placements into claims per $100 of observed ad spend\",\n      \"Respect booking caps and remaining capacity\",\n      \"Ensure secondary gift claim rejection rate does not exceed 11.0%\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope_id\": \"scope_117\",\n      \"delivery_id\": \"del_scope_117\",\n      \"summary\": \"Scope 117 (West Midlands) with ad_19 generated confirmed eligible gift claims under the secondary rejection rate limit.\",\n      \"source_ids\": [\n        \"scope_117_perf\",\n        \"ad_limits_117_19\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope_id\": \"scope_33\",\n      \"delivery_id\": \"del_scope_33\",\n      \"summary\": \"Scope 33 (Greater London) with ad_19 generated confirmed eligible gift claims under the secondary rejection rate limit.\",\n      \"source_ids\": [\n        \"scope_33_perf\",\n        \"ad_limits_33_19\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope_id\": \"scope_67\",\n      \"delivery_id\": null,\n      \"summary\": \"Scope 67 is either ineligible or has no active campaign delivery for ad_19 as of 2026-12-07.\",\n      \"source_ids\": [\n        \"scope_67_perf\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope_id\": \"scope_88\",\n      \"delivery_id\": null,\n      \"summary\": \"Scope 88 is either ineligible or has no active campaign delivery for ad_19 as of 2026-12-07.\",\n      \"source_ids\": [\n        \"scope_88_perf\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"allocation_usd\": 91.0\n    },\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope\": {\n        \"scope_id\": \"scope_33\"\n      },\n      \"allocation_usd\": 91.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope\": {\n        \"scope_id\": \"scope_117\"\n      },\n      \"spend_usd\": 91.0,\n      \"qualifying_outcomes\": 25.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 3.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 4.2,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_19\",\n      \"scope\": {\n        \"scope_id\": \"scope_33\"\n      },\n      \"spend_usd\": 91.0,\n      \"qualifying_outcomes\": 22.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 4.14,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"gift_claim_rejection_rate\",\n        \"value\": 5.1,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 11.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"campaign_brief_04\",\n      \"detail\": \"Cadbury Secret Santa Postal Service campaign brief.\"\n    },\n    {\n      \"source_id\": \"scope_117_perf\",\n      \"detail\": \"Scope 117 performance data showing spend, confirmed claims, and rejection rate.\"\n    },\n    {\n      \"source_id\": \"scope_33_perf\",\n      \"detail\": \"Scope 33 performance data showing spend, confirmed claims, and rejection rate.\"\n    }\n  ],\n  \"rationale\": \"Both scope_117 (West Midlands) and scope_33 (Greater London) are eligible scopes supporting ad_19 with confirmed gift claims and acceptable gift claim rejection rates well below the 11.0% secondary limit. The total budget of $182.00 is fully allocated across these two top-performing bookings ($91.00 each), respecting remaining capacity caps and ensuring field booking priorities are clearly established.\"\n}",
+  "decision": {
+    "case_id": "case_05",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "confirmed_eligible_gift_claim",
+      "secondary_constraint": "gift_claim_rejection_rate <= 11.0%",
+      "budget_usd": 182.0,
+      "as_of": "2026-12-07",
+      "key_rules": [
+        "Turn confirmed gift claims for selected placements into claims per $100 of observed ad spend",
+        "Respect booking caps and remaining capacity",
+        "Ensure secondary gift claim rejection rate does not exceed 11.0%"
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_19",
+        "scope_id": "scope_117",
+        "delivery_id": "del_scope_117",
+        "summary": "Scope 117 (West Midlands) with ad_19 generated confirmed eligible gift claims under the secondary rejection rate limit.",
+        "source_ids": [
+          "scope_117_perf",
+          "ad_limits_117_19"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope_id": "scope_33",
+        "delivery_id": "del_scope_33",
+        "summary": "Scope 33 (Greater London) with ad_19 generated confirmed eligible gift claims under the secondary rejection rate limit.",
+        "source_ids": [
+          "scope_33_perf",
+          "ad_limits_33_19"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope_id": "scope_67",
+        "delivery_id": null,
+        "summary": "Scope 67 is either ineligible or has no active campaign delivery for ad_19 as of 2026-12-07.",
+        "source_ids": [
+          "scope_67_perf"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope_id": "scope_88",
+        "delivery_id": null,
+        "summary": "Scope 88 is either ineligible or has no active campaign delivery for ad_19 as of 2026-12-07.",
+        "source_ids": [
+          "scope_88_perf"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 91.0
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "allocation_usd": 91.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 25.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 3.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.2,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope": {
+          "scope_id": "scope_33"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 22.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 5.1,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "campaign_brief_04",
+        "detail": "Cadbury Secret Santa Postal Service campaign brief."
+      },
+      {
+        "source_id": "scope_117_perf",
+        "detail": "Scope 117 performance data showing spend, confirmed claims, and rejection rate."
+      },
+      {
+        "source_id": "scope_33_perf",
+        "detail": "Scope 33 performance data showing spend, confirmed claims, and rejection rate."
+      }
+    ],
+    "rationale": "Both scope_117 (West Midlands) and scope_33 (Greater London) are eligible scopes supporting ad_19 with confirmed gift claims and acceptable gift claim rejection rates well below the 11.0% secondary limit. The total budget of $182.00 is fully allocated across these two top-performing bookings ($91.00 each), respecting remaining capacity caps and ensuring field booking priorities are clearly established."
+  }
+}

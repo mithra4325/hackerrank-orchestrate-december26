@@ -1,0 +1,1148 @@
+{
+  "case_id": "case_70",
+  "original_request": {
+    "case_id": "case_70",
+    "campaign_id": "campaign_20",
+    "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_70",
+    "campaign_id": "campaign_20",
+    "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.1-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_70\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-23\",\n    \"key_rules\": [\n      \"Only evidence reported on or before 2026-09-23 is valid.\",\n      \"Peer ads are benchmarks only and must not receive client budget.\",\n      \"Secondary metric (return rate) must be <= 10%.\",\n      \"Require at least 8 confirmed outcomes before funding an unproven option.\",\n      \"Total budget must be fully accounted for.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_351\",\n      \"delivery_id\": \"delivery_846\",\n      \"summary\": \"Ad 92 has 19 confirmed outcomes at a cost of $4.18 per outcome, with a return rate of 7.89%, which meets the secondary constraint.\",\n      \"source_ids\": [\n        \"outcome-report_1703\",\n        \"secondary-report_915\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_351\",\n      \"delivery_id\": \"delivery_847\",\n      \"summary\": \"Ad 93 has 10 confirmed outcomes at a cost of $7.95 per outcome, with a return rate of 7.69%, which meets the secondary constraint.\",\n      \"source_ids\": [\n        \"outcome-report_1701\",\n        \"secondary-report_916\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"spend_usd\": 79.45,\n      \"qualifying_outcomes\": 19,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1816,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.8947,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"spend_usd\": 79.45,\n      \"qualifying_outcomes\": 10,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.945,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.6923,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"creative_strategy\",\n      \"reference\": null,\n      \"proposed_change\": \"Maintain current creative for ad_92.\",\n      \"reason\": \"Ad 92 is the highest performing ad variant with a confirmed cost per outcome of $4.18, well below the peer benchmarks and the performance of ad_93.\",\n      \"source_id\": \"outcome-report_1703\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_96\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"scope_351\"\n      ],\n      \"decision_rule\": \"Test ad_92 (white shoe) against ad_96 (black shoe) to determine if colorway impacts retained order rates.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1703\",\n      \"detail\": \"Confirmed 19 retained orders for ad_92.\"\n    },\n    {\n      \"source_id\": \"secondary-report_915\",\n      \"detail\": \"Confirmed 7.89% return rate for ad_92.\"\n    }\n  ],\n  \"rationale\": \"Ad 92 is the clear winner based on confirmed outcomes and cost per outcome ($4.18 vs $7.95 for ad_93). Both ads meet the secondary return rate constraint. Given the client's need to maximize retained orders, the entire remaining $125 budget is allocated to ad_92 in scope_351, as it has demonstrated the lowest cost per confirmed outcome and meets all constraints.\"\n}",
+  "tool_calls": [
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_351",
+        "ad_id": "ad_92",
+        "as_of": "2026-09-23"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_351",
+        "as_of": "2026-09-23",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_92"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_92"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_94"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_96"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_96"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_218"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_219"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_173"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_93"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_93"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_70",
+        "as_of": "2026-09-23"
+      },
+      "has_error": false
+    }
+  ],
+  "tool_results": [
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_351",
+        "ad_id": "ad_92",
+        "as_of": "2026-09-23"
+      },
+      "result": {
+        "scope_id": "scope_351",
+        "ad_id": "ad_92",
+        "ad_source": "campaign",
+        "as_of": "2026-09-23",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": null,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": null,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_351",
+        "as_of": "2026-09-23",
+        "ad_id": null
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_351",
+          "case_id": "case_70",
+          "country": "US",
+          "region": "California",
+          "audience": "Air Monarch IV visitors who opened the size guide",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-US",
+          "age_band": "55+",
+          "eligible": 1,
+          "max_spend_usd": null
+        },
+        "as_of": "2026-09-23",
+        "deliveries_count": 2,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_846",
+            "scope_id": "scope_351",
+            "ad_id": "ad_92",
+            "ad_source": "campaign",
+            "brand": "Nike",
+            "delivery_date": "2026-09-12",
+            "impressions": 5725,
+            "clicks": 184,
+            "ctr_pct": 3.214,
+            "interactions": 259,
+            "video_starts": null,
+            "spend_usd": 79.45,
+            "confirmed_outcomes": 19,
+            "cost_per_confirmed_outcome_usd": 4.1816,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1703",
+                "event": "retained_eligible_air_monarch_iv_order",
+                "stage": "outcome",
+                "count": 19,
+                "reported_on": "2026-09-23",
+                "settles_on": null,
+                "measurement_definition": "Final unique qualifying outcomes after reconciliation.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1699",
+                "event": "air_monarch_order_placed",
+                "stage": "funnel",
+                "count": 38,
+                "reported_on": "2026-09-14",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_915",
+                "metric": "eligible_air_monarch_iv_return_rate",
+                "numerator": 3,
+                "denominator": 38,
+                "rate_pct": 7.8947,
+                "window_days": 7,
+                "reported_on": "2026-09-20",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          },
+          {
+            "delivery_id": "delivery_847",
+            "scope_id": "scope_351",
+            "ad_id": "ad_93",
+            "ad_source": "campaign",
+            "brand": "Nike",
+            "delivery_date": "2026-09-12",
+            "impressions": 7705,
+            "clicks": 216,
+            "ctr_pct": 2.8034,
+            "interactions": 262,
+            "video_starts": null,
+            "spend_usd": 79.45,
+            "confirmed_outcomes": 10,
+            "cost_per_confirmed_outcome_usd": 7.945,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1701",
+                "event": "retained_eligible_air_monarch_iv_order",
+                "stage": "outcome",
+                "count": 10,
+                "reported_on": "2026-09-20",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1700",
+                "event": "air_monarch_order_placed",
+                "stage": "funnel",
+                "count": 39,
+                "reported_on": "2026-09-13",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_916",
+                "metric": "eligible_air_monarch_iv_return_rate",
+                "numerator": 3,
+                "denominator": 39,
+                "rate_pct": 7.6923,
+                "window_days": 7,
+                "reported_on": "2026-09-19",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_92",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_846"
+            ],
+            "total_spend_usd": 79.45,
+            "total_impressions": 5725,
+            "total_clicks": 184,
+            "ctr_pct": 3.214,
+            "confirmed_outcomes": 19,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 4.1816
+          },
+          {
+            "ad_id": "ad_93",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_847"
+            ],
+            "total_spend_usd": 79.45,
+            "total_impressions": 7705,
+            "total_clicks": 216,
+            "ctr_pct": 2.8034,
+            "confirmed_outcomes": 10,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 7.945
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_92"
+      },
+      "result": {
+        "ad_id": "ad_92",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "cta": "Shop Now",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_92"
+      },
+      "result": {
+        "ad_id": "ad_92",
+        "brand": "Nike",
+        "creative_format": "single_image",
+        "media_paths_inspected": [
+          "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "cta": "Shop Now",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "product_visibility": "The image clearly displays a single Nike Air Monarch IV sneaker in a side profile view.",
+          "visual_composition": "The sneaker is centered against a plain white background, oriented horizontally facing left.",
+          "visible_text_in_image": [
+            "RCH",
+            "AIR"
+          ],
+          "people_objects_background": "The background is a solid, clean white with no other objects or people present.",
+          "visual_clarity": "The image is high-resolution, sharp, and well-lit, showing clear details of the shoe's texture, stitching, and branding.",
+          "alignment_with_ad_copy": "The image directly corresponds to the ad copy mentioning the Nike Air Monarch IV trainer.",
+          "notable_visual_details": [
+            "White leather upper",
+            "Navy blue Nike swoosh logo",
+            "Navy blue accents on the heel and sole",
+            "Visible 'AIR' branding on the midsole",
+            "Perforation details on the toe box and side panels",
+            "Pull tab on the heel"
+          ]
+        },
+        "usage": {
+          "input_tokens": 1242,
+          "output_tokens": 248,
+          "total_tokens": 1490
+        }
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_94"
+      },
+      "result": {
+        "ad_id": "ad_94",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "Get the gear that goes hard on and off the field. Nike Air Monarch IV",
+        "cta": "Shop Now",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_96"
+      },
+      "result": {
+        "ad_id": "ad_96",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+        "cta": "Shop Now",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-work-3422506447952881.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-work-3422506447952881.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_96"
+      },
+      "result": {
+        "ad_id": "ad_96",
+        "brand": "Nike",
+        "creative_format": "single_image",
+        "media_paths_inspected": [
+          "media/nike/air-monarch-work-3422506447952881.jpg"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+        "cta": "Shop Now",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "product_visibility": "The product is fully visible and centered in the frame.",
+          "visual_composition": "A single product shot of a black Nike sneaker against a plain white background, oriented from a side profile view.",
+          "visible_text_in_image": [
+            "AIR",
+            "ARCH"
+          ],
+          "people_objects_background": "The background is a solid, clean white. There are no people or other objects present.",
+          "visual_clarity": "The image is high-resolution, sharp, and clearly displays the texture and details of the shoe.",
+          "alignment_with_ad_copy": "The image directly showcases the Nike Air Monarch IV mentioned in the ad copy.",
+          "notable_visual_details": [
+            "All-black colorway",
+            "Nike swoosh logo on the side",
+            "Textured midsole with 'AIR' branding",
+            "Perforation details on the toe box and side panels",
+            "Pull tab on the heel"
+          ]
+        },
+        "usage": {
+          "input_tokens": 1237,
+          "output_tokens": 230,
+          "total_tokens": 1467
+        }
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_218"
+      },
+      "result": {
+        "ad_id": "ad_218",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+        "cta": "Shop Now",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-work-3422506447952881.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-work-3422506447952881.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_219"
+      },
+      "result": {
+        "ad_id": "ad_219",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "See available sizes for the Nike Air Monarch IV before ordering.",
+        "cta": "Shop Now",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_173"
+      },
+      "result": {
+        "ad_id": "ad_173",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "Check available Air Monarch IV sizes before ordering.\nA trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "cta": "Shop Now",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-on-and-off-field-1362780035846833.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_93"
+      },
+      "result": {
+        "ad_id": "ad_93",
+        "campaign_id": "campaign_20",
+        "brand": "Nike",
+        "ad_source": "campaign",
+        "ad_copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+        "cta": "See available sizes",
+        "creative_format": "single_image",
+        "media_paths": [
+          "media/nike/air-monarch-work-3422506447952881.jpg"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\nike\\air-monarch-work-3422506447952881.jpg"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "image"
+        ]
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_93"
+      },
+      "result": {
+        "ad_id": "ad_93",
+        "brand": "Nike",
+        "creative_format": "single_image",
+        "media_paths_inspected": [
+          "media/nike/air-monarch-work-3422506447952881.jpg"
+        ],
+        "missing_media_paths": [],
+        "ad_copy": "Get the gear not afraid to put in the work. Nike Air Monarch IV",
+        "cta": "See available sizes",
+        "model": "models/gemini-3.1-flash-lite",
+        "observations": {
+          "product_visibility": "The product is fully visible and centered in the frame.",
+          "visual_composition": "A single product shot of a black Nike sneaker against a plain white background, oriented from a side profile view.",
+          "visible_text_in_image": [
+            "AIR",
+            "ARCH"
+          ],
+          "people_objects_background": "The background is a solid, clean white. There are no people or other objects present.",
+          "visual_clarity": "The image is high-resolution, sharp, and clear with professional studio lighting.",
+          "alignment_with_ad_copy": "The image directly displays the Nike Air Monarch IV mentioned in the ad copy.",
+          "notable_visual_details": [
+            "All-black colorway",
+            "Nike Swoosh logo on the side",
+            "Textured sole",
+            "Lace-up closure",
+            "Pull tab on the heel"
+          ]
+        },
+        "usage": {
+          "input_tokens": 1238,
+          "output_tokens": 216,
+          "total_tokens": 1454
+        }
+      }
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_70",
+        "as_of": "2026-09-23"
+      },
+      "result": {
+        "case_id": "case_70",
+        "campaign_id": "campaign_20",
+        "as_of": "2026-09-23",
+        "fundable": false,
+        "client_objective": "cost_per_outcome",
+        "client_success_event": "retained_eligible_air_monarch_iv_order",
+        "client_secondary_metric": "eligible_air_monarch_iv_return_rate",
+        "comparability_rule": "Peer ads are benchmarks only and must NEVER receive client budget allocations. Use peer metrics as benchmarks only when objective, audience, and measurement window are comparable.",
+        "peer_benchmarks": [
+          {
+            "ad_id": "ad_95",
+            "ad_source": "peer",
+            "fundable": false,
+            "brand": "New Balance",
+            "campaign_id": "campaign_20",
+            "creative": {
+              "ad_copy": "Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.",
+              "cta": "Get Directions",
+              "media_paths": [
+                "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg"
+              ]
+            },
+            "scope": {
+              "scope_id": "scope_1091",
+              "country": "US",
+              "region": "California",
+              "audience": "Air Monarch IV shoppers checking size availability",
+              "platform": "Facebook",
+              "channel": "facebook_feed",
+              "device": "mobile",
+              "os": "iOS",
+              "language": "en-US",
+              "age_band": "18+"
+            },
+            "delivery": {
+              "delivery_id": "delivery_1977",
+              "delivery_date": "2026-09-16",
+              "impressions": 42723,
+              "clicks": 972,
+              "interactions": 1269,
+              "video_starts": null,
+              "spend_usd": 603.54
+            },
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_4155",
+                "event": "verified_in_store_footwear_sale",
+                "stage": "outcome",
+                "count": 72,
+                "reported_on": "2026-09-19",
+                "settles_on": null,
+                "measurement_definition": "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_4154",
+                "event": "engagement_interaction",
+                "stage": "funnel",
+                "count": 1269,
+                "reported_on": "2026-09-17",
+                "settles_on": null,
+                "measurement_definition": "All counted interactions, including clicks and reactions. Reporting window 2026-09-03 through 2026-09-16.",
+                "status": "confirmed"
+              }
+            ],
+            "cost_per_confirmed_outcome_usd": 8.3825,
+            "secondary_metrics": []
+          },
+          {
+            "ad_id": "ad_95",
+            "ad_source": "peer",
+            "fundable": false,
+            "brand": "New Balance",
+            "campaign_id": "campaign_20",
+            "creative": {
+              "ad_copy": "Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.",
+              "cta": "Get Directions",
+              "media_paths": [
+                "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg"
+              ]
+            },
+            "scope": {
+              "scope_id": "scope_1270",
+              "country": "US",
+              "region": "California",
+              "audience": "Air Monarch IV shoppers checking size availability",
+              "platform": "Facebook",
+              "channel": "facebook_feed",
+              "device": "mobile",
+              "os": "iOS",
+              "language": "en-US",
+              "age_band": "18+"
+            },
+            "delivery": {
+              "delivery_id": "delivery_2225",
+              "delivery_date": "2026-09-16",
+              "impressions": 23360,
+              "clicks": 705,
+              "interactions": 1000,
+              "video_starts": null,
+              "spend_usd": 337.85
+            },
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_4677",
+                "event": "verified_in_store_footwear_sale",
+                "stage": "outcome",
+                "count": 40,
+                "reported_on": "2026-09-19",
+                "settles_on": null,
+                "measurement_definition": "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_4676",
+                "event": "outbound_click",
+                "stage": "funnel",
+                "count": 705,
+                "reported_on": "2026-09-17",
+                "settles_on": null,
+                "measurement_definition": "Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.",
+                "status": "confirmed"
+              }
+            ],
+            "cost_per_confirmed_outcome_usd": 8.4463,
+            "secondary_metrics": []
+          },
+          {
+            "ad_id": "ad_95",
+            "ad_source": "peer",
+            "fundable": false,
+            "brand": "New Balance",
+            "campaign_id": "campaign_20",
+            "creative": {
+              "ad_copy": "Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.",
+              "cta": "Get Directions",
+              "media_paths": [
+                "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg"
+              ]
+            },
+            "scope": {
+              "scope_id": "scope_275",
+              "country": "US",
+              "region": "California",
+              "audience": "adults near participating footwear stores",
+              "platform": "Facebook",
+              "channel": "facebook_feed",
+              "device": "mobile",
+              "os": "iOS",
+              "language": "en",
+              "age_band": "18+"
+            },
+            "delivery": {
+              "delivery_id": "delivery_738",
+              "delivery_date": "2026-09-17",
+              "impressions": 28559,
+              "clicks": 395,
+              "interactions": 545,
+              "video_starts": null,
+              "spend_usd": 355.1
+            },
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1078",
+                "event": "verified_in_store_footwear_sale",
+                "stage": "outcome",
+                "count": 65,
+                "reported_on": "2026-09-20",
+                "settles_on": null,
+                "measurement_definition": "A campaign-linked footwear purchase at a participating store.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1077",
+                "event": "next_step_started",
+                "stage": "funnel",
+                "count": 220,
+                "reported_on": "2026-09-20",
+                "settles_on": null,
+                "measurement_definition": "Tracked starts of the next step in the peer exercise.",
+                "status": "confirmed"
+              }
+            ],
+            "cost_per_confirmed_outcome_usd": 5.4631,
+            "secondary_metrics": []
+          },
+          {
+            "ad_id": "ad_95",
+            "ad_source": "peer",
+            "fundable": false,
+            "brand": "New Balance",
+            "campaign_id": "campaign_20",
+            "creative": {
+              "ad_copy": "Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.",
+              "cta": "Get Directions",
+              "media_paths": [
+                "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg"
+              ]
+            },
+            "scope": {
+              "scope_id": "scope_276",
+              "country": "US",
+              "region": "New York",
+              "audience": "adults near participating footwear stores",
+              "platform": "Instagram",
+              "channel": "instagram_feed",
+              "device": "mobile",
+              "os": "Android",
+              "language": "en",
+              "age_band": "18+"
+            },
+            "delivery": {
+              "delivery_id": "delivery_739",
+              "delivery_date": "2026-09-17",
+              "impressions": 19507,
+              "clicks": 608,
+              "interactions": 732,
+              "video_starts": null,
+              "spend_usd": 309.56
+            },
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_1080",
+                "event": "verified_in_store_footwear_sale",
+                "stage": "outcome",
+                "count": 32,
+                "reported_on": "2026-09-20",
+                "settles_on": null,
+                "measurement_definition": "A campaign-linked footwear purchase at a participating store.",
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_1079",
+                "event": "next_step_started",
+                "stage": "funnel",
+                "count": 160,
+                "reported_on": "2026-09-20",
+                "settles_on": null,
+                "measurement_definition": "Tracked starts of the next step in the peer exercise.",
+                "status": "confirmed"
+              }
+            ],
+            "cost_per_confirmed_outcome_usd": 9.6738,
+            "secondary_metrics": []
+          }
+        ]
+      }
+    }
+  ],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
+  "regeneration_attempts": 0,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 2,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.1-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 5.0,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1.591083787s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '1s'}]}}"
+    },
+    {
+      "model": "models/gemini-3.1-flash-lite",
+      "attempt": 2,
+      "wait_seconds": 58.264526663,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 56.264526663s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '56s'}]}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_70",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_air_monarch_iv_order",
+      "secondary_constraint": "eligible_air_monarch_iv_return_rate <= 10.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-09-23",
+      "key_rules": [
+        "Only evidence reported on or before 2026-09-23 is valid.",
+        "Peer ads are benchmarks only and must not receive client budget.",
+        "Secondary metric (return rate) must be <= 10%.",
+        "Require at least 8 confirmed outcomes before funding an unproven option.",
+        "Total budget must be fully accounted for."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope_id": "scope_351",
+        "delivery_id": "delivery_846",
+        "summary": "Ad 92 has 19 confirmed outcomes at a cost of $4.18 per outcome, with a return rate of 7.89%, which meets the secondary constraint.",
+        "source_ids": [
+          "outcome-report_1703",
+          "secondary-report_915"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope_id": "scope_351",
+        "delivery_id": "delivery_847",
+        "summary": "Ad 93 has 10 confirmed outcomes at a cost of $7.95 per outcome, with a return rate of 7.69%, which meets the secondary constraint.",
+        "source_ids": [
+          "outcome-report_1701",
+          "secondary-report_916"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1816,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.8947,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.945,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.6923,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "creative_strategy",
+        "reference": null,
+        "proposed_change": "Maintain current creative for ad_92.",
+        "reason": "Ad 92 is the highest performing ad variant with a confirmed cost per outcome of $4.18, well below the peer benchmarks and the performance of ad_93.",
+        "source_id": "outcome-report_1703"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92",
+          "ad_96"
+        ],
+        "varied": [
+          "ad_copy",
+          "media_path"
+        ],
+        "held_fixed": [
+          "scope_351"
+        ],
+        "decision_rule": "Test ad_92 (white shoe) against ad_96 (black shoe) to determine if colorway impacts retained order rates."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "outcome-report_1703",
+        "detail": "Confirmed 19 retained orders for ad_92."
+      },
+      {
+        "source_id": "secondary-report_915",
+        "detail": "Confirmed 7.89% return rate for ad_92."
+      }
+    ],
+    "rationale": "Ad 92 is the clear winner based on confirmed outcomes and cost per outcome ($4.18 vs $7.95 for ad_93). Both ads meet the secondary return rate constraint. Given the client's need to maximize retained orders, the entire remaining $125 budget is allocated to ad_92 in scope_351, as it has demonstrated the lowest cost per confirmed outcome and meets all constraints."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:12:08+05:30",
+    "started_at": "2026-12-13T16:09:58+05:30",
+    "updated_at": "2026-12-13T16:12:08+05:30",
+    "completed_at": "2026-12-13T16:12:08+05:30"
+  },
+  "usage": {
+    "agent_turns": 17,
+    "agent_input_tokens": 168142,
+    "agent_output_tokens": 2498,
+    "agent_total_tokens": 170640,
+    "multimodal_calls": 3,
+    "multimodal_total_tokens": 4411,
+    "combined_input_tokens": 171859,
+    "combined_output_tokens": 3192,
+    "combined_total_tokens": 175051
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 13,
+      "remaining": 3
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-09-23` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-09-23` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 3,
+          "raw_text_preview": "{\n  \"case_id\": \"case_70\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"bud"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.1-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_70\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-23\",\n    \"key_rules\": [\n      \"Only evidence reported on or before 2026-09-23 is valid.\",\n      \"Peer ads are benchmarks only and must not receive client budget.\",\n      \"Secondary metric (return rate) must be <= 10%.\",\n      \"Require at least 8 confirmed outcomes before funding an unproven option.\",\n      \"Total budget must be fully accounted for.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_351\",\n      \"delivery_id\": \"delivery_846\",\n      \"summary\": \"Ad 92 has 19 confirmed outcomes at a cost of $4.18 per outcome, with a return rate of 7.89%, which meets the secondary constraint.\",\n      \"source_ids\": [\n        \"outcome-report_1703\",\n        \"secondary-report_915\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_351\",\n      \"delivery_id\": \"delivery_847\",\n      \"summary\": \"Ad 93 has 10 confirmed outcomes at a cost of $7.95 per outcome, with a return rate of 7.69%, which meets the secondary constraint.\",\n      \"source_ids\": [\n        \"outcome-report_1701\",\n        \"secondary-report_916\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"spend_usd\": 79.45,\n      \"qualifying_outcomes\": 19,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1816,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.8947,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_351\"\n      },\n      \"spend_usd\": 79.45,\n      \"qualifying_outcomes\": 10,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.945,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.6923,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"creative_strategy\",\n      \"reference\": null,\n      \"proposed_change\": \"Maintain current creative for ad_92.\",\n      \"reason\": \"Ad 92 is the highest performing ad variant with a confirmed cost per outcome of $4.18, well below the peer benchmarks and the performance of ad_93.\",\n      \"source_id\": \"outcome-report_1703\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_96\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"media_path\"\n      ],\n      \"held_fixed\": [\n        \"scope_351\"\n      ],\n      \"decision_rule\": \"Test ad_92 (white shoe) against ad_96 (black shoe) to determine if colorway impacts retained order rates.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"outcome-report_1703\",\n      \"detail\": \"Confirmed 19 retained orders for ad_92.\"\n    },\n    {\n      \"source_id\": \"secondary-report_915\",\n      \"detail\": \"Confirmed 7.89% return rate for ad_92.\"\n    }\n  ],\n  \"rationale\": \"Ad 92 is the clear winner based on confirmed outcomes and cost per outcome ($4.18 vs $7.95 for ad_93). Both ads meet the secondary return rate constraint. Given the client's need to maximize retained orders, the entire remaining $125 budget is allocated to ad_92 in scope_351, as it has demonstrated the lowest cost per confirmed outcome and meets all constraints.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

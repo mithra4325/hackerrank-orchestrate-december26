@@ -1,0 +1,313 @@
+{
+  "case_id": "case_72",
+  "original_request": {
+    "case_id": "case_72",
+    "campaign_id": "campaign_19",
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_72",
+    "campaign_id": "campaign_19",
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_72\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_paid_delivered_eligible_app_order\",\n    \"secondary_constraint\": \"first_order_delivery_failure_rate <= 10.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-11-21\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-11-21 (and ad limits effective on or before 2026-11-21) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope_id\": \"scope_1097\",\n      \"delivery_id\": \"delivery_1981\",\n      \"summary\": \"Ad 85 delivered in scope_1097 generated 147 confirmed first paid delivered eligible app orders from 2191 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $5.23. Its secondary metric first_order_delivery_failure_rate is 6.25% (14 failures out of 224 started orders), which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1981\",\n        \"outcome-report_4162\",\n        \"outcome-report_4163\",\n        \"secondary-report_2047\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_1097\",\n      \"delivery_id\": \"delivery_1982\",\n      \"summary\": \"Ad 86 delivered in scope_1097 generated 119 confirmed first paid delivered eligible app orders from 1868 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $6.46. Its secondary metric first_order_delivery_failure_rate is 6.90% (28 failures out of 406 started orders), which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1982\",\n        \"outcome-report_4164\",\n        \"outcome-report_4165\",\n        \"secondary-report_2048\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_91\",\n      \"scope_id\": \"scope_1096\",\n      \"delivery_id\": \"delivery_1984\",\n      \"summary\": \"Peer ad 91 (Meesho) delivered in scope_1096 (referenced by delivery_1984) generated 154 confirmed first paid delivered eligible app orders from 7098 clicks with a spend of $1387.82, achieving robust engagement and serving as a benchmark for setting engagement targets.\",\n      \"source_ids\": [\n        \"delivery_1984\",\n        \"outcome-report_4169\",\n        \"outcome-report_4170\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"spend_usd\": 768.74,\n      \"qualifying_outcomes\": 147,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.23,\n        \"unit\": \"USD per confirmed first paid delivered eligible app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.25,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"spend_usd\": 768.74,\n      \"qualifying_outcomes\": 119,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.46,\n        \"unit\": \"USD per confirmed first paid delivered eligible app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.90,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"Ad copy and offer prominence\",\n      \"reference\": \"ad_91\",\n      \"proposed_change\": \"Incorporate explicit value propositions regarding delivery convenience and first-order savings incentives inspired by peer ad formatting.\",\n      \"reason\": \"Peer ad 91 (Meesho) demonstrated strong engagement and conversion efficiency in delivery_1984 by highlighting clear first-order benefits and guarantees.\",\n      \"source_id\": \"delivery_1984\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_87\"\n      ],\n      \"varied\": [\n        \"Call to action (Shop Now vs See first-order offer)\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope (scope_1097)\",\n        \"Visual media asset\",\n        \"Primary ad copy\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Allocate rollout budget to the ad variant yielding the lowest cost per confirmed first paid delivered eligible app order while maintaining a first_order_delivery_failure_rate <= 10.0%.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 330.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1981\",\n      \"detail\": \"Historical delivery for ad_85 in scope_1097 showing 2191 clicks and $768.74 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4163\",\n      \"detail\": \"147 confirmed first paid delivered eligible app orders for delivery_1981.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2047\",\n      \"detail\": \"First order delivery failure rate numerator 14 and denominator 224 (6.25%) for delivery_1981.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Peer delivery reference (delivery_1984) for Meesho ad_9il showing 7098 clicks and 154 confirmed orders.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence available as of 2026-11-21, scope_1097 is the sole eligible scope with a max spend cap of $120.00. Between the eligible client ads tested in this scope, ad_85 (delivery_1981) achieved a superior cost per confirmed outcome ($5.23 per first paid delivered eligible app order) compared to ad_86 ($6.46), while comfortably satisfying the secondary constraint (first_order_delivery_failure_rate of 6.25% <= 10.0%). Therefore, the full $120.00 budget is allocated to ad_85 in scope_1097. Meesho's delivery_1984 serves as a strong peer benchmark, inspiring clear incentive formatting for future creative iterations.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid `source_id` `outcome-report_4169` in `evidence_based_findings[2]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid `source_id` `outcome-report_4169` in `evidence_based_findings[2]`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_72",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_paid_delivered_eligible_app_order",
+      "secondary_constraint": "first_order_delivery_failure_rate <= 10.0%",
+      "budget_usd": 120.0,
+      "as_of": "2026-11-21",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-11-21 (and ad limits effective on or before 2026-11-21) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope_id": "scope_1097",
+        "delivery_id": "delivery_1981",
+        "summary": "Ad 85 delivered in scope_1097 generated 147 confirmed first paid delivered eligible app orders from 2191 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $5.23. Its secondary metric first_order_delivery_failure_rate is 6.25% (14 failures out of 224 started orders), which successfully meets the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1981",
+          "outcome-report_4162",
+          "outcome-report_4163",
+          "secondary-report_2047"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope_id": "scope_1097",
+        "delivery_id": "delivery_1982",
+        "summary": "Ad 86 delivered in scope_1097 generated 119 confirmed first paid delivered eligible app orders from 1868 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $6.46. Its secondary metric first_order_delivery_failure_rate is 6.90% (28 failures out of 406 started orders), which successfully meets the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1982",
+          "outcome-report_4164",
+          "outcome-report_4165",
+          "secondary-report_2048"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_91",
+        "scope_id": "scope_1096",
+        "delivery_id": "delivery_1984",
+        "summary": "Peer ad 91 (Meesho) delivered in scope_1096 (referenced by delivery_1984) generated 154 confirmed first paid delivered eligible app orders from 7098 clicks with a spend of $1387.82, achieving robust engagement and serving as a benchmark for setting engagement targets.",
+        "source_ids": [
+          "delivery_1984",
+          "outcome-report_4170"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD per confirmed first paid delivered eligible app order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD per confirmed first paid delivered eligible app order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "Ad copy and offer prominence",
+        "reference": "ad_91",
+        "proposed_change": "Incorporate explicit value propositions regarding delivery convenience and first-order savings incentives inspired by peer ad formatting.",
+        "reason": "Peer ad 91 (Meesho) demonstrated strong engagement and conversion efficiency in delivery_1984 by highlighting clear first-order benefits and guarantees.",
+        "source_id": "delivery_1984"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_87"
+        ],
+        "varied": [
+          "Call to action (Shop Now vs See first-order offer)"
+        ],
+        "held_fixed": [
+          "Targeting scope (scope_1097)",
+          "Visual media asset",
+          "Primary ad copy"
+        ],
+        "finding": "",
+        "decision_rule": "Allocate rollout budget to the ad variant yielding the lowest cost per confirmed first paid delivered eligible app order while maintaining a first_order_delivery_failure_rate <= 10.0%.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 330.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1981",
+        "detail": "Historical delivery for ad_85 in scope_1097 showing 2191 clicks and $768.74 spend."
+      },
+      {
+        "source_id": "outcome-report_4163",
+        "detail": "147 confirmed first paid delivered eligible app orders for delivery_1981."
+      },
+      {
+        "source_id": "secondary-report_2047",
+        "detail": "First order delivery failure rate numerator 14 and denominator 224 (6.25%) for delivery_1981."
+      },
+      {
+        "source_id": "delivery_1984",
+        "detail": "Peer delivery reference (delivery_1984) for Meesho ad_91 showing 7098 clicks and 154 confirmed orders."
+      }
+    ],
+    "rationale": "Based on the evidence available as of 2026-11-21, scope_1097 is the sole eligible scope with a max spend cap of $120.00. Between the eligible client ads tested in this scope, ad_85 (delivery_1981) achieved a superior cost per confirmed outcome ($5.23 per first paid delivered eligible app order) compared to ad_86 ($6.46), while comfortably satisfying the secondary constraint (first_order_delivery_failure_rate of 6.25% <= 10.0%). Therefore, the full $120.00 budget is allocated to ad_85 in scope_1097. Meesho's delivery_1984 serves as a strong peer benchmark, inspiring clear incentive formatting for future creative iterations."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:13:25+05:30",
+    "started_at": "2026-12-13T16:13:15+05:30",
+    "updated_at": "2026-12-13T16:13:25+05:30",
+    "completed_at": "2026-12-13T16:13:25+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 25825,
+    "agent_output_tokens": 4350,
+    "agent_total_tokens": 30175,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 25825,
+    "combined_output_tokens": 4350,
+    "combined_total_tokens": 30175
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-11-21` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_72\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_paid_delivered_eligible_app_order\",\n    \"secondary_constraint\": \"first_order_delivery_failure_rate <= 10.0%\",\n    \"budg"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_4169` in `evidence_based_findings[2]`.\n\nPlease regenerate the",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_4169` in `evidence_based_findings[2]`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_72\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_paid_delivered_eligible_app_order\",\n    \"secondary_constraint\": \"first_order_delivery_failure_rate <= 10.0%\",\n    \"budg"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_72\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_paid_delivered_eligible_app_order\",\n    \"secondary_constraint\": \"first_order_delivery_failure_rate <= 10.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-11-21\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-11-21 (and ad limits effective on or before 2026-11-21) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope_id\": \"scope_1097\",\n      \"delivery_id\": \"delivery_1981\",\n      \"summary\": \"Ad 85 delivered in scope_1097 generated 147 confirmed first paid delivered eligible app orders from 2191 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $5.23. Its secondary metric first_order_delivery_failure_rate is 6.25% (14 failures out of 224 started orders), which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1981\",\n        \"outcome-report_4162\",\n        \"outcome-report_4163\",\n        \"secondary-report_2047\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_1097\",\n      \"delivery_id\": \"delivery_1982\",\n      \"summary\": \"Ad 86 delivered in scope_1097 generated 119 confirmed first paid delivered eligible app orders from 1868 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $6.46. Its secondary metric first_order_delivery_failure_rate is 6.90% (28 failures out of 406 started orders), which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1982\",\n        \"outcome-report_4164\",\n        \"outcome-report_4165\",\n        \"secondary-report_2048\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_91\",\n      \"scope_id\": \"scope_1096\",\n      \"delivery_id\": \"delivery_1984\",\n      \"summary\": \"Peer ad 91 (Meesho) delivered in scope_1096 (referenced by delivery_1984) generated 154 confirmed first paid delivered eligible app orders from 7098 clicks with a spend of $1387.82, achieving robust engagement and serving as a benchmark for setting engagement targets.\",\n      \"source_ids\": [\n        \"delivery_1984\",\n        \"outcome-report_4169\",\n        \"outcome-report_4170\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"spend_usd\": 768.74,\n      \"qualifying_outcomes\": 147,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.23,\n        \"unit\": \"USD per confirmed first paid delivered eligible app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.25,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"spend_usd\": 768.74,\n      \"qualifying_outcomes\": 119,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.46,\n        \"unit\": \"USD per confirmed first paid delivered eligible app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.90,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"Ad copy and offer prominence\",\n      \"reference\": \"ad_91\",\n      \"proposed_change\": \"Incorporate explicit value propositions regarding delivery convenience and first-order savings incentives inspired by peer ad formatting.\",\n      \"reason\": \"Peer ad 91 (Meesho) demonstrated strong engagement and conversion efficiency in delivery_1984 by highlighting clear first-order benefits and guarantees.\",\n      \"source_id\": \"delivery_1984\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_87\"\n      ],\n      \"varied\": [\n        \"Call to action (Shop Now vs See first-order offer)\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope (scope_1097)\",\n        \"Visual media asset\",\n        \"Primary ad copy\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Allocate rollout budget to the ad variant yielding the lowest cost per confirmed first paid delivered eligible app order while maintaining a first_order_delivery_failure_rate <= 10.0%.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 330.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1981\",\n      \"detail\": \"Historical delivery for ad_85 in scope_1097 showing 2191 clicks and $768.74 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4163\",\n      \"detail\": \"147 confirmed first paid delivered eligible app orders for delivery_1981.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2047\",\n      \"detail\": \"First order delivery failure rate numerator 14 and denominator 224 (6.25%) for delivery_1981.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Peer delivery reference (delivery_1984) for Meesho ad_9il showing 7098 clicks and 154 confirmed orders.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence available as of 2026-11-21, scope_1097 is the sole eligible scope with a max spend cap of $120.00. Between the eligible client ads tested in this scope, ad_85 (delivery_1981) achieved a superior cost per confirmed outcome ($5.23 per first paid delivered eligible app order) compared to ad_86 ($6.46), while comfortably satisfying the secondary constraint (first_order_delivery_failure_rate of 6.25% <= 10.0%). Therefore, the full $120.00 budget is allocated to ad_85 in scope_1097. Meesho's delivery_1984 serves as a strong peer benchmark, inspiring clear incentive formatting for future creative iterations.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_72\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_paid_delivered_eligible_app_order\",\n    \"secondary_constraint\": \"first_order_delivery_failure_rate <= 10.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-11-21\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-11-21 (and ad limits effective on or before 2026-11-21) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope_id\": \"scope_1097\",\n      \"delivery_id\": \"delivery_1981\",\n      \"summary\": \"Ad 85 delivered in scope_1097 generated 147 confirmed first paid delivered eligible app orders from 2191 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $5.23. Its secondary metric first_order_delivery_failure_rate is 6.25% (14 failures out of 224 started orders), which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1981\",\n        \"outcome-report_4162\",\n        \"outcome-report_4163\",\n        \"secondary-report_2047\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope_id\": \"scope_1097\",\n      \"delivery_id\": \"delivery_1982\",\n      \"summary\": \"Ad 86 delivered in scope_1097 generated 119 confirmed first paid delivered eligible app orders from 1868 clicks with a spend of $768.74, resulting in a cost per confirmed outcome of $6.46. Its secondary metric first_order_delivery_failure_rate is 6.90% (28 failures out of 406 started orders), which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1982\",\n        \"outcome-report_4164\",\n        \"outcome-report_4165\",\n        \"secondary-report_2048\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_91\",\n      \"scope_id\": \"scope_1096\",\n      \"delivery_id\": \"delivery_1984\",\n      \"summary\": \"Peer ad 91 (Meesho) delivered in scope_1096 (referenced by delivery_1984) generated 154 confirmed first paid delivered eligible app orders from 7098 clicks with a spend of $1387.82, achieving robust engagement and serving as a benchmark for setting engagement targets.\",\n      \"source_ids\": [\n        \"delivery_1984\",\n        \"outcome-report_4170\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"spend_usd\": 768.74,\n      \"qualifying_outcomes\": 147,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.23,\n        \"unit\": \"USD per confirmed first paid delivered eligible app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.25,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_86\",\n      \"scope\": {\n        \"scope_id\": \"scope_1097\"\n      },\n      \"spend_usd\": 768.74,\n      \"qualifying_outcomes\": 119,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.46,\n        \"unit\": \"USD per confirmed first paid delivered eligible app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"first_order_delivery_failure_rate\",\n        \"value\": 6.90,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"Ad copy and offer prominence\",\n      \"reference\": \"ad_91\",\n      \"proposed_change\": \"Incorporate explicit value propositions regarding delivery convenience and first-order savings incentives inspired by peer ad formatting.\",\n      \"reason\": \"Peer ad 91 (Meesho) demonstrated strong engagement and conversion efficiency in delivery_1984 by highlighting clear first-order benefits and guarantees.\",\n      \"source_id\": \"delivery_1984\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_85\",\n        \"ad_87\"\n      ],\n      \"varied\": [\n        \"Call to action (Shop Now vs See first-order offer)\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope (scope_1097)\",\n        \"Visual media asset\",\n        \"Primary ad copy\"\n      ],\n      \"finding\": \"\",\n      \"decision_rule\": \"Allocate rollout budget to the ad variant yielding the lowest cost per confirmed first paid delivered eligible app order while maintaining a first_order_delivery_failure_rate <= 10.0%.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 330.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1981\",\n      \"detail\": \"Historical delivery for ad_85 in scope_1097 showing 2191 clicks and $768.74 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4163\",\n      \"detail\": \"147 confirmed first paid delivered eligible app orders for delivery_1981.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2047\",\n      \"detail\": \"First order delivery failure rate numerator 14 and denominator 224 (6.25%) for delivery_1981.\"\n    },\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Peer delivery reference (delivery_1984) for Meesho ad_91 showing 7098 clicks and 154 confirmed orders.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence available as of 2026-11-21, scope_1097 is the sole eligible scope with a max spend cap of $120.00. Between the eligible client ads tested in this scope, ad_85 (delivery_1981) achieved a superior cost per confirmed outcome ($5.23 per first paid delivered eligible app order) compared to ad_86 ($6.46), while comfortably satisfying the secondary constraint (first_order_delivery_failure_rate of 6.25% <= 10.0%). Therefore, the full $120.00 budget is allocated to ad_85 in scope_1097. Meesho's delivery_1984 serves as a strong peer benchmark, inspiring clear incentive formatting for future creative iterations.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

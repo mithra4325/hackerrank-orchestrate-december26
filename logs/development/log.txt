@@ -1,0 +1,516 @@
+## [2026-12-12T21:38:58+05:30] SESSION START
+
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Repo Root: c:/Users/mithr/Downloads/hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Note: Top-level session; no parent agent.
+
+## [2026-12-12T21:39:15+05:30] Generate folder structure tree
+
+User Prompt:
+i need to make a tree of this folder structure
+
+Agent Response Summary:
+Inspected the workspace directory excluding .git and generated a full ASCII/Unicode directory tree of hackerrank-orchestrate-december26 (185 lines) suitable for copying and pasting into ChatGPT. Created log.txt for session tracking per AGENTS.md.
+
+Actions:
+- Ran PowerShell Get-ChildItem to check root files and git branch (main).
+- Ran Python script to generate a formatted directory tree excluding .git.
+- Created log.txt with UTF-8 encoding and LF line endings containing SESSION START and turn entries.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: log.txt (created)
+
+## [2026-12-12T22:05:30+05:30] Inspect case_scopes.sqlite schema and sample rows
+
+User Prompt:
+Inspect `dataset/case_scopes.sqlite` in read-only mode.
+
+Tell me:
+1. All table names.
+2. Every column name and its data type in each table.
+3. Approximately how many rows each table contains.
+4. Show 3 representative rows from each table.
+
+Do not modify the database or any project files. Do not write any solution code yet. Report the findings in the chat.
+
+Agent Response Summary:
+Inspected dataset/case_scopes.sqlite in read-only SQLite URI mode without modifying the database or project files. Reported the single table (case_scopes), all 13 columns with their SQLite types, exact row count (1,239), and 3 representative sample rows.
+
+Actions:
+- Executed read-only Python sqlite3 query (`mode=ro`) against dataset/case_scopes.sqlite to inspect sqlite_master, PRAGMA table_info("case_scopes"), COUNT(*), and LIMIT 10 sample rows.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: dataset/case_scopes.sqlite (read-only), log.txt (appended)
+
+## [2026-12-12T22:09:30+05:30] Inspect ad_limits.sqlite schema and sample rows
+
+User Prompt:
+Inspect `dataset/ad_limits.sqlite` in read-only mode. Report all table names, column names and data types, exact row counts, and three representative rows from each table. Do not modify any files.
+
+Agent Response Summary:
+Inspected dataset/ad_limits.sqlite in read-only SQLite URI mode (`mode=ro`) without modifying the database or project files. Reported the single table (ad_limits), all 8 columns with their SQLite types, exact row count (792), and 3 representative rows.
+
+Actions:
+- Executed read-only Python sqlite3 query (`mode=ro`) against dataset/ad_limits.sqlite to inspect sqlite_master, PRAGMA table_info("ad_limits"), COUNT(*), and LIMIT 10 sample rows.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: dataset/ad_limits.sqlite (read-only), log.txt (appended)
+
+## [2026-12-12T22:11:50+05:30] Inspect ads.sqlite schema and sample rows
+
+User Prompt:
+Inspect `dataset/ads.sqlite` in read-only mode.
+
+Report:
+1. All table names.
+2. Every column name and data type.
+3. Exact row count for each table.
+4. Three representative rows from each table.
+
+Do not modify the database or any project files. Report the findings in chat.
+
+Agent Response Summary:
+Inspected dataset/ads.sqlite in read-only SQLite URI mode (`mode=ro`) without modifying the database or project files. Reported the single table (ads), all 7 columns with their SQLite types, exact row count (221), and 3 representative rows.
+
+Actions:
+- Executed read-only Python sqlite3 query (`mode=ro`) against dataset/ads.sqlite to inspect sqlite_master, PRAGMA table_info("ads"), COUNT(*), and LIMIT 10 sample rows.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: dataset/ads.sqlite (read-only), log.txt (appended)
+
+## [2026-12-12T22:15:30+05:30] Complete data and project structure audit
+
+User Prompt:
+I need a COMPLETE data and project structure audit before we start implementing the solution. Inspect the entire repository, especially all remaining SQLite databases, CSV files, campaign briefs, media assets, and challenge documentation. (See full prompt for sections 1-6; no solution code or edits to databases/project files.)
+
+Agent Response Summary:
+Completed read-only audit of the remaining 5 SQLite databases (delivery_report, outcome_reports, secondary_reports, ab_tests, video_segment_metrics), all 4 CSV files, all 30 campaign briefs, the 88 media assets across 39 brand folders, and all challenge documentation files. Identified cross-table join relationships, null/pending semantics, multi-line carousel media_path formatting, peer scope conventions, and exact submission/output/evaluation requirements.
+
+Actions:
+- Queried delivery_report.sqlite, outcome_reports.sqlite, secondary_reports.sqlite, ab_tests.sqlite, and video_segment_metrics.sqlite in read-only mode (`mode=ro`) for schemas, row counts, NULL counts, and representative rows.
+- Inspected marketing_requests.csv, sample_marketing_requests.csv, sample_output.csv, and output.csv headers, row counts, and sample records.
+- Audited all 30 campaign briefs in dataset/campaign_briefs/ and all 88 files across 39 folders in dataset/media/.
+- Read README.md, problem_statement.md, SUBMISSION.md, AGENTS.md, agent_trace_instructions.md, dataset/output_json.md, code/main.py, code/evaluation/main.py, code/evaluation/evaluation.md, and code/evaluation/usage_report.md.
+- Verified cross-database referential relationships (peer scopes vs campaign scopes, multi-delivery A/B arms, and newline-delimited carousel media paths).
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: dataset/*.sqlite (read-only), dataset/*.csv, dataset/campaign_briefs/*.md, dataset/media/*, docs, log.txt (appended)
+
+## [2026-12-12T22:20:00+05:30] Implement data-loading and retrieval layer in code/main.py
+
+User Prompt:
+We are starting implementation. Work ONLY on `code/main.py` for this first phase. Build the foundational data-loading and retrieval layer for the marketing campaign agent... (see prompt for requirements 1-10 and __main__ test on case_01).
+
+Agent Response Summary:
+Implemented the foundational read-only data-loading and evidence-retrieval layer in code/main.py using only Python standard-library modules (csv, datetime, json, pathlib, re, sqlite3, contextlib, typing), resolving all paths relative to REPO_ROOT. Verified execution from both repo root and code/ subdirectory, multi-line media_path parsing, as_of cutoff enforcement, and NULL preservation on case_01.
+
+Actions:
+- Checked date formats across CSVs and SQLite tables (all YYYY-MM-DD) and verified case_01 linkages.
+- Wrote code/main.py with repo-root path resolution, CSV loaders, read-only SQLite connection helpers for all 8 databases, campaign brief parser, ad/scope/delivery/evidence retrieval functions with as_of filtering, NULL preservation, multi-line media_path splitting, and a __main__ test for case_01.
+- Ran `python code/main.py` from repo root and `python main.py` from `code/`; verified identical output and checked multiline media_path parsing on campaign_07 plus as_of cutoff enforcement.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py (created/populated), log.txt (appended)
+
+## [2026-12-12T22:28:30+05:30] Integrate google-genai Gemini client in code/main.py
+
+User Prompt:
+Continue implementing the project in `code/main.py`. Now integrate the Gemini API using the installed `google-genai` SDK. (Requirements 1-9: load GEMINI_API_KEY from .env securely, initialize client, check available free-tier models, create reusable prompt function, handle missing key/quota/API errors, run small smoke test.)
+
+Agent Response Summary:
+Integrated the google-genai SDK (v3.9.0) into code/main.py without modifying existing data-retrieval functions or datasets. Discovered .env currently uses key name GEMINNI_API_KEY (typo) and added safe loading with a RuntimeWarning fallback while prioritizing GEMINI_API_KEY. Verified available models via client.models.list(), noted 2.5-flash/2.5-flash-lite return 404 NOT_FOUND recommending models/gemini-3.5-flash-lite, and confirmed models/gemini-3.5-flash-lite (along with 3.5-flash through 3.8-flash and 3.1-flash-lite) succeeds. Ran smoke test and verified missing-key and quota error handling.
+
+Actions:
+- Checked .env key names safely (without printing secret values) and tested client.models.list() + candidate flash models.
+- Edited code/main.py to add GeminiIntegrationError hierarchy, load_gemini_api_key, create_gemini_client, list_available_gemini_models, select_free_tier_gemini_model, generate_gemini_response, run_gemini_smoke_test, and updated __main__ test.
+- Ran `python code/main.py` (selected models/gemini-3.5-flash-lite, 21 total tokens) and verified MissingGeminiApiKeyError and GeminiQuotaError handling + key redaction.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py (edited), log.txt (appended)
+
+## [2026-12-13T11:42:00+05:30] Build first marketing decision agent in code/main.py
+
+User Prompt:
+Continue in `code/main.py`. Build the first working marketing decision agent using the existing Gemini integration and data retrieval functions. Retrieve one complete marketing case using retrieve_case_evidence(), build structured prompt, instruct Gemini to analyze without inventing metrics or using post-as_of evidence, return structured JSON, parse/handle invalid JSON and API errors, test on case_01 only, do not modify retrieval functions or datasets, print response and token usage.
+
+Agent Response Summary:
+Implemented the first single-case marketing decision agent in code/main.py without modifying existing data-retrieval functions or datasets. Added InvalidAgentResponseError, optional response_mime_type support in generate_gemini_response, build_case_analysis_prompt, parse_agent_json_response, and analyze_marketing_case. Tested end-to-end on case_01 and verified JSON parser error handling.
+
+Actions:
+- Edited code/main.py to add InvalidAgentResponseError, response_mime_type parameter on generate_gemini_response, _AGENT_SYSTEM_INSTRUCTION, build_case_analysis_prompt, parse_agent_json_response, analyze_marketing_case, and updated __main__ to run case_01 only.
+- Ran `python code/main.py` on case_01 using models/gemini-3.5-flash-lite (input_tokens=8178, output_tokens=2631, total_tokens=10809).
+- Ran JSON parser validation tests confirming InvalidAgentResponseError on empty/malformed/incomplete JSON and clean handling of fenced JSON.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py (edited), log.txt (appended)
+
+## [2026-12-13T11:48:00+05:30] Status check on agent loop, tool registry, and system prompt builder
+
+User Prompt:
+is the agent looop done? is tool resitry complete? make the list of all tool given with funcitonality. and whats up with system prompt builder? do we hav e one yet?
+
+Agent Response Summary:
+Inspected code/main.py via AST and file reads to answer all four questions accurately. Reported that code/main.py currently implements a single-turn retrieval-then-prompt pipeline (not a multi-turn Gemini tool-calling loop or 500-case batch loop), has no formal tool registry or Gemini function-calling declarations yet, lists all existing retrieval/Gemini/decision functions by category, and uses a static _AGENT_SYSTEM_INSTRUCTION string alongside build_case_analysis_prompt() rather than a dynamic system prompt builder.
+
+Actions:
+- Parsed AST and read code/main.py lines 720-760 and 915-960 to verify implemented functions, constants, and control flow.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py (read-only), log.txt (appended)
+
+## [2026-12-13T12:35:00+05:30] Build agent tool layer and connect to Gemini AFC loop
+
+User Prompt:
+Read problem_statement.md, dataset/output_json.md, evaluation/evaluation.md, evaluation/usage_report.md, AGENTS.md, code/main.py, and inspect CSV headers and SQLite schemas. Build the 8 purpose-built agent tools (get_campaign_brief, get_scope_performance, get_ad_limits, get_creative_details, inspect_creative, get_ab_test_evidence, get_video_segment_evidence, get_peer_benchmarks), connect them to Gemini via Google GenAI SDK, and test on sample cases without running the 500-case batch.
+
+Agent Response Summary:
+Read all requested documentation, inspected CSV headers and SQLite CREATE TABLE schemas (identifying multi-snapshot rows in outcome_reports/secondary_reports and effective_on != reported_on rows in ad_limits), fixed the unquoted _AGENT_SYSTEM_INSTRUCTION string in code/main.py, implemented all 8 purpose-built tools reusing the existing retrieval layer, connected them to Gemini's AutomaticFunctionCallingConfig chat loop via build_agent_tools/run_agent_loop/analyze_case_with_tools, and verified all 9 unit/multimodal checks plus live tool-calling runs on case_01 and case_02.
+
+Actions:
+- Read problem_statement.md, dataset/output_json.md, code/evaluation/evaluation.md (empty), code/evaluation/usage_report.md (empty), AGENTS.md, and code/main.py.
+- Inspected CSV headers and SQLite schemas; verified multi-snapshot outcome/secondary reports, ad_limits effective_on != reported_on cases, google-genai AFC + JSON mode compatibility, and multimodal Part.from_bytes on .jpg/.mp4 assets (max file size 3.6 MB).
+- Edited code/main.py to fix _AGENT_SYSTEM_INSTRUCTION quoting, add Optional import, implement tool_get_campaign_brief, tool_get_scope_performance, tool_get_ad_limits, tool_get_creative_details, tool_inspect_creative, tool_get_ab_test_evidence, tool_get_video_segment_evidence, tool_get_peer_benchmarks, build_agent_tools, build_tool_agent_prompt, analyze_case_with_tools, and _run_tool_and_agent_tests; updated run_agent_loop with error classification and tool-call history extraction.
+- Executed `python code/main.py` (exit code 0, 38s): all 9 unit/multimodal checks passed and live AFC runs completed on case_01 (10 tool calls) and case_02 (5 tool calls).
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py (edited), log.txt (appended)
+
+## [2026-12-13T13:05:00+05:30] Compare Approach A (Full) vs Approach B (Minimal) context strategies
+
+User Prompt:
+Re-read problem_statement.md and inspect dataset/output_json.md, code/main.py, sample_marketing_requests.csv, sample_output.csv. Part 1: Improve _AGENT_SYSTEM_INSTRUCTION. Part 2: Implement Approach A (full initial context) and Approach B (minimal initial context) using the same agent loop, 8 tools, model, schema, and max_tool_calls. Part 3-4: Run both on 5 representative sample cases (10 runs total), measure tokens across all turns + multimodal, run deterministic checks, save traces, machine-readable results, and readable report at code/evaluation/context_strategy_comparison.md.
+
+Agent Response Summary:
+Re-read problem_statement.md, output_json.md, sample CSVs, and code/main.py; removed accidental duplicate block in code/main.py; updated _AGENT_SYSTEM_INSTRUCTION with complete-consideration, objective-specific, creative-inspection, and self-check rules; added multi-turn cumulative token tracking and 429 rate-limit retry handling to run_agent_loop and tool_inspect_creative; implemented build_approach_a_prompt, build_approach_b_prompt, analyze_case_with_strategy, deterministic evaluate_strategy_run, and run_context_strategy_comparison. Executed all 10 runs across case_01, case_02, case_03, case_12, and case_32 on models/gemini-3.5-flash-lite (max_tool_calls=16) and saved traces, JSON results, and markdown comparison report.
+
+Actions:
+- Inspected all 37 cases in sample_marketing_requests.csv and sample_output.csv to select 5 diverse cases (case_01, case_02, case_03, case_12, case_32).
+- Cleaned duplicate lines in code/main.py and verified multi-turn token capture on Chat AFC.
+- Edited code/main.py to update _AGENT_SYSTEM_INSTRUCTION, extract _OUTPUT_JSON_SCHEMA and _TOOL_DESCRIPTIONS, add _call_with_rate_limit_retry, multi-turn token tracking, build_approach_a_prompt, build_approach_b_prompt, analyze_case_with_strategy, evaluate_strategy_run, and run_context_strategy_comparison.
+- Ran `python code/main.py` (exit code 0, 4m24s) generating 10 traces in code/evaluation/context_strategy_traces/, code/evaluation/context_strategy_comparison.json, and code/evaluation/context_strategy_comparison.md.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py (edited), code/evaluation/context_strategy_comparison.json (created), code/evaluation/context_strategy_comparison.md (created), code/evaluation/context_strategy_traces/*.json (created, 10 files), log.txt (appended)
+
+## [2026-12-13T13:18:00+05:30] Build ML experimentation layer, audit, and model comparison
+
+User Prompt:
+Add a machine learning experimentation layer under code/ml/ (data_builder.py, features.py, train.py, predict.py, evaluation.py, model/). Phase 1: audit all 8 SQLite databases. Phase 2-3: define supportable non-leaky targets and temporal features. Phase 4-5: train & compare Dummy, Ridge, SVR, RandomForest, HistGradientBoosting + heuristic baseline using temporal and campaign-grouped validation. Phase 6-7: build code/ml/ package and write ml_data_audit.md, ml_model_comparison.md, ml_experiment_results.json without modifying output.csv, agent loop, 8 tools, or running the 500 scored cases.
+
+Agent Response Summary:
+Completed Phase 1-7 ML experimentation layer without modifying output.csv, main.py's agent loop, or the 8 tools. Audited all 8 SQLite databases (2,155 deliveries -> 1,998 unique settled campaign observations after removing 45 peer rows, 42 funnel-only rows, and 70 duplicate clones). Built leak-free point-in-time temporal features and compared DummyRegressor, prior-rate heuristic, Ridge, SVR (RBF), RandomForestRegressor, and HistGradientBoostingRegressor across within-campaign temporal, global temporal, and campaign-grouped 5-fold CV for both confirmed_outcomes and outcomes_per_usd. Saved trained artifacts under code/ml/model/ and wrote ml_data_audit.md, ml_model_comparison.md, and ml_experiment_results.json.
+
+Actions:
+- Checked installed ML packages (sklearn 1.7.2, numpy 2.3.4, pandas 2.3.3, scipy 1.16.2, joblib 1.5.2).
+- Ran Phase 1 SQLite audit and temporal structure verification across all 30 campaigns.
+- Created code/ml/__init__.py, data_builder.py, features.py, evaluation.py, train.py, and predict.py.
+- Executed `PYTHONPATH=code python -m ml.train` and `PYTHONPATH=code python -m ml.predict` (exit code 0, 2m8s), saving outcomes_model.joblib, rate_model.joblib, model_metadata.json, and code/evaluation/ml_experiment_results.json.
+- Verified predict.py edge cases (peer ad rejection, invalid IDs, strict as_of cutoff isolation).
+- Created code/evaluation/ml_data_audit.md and code/evaluation/ml_model_comparison.md.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/ml/* (created), code/ml/model/* (created), code/evaluation/ml_data_audit.md (created), code/evaluation/ml_model_comparison.md (created), code/evaluation/ml_experiment_results.json (created), log.txt (appended)
+
+## [2026-12-13T13:25:00+05:30] Audit ML train/test splitting and data leakage boundaries
+
+User Prompt:
+did u split train and test data properly? was there any dta leakage before the test?
+
+Agent Response Summary:
+Audited code/ml/data_builder.py, features.py, evaluation.py, train.py, and predict.py directly. Confirmed that point-in-time feature extraction and sklearn Pipeline preprocessing prevented target-delivery and scaler/encoder leakage, and exact clone deduplication removed 70 duplicate rows. Identified and documented 5 real split/leakage gaps: (1) no separate 3rd held-out test set beyond train/val, (2) saved final .joblib models refit on all 1,998 rows up to 2026-12-09 leak future weights when predict.py is called with an earlier as_of (e.g., 2026-06-05), (3) 474 within-campaign and 30 global train rows had outcome_reported_on >= validation start date, (4) prior_channel_* features in GroupKFold can read earlier rows from other campaigns in the same val fold, and (5) 19 near-duplicate rows share (ad_id, impressions, clicks, spend_usd) across different dates.
+
+Actions:
+- Executed temporal/deduplication audit script against the 1,998-row feature frame and splits.
+- Appended turn entry to log.txt with UTF-8 and LF line endings.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/ml/* (audited), log.txt (appended)
+## [2026-12-13T13:32:09+05:30] Rigorous zero-leakage ML evaluation and audit (v2.0.0)
+
+User Prompt:
+Modify the existing ML experiment to rigorously evaluate how accurately the models predict outcomes using the existing historical dataset under a 70/15/15 grouped random split, mandatory pre-evaluation leakage audit, and Experiment A (no date) vs Experiment B (train-only date-period categorical encoding), without integrating ML into the Gemini agent or modifying output.csv.
+
+Agent Response Summary:
+Preserved all v1 temporal reports under code/evaluation/*_v1_temporal.* and implemented the v2.0.0 zero-leakage pipeline in code/ml/ (assign_near_duplicate_groups, grouped_random_train_val_test_split with seed=42 yielding 1,399 train / 300 val / 299 test across 1,979 split groups, strictly train-isolated feature generation, and a mandatory 10-check leakage audit in code/ml/leakage_audit.py executed before final-test scoring). Updated code/ml/predict.py for v2 metadata compatibility. All 10/10 leakage audit checks passed before evaluation and on independent post-run verification, seed=42 split indices and saved .joblib model predictions matched code/evaluation/ml_final_test_predictions.csv (4,784 rows across 299 test deliveries) and code/evaluation/ml_experiment_results.json identically. Evaluated DummyRegressor, RandomForestRegressor, HistGradientBoostingRegressor, and SVR across confirmed_outcomes and outcomes_per_usd in Experiments A and B, and wrote ml_leakage_audit.md, ml_data_audit.md, and ml_model_comparison.md.
+
+Actions:
+- Archived v1 temporal outputs to ml_data_audit_v1_temporal.md, ml_model_comparison_v1_temporal.md, and ml_experiment_results_v1_temporal.json.
+- Implemented near-duplicate connected-component grouping, train-isolated prior feature computation, 8-bin train-only date_period encoding, 70/15/15 grouped random split (seed=42), and 10-check leakage_audit.py.
+- Truncated leftover trailing lines in code/ml/train.py, verified py_compile on all code/ml/*.py modules, ran python -m ml.train and python -m ml.predict.
+- Independently verified seed=42 split parity, joblib-to-CSV prediction reproduction, 16/16 CSV-to-JSON metric matches, and 10/10 independent leakage audit pass.
+- Generated code/evaluation/ml_leakage_audit.md, ml_data_audit.md, ml_model_comparison.md, ml_experiment_results.json, and ml_final_test_predictions.csv.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/ml/*, code/evaluation/ml_leakage_audit.md, code/evaluation/ml_data_audit.md, code/evaluation/ml_model_comparison.md, code/evaluation/ml_experiment_results.json, code/evaluation/ml_final_test_predictions.csv, log.txt (appended)
+## [2026-12-13T14:18:05+05:30] Controlled A/B Experiment: Gemini Approach B vs. Approach B + Frozen HGB
+
+User Prompt:
+Run a controlled 15-case A/B experiment comparing Gemini Approach B alone (Run A) vs. Gemini Approach B + frozen HGB (A_no_date, hgb_d6_lr05) held-out test predictions (Run B), with strict ground-truth and held-out isolation, then produce code/evaluation/ml_gemini_ab_experiment.md with a KEEP ML / REMOVE ML / INCONCLUSIVE verdict.
+
+Agent Response Summary:
+Verified frozen v2.0.0-zero-leakage HGB artifacts without retraining, confirmed 24 of 37 sample cases had eligible held-out test predictions (delivery_date <= as_of and outcome_reported_on <= as_of), and uniformly sampled 15 cases (seed=42: case_04, 05, 06, 07, 08, 11, 12, 13, 14, 23, 27, 30, 31, 32, 35) without reading sample_output.csv. Executed all 30 runs (15 cases x 2 conditions) on models/gemini-3.5-flash-lite using Approach B in code/evaluation/run_ab_ml_experiment.py, saved all 30 raw traces in code/evaluation/ml_ab_traces/, and only then evaluated against dataset/sample_output.csv. Concluded REMOVE ML: adding advisory HGB predictions caused Gemini to skip tool retrieval on 13/14 completed Run B executions (avg 0.60 vs. 6.33 tool calls), dropped hard-constraint pass rate among completed runs from 6/7 (85.7%) to 5/14 (35.7%, with 0/9 funded >$0 runs compliant), increased invalid evidence_refs from 3 to 27, and worsened matched neither-503 allocation L1 error ($158.44 -> $188.67) and Jaccard (0.4444 -> 0.2222). Preserved production code/main.py, dataset/, and frozen HGB SHA-256 hashes unchanged.
+
+Actions:
+- Created code/evaluation/run_ab_ml_experiment.py (prepare, run, eval stages).
+- Saved preflight selection & isolation audit at code/evaluation/ml_ab_selection_and_isolation.json.
+- Executed 30 Gemini Approach B runs saving raw traces to code/evaluation/ml_ab_traces/{case_id}_run_{A|B}.json.
+- Ran post-hoc ground-truth evaluation saving code/evaluation/ml_ab_experiment_results.json and code/evaluation/ml_gemini_ab_experiment.md (REMOVE ML verdict).
+- Verified 30 trace files exist and frozen HGB SHA-256 checksums match pre-run checksums.
+- Appended turn entry to log.txt (UTF-8, LF).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/evaluation/run_ab_ml_experiment.py, code/evaluation/ml_ab_selection_and_isolation.json, code/evaluation/ml_ab_traces/*.json, code/evaluation/ml_ab_experiment_results.json, code/evaluation/ml_gemini_ab_experiment.md, log.txt (appended)
+## [2026-12-13T15:15:52+05:30] Validation, Verification, and Reliability Layer
+
+User Prompt:
+Implement a comprehensive validation, verification, and reliability layer around the existing Gemini marketing allocation agent (budget $1e-6, eligibility allowlist, capacity/auto-trim vs material regeneration, evidence/temporal/numerical/peer checks, objective math, secondary hard constraints, schema/semantic validation, CSV verification, session-preserving regeneration, tool budget reporting, API retries & model fallback, test suite, and code/evaluation/validation_reliability_report.md), keeping Gemini as decision-maker and strictly separated from ML. Later stopped live sample sweep at 16/37 cases ("16 is enough stop").
+
+Agent Response Summary:
+Implemented the zero-ML modular validation package under code/validation/ (ground_truth.py, validators.py, reliability.py, csv_validator.py, test_suite.py, run_all_verification.py) without modifying code/main.py, dataset/, or code/ml/. Verified all 15/15 unit, boundary, negative, CSV, regression, integration, and failure-injection tests in test_suite.py and all 37/37 gold ground-truth plans in dataset/sample_output.csv via validate_output_csv. On the live Gemini sample sweep (stopped at 16/37 cases per user instruction due to free-tier 250K TPM / 503 / 20 RPD throttling), 0/16 passed Round 0 and 12/16 regenerated/recovered and passed full validation (with 4 failing safely without fabrication after bounded recovery exhaustion); exported and verified 12/12 passing rows in code/evaluation/validation_sample_output.csv. Documented everything including unexecuted remaining 21 live cases and repeated-run tests in code/evaluation/validation_reliability_report.md.
+
+Actions:
+- Created code/validation/{__init__.py,ground_truth.py,validators.py,reliability.py,csv_validator.py,test_suite.py,run_all_verification.py}.
+- Executed unittest suite (15/15 passed) and offline 37-row sample_output.csv validation (37/37 passed).
+- Ran live run_validated_agent sweep up to 16 sample cases (12 passed after regeneration/fallback, 4 failed safely), saving traces in code/evaluation/validation_sample_runs/, passing subset CSV in code/evaluation/validation_sample_output.csv (12/12 valid), and JSON metrics in code/evaluation/validation_reliability_results.json.
+- Wrote code/evaluation/validation_reliability_report.md and appended turn entry to log.txt (UTF-8, LF).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/validation/*, code/evaluation/validation_sample_runs/*, code/evaluation/validation_sample_output.csv, code/evaluation/validation_reliability_results.json, code/evaluation/validation_reliability_report.md, log.txt (appended)
+## [2026-12-13T15:27:19+05:30] Core Agent Offline Case Analysis (Zero Gemini API Calls)
+
+User Prompt:
+Inspect all existing agent execution results and logs (16 validation sample runs, context strategy comparison traces, ml_ab_traces Run A) without making any Gemini API calls, analyze every case separating structural validation from decision quality, compare Approach A vs Approach B, identify recurring problems, and create code/evaluation/core_agent_case_analysis.md plus JSON summary.
+
+Agent Response Summary:
+Completed purely offline read-only audit of all 41 existing non-ML Gemini traces across 22 unique sample cases (16 Approach A+Validation runs in validation_sample_runs/, 10 paired Approach A/B runs in context_strategy_traces/, and 15 Approach B no-ML runs in ml_ab_traces/*_run_A.json). Re-verified all parsed decisions against SQLite DB truth and dataset/sample_output.csv, distinguishing structural validation from economic decision quality (7/12 passed Approach A runs matched ground truth identically while 5/12 were compliant yet sub-optimal due to historical-spend anchoring or sub-optimal CPO selection). Concluded that existing evidence sufficiently shows Approach A + Independent Validation outperforms Approach B (12/16 passed validation and $48.17 parsed L1 vs 4/20 and $108.55 for Approach B; 7.2x fewer tokens unvalidated), documented 7 recurring failure patterns and 4 pre-submission risks in code/evaluation/core_agent_case_analysis.md and core_agent_case_analysis.json.
+
+Actions:
+- Inspected all 41 existing non-ML traces, summary JSONs, reports, empty submission placeholders, and sample_output.csv without calling any Gemini API or modifying production/ML/dataset files.
+- Created code/evaluation/core_agent_case_analysis.json (full per-run DB & GT audit) and code/evaluation/core_agent_case_analysis.md.
+- Appended turn entry to log.txt (UTF-8, LF).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/evaluation/core_agent_case_analysis.md (created), code/evaluation/core_agent_case_analysis.json (created), log.txt (appended)
+## [2026-12-13T15:37:35+05:30] Finalise Core Approach A Marketing Allocation Agent
+
+User Prompt:
+Finalise the core Gemini marketing allocation agent using Approach A (full initial context), wire independent Python validation and session recovery cleanly without duplicating loops, keep tools optional, ensure zero ML integration in the production path, run verification tests, write code/evaluation/core_agent_finalisation_report.md, and update log.txt.
+
+Agent Response Summary:
+Finalised code/main.py and code/validation/reliability.py around Approach A + independent validation: added deterministic parse_and_validate_request, fixed retrieve_delivery_evidence to enforce both reported_on <= as_of and effective_on <= as_of on preloaded ad_limits, fixed temperature parameter in generate_gemini_response, tightened _AGENT_SYSTEM_INSTRUCTION and _OUTPUT_JSON_SCHEMA for primary objective names, net_value math, real ab_tests.comparison_id requirements, multi-ad scope cap sums, and anti-spend-anchoring, separated campaign_ads vs peer_ads_benchmarks_only + peer_evidence_up_to_as_of in build_approach_a_prompt, wired analyze_case_with_tools to run_validated_agent (Approach A + validation), and unified run_validated_agent on top of agent_main.run_agent_loop. Confirmed 0 ML references in production, 18/18 unit/integration tests pass, 5/5 representative sample bundles pass Approach A temporal/allowlist checks, and live case_01 probe hit HTTP 503 UNAVAILABLE and failed safely without fabrication. Documented all findings in code/evaluation/core_agent_finalisation_report.md.
+
+Actions:
+- Edited code/main.py (parse_and_validate_request, retrieve_delivery_evidence limits fix, generate_gemini_response temperature, _AGENT_SYSTEM_INSTRUCTION, _OUTPUT_JSON_SCHEMA, build_approach_a_prompt, run_agent_loop session reuse, analyze_case_with_strategy, analyze_case_with_tools).
+- Edited code/validation/reliability.py (reused agent_main.run_agent_loop across initial and regeneration turns, stored raw_responses).
+- Edited code/validation/test_suite.py (added 3 tests covering request parsing, Approach A contents/temporal limits/ML absence, and production analyze_case_with_tools flow).
+- Ran py_compile + python code/validation/test_suite.py (18/18 passed in 4.440s), offline 5-case Approach A verification (5/5 passed), ML static scan (0 hits), and bounded live case_01 probe (HTTP 503 UNAVAILABLE -> status='failed' safely).
+- Created code/evaluation/core_agent_finalisation_report.md.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py, code/validation/reliability.py, code/validation/test_suite.py, code/evaluation/core_agent_finalisation_report.md, log.txt (appended)
+## [2026-12-13T16:01:24+05:30] Final Project Completion — Production Pipeline, Storage, Evaluator & Live Batch Run
+
+User Prompt:
+Complete the remaining engineering work (core agent details, atomic checkpoint storage & session recovery, full independent validation, comprehensive offline tests, official evaluator, live Gemini API probe & production execution as capacity permits, all reports under code/evaluation/, Part 10 audit, and log.txt update) without packaging any submission ZIPs.
+
+Agent Response Summary:
+Completed full end-to-end production pipeline under Approach A + independent validation + atomic resumable storage, implemented the official evaluator (code/evaluation/main.py), fixed a missing-key UnboundLocalError bug in validate_schema (code/validation/validators.py), added request ambiguity tracking and tool-result recording (code/main.py, code/storage.py, code/validation/reliability.py), and verified 23/23 offline unit/integration/storage/regression tests (plus 0 ML imports across all 9 production files and 500/500 offline scored-case checks). Ran the live probe (models/gemini-3.5-flash-lite succeeded, 16 tokens) and executed the resumable production batch cleanly: 22 scored cases attempted before halting cleanly on Free-Tier PerDay quota exhaustion during case_64 (limit=20, retryDelay=77424s), with 21 completed/validated cases persisted to code/runs/production/cases/, exported to root output.csv (21/21 evaluator PASS; 847,675 total tokens), 1 failed (case_64), and 478 pending cleanly preserved for resumption.
+
+Actions:
+- Fixed validate_schema allocations bug in code/validation/validators.py and preserved tool results/request ambiguities/CLI in code/main.py.
+- Built code/storage.py (CaseExecutionStore, atomic checkpoints, corruption quarantine, restart context notes, probe_live_gemini_api, run_production_workload) and updated code/validation/reliability.py.
+- Built code/evaluation/main.py (37-sample regression + 500-case production evaluator) generating evaluation.md and usage_report.md.
+- Expanded code/validation/test_suite.py to 23 tests (all passing) and verified zero ML usage across all 9 production modules.
+- Ran python code/main.py (21/500 completed before Free-Tier PerDay halt on case_64; output.csv exported cleanly) and python code/evaluation/main.py (21/21 completed scored PASS, 37/37 sample regression PASS).
+- Created storage_and_session_report.md, validation_audit.md, production_execution_report.md, final_evaluation_report.md, evaluation.md, usage_report.md, and updated core_agent_finalisation_report.md.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/main.py, code/storage.py, code/validation/validators.py, code/validation/reliability.py, code/validation/test_suite.py, code/evaluation/main.py, code/evaluation/*.md, code/runs/production/*, output.csv, log.txt (appended)
+## [2026-12-13T16:23:17+05:30] Resumed Live Production Run With Updated API Key (Stopped cleanly by user at 34/500)
+
+User Prompt:
+Verify the new Gemini API key in .env without exposing it, probe models/gemini-3.5-flash-lite, resume the existing production checkpoint (--retry-failed, preserving the 21 completed cases and retrying case_64), monitor progress, and then stop cleanly on user request ("okay stiop"), reconstruct output.csv, run code/evaluation/main.py, update reports, and append log.txt.
+
+Agent Response Summary:
+Safely verified the updated key from .env (non-secret SHA-256 prefix check; zero key characters logged; noted GEMINNI_API_KEY env key name warning handled by loader fallback), passed the minimal live probe on models/gemini-3.5-flash-lite (16 tokens), skipped all 21 completed cases, retried and passed previously failed case_64, and advanced to 34 completed cases before stopping the background task cleanly on user instruction ("okay stiop"). Reconstructed root output.csv deterministically via --export-only (34 validated unique cases), ran python code/evaluation/main.py (34/34 completed scored rows PASS; 37/37 sample regression PASS), and updated evaluation.md, usage_report.md, production_execution_report.md, and final_evaluation_report.md.
+
+Actions:
+- Verified updated .env API key hash prefix cleanly and passed live probe on models/gemini-3.5-flash-lite (2026-12-13T16:08:33+05:30).
+- Ran resumable production batch (retry_failed=True), progressing from 21 to 34 completed cases (including retried case_64 through case_80, with case_75 failing on 503 UNAVAILABLE after fallback retries and 465 cases remaining pending).
+- Cancelled background execution cleanly upon user stop request, then ran python code/main.py --export-only (34/34 validated rows in output.csv) and python code/evaluation/main.py.
+- Updated code/evaluation/evaluation.md, usage_report.md, production_execution_report.md, and final_evaluation_report.md.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: output.csv, code/runs/production/*, code/evaluation/evaluation.md, code/evaluation/usage_report.md, code/evaluation/production_execution_report.md, code/evaluation/final_evaluation_report.md, log.txt (appended)
+## [2026-12-13T16:36:44+05:30] Run 3 Resumed Production Execution Through case_100 (49/500 Completed, 0 Failed)
+
+User Prompt:
+Verify the new .env Gemini API key without exposing it, probe models/gemini-3.5-flash-lite, resume from checkpoint skipping the 34 completed cases, retry failed API case case_75, process pending cases strictly up to and including case_100 (without running case_101+), track detailed execution/quality/API/evaluator statistics, export root output.csv, run python code/evaluation/main.py, update reports, and append log.txt (no ZIP archives).
+
+Agent Response Summary:
+Loaded updated .env key cleanly (SHA-256 prefix 72eaeff5af06; zero key characters logged), passed live probe on models/gemini-3.5-flash-lite (16 tokens), and executed all 15 remaining cases up to case_100 (retrying case_75 + 14 pending cases case_81..case_100) using target_case_ids filtering in code/storage.py. Achieved 15/15 (100%) completion in Run 3 with 11/15 (73.3%) Round 0 passes, 4/4 (100%) regeneration recoveries across 5 rounds, 40 tool calls, 68 API calls (plus 1 probe), and 659,167 tokens (only 2 transient 429 retries, 0 503 failures). Cumulative production progress reached 49/500 completed (all 49 cases <= case_100 PASS), 0 failed, 451 pending (>= case_101), 1,970,064 persisted total tokens, valid 49-row root output.csv, and 37/37 preserved offline sample regression.
+
+Actions:
+- Added target_case_ids, retry_api_failures_only, and attempted_details tracking to run_production_workload in code/storage.py (verified with py_compile).
+- Ran minimal probe + bounded Run 3 workload through case_100, saving per-case traces, run3_summary.json, and run3_detailed_stats.json under code/runs/production/.
+- Exported validated 49-row output.csv and executed python code/evaluation/main.py (49/49 completed scored rows PASS; 37/37 sample regression PASS).
+- Updated code/evaluation/evaluation.md, usage_report.md, production_execution_report.md, and final_evaluation_report.md.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (High)
+Branch: main
+Worktree: main
+Files: code/storage.py, output.csv, code/runs/production/*, code/evaluation/evaluation.md, code/evaluation/usage_report.md, code/evaluation/production_execution_report.md, code/evaluation/final_evaluation_report.md, log.txt (appended)
+## [2026-12-13T16:40:47+05:30] Final Project Audit, Documentation, and Packaging (Frozen at 49/500)
+
+User Prompt:
+Freeze production at 49/500 completed cases, audit repository portability/secrets/.gitignore, verify output.csv (49 valid rows), run offline evaluator and test suite, update READMEs and reports, and package output.csv, code.zip, and chat_transcript.zip with full archive verification.
+
+Agent Response Summary:
+Froze production execution at 49/500 completed cases (case_36..case_100, 0 failed, 451 pending case_101..case_643), verified zero hardcoded local paths in Python files and zero ML imports in production, created root .gitignore, code/.env.example, code/requirements.txt, and code/README.md (and updated root README.md), ran python code/evaluation/main.py (49/49 completed PASS; 37/37 sample regression PASS) and python code/validation/test_suite.py (23/23 OK), and packaged code.zip and chat_transcript.zip cleanly. Redacted Gemini API key patterns ([REDACTED_GEMINI_API_KEY]) from the staged Antigravity transcript.jsonl inside agent-trace.zip; note that because the Antigravity session abea365d-c8fe-4d54-8fab-560ac05d0aa1 was still active during packaging, the staged transcript.jsonl captures session history up to the start of this packaging turn.
+
+Actions:
+- Created .gitignore, code/.env.example, code/requirements.txt, code/README.md, and updated README.md.
+- Verified output.csv (49 unique validated rows, exact 8-column header) and ran python code/evaluation/main.py + python code/validation/test_suite.py (23/23 passed).
+- Redacted API keys in staged agent-trace/antigravity/abea365d-c8fe-4d54-8fab-560ac05d0aa1/.system_generated/logs/transcript.jsonl, created agent-trace.zip, packaged chat_transcript.zip (log.txt + agent-trace.zip), and packaged code.zip from code/ (excluding __pycache__, .pyc, .env, .tmp).
+- Verified both ZIPs via zipfile.testzip() and member-level secret scans.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen
+Branch: main
+Worktree: main
+Files: .gitignore, README.md, code/README.md, code/requirements.txt, code/.env.example, output.csv, code.zip, chat_transcript.zip, log.txt (appended)
+## [2026-12-13T17:03:27+05:30] Resumed Production Run 4 (Stopped by User at 52/500 Completed, 0 Failed)
+
+User Prompt:
+Resume pending production cases from existing checkpoint (49/500) without switching API keys or models, stop after 3 consecutive Gemini API failures or quota exhaustion, then save checkpoint/output.csv and run evaluator + offline tests (no ZIP packaging).
+
+Agent Response Summary:
+Resumed from case_101 on models/gemini-3.5-flash-lite with fallback_models=[] and max_consecutive_api_failures=3. Completed and validated 3 additional cases (case_101 with 1 transient 503 retry, case_102 with 1 regeneration, case_103 with 1 regeneration; +153,923 tokens across 17 API calls) before cancelling the background run cleanly on user instruction ("okay enough stop"). Reconstructed output.csv via --export-only (52 validated unique rows), ran python code/evaluation/main.py (52/52 completed scored PASS; 37/37 sample regression PASS), ran python code/validation/test_suite.py (23/23 OK), and updated reports without creating submission ZIPs.
+
+Actions:
+- Resumed run_production_workload from checkpoint (skipping 49 completed cases) on models/gemini-3.5-flash-lite.
+- Stopped background task on user command ("okay enough stop"), reconstructed output.csv (52/500 rows), and ran python code/evaluation/main.py + python code/validation/test_suite.py.
+- Updated evaluation.md, usage_report.md, production_execution_report.md, final_evaluation_report.md, and appended log.txt.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen
+Branch: main
+Worktree: main
+Files: output.csv, code/runs/production/*, code/evaluation/evaluation.md, code/evaluation/usage_report.md, code/evaluation/production_execution_report.md, code/evaluation/final_evaluation_report.md, log.txt (appended)
+## [2026-12-13T17:36:46+05:30] GitHub Repository Cleanup & Reorganisation
+
+User Prompt:
+Audit and organise the HackerRank Orchestrate repository for GitHub readiness without altering agent logic or running Gemini API calls: move challenge docs into problem-statement/, experiments into experiments/, tests into tests/, logs into logs/, output.csv into outputs/, remove obsolete ZIPs and caches, add documentation/ and README.md, verify portable paths, .gitignore, secrets, evaluator, and offline tests.
+
+Agent Response Summary:
+Reorganised repository cleanly while preserving 100% runtime compatibility and 52/500 persisted production results: removed obsolete code.zip, chat_transcript.zip, code/evaluation/.gitignore, and __pycache__ caches; moved challenge files to problem-statement/, ML/strategy/pilot experiments to experiments/, test_suite.py to tests/, production checkpoints to logs/production-runs/, log.txt to logs/development/log.txt, and output.csv to outputs/output.csv; created documentation/ (5 component docs), dataset/README.md, root .gitignore, .env.example, requirements.txt, and updated root README.md; updated portable paths in code/main.py, code/storage.py, code/evaluation/main.py, code/validation/run_all_verification.py, and tests/test_suite.py; verified 0 secret leaks, 23/23 offline tests, 52/52 evaluator PASS, and 37/37 sample regression PASS.
+
+Actions:
+- Removed obsolete ZIP archives and Python caches; organised problem-statement/, documentation/, experiments/, logs/, outputs/, and tests/.
+- Updated portable REPO_ROOT-relative paths across code/main.py, code/storage.py, code/evaluation/main.py, code/validation/run_all_verification.py, and tests/test_suite.py.
+- Verified py_compile, python code/main.py --export-only (52 rows), python code/evaluation/main.py, python tests/test_suite.py (23/23 OK), 0 secret leaks, and git status.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen
+Branch: main
+Worktree: main
+Files: README.md, .gitignore, .env.example, requirements.txt, problem-statement/*, documentation/*, dataset/README.md, code/*, experiments/*, logs/*, outputs/output.csv, tests/test_suite.py

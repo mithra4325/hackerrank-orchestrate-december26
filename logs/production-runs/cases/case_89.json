@@ -1,0 +1,297 @@
+{
+  "case_id": "case_89",
+  "original_request": {
+    "case_id": "case_89",
+    "campaign_id": "campaign_07",
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-16",
+    "decision_deadline": "2026-05-18",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_89",
+    "campaign_id": "campaign_07",
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+    "as_of": "2026-05-16",
+    "decision_deadline": "2026-05-18",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_89\",\n  \"objective_interpretation\": {\n      \"primary_objective\": \"cost_per_outcome\",\n      \"success_event\": \"retained_eligible_stack_case_order\",\n      \"secondary_constraint\": \"eligible_case_return_rate <= 10.0%\",\n      \"budget_usd\": 150.0,\n      \"as_of\": \"2026-05-16\",\n      \"key_rules\": [\n          \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n          \"Only evidence reported on or before 2026-05-16 (and ad limits effective on or before 2026-05-16) is included or valid.\",\n          \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n          \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd\"\n      ]\n  },\n  \"evidence_based_findings\": [\n      {\n          \"ad_variant_id\": \"ad_33\",\n          \"scope_id\": \"scope_154\",\n          \"delivery_id\": \"delivery_564\",\n          \"summary\": \"Control ad ad_33 ran in Mumbai with spend USD 686.16, generated 84 confirmed retained eligible orders (outcome-report_1184) and secondary return rate numerator 54 out of denominator 618 (8.74%, meeting the <= 10% constraint).\",\n          \"source_ids\": [\n              \"delivery_564\",\n              \"outcome-report_1184\",\n              \"secondary-report_654\"\n          ]\n      },\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"scope_id\": \"scope_154\",\n          \"delivery_id\": \"delivery_565\",\n          \"summary\": \"Treatment ad ad_153 (with opening caption 'Check your iPhone model before choosing a Stack Leatherette color.') ran in Mumbai with spend USD 686.16, generated 138 confirmed retained eligible orders (outcome-report_1186). Secondary return rate numerator is NULL with settlement on 2026-05-19 (secondary-report_655), so secondary status is pending as of 2026-05-16.\",\n          \"source_ids\": [\n              \"delivery_565\",\n              \"outcome-report_1186\",\n              \"secondary-report_655\"\n          ]\n      },\n      {\n          \"ad_variant_id\": \"ad_34\",\n          \"scope_id\": \"scope_155\",\n          \"delivery_id\": \"delivery_566\",\n          \"summary\": \"Ad ad_34 ran in Delhi NCR (ineligible scope scope_155, eligible = 0), generating 168 confirmed retained orders and 9.32% return rate.\",\n          \"source_ids\": [\n              \"delivery_566\",\n              \"outcome-report_1188\",\n              \"secondary-report_657\"\n          ]\n      }\n  ],\n  \"allocations\": [\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"scope\": {\n              \"scope_id\": \"scope_154\"\n          },\n          \"allocation_usd\": 0.0\n      }\n  ],\n  \"unallocated_budget_usd\": 150.0,\n  \"decision_metrics\": [\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"scope\": {\n              \"scope_id\": \"scope_154\"\n          },\n          \"spend_usd\": 686.16,\n          \"qualifying_outcomes\": 138,\n          \"primary\": {\n              \"name\": \"cost_per_outcome\",\n              \"value\": 4.97,\n              \"unit\": \"USD per retained eligible case order\",\n              \"status\": \"confirmed\"\n          },\n          \"secondary\": {\n              \"name\": \"eligible_case_return_rate\",\n              \"value\": null,\n              \"unit\": \"%\",\n              \"status\": \"pending\",\n              \"operator\": \"<=\",\n              \"limit\": 10.0,\n              \"meets_limit\": null\n          }\n      },\n      {\n          \"ad_variant_id\": \"ad_33\",\n          \"scope\": {\n              \"scope_id\": \"scope_154\"\n          },\n          \"spend_usd\": 686.16,\n          \"qualifying_outcomes\": 84,\n          \"primary\": {\n              \"name\": \"cost_per_outcome\",\n              \"value\": 8.17,\n              \"unit\": \"USD per retained eligible case order\",\n              \"status\": \"confirmed\"\n          },\n          \"secondary\": {\n              \"name\": \"eligible_case_return_rate\",\n              \"value\": 8.737864077669903,\n              \"unit\": \"%\",\n              \"status\": \"confirmed\",\n              \"operator\": \"<=\",\n              \"limit\": 10.0,\n              \"meets_limit\": true\n          }\n      }\n  ],\n  \"creative_recommendations\": [\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"element\": \"Opening caption line\",\n          \"reference\": \"ab-test_89\",\n          \"proposed_change\": \"Apply the creative edit (adding 'Check your iPhone model before choosing a Stack Leatherette color.') to Mumbai ads before the next flight once secondary metrics settle.\",\n          \"reason\": \"The A/B test variant (ad_153) successfully generated 138 confirmed retained eligible orders compared to 84 for control (ad_33), lowering cost per outcome from USD 8.17 to USD 4.97. However, because the secondary return rate numerator for ad_153 is pending settlement until 2026-05-19 (settles_on: 2026-05-19), the team cannot apply the rollout or fund new spend in Mumbai prior to that settlement under strict evidence rules as of 2026-05-16.\",\n          \"source_id\": \"ab-test_89\"\n      }\n  ],\n  \"comparisons\": [\n      {\n          \"status\": \"analyzed\",\n          \"comparison_id\": \"ab-test_89\",\n          \"arms\": [\n              \"arm_01 (ad_33)\",\n              \"arm_02 (ad_153)\"\n          ],\n          \"varied\": [\n              \"Added opening caption line: 'Check your iPhone model before choosing a Stack Leatherette color.'\"\n          ],\n          \"held_fixed\": [\n              \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"\n          ],\n          \"finding\": \"Arm B (ad_153) delivered 138 confirmed retained eligible orders at $4.97/order versus Arm A (ad_33) which delivered 84 confirmed retained eligible orders at $8.17/order. However, ad_153's secondary return rate numerator remains pending with settlement on 2026-05-19.\"\n      }\n  ],\n  \"evidence_refs\": [\n      {\n          \"source_id\": \"delivery_564\",\n          \"detail\": \"Control delivery in scope_154 for ad_33 with spend USD 686.16.\"\n      },\n      {\n          \"source_id\": \"delivery_565\",\n          \"detail\": \"Treatment delivery in scope_154 for ad_153 with spend USD 686.16.\"\n      },\n      {\n          \"source_id\": \"delivery_566\",\n          \"detail\": \"Delivery in ineligible scope_155 for ad_34.\"\n      },\n      {\n          \"source_id\": \"outcome-report_1184\",\n          \"detail\": \"84 confirmed retained eligible orders for delivery_564.\"\n      },\n      {\n          \"source_id\": \"outcome-report_1186\",\n          \"detail\": \"138 confirmed retained eligible orders for delivery_565.\"\n      },\n      {\n          \"source_id\": \"outcome-report_1188\",\n          \"detail\": \"168 confirmed retained eligible orders for delivery_566.\"\n      },\n      {\n          \"source_id\": \"secondary-report_654\",\n          \"detail\": \"Secondary return rate report for delivery_564: numerator 54, denominator 618 (8.74%).\"\n      },\n      {\n          \"source_id\": \"secondary-report_655\",\n          \"detail\": \"Secondary return rate report for delivery_565: numerator null, denominator 522, settles on 2026-05-19.\"\n      },\n      {\n          \"source_id\": \"secondary-report_657\",\n          \"detail\": \"Secondary return rate report for delivery_566: numerator 66, denominator 708.\"\n      },\n      {\n          \"source_id\": \"ab-test_89\",\n          \"comparison_id\": \"ab-test_89\",\n          \"detail\": \"A/B test details comparing control ad_33 and treatment ad_153 in Mumbai.\"\n      }\n  ],\n  \"rationale\": \"Reviewing the A/B report (ab-test_89) for retained eligible case orders in Mumbai (scope_154), the treatment ad (ad_153) significantly outperformed the control ad (ad_33), generating 138 confirmed retained eligible orders at $4.97 per outcome compared to 84 confirmed orders at $8.17 per outcome for the control. The creative edit ('Check your iPhone model before choosing a Stack Leatherette color.') is highly effective at driving qualifying orders. However, as of the as_of cutoff date of 2026-05-16, the secondary return rate for ad_153 (secondary-report_655) has a NULL numerator and a scheduled settlement date of 2026-05-19. Under strict evidence rules and policy requirements, pending secondary metrics cannot be treated as confirmed or compliant prior to settlement. Therefore, the team cannot apply the rollout or fund new allocations in Mumbai (scope_154) on 2026-05-16 before the return window settles on 2026-05-19. Consequently, $150.00 of the budget is left unallocated due to pending secondary compliance settlement as of as_of.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_89",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_stack_case_order",
+      "secondary_constraint": "eligible_case_return_rate <= 10.0%",
+      "budget_usd": 150.0,
+      "as_of": "2026-05-16",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-05-16 (and ad limits effective on or before 2026-05-16) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd"
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope_id": "scope_154",
+        "delivery_id": "delivery_564",
+        "summary": "Control ad ad_33 ran in Mumbai with spend USD 686.16, generated 84 confirmed retained eligible orders (outcome-report_1184) and secondary return rate numerator 54 out of denominator 618 (8.74%, meeting the <= 10% constraint).",
+        "source_ids": [
+          "delivery_564",
+          "outcome-report_1184",
+          "secondary-report_654"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope_id": "scope_154",
+        "delivery_id": "delivery_565",
+        "summary": "Treatment ad ad_153 (with opening caption 'Check your iPhone model before choosing a Stack Leatherette color.') ran in Mumbai with spend USD 686.16, generated 138 confirmed retained eligible orders (outcome-report_1186). Secondary return rate numerator is NULL with settlement on 2026-05-19 (secondary-report_655), so secondary status is pending as of 2026-05-16.",
+        "source_ids": [
+          "delivery_565",
+          "outcome-report_1186",
+          "secondary-report_655"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope_id": "scope_155",
+        "delivery_id": "delivery_566",
+        "summary": "Ad ad_34 ran in Delhi NCR (ineligible scope scope_155, eligible = 0), generating 168 confirmed retained orders and 9.32% return rate.",
+        "source_ids": [
+          "delivery_566",
+          "outcome-report_1188",
+          "secondary-report_657"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 0.0
+      }
+    ],
+    "unallocated_budget_usd": 150.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD per retained eligible case order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "%",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD per retained eligible case order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.737864077669903,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "Opening caption line",
+        "reference": "ab-test_89",
+        "proposed_change": "Apply the creative edit (adding 'Check your iPhone model before choosing a Stack Leatherette color.') to Mumbai ads before the next flight once secondary metrics settle.",
+        "reason": "The A/B test variant (ad_153) successfully generated 138 confirmed retained eligible orders compared to 84 for control (ad_33), lowering cost per outcome from USD 8.17 to USD 4.97. However, because the secondary return rate numerator for ad_153 is pending settlement until 2026-05-19 (settles_on: 2026-05-19), the team cannot apply the rollout or fund new spend in Mumbai prior to that settlement under strict evidence rules as of 2026-05-16.",
+        "source_id": "ab-test_89"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01 (ad_33)",
+          "arm_02 (ad_153)"
+        ],
+        "varied": [
+          "Added opening caption line: 'Check your iPhone model before choosing a Stack Leatherette color.'"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm B (ad_153) delivered 138 confirmed retained eligible orders at $4.97/order versus Arm A (ad_33) which delivered 84 confirmed retained eligible orders at $8.17/order. However, ad_153's secondary return rate numerator remains pending with settlement on 2026-05-19."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_564",
+        "detail": "Control delivery in scope_154 for ad_33 with spend USD 686.16."
+      },
+      {
+        "source_id": "delivery_565",
+        "detail": "Treatment delivery in scope_154 for ad_153 with spend USD 686.16."
+      },
+      {
+        "source_id": "delivery_566",
+        "detail": "Delivery in ineligible scope_155 for ad_34."
+      },
+      {
+        "source_id": "outcome-report_1184",
+        "detail": "84 confirmed retained eligible orders for delivery_564."
+      },
+      {
+        "source_id": "outcome-report_1186",
+        "detail": "138 confirmed retained eligible orders for delivery_565."
+      },
+      {
+        "source_id": "outcome-report_1188",
+        "detail": "168 confirmed retained eligible orders for delivery_566."
+      },
+      {
+        "source_id": "secondary-report_654",
+        "detail": "Secondary return rate report for delivery_564: numerator 54, denominator 618 (8.74%)."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "Secondary return rate report for delivery_565: numerator null, denominator 522, settles on 2026-05-19."
+      },
+      {
+        "source_id": "secondary-report_657",
+        "detail": "Secondary return rate report for delivery_566: numerator 66, denominator 708."
+      },
+      {
+        "source_id": "ab-test_89",
+        "comparison_id": "ab-test_89",
+        "detail": "A/B test details comparing control ad_33 and treatment ad_153 in Mumbai."
+      }
+    ],
+    "rationale": "Reviewing the A/B report (ab-test_89) for retained eligible case orders in Mumbai (scope_154), the treatment ad (ad_153) significantly outperformed the control ad (ad_33), generating 138 confirmed retained eligible orders at $4.97 per outcome compared to 84 confirmed orders at $8.17 per outcome for the control. The creative edit ('Check your iPhone model before choosing a Stack Leatherette color.') is highly effective at driving qualifying orders. However, as of the as_of cutoff date of 2026-05-16, the secondary return rate for ad_153 (secondary-report_655) has a NULL numerator and a scheduled settlement date of 2026-05-19. Under strict evidence rules and policy requirements, pending secondary metrics cannot be treated as confirmed or compliant prior to settlement. Therefore, the team cannot apply the rollout or fund new allocations in Mumbai (scope_154) on 2026-05-16 before the return window settles on 2026-05-19. Consequently, $150.00 of the budget is left unallocated due to pending secondary compliance settlement as of as_of."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:33:27+05:30",
+    "started_at": "2026-12-13T16:33:20+05:30",
+    "updated_at": "2026-12-13T16:33:27+05:30",
+    "completed_at": "2026-12-13T16:33:27+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 8419,
+    "agent_output_tokens": 2576,
+    "agent_total_tokens": 10995,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 8419,
+    "combined_output_tokens": 2576,
+    "combined_total_tokens": 10995
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-16` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_89\",\n  \"objective_interpretation\": {\n      \"primary_objective\": \"cost_per_outcome\",\n      \"success_event\": \"retained_eligible_stack_case_order\",\n      \"secondary_constraint\": \"eligible_case_return_rate <= 10.0%\",\n      \"budget_us"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_89\",\n  \"objective_interpretation\": {\n      \"primary_objective\": \"cost_per_outcome\",\n      \"success_event\": \"retained_eligible_stack_case_order\",\n      \"secondary_constraint\": \"eligible_case_return_rate <= 10.0%\",\n      \"budget_usd\": 150.0,\n      \"as_of\": \"2026-05-16\",\n      \"key_rules\": [\n          \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n          \"Only evidence reported on or before 2026-05-16 (and ad limits effective on or before 2026-05-16) is included or valid.\",\n          \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n          \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd\"\n      ]\n  },\n  \"evidence_based_findings\": [\n      {\n          \"ad_variant_id\": \"ad_33\",\n          \"scope_id\": \"scope_154\",\n          \"delivery_id\": \"delivery_564\",\n          \"summary\": \"Control ad ad_33 ran in Mumbai with spend USD 686.16, generated 84 confirmed retained eligible orders (outcome-report_1184) and secondary return rate numerator 54 out of denominator 618 (8.74%, meeting the <= 10% constraint).\",\n          \"source_ids\": [\n              \"delivery_564\",\n              \"outcome-report_1184\",\n              \"secondary-report_654\"\n          ]\n      },\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"scope_id\": \"scope_154\",\n          \"delivery_id\": \"delivery_565\",\n          \"summary\": \"Treatment ad ad_153 (with opening caption 'Check your iPhone model before choosing a Stack Leatherette color.') ran in Mumbai with spend USD 686.16, generated 138 confirmed retained eligible orders (outcome-report_1186). Secondary return rate numerator is NULL with settlement on 2026-05-19 (secondary-report_655), so secondary status is pending as of 2026-05-16.\",\n          \"source_ids\": [\n              \"delivery_565\",\n              \"outcome-report_1186\",\n              \"secondary-report_655\"\n          ]\n      },\n      {\n          \"ad_variant_id\": \"ad_34\",\n          \"scope_id\": \"scope_155\",\n          \"delivery_id\": \"delivery_566\",\n          \"summary\": \"Ad ad_34 ran in Delhi NCR (ineligible scope scope_155, eligible = 0), generating 168 confirmed retained orders and 9.32% return rate.\",\n          \"source_ids\": [\n              \"delivery_566\",\n              \"outcome-report_1188\",\n              \"secondary-report_657\"\n          ]\n      }\n  ],\n  \"allocations\": [\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"scope\": {\n              \"scope_id\": \"scope_154\"\n          },\n          \"allocation_usd\": 0.0\n      }\n  ],\n  \"unallocated_budget_usd\": 150.0,\n  \"decision_metrics\": [\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"scope\": {\n              \"scope_id\": \"scope_154\"\n          },\n          \"spend_usd\": 686.16,\n          \"qualifying_outcomes\": 138,\n          \"primary\": {\n              \"name\": \"cost_per_outcome\",\n              \"value\": 4.97,\n              \"unit\": \"USD per retained eligible case order\",\n              \"status\": \"confirmed\"\n          },\n          \"secondary\": {\n              \"name\": \"eligible_case_return_rate\",\n              \"value\": null,\n              \"unit\": \"%\",\n              \"status\": \"pending\",\n              \"operator\": \"<=\",\n              \"limit\": 10.0,\n              \"meets_limit\": null\n          }\n      },\n      {\n          \"ad_variant_id\": \"ad_33\",\n          \"scope\": {\n              \"scope_id\": \"scope_154\"\n          },\n          \"spend_usd\": 686.16,\n          \"qualifying_outcomes\": 84,\n          \"primary\": {\n              \"name\": \"cost_per_outcome\",\n              \"value\": 8.17,\n              \"unit\": \"USD per retained eligible case order\",\n              \"status\": \"confirmed\"\n          },\n          \"secondary\": {\n              \"name\": \"eligible_case_return_rate\",\n              \"value\": 8.737864077669903,\n              \"unit\": \"%\",\n              \"status\": \"confirmed\",\n              \"operator\": \"<=\",\n              \"limit\": 10.0,\n              \"meets_limit\": true\n          }\n      }\n  ],\n  \"creative_recommendations\": [\n      {\n          \"ad_variant_id\": \"ad_153\",\n          \"element\": \"Opening caption line\",\n          \"reference\": \"ab-test_89\",\n          \"proposed_change\": \"Apply the creative edit (adding 'Check your iPhone model before choosing a Stack Leatherette color.') to Mumbai ads before the next flight once secondary metrics settle.\",\n          \"reason\": \"The A/B test variant (ad_153) successfully generated 138 confirmed retained eligible orders compared to 84 for control (ad_33), lowering cost per outcome from USD 8.17 to USD 4.97. However, because the secondary return rate numerator for ad_153 is pending settlement until 2026-05-19 (settles_on: 2026-05-19), the team cannot apply the rollout or fund new spend in Mumbai prior to that settlement under strict evidence rules as of 2026-05-16.\",\n          \"source_id\": \"ab-test_89\"\n      }\n  ],\n  \"comparisons\": [\n      {\n          \"status\": \"analyzed\",\n          \"comparison_id\": \"ab-test_89\",\n          \"arms\": [\n              \"arm_01 (ad_33)\",\n              \"arm_02 (ad_153)\"\n          ],\n          \"varied\": [\n              \"Added opening caption line: 'Check your iPhone model before choosing a Stack Leatherette color.'\"\n          ],\n          \"held_fixed\": [\n              \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"\n          ],\n          \"finding\": \"Arm B (ad_153) delivered 138 confirmed retained eligible orders at $4.97/order versus Arm A (ad_33) which delivered 84 confirmed retained eligible orders at $8.17/order. However, ad_153's secondary return rate numerator remains pending with settlement on 2026-05-19.\"\n      }\n  ],\n  \"evidence_refs\": [\n      {\n          \"source_id\": \"delivery_564\",\n          \"detail\": \"Control delivery in scope_154 for ad_33 with spend USD 686.16.\"\n      },\n      {\n          \"source_id\": \"delivery_565\",\n          \"detail\": \"Treatment delivery in scope_154 for ad_153 with spend USD 686.16.\"\n      },\n      {\n          \"source_id\": \"delivery_566\",\n          \"detail\": \"Delivery in ineligible scope_155 for ad_34.\"\n      },\n      {\n          \"source_id\": \"outcome-report_1184\",\n          \"detail\": \"84 confirmed retained eligible orders for delivery_564.\"\n      },\n      {\n          \"source_id\": \"outcome-report_1186\",\n          \"detail\": \"138 confirmed retained eligible orders for delivery_565.\"\n      },\n      {\n          \"source_id\": \"outcome-report_1188\",\n          \"detail\": \"168 confirmed retained eligible orders for delivery_566.\"\n      },\n      {\n          \"source_id\": \"secondary-report_654\",\n          \"detail\": \"Secondary return rate report for delivery_564: numerator 54, denominator 618 (8.74%).\"\n      },\n      {\n          \"source_id\": \"secondary-report_655\",\n          \"detail\": \"Secondary return rate report for delivery_565: numerator null, denominator 522, settles on 2026-05-19.\"\n      },\n      {\n          \"source_id\": \"secondary-report_657\",\n          \"detail\": \"Secondary return rate report for delivery_566: numerator 66, denominator 708.\"\n      },\n      {\n          \"source_id\": \"ab-test_89\",\n          \"comparison_id\": \"ab-test_89\",\n          \"detail\": \"A/B test details comparing control ad_33 and treatment ad_153 in Mumbai.\"\n      }\n  ],\n  \"rationale\": \"Reviewing the A/B report (ab-test_89) for retained eligible case orders in Mumbai (scope_154), the treatment ad (ad_153) significantly outperformed the control ad (ad_33), generating 138 confirmed retained eligible orders at $4.97 per outcome compared to 84 confirmed orders at $8.17 per outcome for the control. The creative edit ('Check your iPhone model before choosing a Stack Leatherette color.') is highly effective at driving qualifying orders. However, as of the as_of cutoff date of 2026-05-16, the secondary return rate for ad_153 (secondary-report_655) has a NULL numerator and a scheduled settlement date of 2026-05-19. Under strict evidence rules and policy requirements, pending secondary metrics cannot be treated as confirmed or compliant prior to settlement. Therefore, the team cannot apply the rollout or fund new allocations in Mumbai (scope_154) on 2026-05-16 before the return window settles on 2026-05-19. Consequently, $150.00 of the budget is left unallocated due to pending secondary compliance settlement as of as_of.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

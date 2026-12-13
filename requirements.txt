@@ -1,0 +1,9 @@
+# Core production agent, validation, storage, and evaluator runtime
+google-genai>=1.0.0
+
+# Optional: only required by preserved historical ML experiment scripts under code/ml/
+# (Not imported or executed by the production agent path)
+# scikit-learn>=1.5.0
+# joblib>=1.4.0
+# numpy>=1.26.0
+# pandas>=2.2.0

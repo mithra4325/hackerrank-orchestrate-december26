@@ -1,0 +1,2624 @@
+{
+  "experiment_name": "ML_Gemini_Approach_B_AB_Experiment",
+  "selection": {
+    "seed": 42,
+    "method": "uniform_random_without_replacement_over_eligible_held_out_pool",
+    "candidate_pool_size": 24,
+    "selected_case_ids": [
+      "case_04",
+      "case_05",
+      "case_06",
+      "case_07",
+      "case_08",
+      "case_11",
+      "case_12",
+      "case_13",
+      "case_14",
+      "case_23",
+      "case_27",
+      "case_30",
+      "case_31",
+      "case_32",
+      "case_35"
+    ]
+  },
+  "frozen_ml_info": {
+    "model_version": "2.0.0-zero-leakage",
+    "split_protocol": "grouped_random_70_15_15",
+    "random_seed": 42,
+    "outcomes_algorithm": "hist_gradient_boosting",
+    "outcomes_config": "hgb_d6_lr05",
+    "outcomes_val_mae": 24.2757,
+    "outcomes_test_mae": 23.3839,
+    "outcomes_test_rmse": 36.828,
+    "rate_algorithm": "hist_gradient_boosting",
+    "rate_config": "hgb_d6_lr05",
+    "rate_val_mae": 0.0577,
+    "rate_test_mae": 0.055,
+    "rate_test_rmse": 0.071,
+    "artifact_sha256": {
+      "model_metadata.json": "e5764391a6f36eca8e9445fde43745b708b15a4455b0ef312696ee5b9ad1e822",
+      "outcomes_model.joblib": "0f13d33f25a45bb6bdfee534273ef5c93961a175bd65c34bcb7e24995c38feab",
+      "rate_model.joblib": "9bc7bc911e6939e4c1dc799222911510c5fbbb128796fc690c8671bfe9d70c39",
+      "ml_final_test_predictions.csv": "b8d92d8dc8355f4fdbf2fdddc48e4cbcfda6e8dc93406cdc45e33e9aa61f1afd"
+    }
+  },
+  "ground_truth_isolation_verified": true,
+  "case_outcomes": {
+    "improved": 2,
+    "worsened": 5,
+    "unchanged": 1,
+    "both_failed": 7
+  },
+  "run_A_aggregate": {
+    "runs": 15,
+    "completed_valid_json": 7,
+    "api_errors": 5,
+    "parse_errors": 3,
+    "total_retries": 7,
+    "passed_all_constraints": 6,
+    "budget_reconciled": 7,
+    "all_eligible_considered": 1,
+    "exact_allocation_matches": 3,
+    "mean_allocation_l1_error_usd": 191.47,
+    "mean_pair_jaccard": 0.2667,
+    "mean_unallocated_abs_error_usd": 98.0,
+    "total_invalid_evidence_ids": 3,
+    "total_tool_calls": 95,
+    "avg_tool_calls": 6.33,
+    "inspect_creative_runs": 0,
+    "total_input_tokens": 1015204,
+    "total_output_tokens": 15179,
+    "total_tokens": 1030383,
+    "total_multimodal_tokens": 0
+  },
+  "run_B_aggregate": {
+    "runs": 15,
+    "completed_valid_json": 14,
+    "api_errors": 1,
+    "parse_errors": 0,
+    "total_retries": 1,
+    "passed_all_constraints": 5,
+    "budget_reconciled": 14,
+    "all_eligible_considered": 0,
+    "exact_allocation_matches": 1,
+    "mean_allocation_l1_error_usd": 188.2,
+    "mean_pair_jaccard": 0.1556,
+    "mean_unallocated_abs_error_usd": 60.53,
+    "total_invalid_evidence_ids": 27,
+    "total_tool_calls": 9,
+    "avg_tool_calls": 0.6,
+    "inspect_creative_runs": 0,
+    "total_input_tokens": 181712,
+    "total_output_tokens": 19030,
+    "total_tokens": 200742,
+    "total_multimodal_tokens": 0
+  },
+  "matched_subsets": {
+    "neither_503": {
+      "cases": [
+        "case_04",
+        "case_05",
+        "case_06",
+        "case_08",
+        "case_11",
+        "case_13",
+        "case_14",
+        "case_27",
+        "case_30"
+      ],
+      "run_A": {
+        "runs": 9,
+        "completed_valid_json": 7,
+        "api_errors": 0,
+        "parse_errors": 2,
+        "total_retries": 7,
+        "passed_all_constraints": 6,
+        "budget_reconciled": 7,
+        "all_eligible_considered": 1,
+        "exact_allocation_matches": 3,
+        "mean_allocation_l1_error_usd": 158.44,
+        "mean_pair_jaccard": 0.4444,
+        "mean_unallocated_abs_error_usd": 83.0,
+        "total_invalid_evidence_ids": 3,
+        "total_tool_calls": 79,
+        "avg_tool_calls": 8.78,
+        "inspect_creative_runs": 0,
+        "total_input_tokens": 832729,
+        "total_output_tokens": 14513,
+        "total_tokens": 847242,
+        "total_multimodal_tokens": 0
+      },
+      "run_B": {
+        "runs": 9,
+        "completed_valid_json": 9,
+        "api_errors": 0,
+        "parse_errors": 0,
+        "total_retries": 1,
+        "passed_all_constraints": 4,
+        "budget_reconciled": 9,
+        "all_eligible_considered": 0,
+        "exact_allocation_matches": 1,
+        "mean_allocation_l1_error_usd": 188.67,
+        "mean_pair_jaccard": 0.2222,
+        "mean_unallocated_abs_error_usd": 67.33,
+        "total_invalid_evidence_ids": 20,
+        "total_tool_calls": 9,
+        "avg_tool_calls": 1.0,
+        "inspect_creative_runs": 0,
+        "total_input_tokens": 158102,
+        "total_output_tokens": 13552,
+        "total_tokens": 171654,
+        "total_multimodal_tokens": 0
+      }
+    },
+    "both_valid_json": {
+      "cases": [
+        "case_05",
+        "case_06",
+        "case_08",
+        "case_13",
+        "case_14",
+        "case_27",
+        "case_30"
+      ],
+      "run_A": {
+        "runs": 7,
+        "completed_valid_json": 7,
+        "api_errors": 0,
+        "parse_errors": 0,
+        "total_retries": 5,
+        "passed_all_constraints": 6,
+        "budget_reconciled": 7,
+        "all_eligible_considered": 1,
+        "exact_allocation_matches": 3,
+        "mean_allocation_l1_error_usd": 99.43,
+        "mean_pair_jaccard": 0.5714,
+        "mean_unallocated_abs_error_usd": 54.57,
+        "total_invalid_evidence_ids": 3,
+        "total_tool_calls": 47,
+        "avg_tool_calls": 6.71,
+        "inspect_creative_runs": 0,
+        "total_input_tokens": 470872,
+        "total_output_tokens": 13257,
+        "total_tokens": 484129,
+        "total_multimodal_tokens": 0
+      },
+      "run_B": {
+        "runs": 7,
+        "completed_valid_json": 7,
+        "api_errors": 0,
+        "parse_errors": 0,
+        "total_retries": 1,
+        "passed_all_constraints": 4,
+        "budget_reconciled": 7,
+        "all_eligible_considered": 0,
+        "exact_allocation_matches": 1,
+        "mean_allocation_l1_error_usd": 158.29,
+        "mean_pair_jaccard": 0.2857,
+        "mean_unallocated_abs_error_usd": 66.57,
+        "total_invalid_evidence_ids": 17,
+        "total_tool_calls": 9,
+        "avg_tool_calls": 1.29,
+        "inspect_creative_runs": 0,
+        "total_input_tokens": 148401,
+        "total_output_tokens": 11462,
+        "total_tokens": 159863,
+        "total_multimodal_tokens": 0
+      }
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "case_04",
+      "campaign_id": "campaign_03",
+      "objective": "cost_per_outcome",
+      "budget_usd": 165.0,
+      "as_of": "2026-05-26",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 5,
+        "same_campaign_deliveries_in_train": 53,
+        "same_campaign_post_asof_deliveries_in_train": 3,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": null,
+        "parse_error": "Gemini returned an empty response.",
+        "retries_count": 0,
+        "tool_calls_count": 16,
+        "tool_sequence": [
+          "get_campaign_brief",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_ab_test_evidence",
+          "get_peer_benchmarks"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 16,
+          "agent_input_tokens": 181322,
+          "agent_output_tokens": 596,
+          "agent_total_tokens": 181918,
+          "turn_usages": [
+            {
+              "input_tokens": 3959,
+              "output_tokens": 23,
+              "total_tokens": 3982
+            },
+            {
+              "input_tokens": 4529,
+              "output_tokens": 40,
+              "total_tokens": 4569
+            },
+            {
+              "input_tokens": 7044,
+              "output_tokens": 40,
+              "total_tokens": 7084
+            },
+            {
+              "input_tokens": 9567,
+              "output_tokens": 40,
+              "total_tokens": 9607
+            },
+            {
+              "input_tokens": 12089,
+              "output_tokens": 51,
+              "total_tokens": 12140
+            },
+            {
+              "input_tokens": 12245,
+              "output_tokens": 51,
+              "total_tokens": 12296
+            },
+            {
+              "input_tokens": 12401,
+              "output_tokens": 51,
+              "total_tokens": 12452
+            },
+            {
+              "input_tokens": 12557,
+              "output_tokens": 51,
+              "total_tokens": 12608
+            },
+            {
+              "input_tokens": 12713,
+              "output_tokens": 51,
+              "total_tokens": 12764
+            },
+            {
+              "input_tokens": 12869,
+              "output_tokens": 23,
+              "total_tokens": 12892
+            },
+            {
+              "input_tokens": 13010,
+              "output_tokens": 23,
+              "total_tokens": 13033
+            },
+            {
+              "input_tokens": 13235,
+              "output_tokens": 23,
+              "total_tokens": 13258
+            },
+            {
+              "input_tokens": 13465,
+              "output_tokens": 23,
+              "total_tokens": 13488
+            },
+            {
+              "input_tokens": 13694,
+              "output_tokens": 23,
+              "total_tokens": 13717
+            },
+            {
+              "input_tokens": 13928,
+              "output_tokens": 42,
+              "total_tokens": 13970
+            },
+            {
+              "input_tokens": 14017,
+              "output_tokens": 41,
+              "total_tokens": 14058
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 181322,
+          "combined_output_tokens": 596,
+          "combined_total_tokens": 181918
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/10",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_16@scope_69": 81.0
+        },
+        "gt_unallocated_usd": 84.0,
+        "allocation_l1_error_usd": 330.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 165.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4890,
+          "agent_output_tokens": 943,
+          "agent_total_tokens": 5833,
+          "turn_usages": [
+            {
+              "input_tokens": 4890,
+              "output_tokens": 943,
+              "total_tokens": 5833
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4890,
+          "combined_output_tokens": 943,
+          "combined_total_tokens": 5833
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "1/10",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_13@scope_69:165.0>81.0",
+          "exceeds_scope_cap:scope_69:165.0>81.0"
+        ],
+        "pred_allocations": {
+          "ad_13@scope_69": 165.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_16@scope_69": 81.0
+        },
+        "gt_unallocated_usd": 84.0,
+        "allocation_l1_error_usd": 246.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 84.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 1,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_performance_scope_69"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    },
+    {
+      "case_id": "case_05",
+      "campaign_id": "campaign_04",
+      "objective": "cost_per_outcome",
+      "budget_usd": 182.0,
+      "as_of": "2026-12-07",
+      "held_out_predictions_count": 1,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 13,
+        "same_case_deliveries_in_val": 5,
+        "same_campaign_deliveries_in_train": 51,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 1,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 3968,
+          "agent_output_tokens": 267,
+          "agent_total_tokens": 4235,
+          "turn_usages": [
+            {
+              "input_tokens": 3968,
+              "output_tokens": 267,
+              "total_tokens": 4235
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 3968,
+          "combined_output_tokens": 267,
+          "combined_total_tokens": 4235
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/10",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 182.0,
+        "gt_allocations": {
+          "ad_21@scope_117": 87.0,
+          "ad_23@scope_88": 74.0
+        },
+        "gt_unallocated_usd": 21.0,
+        "allocation_l1_error_usd": 161.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 161.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 1,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4727,
+          "agent_output_tokens": 1415,
+          "agent_total_tokens": 6142,
+          "turn_usages": [
+            {
+              "input_tokens": 4727,
+              "output_tokens": 1415,
+              "total_tokens": 6142
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4727,
+          "combined_output_tokens": 1415,
+          "combined_total_tokens": 6142
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/10",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_19@scope_117:91.0>87.0",
+          "unsettled_secondary_funded:ad_19@scope_117:pending",
+          "ineligible_scope_funded:scope_33",
+          "exceeds_effective_cap:ad_19@scope_33:91.0>0.0",
+          "no_historical_delivery_in_scope:ad_19@scope_33",
+          "exceeds_scope_cap:scope_117:91.0>87.0"
+        ],
+        "pred_allocations": {
+          "ad_19@scope_117": 91.0,
+          "ad_19@scope_33": 91.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_21@scope_117": 87.0,
+          "ad_23@scope_88": 74.0
+        },
+        "gt_unallocated_usd": 21.0,
+        "allocation_l1_error_usd": 343.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 21.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 3,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "campaign_brief_04",
+          "scope_117_perf",
+          "scope_33_perf"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "worsened"
+    },
+    {
+      "case_id": "case_06",
+      "campaign_id": "campaign_05",
+      "objective": "cost_per_outcome",
+      "budget_usd": 160.0,
+      "as_of": "2026-02-04",
+      "held_out_predictions_count": 3,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 2,
+        "same_campaign_deliveries_in_train": 44,
+        "same_campaign_post_asof_deliveries_in_train": 16,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 13,
+        "tool_sequence": [
+          "get_campaign_brief",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_creative_details",
+          "get_creative_details",
+          "get_ab_test_evidence",
+          "get_peer_benchmarks"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 14,
+          "agent_input_tokens": 153474,
+          "agent_output_tokens": 3487,
+          "agent_total_tokens": 156961,
+          "turn_usages": [
+            {
+              "input_tokens": 3940,
+              "output_tokens": 23,
+              "total_tokens": 3963
+            },
+            {
+              "input_tokens": 4467,
+              "output_tokens": 40,
+              "total_tokens": 4507
+            },
+            {
+              "input_tokens": 6492,
+              "output_tokens": 40,
+              "total_tokens": 6532
+            },
+            {
+              "input_tokens": 8531,
+              "output_tokens": 41,
+              "total_tokens": 8572
+            },
+            {
+              "input_tokens": 10565,
+              "output_tokens": 40,
+              "total_tokens": 10605
+            },
+            {
+              "input_tokens": 12609,
+              "output_tokens": 51,
+              "total_tokens": 12660
+            },
+            {
+              "input_tokens": 12765,
+              "output_tokens": 51,
+              "total_tokens": 12816
+            },
+            {
+              "input_tokens": 12921,
+              "output_tokens": 52,
+              "total_tokens": 12973
+            },
+            {
+              "input_tokens": 13079,
+              "output_tokens": 52,
+              "total_tokens": 13131
+            },
+            {
+              "input_tokens": 13237,
+              "output_tokens": 23,
+              "total_tokens": 13260
+            },
+            {
+              "input_tokens": 13467,
+              "output_tokens": 23,
+              "total_tokens": 13490
+            },
+            {
+              "input_tokens": 13706,
+              "output_tokens": 42,
+              "total_tokens": 13748
+            },
+            {
+              "input_tokens": 13795,
+              "output_tokens": 41,
+              "total_tokens": 13836
+            },
+            {
+              "input_tokens": 13900,
+              "output_tokens": 2968,
+              "total_tokens": 16868
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 153474,
+          "combined_output_tokens": 3487,
+          "combined_total_tokens": 156961
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "4/8",
+        "constraint_violations": [],
+        "pred_allocations": {
+          "ad_27@scope_02": 74.0,
+          "ad_27@scope_104": 86.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_27@scope_02": 74.0,
+          "ad_27@scope_104": 86.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 0.0,
+        "pair_jaccard": 1.0,
+        "unallocated_abs_error_usd": 0.0,
+        "exact_allocation_match": true,
+        "evidence_cited_count": 6,
+        "evidence_valid_count": 6,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 5045,
+          "agent_output_tokens": 1667,
+          "agent_total_tokens": 6712,
+          "turn_usages": [
+            {
+              "input_tokens": 5045,
+              "output_tokens": 1667,
+              "total_tokens": 6712
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 5045,
+          "combined_output_tokens": 1667,
+          "combined_total_tokens": 6712
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/8",
+        "constraint_violations": [
+          "secondary_limit_violated:ad_24@scope_02:20.0",
+          "exceeds_effective_cap:ad_24@scope_104:104.0>95.0",
+          "unsettled_secondary_funded:ad_24@scope_104:pending",
+          "exceeds_scope_cap:scope_104:104.0>95.0"
+        ],
+        "pred_allocations": {
+          "ad_24@scope_02": 56.0,
+          "ad_24@scope_104": 104.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_27@scope_02": 74.0,
+          "ad_27@scope_104": 86.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 320.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 0.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 4,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_02_perf",
+          "scope_104_perf",
+          "ad_limits_scope_02_ad_24",
+          "ad_limits_scope_104_ad_24"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "worsened"
+    },
+    {
+      "case_id": "case_07",
+      "campaign_id": "campaign_06",
+      "objective": "cost_per_outcome",
+      "budget_usd": 200.0,
+      "as_of": "2026-03-10",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 2,
+        "same_campaign_deliveries_in_train": 49,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 0,
+          "agent_input_tokens": 0,
+          "agent_output_tokens": 0,
+          "agent_total_tokens": 0,
+          "turn_usages": [],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 0,
+          "combined_output_tokens": 0,
+          "combined_total_tokens": 0
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_31@scope_92": 65.0,
+          "ad_28@scope_48": 78.0
+        },
+        "gt_unallocated_usd": 57.0,
+        "allocation_l1_error_usd": 400.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 200.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4902,
+          "agent_output_tokens": 1294,
+          "agent_total_tokens": 6196,
+          "turn_usages": [
+            {
+              "input_tokens": 4902,
+              "output_tokens": 1294,
+              "total_tokens": 6196
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4902,
+          "combined_output_tokens": 1294,
+          "combined_total_tokens": 6196
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/8",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_29@scope_92:100.0>65.0",
+          "unsettled_secondary_funded:ad_29@scope_92:pending",
+          "exceeds_effective_cap:ad_30@scope_48:100.0>78.0",
+          "secondary_limit_violated:ad_30@scope_48:16.6667",
+          "exceeds_scope_cap:scope_92:100.0>65.0",
+          "exceeds_scope_cap:scope_48:100.0>78.0"
+        ],
+        "pred_allocations": {
+          "ad_29@scope_92": 100.0,
+          "ad_30@scope_48": 100.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_31@scope_92": 65.0,
+          "ad_28@scope_48": 78.0
+        },
+        "gt_unallocated_usd": 57.0,
+        "allocation_l1_error_usd": 343.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 57.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 2,
+        "evidence_valid_count": 2,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    },
+    {
+      "case_id": "case_08",
+      "campaign_id": "campaign_07",
+      "objective": "cost_per_outcome",
+      "budget_usd": 131.0,
+      "as_of": "2026-05-07",
+      "held_out_predictions_count": 1,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 40,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 2,
+        "tool_calls_count": 15,
+        "tool_sequence": [
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ab_test_evidence",
+          "get_peer_benchmarks"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 16,
+          "agent_input_tokens": 224234,
+          "agent_output_tokens": 2566,
+          "agent_total_tokens": 226800,
+          "turn_usages": [
+            {
+              "input_tokens": 3870,
+              "output_tokens": 40,
+              "total_tokens": 3910
+            },
+            {
+              "input_tokens": 6394,
+              "output_tokens": 40,
+              "total_tokens": 6434
+            },
+            {
+              "input_tokens": 8904,
+              "output_tokens": 40,
+              "total_tokens": 8944
+            },
+            {
+              "input_tokens": 11433,
+              "output_tokens": 41,
+              "total_tokens": 11474
+            },
+            {
+              "input_tokens": 13955,
+              "output_tokens": 23,
+              "total_tokens": 13978
+            },
+            {
+              "input_tokens": 14193,
+              "output_tokens": 23,
+              "total_tokens": 14216
+            },
+            {
+              "input_tokens": 15178,
+              "output_tokens": 23,
+              "total_tokens": 15201
+            },
+            {
+              "input_tokens": 15414,
+              "output_tokens": 23,
+              "total_tokens": 15437
+            },
+            {
+              "input_tokens": 15650,
+              "output_tokens": 23,
+              "total_tokens": 15673
+            },
+            {
+              "input_tokens": 16610,
+              "output_tokens": 51,
+              "total_tokens": 16661
+            },
+            {
+              "input_tokens": 16754,
+              "output_tokens": 51,
+              "total_tokens": 16805
+            },
+            {
+              "input_tokens": 16898,
+              "output_tokens": 52,
+              "total_tokens": 16950
+            },
+            {
+              "input_tokens": 17056,
+              "output_tokens": 52,
+              "total_tokens": 17108
+            },
+            {
+              "input_tokens": 17214,
+              "output_tokens": 42,
+              "total_tokens": 17256
+            },
+            {
+              "input_tokens": 17303,
+              "output_tokens": 41,
+              "total_tokens": 17344
+            },
+            {
+              "input_tokens": 17408,
+              "output_tokens": 2001,
+              "total_tokens": 19409
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 224234,
+          "combined_output_tokens": 2566,
+          "combined_total_tokens": 226800
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "3/10",
+        "constraint_violations": [],
+        "pred_allocations": {
+          "ad_36@scope_119": 82.0
+        },
+        "pred_unallocated_usd": 49.0,
+        "gt_allocations": {
+          "ad_36@scope_119": 82.0
+        },
+        "gt_unallocated_usd": 49.0,
+        "allocation_l1_error_usd": 0.0,
+        "pair_jaccard": 1.0,
+        "unallocated_abs_error_usd": 0.0,
+        "exact_allocation_match": true,
+        "evidence_cited_count": 3,
+        "evidence_valid_count": 3,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 9,
+        "tool_sequence": [
+          "get_campaign_brief",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_ad_limits",
+          "get_creative_details",
+          "get_ab_test_evidence",
+          "get_peer_benchmarks"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 10,
+          "agent_input_tokens": 119376,
+          "agent_output_tokens": 2778,
+          "agent_total_tokens": 122154,
+          "turn_usages": [
+            {
+              "input_tokens": 4631,
+              "output_tokens": 23,
+              "total_tokens": 4654
+            },
+            {
+              "input_tokens": 5036,
+              "output_tokens": 40,
+              "total_tokens": 5076
+            },
+            {
+              "input_tokens": 7560,
+              "output_tokens": 41,
+              "total_tokens": 7601
+            },
+            {
+              "input_tokens": 10082,
+              "output_tokens": 40,
+              "total_tokens": 10122
+            },
+            {
+              "input_tokens": 12592,
+              "output_tokens": 40,
+              "total_tokens": 12632
+            },
+            {
+              "input_tokens": 15121,
+              "output_tokens": 52,
+              "total_tokens": 15173
+            },
+            {
+              "input_tokens": 15279,
+              "output_tokens": 23,
+              "total_tokens": 15302
+            },
+            {
+              "input_tokens": 16264,
+              "output_tokens": 42,
+              "total_tokens": 16306
+            },
+            {
+              "input_tokens": 16353,
+              "output_tokens": 41,
+              "total_tokens": 16394
+            },
+            {
+              "input_tokens": 16458,
+              "output_tokens": 2436,
+              "total_tokens": 18894
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 119376,
+          "combined_output_tokens": 2778,
+          "combined_total_tokens": 122154
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "5/10",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 131.0,
+        "gt_allocations": {
+          "ad_36@scope_119": 82.0
+        },
+        "gt_unallocated_usd": 49.0,
+        "allocation_l1_error_usd": 82.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 82.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 6,
+        "evidence_valid_count": 6,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "worsened"
+    },
+    {
+      "case_id": "case_11",
+      "campaign_id": "campaign_10",
+      "objective": "cost_per_outcome",
+      "budget_usd": 200.0,
+      "as_of": "2026-08-07",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 8,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 40,
+        "same_campaign_post_asof_deliveries_in_train": 3,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": null,
+        "parse_error": "Gemini returned an empty response.",
+        "retries_count": 2,
+        "tool_calls_count": 16,
+        "tool_sequence": [
+          "get_campaign_brief",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 16,
+          "agent_input_tokens": 180535,
+          "agent_output_tokens": 660,
+          "agent_total_tokens": 181195,
+          "turn_usages": [
+            {
+              "input_tokens": 3877,
+              "output_tokens": 23,
+              "total_tokens": 3900
+            },
+            {
+              "input_tokens": 4270,
+              "output_tokens": 40,
+              "total_tokens": 4310
+            },
+            {
+              "input_tokens": 6341,
+              "output_tokens": 40,
+              "total_tokens": 6381
+            },
+            {
+              "input_tokens": 8417,
+              "output_tokens": 40,
+              "total_tokens": 8457
+            },
+            {
+              "input_tokens": 10495,
+              "output_tokens": 40,
+              "total_tokens": 10535
+            },
+            {
+              "input_tokens": 12575,
+              "output_tokens": 51,
+              "total_tokens": 12626
+            },
+            {
+              "input_tokens": 12731,
+              "output_tokens": 51,
+              "total_tokens": 12782
+            },
+            {
+              "input_tokens": 12887,
+              "output_tokens": 51,
+              "total_tokens": 12938
+            },
+            {
+              "input_tokens": 13043,
+              "output_tokens": 51,
+              "total_tokens": 13094
+            },
+            {
+              "input_tokens": 13199,
+              "output_tokens": 51,
+              "total_tokens": 13250
+            },
+            {
+              "input_tokens": 13355,
+              "output_tokens": 51,
+              "total_tokens": 13406
+            },
+            {
+              "input_tokens": 13511,
+              "output_tokens": 51,
+              "total_tokens": 13562
+            },
+            {
+              "input_tokens": 13667,
+              "output_tokens": 51,
+              "total_tokens": 13718
+            },
+            {
+              "input_tokens": 13823,
+              "output_tokens": 23,
+              "total_tokens": 13846
+            },
+            {
+              "input_tokens": 14057,
+              "output_tokens": 23,
+              "total_tokens": 14080
+            },
+            {
+              "input_tokens": 14287,
+              "output_tokens": 23,
+              "total_tokens": 14310
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 180535,
+          "combined_output_tokens": 660,
+          "combined_total_tokens": 181195
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_47@scope_17": 78.0,
+          "ad_48@scope_96": 66.0
+        },
+        "gt_unallocated_usd": 56.0,
+        "allocation_l1_error_usd": 400.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 200.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4811,
+          "agent_output_tokens": 1147,
+          "agent_total_tokens": 5958,
+          "turn_usages": [
+            {
+              "input_tokens": 4811,
+              "output_tokens": 1147,
+              "total_tokens": 5958
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4811,
+          "combined_output_tokens": 1147,
+          "combined_total_tokens": 5958
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "1/8",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_48@scope_17:100.0>78.0",
+          "secondary_limit_violated:ad_48@scope_17:80.0",
+          "ineligible_scope_funded:scope_21",
+          "exceeds_effective_cap:ad_49@scope_21:100.0>0.0",
+          "no_historical_delivery_in_scope:ad_49@scope_21",
+          "exceeds_scope_cap:scope_17:100.0>78.0"
+        ],
+        "pred_allocations": {
+          "ad_48@scope_17": 100.0,
+          "ad_49@scope_21": 100.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_47@scope_17": 78.0,
+          "ad_48@scope_96": 66.0
+        },
+        "gt_unallocated_usd": 56.0,
+        "allocation_l1_error_usd": 344.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 56.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 2,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "source_scope_17",
+          "source_scope_21"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    },
+    {
+      "case_id": "case_12",
+      "campaign_id": "campaign_11",
+      "objective": "net_value",
+      "budget_usd": 125.0,
+      "as_of": "2026-12-16",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 13,
+        "same_case_deliveries_in_val": 0,
+        "same_campaign_deliveries_in_train": 57,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": null,
+        "parse_error": "Gemini returned an empty response.",
+        "retries_count": 0,
+        "tool_calls_count": 16,
+        "tool_sequence": [
+          "get_campaign_brief",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 16,
+          "agent_input_tokens": 182475,
+          "agent_output_tokens": 666,
+          "agent_total_tokens": 183141,
+          "turn_usages": [
+            {
+              "input_tokens": 3894,
+              "output_tokens": 23,
+              "total_tokens": 3917
+            },
+            {
+              "input_tokens": 4353,
+              "output_tokens": 41,
+              "total_tokens": 4394
+            },
+            {
+              "input_tokens": 6443,
+              "output_tokens": 41,
+              "total_tokens": 6484
+            },
+            {
+              "input_tokens": 8534,
+              "output_tokens": 40,
+              "total_tokens": 8574
+            },
+            {
+              "input_tokens": 10615,
+              "output_tokens": 40,
+              "total_tokens": 10655
+            },
+            {
+              "input_tokens": 12699,
+              "output_tokens": 52,
+              "total_tokens": 12751
+            },
+            {
+              "input_tokens": 12857,
+              "output_tokens": 52,
+              "total_tokens": 12909
+            },
+            {
+              "input_tokens": 13015,
+              "output_tokens": 52,
+              "total_tokens": 13067
+            },
+            {
+              "input_tokens": 13173,
+              "output_tokens": 52,
+              "total_tokens": 13225
+            },
+            {
+              "input_tokens": 13331,
+              "output_tokens": 51,
+              "total_tokens": 13382
+            },
+            {
+              "input_tokens": 13487,
+              "output_tokens": 51,
+              "total_tokens": 13538
+            },
+            {
+              "input_tokens": 13643,
+              "output_tokens": 51,
+              "total_tokens": 13694
+            },
+            {
+              "input_tokens": 13799,
+              "output_tokens": 51,
+              "total_tokens": 13850
+            },
+            {
+              "input_tokens": 13955,
+              "output_tokens": 23,
+              "total_tokens": 13978
+            },
+            {
+              "input_tokens": 14211,
+              "output_tokens": 23,
+              "total_tokens": 14234
+            },
+            {
+              "input_tokens": 14466,
+              "output_tokens": 23,
+              "total_tokens": 14489
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 182475,
+          "combined_output_tokens": 666,
+          "combined_total_tokens": 183141
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_53@scope_101": 75.0,
+          "ad_53@scope_46": 50.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 250.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 125.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": false,
+        "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 0,
+          "agent_input_tokens": 0,
+          "agent_output_tokens": 0,
+          "agent_total_tokens": 0,
+          "turn_usages": [],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 0,
+          "combined_output_tokens": 0,
+          "combined_total_tokens": 0
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_53@scope_101": 75.0,
+          "ad_53@scope_46": 50.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 250.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 125.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    },
+    {
+      "case_id": "case_13",
+      "campaign_id": "campaign_12",
+      "objective": "cost_per_outcome",
+      "budget_usd": 200.0,
+      "as_of": "2026-01-19",
+      "held_out_predictions_count": 1,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 44,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 3878,
+          "agent_output_tokens": 928,
+          "agent_total_tokens": 4806,
+          "turn_usages": [
+            {
+              "input_tokens": 3878,
+              "output_tokens": 928,
+              "total_tokens": 4806
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 3878,
+          "combined_output_tokens": 928,
+          "combined_total_tokens": 4806
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 200.0,
+        "gt_allocations": {},
+        "gt_unallocated_usd": 200.0,
+        "allocation_l1_error_usd": 0,
+        "pair_jaccard": 1.0,
+        "unallocated_abs_error_usd": 0.0,
+        "exact_allocation_match": true,
+        "evidence_cited_count": 1,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_105_perf"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4640,
+          "agent_output_tokens": 1366,
+          "agent_total_tokens": 6006,
+          "turn_usages": [
+            {
+              "input_tokens": 4640,
+              "output_tokens": 1366,
+              "total_tokens": 6006
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4640,
+          "combined_output_tokens": 1366,
+          "combined_total_tokens": 6006
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "1/8",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 200.0,
+        "gt_allocations": {},
+        "gt_unallocated_usd": 200.0,
+        "allocation_l1_error_usd": 0,
+        "pair_jaccard": 1.0,
+        "unallocated_abs_error_usd": 0.0,
+        "exact_allocation_match": true,
+        "evidence_cited_count": 3,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "src_campaign_12",
+          "src_scope_105_perf",
+          "src_ad_55_limits"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "unchanged"
+    },
+    {
+      "case_id": "case_14",
+      "campaign_id": "campaign_13",
+      "objective": "cost_per_outcome",
+      "budget_usd": 160.0,
+      "as_of": "2026-04-01",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 43,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 2,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 3880,
+          "agent_output_tokens": 1176,
+          "agent_total_tokens": 5056,
+          "turn_usages": [
+            {
+              "input_tokens": 3880,
+              "output_tokens": 1176,
+              "total_tokens": 5056
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 3880,
+          "combined_output_tokens": 1176,
+          "combined_total_tokens": 5056
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/10",
+        "constraint_violations": [
+          "unknown_or_wrong_campaign_ad:ad_15",
+          "ineligible_scope_funded:scope_108"
+        ],
+        "pred_allocations": {
+          "ad_15@scope_108": 160.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_59@scope_57": 69.0,
+          "ad_60@scope_14": 88.0
+        },
+        "gt_unallocated_usd": 3.0,
+        "allocation_l1_error_usd": 317.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 3.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 1,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_108_performance"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4818,
+          "agent_output_tokens": 1432,
+          "agent_total_tokens": 6250,
+          "turn_usages": [
+            {
+              "input_tokens": 4818,
+              "output_tokens": 1432,
+              "total_tokens": 6250
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4818,
+          "combined_output_tokens": 1432,
+          "combined_total_tokens": 6250
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "3/10",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 160.0,
+        "gt_allocations": {
+          "ad_59@scope_57": 69.0,
+          "ad_60@scope_14": 88.0
+        },
+        "gt_unallocated_usd": 3.0,
+        "allocation_l1_error_usd": 157.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 157.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 3,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "campaign_13_brief",
+          "scope_57_delivery_231",
+          "scope_57_delivery_229"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "improved"
+    },
+    {
+      "case_id": "case_23",
+      "campaign_id": "campaign_22",
+      "objective": "cost_per_outcome",
+      "budget_usd": 137.0,
+      "as_of": "2026-07-19",
+      "held_out_predictions_count": 1,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 12,
+        "same_case_deliveries_in_val": 6,
+        "same_campaign_deliveries_in_train": 50,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 0,
+          "agent_input_tokens": 0,
+          "agent_output_tokens": 0,
+          "agent_total_tokens": 0,
+          "turn_usages": [],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 0,
+          "combined_output_tokens": 0,
+          "combined_total_tokens": 0
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/10",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_103@scope_59": 77.0
+        },
+        "gt_unallocated_usd": 60.0,
+        "allocation_l1_error_usd": 274.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 137.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4654,
+          "agent_output_tokens": 1224,
+          "agent_total_tokens": 5878,
+          "turn_usages": [
+            {
+              "input_tokens": 4654,
+              "output_tokens": 1224,
+              "total_tokens": 5878
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4654,
+          "combined_output_tokens": 1224,
+          "combined_total_tokens": 5878
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/10",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_101@scope_59:137.0>77.0",
+          "exceeds_scope_cap:scope_59:137.0>77.0"
+        ],
+        "pred_allocations": {
+          "ad_101@scope_59": 137.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_103@scope_59": 77.0
+        },
+        "gt_unallocated_usd": 60.0,
+        "allocation_l1_error_usd": 214.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 60.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 2,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_59_perf",
+          "scope_79_perf"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    },
+    {
+      "case_id": "case_27",
+      "campaign_id": "campaign_26",
+      "objective": "net_value",
+      "budget_usd": 197.0,
+      "as_of": "2026-06-27",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 11,
+        "same_case_deliveries_in_val": 1,
+        "same_campaign_deliveries_in_train": 55,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 19,
+        "tool_sequence": [
+          "get_campaign_brief",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_scope_performance",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ad_limits",
+          "get_ab_test_evidence",
+          "get_peer_benchmarks",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details",
+          "get_creative_details"
+        ],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 7,
+          "agent_input_tokens": 77557,
+          "agent_output_tokens": 3750,
+          "agent_total_tokens": 81307,
+          "turn_usages": [
+            {
+              "input_tokens": 3869,
+              "output_tokens": 23,
+              "total_tokens": 3892
+            },
+            {
+              "input_tokens": 4277,
+              "output_tokens": 161,
+              "total_tokens": 4438
+            },
+            {
+              "input_tokens": 12599,
+              "output_tokens": 416,
+              "total_tokens": 13015
+            },
+            {
+              "input_tokens": 13849,
+              "output_tokens": 42,
+              "total_tokens": 13891
+            },
+            {
+              "input_tokens": 13938,
+              "output_tokens": 41,
+              "total_tokens": 13979
+            },
+            {
+              "input_tokens": 14043,
+              "output_tokens": 96,
+              "total_tokens": 14139
+            },
+            {
+              "input_tokens": 14982,
+              "output_tokens": 2971,
+              "total_tokens": 17953
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 77557,
+          "combined_output_tokens": 3750,
+          "combined_total_tokens": 81307
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": true,
+        "considered_eligible_ratio": "8/8",
+        "constraint_violations": [],
+        "pred_allocations": {
+          "ad_124@scope_26": 52.0,
+          "ad_123@scope_07": 52.0
+        },
+        "pred_unallocated_usd": 93.0,
+        "gt_allocations": {
+          "ad_124@scope_26": 84.0,
+          "ad_123@scope_07": 86.0
+        },
+        "gt_unallocated_usd": 27.0,
+        "allocation_l1_error_usd": 66.0,
+        "pair_jaccard": 1.0,
+        "unallocated_abs_error_usd": 66.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 4,
+        "evidence_valid_count": 4,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4803,
+          "agent_output_tokens": 1352,
+          "agent_total_tokens": 6155,
+          "turn_usages": [
+            {
+              "input_tokens": 4803,
+              "output_tokens": 1352,
+              "total_tokens": 6155
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4803,
+          "combined_output_tokens": 1352,
+          "combined_total_tokens": 6155
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/8",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 197.0,
+        "gt_allocations": {
+          "ad_124@scope_26": 84.0,
+          "ad_123@scope_07": 86.0
+        },
+        "gt_unallocated_usd": 27.0,
+        "allocation_l1_error_usd": 170.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 170.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 2,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_07_perf",
+          "scope_26_perf"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "worsened"
+    },
+    {
+      "case_id": "case_30",
+      "campaign_id": "campaign_29",
+      "objective": "cost_per_outcome",
+      "budget_usd": 188.0,
+      "as_of": "2026-10-21",
+      "held_out_predictions_count": 3,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 9,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 41,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 3881,
+          "agent_output_tokens": 1083,
+          "agent_total_tokens": 4964,
+          "turn_usages": [
+            {
+              "input_tokens": 3881,
+              "output_tokens": 1083,
+              "total_tokens": 4964
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 3881,
+          "combined_output_tokens": 1083,
+          "combined_total_tokens": 4964
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 188.0,
+        "gt_allocations": {
+          "ad_135@scope_71": 71.0,
+          "ad_137@scope_27": 81.0
+        },
+        "gt_unallocated_usd": 36.0,
+        "allocation_l1_error_usd": 152.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 152.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 1,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "get_scope_performance_scope_03"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4992,
+          "agent_output_tokens": 1452,
+          "agent_total_tokens": 6444,
+          "turn_usages": [
+            {
+              "input_tokens": 4992,
+              "output_tokens": 1452,
+              "total_tokens": 6444
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4992,
+          "combined_output_tokens": 1452,
+          "combined_total_tokens": 6444
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/8",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_137@scope_27:94.0>81.0",
+          "exceeds_effective_cap:ad_135@scope_71:94.0>71.0",
+          "exceeds_scope_cap:scope_27:94.0>81.0",
+          "exceeds_scope_cap:scope_71:94.0>71.0"
+        ],
+        "pred_allocations": {
+          "ad_137@scope_27": 94.0,
+          "ad_135@scope_71": 94.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_135@scope_71": 71.0,
+          "ad_137@scope_27": 81.0
+        },
+        "gt_unallocated_usd": 36.0,
+        "allocation_l1_error_usd": 36.0,
+        "pair_jaccard": 1.0,
+        "unallocated_abs_error_usd": 36.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 2,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_27_perf",
+          "scope_71_perf"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "worsened"
+    },
+    {
+      "case_id": "case_31",
+      "campaign_id": "campaign_30",
+      "objective": "cost_per_outcome",
+      "budget_usd": 151.0,
+      "as_of": "2026-11-26",
+      "held_out_predictions_count": 2,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 8,
+        "same_case_deliveries_in_val": 4,
+        "same_campaign_deliveries_in_train": 32,
+        "same_campaign_post_asof_deliveries_in_train": 0,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 0,
+          "agent_input_tokens": 0,
+          "agent_output_tokens": 0,
+          "agent_total_tokens": 0,
+          "turn_usages": [],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 0,
+          "combined_output_tokens": 0,
+          "combined_total_tokens": 0
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/8",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_139@scope_82": 79.0,
+          "ad_139@scope_61": 72.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 302.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 151.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4815,
+          "agent_output_tokens": 1468,
+          "agent_total_tokens": 6283,
+          "turn_usages": [
+            {
+              "input_tokens": 4815,
+              "output_tokens": 1468,
+              "total_tokens": 6283
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4815,
+          "combined_output_tokens": 1468,
+          "combined_total_tokens": 6283
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "2/8",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_139@scope_61:85.0>79.0",
+          "unsettled_secondary_funded:ad_140@scope_61:pending",
+          "exceeds_scope_cap:scope_61:151.0>79.0"
+        ],
+        "pred_allocations": {
+          "ad_139@scope_61": 85.0,
+          "ad_140@scope_61": 66.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_139@scope_82": 79.0,
+          "ad_139@scope_61": 72.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 158.0,
+        "pair_jaccard": 0.3333,
+        "unallocated_abs_error_usd": 0.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 3,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "src_scope_61_ad_139",
+          "src_scope_61_ad_140",
+          "src_creative_139"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    },
+    {
+      "case_id": "case_32",
+      "campaign_id": "campaign_22",
+      "objective": "cost_per_outcome",
+      "budget_usd": 40.0,
+      "as_of": "2026-07-12",
+      "held_out_predictions_count": 1,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 1,
+        "same_case_deliveries_in_val": 0,
+        "same_campaign_deliveries_in_train": 50,
+        "same_campaign_post_asof_deliveries_in_train": 1,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 0,
+          "agent_input_tokens": 0,
+          "agent_output_tokens": 0,
+          "agent_total_tokens": 0,
+          "turn_usages": [],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 0,
+          "combined_output_tokens": 0,
+          "combined_total_tokens": 0
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/2",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_102@scope_123": 40.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 80.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 40.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4626,
+          "agent_output_tokens": 300,
+          "agent_total_tokens": 4926,
+          "turn_usages": [
+            {
+              "input_tokens": 4626,
+              "output_tokens": 300,
+              "total_tokens": 4926
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4626,
+          "combined_output_tokens": 300,
+          "combined_total_tokens": 4926
+        },
+        "passed_all_constraints": true,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/2",
+        "constraint_violations": [],
+        "pred_allocations": {},
+        "pred_unallocated_usd": 40.0,
+        "gt_allocations": {
+          "ad_102@scope_123": 40.0
+        },
+        "gt_unallocated_usd": 0.0,
+        "allocation_l1_error_usd": 40.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 40.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "improved"
+    },
+    {
+      "case_id": "case_35",
+      "campaign_id": "campaign_17",
+      "objective": "cost_per_outcome",
+      "budget_usd": 70.0,
+      "as_of": "2026-04-15",
+      "held_out_predictions_count": 1,
+      "isolation_audit": {
+        "all_predictions_in_test_delivery_ids": true,
+        "any_prediction_in_train_or_val": false,
+        "all_target_delivery_dates_lte_as_of": true,
+        "all_target_outcome_reports_lte_as_of": true,
+        "same_case_deliveries_in_train": 1,
+        "same_case_deliveries_in_val": 0,
+        "same_campaign_deliveries_in_train": 46,
+        "same_campaign_post_asof_deliveries_in_train": 2,
+        "complete_case_level_isolation": false
+      },
+      "run_A": {
+        "valid_json": false,
+        "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 0,
+          "agent_input_tokens": 0,
+          "agent_output_tokens": 0,
+          "agent_total_tokens": 0,
+          "turn_usages": [],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 0,
+          "combined_output_tokens": 0,
+          "combined_total_tokens": 0
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": false,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "0/2",
+        "constraint_violations": [
+          "invalid_or_missing_json"
+        ],
+        "pred_allocations": {},
+        "pred_unallocated_usd": null,
+        "gt_allocations": {
+          "ad_76@scope_126": 50.0
+        },
+        "gt_unallocated_usd": 20.0,
+        "allocation_l1_error_usd": 140.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 70.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 0,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [],
+        "mentions_ml_in_output": false
+      },
+      "run_B": {
+        "valid_json": true,
+        "api_error": null,
+        "parse_error": null,
+        "retries_count": 0,
+        "tool_calls_count": 0,
+        "tool_sequence": [],
+        "inspect_creative_used": false,
+        "usage": {
+          "agent_turns": 1,
+          "agent_input_tokens": 4613,
+          "agent_output_tokens": 1192,
+          "agent_total_tokens": 5805,
+          "turn_usages": [
+            {
+              "input_tokens": 4613,
+              "output_tokens": 1192,
+              "total_tokens": 5805
+            }
+          ],
+          "multimodal_calls": 0,
+          "multimodal_input_tokens": 0,
+          "multimodal_output_tokens": 0,
+          "multimodal_total_tokens": 0,
+          "combined_input_tokens": 4613,
+          "combined_output_tokens": 1192,
+          "combined_total_tokens": 5805
+        },
+        "passed_all_constraints": false,
+        "budget_reconciles": true,
+        "all_eligible_considered": false,
+        "considered_eligible_ratio": "1/2",
+        "constraint_violations": [
+          "exceeds_effective_cap:ad_75@scope_126:70.0>0.0"
+        ],
+        "pred_allocations": {
+          "ad_75@scope_126": 70.0
+        },
+        "pred_unallocated_usd": 0.0,
+        "gt_allocations": {
+          "ad_76@scope_126": 50.0
+        },
+        "gt_unallocated_usd": 20.0,
+        "allocation_l1_error_usd": 120.0,
+        "pair_jaccard": 0.0,
+        "unallocated_abs_error_usd": 20.0,
+        "exact_allocation_match": false,
+        "evidence_cited_count": 2,
+        "evidence_valid_count": 0,
+        "evidence_invalid_ids": [
+          "scope_perf_126_ad_75",
+          "ad_limits_126_ad_75"
+        ],
+        "mentions_ml_in_output": false
+      },
+      "case_verdict": "both_failed"
+    }
+  ]
+}

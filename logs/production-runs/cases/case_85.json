@@ -1,0 +1,297 @@
+{
+  "case_id": "case_85",
+  "original_request": {
+    "case_id": "case_85",
+    "campaign_id": "campaign_21",
+    "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-17",
+    "decision_deadline": "2026-10-21",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_85",
+    "campaign_id": "campaign_21",
+    "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-17",
+    "decision_deadline": "2026-10-21",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_85\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_first_app_order_from_new_install\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-10-17\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-17 (and ad limits effective on or before 2026-10-17) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_213\",\n      \"delivery_id\": \"delivery_654\",\n      \"summary\": \"Control ad run in Colorado on 2026-10-02 generated 36,804 impressions, 2,520 clicks, spend of USD 476.84, 84 fulfilled first app orders from new installs, and a 7-day uninstall rate of 9.47% (63/665), which meets the secondary constraint (<= 10.0%).\",\n      \"source_ids\": [\n        \"delivery_654\",\n        \"outcome-report_1363\",\n        \"outcome-report_1364\",\n        \"secondary-report_748\",\n        \"ab-test_85\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"scope_id\": \"scope_213\",\n      \"delivery_id\": \"delivery_655\",\n      \"summary\": \"Treatment ad (Arm B) with added opening headline run in Colorado on 2026-10-02 generated 36,804 impressions, 2,912 clicks, spend of USD 476.84, 147 fulfilled first app orders from new installs, and a pending 7-day uninstall rate with numerator null and settles on 2026-10-22 (after as_of).\",\n      \"source_ids\": [\n        \"delivery_655\",\n        \"outcome-report_1365\",\n        \"outcome-report_1366\",\n        \"secondary-report_749\",\n        \"ab-test_85\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_214\",\n      \"delivery_id\": \"delivery_656\",\n      \"summary\": \"Ad run in ineligible scope scope_214 (Texas) generated 182 fulfilled first app orders and a 7-day uninstall rate of 8.85% (70/791), but scope_214 is ineligible (eligible = 0).\",\n      \"source_ids\": [\n        \"delivery_656\",\n        \"outcome-report_1367\",\n        \"outcome-report_1368\",\n        \"secondary-report_751\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"spend_usd\": 476.84,\n      \"qualifying_outcomes\": 84,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.68,\n        \"unit\": \"USD per fulfilled first app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 9.47,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\",\n        \"scope_id\": \"scope_213\"\n      },\n      \"spend_usd\": 476.84,\n      \"qualifying_outcomes\": 147,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.24,\n        \"unit\": \"USD per fulfilled first app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": null,\n        \"unit\": \"%\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"Ad Copy Opening Line\",\n      \"reference\": \"ab-test_85\",\n      \"proposed_change\": \"Apply the proposed creative edit (adding opening line: 'Check the PUMA app for products you can order during the drop.') to ad delivery in Colorado.\",\n      \"reason\": \"The A/B test shows superior performance in qualifying fulfilled orders (147 vs 84 for control ad_97), but the secondary 7-day uninstall rate for ad_174 has a pending numerator settling on 2026-10-22 (after as_of 2026-10-17). Because the secondary metric constraint is pending/settles after as_of, the team cannot yet formally confirm compliance with the <=10.0% uninstall rate constraint as of 2026-10-17. Therefore, budget is allocated to the compliant control ad_97 (which has confirmed settled secondary compliance at 9.47%) for the active flight.\",\n      \"source_id\": \"ab-test_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line ('Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.' vs 'Check the PUMA app for products you can order during the drop.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_174) achieved 147 fulfilled first app orders compared to 84 for Arm A (ad_97), improving conversion volume. However, secondary 7-day uninstall rate for ad_174 is pending settlement until 2026-10-22 (after as_of 2026-10-17).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_654\",\n      \"detail\": \"Delivery metrics for ad_97 in scope_213 showing 36,804 impressions, 2,520 clicks, spend USD 476.84.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1364\",\n      \"detail\": \"84 fulfilled first app orders for ad_97.\"\n    },\n    {\n      \"source_id\": \"secondary-report_748\",\n      \"detail\": \"7-day uninstall rate for ad_97 is 9.47% (63/665), confirmed.\"\n    },\n    {\n      \"source_id\": \"delivery_655\",\n      \"detail\": \"Delivery metrics for ad_174 in scope_213 showing 36,804 impressions, 2,912 clicks, spend USD 476.84.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1366\",\n      \"detail\": \"147 fulfilled first app orders for ad_174.\"\n    },\n    {\n      \"source_id\": \"secondary-report_749\",\n      \"detail\": \"7-day uninstall rate for ad_174 has null numerator and settles on 2026-10-22.\"\n    },\n    {\n      \"source_id\": \"ab-test_85\",\n      \"arm_id\": \"arm_01\",\n      \"detail\": \"A/B test comparison details between ad_97 (Arm A) and ad_174 (Arm B).\"\n    }\n  ],\n  \"rationale\": \"The campaign request asks whether the team can apply the proposed creative edit (ad_174) in Colorado (scope_213) before the next flight given the A/B report for fulfilled first app orders. Evaluating the available evidence up to as_of (2026-10-17), the A/B test (ab-test_85) demonstrates that the treatment ad ad_174 achieved significantly more qualifying fulfilled first app orders (147 vs 84) at a lower cost per outcome ($3.24 vs $5.68). However, rule constraints dictate that pending or unsettled secondary metrics cannot be treated as confirmed. The 7-day uninstall rate secondary report for ad_174 (secondary-report_749) has a null numerator and a settlement date of 2026-10-22, which is after the as_of cutoff of 2026-10-17. Therefore, the team cannot formally confirm that ad_174 satisfies the secondary constraint of <= 10.0% 7-day uninstall rate as of 2026-10-17. In contrast, the control ad ad_97 has fully settled and confirmed secondary performance of 9.47% (meeting the <= 10.0% constraint). Consequently, the available campaign budget of USD 130.0 for scope_213 is fully allocated to the compliant control ad_97 ($130.0), while the creative recommendation notes that ad_174's edit should be applied once its secondary metric settles and confirms compliance after 2026-10-22.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_85",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "fulfilled_first_app_order_from_new_install",
+      "secondary_constraint": "seven_day_uninstall_rate <= 10.0%",
+      "budget_usd": 130.0,
+      "as_of": "2026-10-17",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-10-17 (and ad limits effective on or before 2026-10-17) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope_id": "scope_213",
+        "delivery_id": "delivery_654",
+        "summary": "Control ad run in Colorado on 2026-10-02 generated 36,804 impressions, 2,520 clicks, spend of USD 476.84, 84 fulfilled first app orders from new installs, and a 7-day uninstall rate of 9.47% (63/665), which meets the secondary constraint (<= 10.0%).",
+        "source_ids": [
+          "delivery_654",
+          "outcome-report_1363",
+          "outcome-report_1364",
+          "secondary-report_748",
+          "ab-test_85"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_174",
+        "scope_id": "scope_213",
+        "delivery_id": "delivery_655",
+        "summary": "Treatment ad (Arm B) with added opening headline run in Colorado on 2026-10-02 generated 36,804 impressions, 2,912 clicks, spend of USD 476.84, 147 fulfilled first app orders from new installs, and a pending 7-day uninstall rate with numerator null and settles on 2026-10-22 (after as_of).",
+        "source_ids": [
+          "delivery_655",
+          "outcome-report_1365",
+          "outcome-report_1366",
+          "secondary-report_749",
+          "ab-test_85"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope_id": "scope_214",
+        "delivery_id": "delivery_656",
+        "summary": "Ad run in ineligible scope scope_214 (Texas) generated 182 fulfilled first app orders and a 7-day uninstall rate of 8.85% (70/791), but scope_214 is ineligible (eligible = 0).",
+        "source_ids": [
+          "delivery_656",
+          "outcome-report_1367",
+          "outcome-report_1368",
+          "secondary-report_751"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD per fulfilled first app order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD per fulfilled first app order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "%",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "Ad Copy Opening Line",
+        "reference": "ab-test_85",
+        "proposed_change": "Apply the proposed creative edit (adding opening line: 'Check the PUMA app for products you can order during the drop.') to ad delivery in Colorado.",
+        "reason": "The A/B test shows superior performance in qualifying fulfilled orders (147 vs 84 for control ad_97), but the secondary 7-day uninstall rate for ad_174 has a pending numerator settling on 2026-10-22 (after as_of 2026-10-17). Because the secondary metric constraint is pending/settles after as_of, the team cannot yet formally confirm compliance with the <=10.0% uninstall rate constraint as of 2026-10-17. Therefore, budget is allocated to the compliant control ad_97 (which has confirmed settled secondary compliance at 9.47%) for the active flight.",
+        "source_id": "ab-test_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption opening line ('Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.' vs 'Check the PUMA app for products you can order during the drop.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm B (ad_174) achieved 147 fulfilled first app orders compared to 84 for Arm A (ad_97), improving conversion volume. However, secondary 7-day uninstall rate for ad_174 is pending settlement until 2026-10-22 (after as_of 2026-10-17)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_654",
+        "detail": "Delivery metrics for ad_97 in scope_213 showing 36,804 impressions, 2,520 clicks, spend USD 476.84."
+      },
+      {
+        "source_id": "outcome-report_1364",
+        "detail": "84 fulfilled first app orders for ad_97."
+      },
+      {
+        "source_id": "secondary-report_748",
+        "detail": "7-day uninstall rate for ad_97 is 9.47% (63/665), confirmed."
+      },
+      {
+        "source_id": "delivery_655",
+        "detail": "Delivery metrics for ad_174 in scope_213 showing 36,804 impressions, 2,912 clicks, spend USD 476.84."
+      },
+      {
+        "source_id": "outcome-report_1366",
+        "detail": "147 fulfilled first app orders for ad_174."
+      },
+      {
+        "source_id": "secondary-report_749",
+        "detail": "7-day uninstall rate for ad_174 has null numerator and settles on 2026-10-22."
+      },
+      {
+        "source_id": "ab-test_85",
+        "arm_id": "arm_01",
+        "detail": "A/B test comparison details between ad_97 (Arm A) and ad_174 (Arm B)."
+      }
+    ],
+    "rationale": "The campaign request asks whether the team can apply the proposed creative edit (ad_174) in Colorado (scope_213) before the next flight given the A/B report for fulfilled first app orders. Evaluating the available evidence up to as_of (2026-10-17), the A/B test (ab-test_85) demonstrates that the treatment ad ad_174 achieved significantly more qualifying fulfilled first app orders (147 vs 84) at a lower cost per outcome ($3.24 vs $5.68). However, rule constraints dictate that pending or unsettled secondary metrics cannot be treated as confirmed. The 7-day uninstall rate secondary report for ad_174 (secondary-report_749) has a null numerator and a settlement date of 2026-10-22, which is after the as_of cutoff of 2026-10-17. Therefore, the team cannot formally confirm that ad_174 satisfies the secondary constraint of <= 10.0% 7-day uninstall rate as of 2026-10-17. In contrast, the control ad ad_97 has fully settled and confirmed secondary performance of 9.47% (meeting the <= 10.0% constraint). Consequently, the available campaign budget of USD 130.0 for scope_213 is fully allocated to the compliant control ad_97 ($130.0), while the creative recommendation notes that ad_174's edit should be applied once its secondary metric settles and confirms compliance after 2026-10-22."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:32:46+05:30",
+    "started_at": "2026-12-13T16:32:37+05:30",
+    "updated_at": "2026-12-13T16:32:46+05:30",
+    "completed_at": "2026-12-13T16:32:46+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7480,
+    "agent_output_tokens": 2719,
+    "agent_total_tokens": 10199,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7480,
+    "combined_output_tokens": 2719,
+    "combined_total_tokens": 10199
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-10-17` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_85\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_first_app_order_from_new_install\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_85\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_first_app_order_from_new_install\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-10-17\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-10-17 (and ad limits effective on or before 2026-10-17) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_213\",\n      \"delivery_id\": \"delivery_654\",\n      \"summary\": \"Control ad run in Colorado on 2026-10-02 generated 36,804 impressions, 2,520 clicks, spend of USD 476.84, 84 fulfilled first app orders from new installs, and a 7-day uninstall rate of 9.47% (63/665), which meets the secondary constraint (<= 10.0%).\",\n      \"source_ids\": [\n        \"delivery_654\",\n        \"outcome-report_1363\",\n        \"outcome-report_1364\",\n        \"secondary-report_748\",\n        \"ab-test_85\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"scope_id\": \"scope_213\",\n      \"delivery_id\": \"delivery_655\",\n      \"summary\": \"Treatment ad (Arm B) with added opening headline run in Colorado on 2026-10-02 generated 36,804 impressions, 2,912 clicks, spend of USD 476.84, 147 fulfilled first app orders from new installs, and a pending 7-day uninstall rate with numerator null and settles on 2026-10-22 (after as_of).\",\n      \"source_ids\": [\n        \"delivery_655\",\n        \"outcome-report_1365\",\n        \"outcome-report_1366\",\n        \"secondary-report_749\",\n        \"ab-test_85\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_214\",\n      \"delivery_id\": \"delivery_656\",\n      \"summary\": \"Ad run in ineligible scope scope_214 (Texas) generated 182 fulfilled first app orders and a 7-day uninstall rate of 8.85% (70/791), but scope_214 is ineligible (eligible = 0).\",\n      \"source_ids\": [\n        \"delivery_656\",\n        \"outcome-report_1367\",\n        \"outcome-report_1368\",\n        \"secondary-report_751\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\"\n      },\n      \"spend_usd\": 476.84,\n      \"qualifying_outcomes\": 84,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.68,\n        \"unit\": \"USD per fulfilled first app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 9.47,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"scope\": {\n        \"scope_id\": \"scope_213\",\n        \"scope_id\": \"scope_213\"\n      },\n      \"spend_usd\": 476.84,\n      \"qualifying_outcomes\": 147,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.24,\n        \"unit\": \"USD per fulfilled first app order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": null,\n        \"unit\": \"%\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"Ad Copy Opening Line\",\n      \"reference\": \"ab-test_85\",\n      \"proposed_change\": \"Apply the proposed creative edit (adding opening line: 'Check the PUMA app for products you can order during the drop.') to ad delivery in Colorado.\",\n      \"reason\": \"The A/B test shows superior performance in qualifying fulfilled orders (147 vs 84 for control ad_97), but the secondary 7-day uninstall rate for ad_174 has a pending numerator settling on 2026-10-22 (after as_of 2026-10-17). Because the secondary metric constraint is pending/settles after as_of, the team cannot yet formally confirm compliance with the <=10.0% uninstall rate constraint as of 2026-10-17. Therefore, budget is allocated to the compliant control ad_97 (which has confirmed settled secondary compliance at 9.47%) for the active flight.\",\n      \"source_id\": \"ab-test_85\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_85\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Caption opening line ('Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.' vs 'Check the PUMA app for products you can order during the drop.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"CTA label\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm B (ad_174) achieved 147 fulfilled first app orders compared to 84 for Arm A (ad_97), improving conversion volume. However, secondary 7-day uninstall rate for ad_174 is pending settlement until 2026-10-22 (after as_of 2026-10-17).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_654\",\n      \"detail\": \"Delivery metrics for ad_97 in scope_213 showing 36,804 impressions, 2,520 clicks, spend USD 476.84.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1364\",\n      \"detail\": \"84 fulfilled first app orders for ad_97.\"\n    },\n    {\n      \"source_id\": \"secondary-report_748\",\n      \"detail\": \"7-day uninstall rate for ad_97 is 9.47% (63/665), confirmed.\"\n    },\n    {\n      \"source_id\": \"delivery_655\",\n      \"detail\": \"Delivery metrics for ad_174 in scope_213 showing 36,804 impressions, 2,912 clicks, spend USD 476.84.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1366\",\n      \"detail\": \"147 fulfilled first app orders for ad_174.\"\n    },\n    {\n      \"source_id\": \"secondary-report_749\",\n      \"detail\": \"7-day uninstall rate for ad_174 has null numerator and settles on 2026-10-22.\"\n    },\n    {\n      \"source_id\": \"ab-test_85\",\n      \"arm_id\": \"arm_01\",\n      \"detail\": \"A/B test comparison details between ad_97 (Arm A) and ad_174 (Arm B).\"\n    }\n  ],\n  \"rationale\": \"The campaign request asks whether the team can apply the proposed creative edit (ad_174) in Colorado (scope_213) before the next flight given the A/B report for fulfilled first app orders. Evaluating the available evidence up to as_of (2026-10-17), the A/B test (ab-test_85) demonstrates that the treatment ad ad_174 achieved significantly more qualifying fulfilled first app orders (147 vs 84) at a lower cost per outcome ($3.24 vs $5.68). However, rule constraints dictate that pending or unsettled secondary metrics cannot be treated as confirmed. The 7-day uninstall rate secondary report for ad_174 (secondary-report_749) has a null numerator and a settlement date of 2026-10-22, which is after the as_of cutoff of 2026-10-17. Therefore, the team cannot formally confirm that ad_174 satisfies the secondary constraint of <= 10.0% 7-day uninstall rate as of 2026-10-17. In contrast, the control ad ad_97 has fully settled and confirmed secondary performance of 9.47% (meeting the <= 10.0% constraint). Consequently, the available campaign budget of USD 130.0 for scope_213 is fully allocated to the compliant control ad_97 ($130.0), while the creative recommendation notes that ad_174's edit should be applied once its secondary metric settles and confirms compliance after 2026-10-22.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

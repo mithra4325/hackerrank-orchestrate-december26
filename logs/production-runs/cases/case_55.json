@@ -1,0 +1,276 @@
+{
+  "case_id": "case_55",
+  "original_request": {
+    "case_id": "case_55",
+    "campaign_id": "campaign_10",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_55",
+    "campaign_id": "campaign_10",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_55\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-19\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-19 (and ad limits effective on or before 2026-08-19) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_338\",\n      \"delivery_id\": \"delivery_828\",\n      \"summary\": \"Ad 46 generated 725 form submissions with 0 confirmed unique guide downloads after reconciliation as of 2026-08-19. Secondary failed guide delivery rate was 40 / 725 = 5.52%, which satisfies the <= 8% constraint. However, confirmed unique outcomes are 0.\",\n      \"source_ids\": [\n        \"delivery_828\",\n        \"outcome-report_1657\",\n        \"outcome-report_1661\",\n        \"secondary-report_897\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_338\",\n      \"delivery_id\": \"delivery_829\",\n      \"summary\": \"Ad 47 generated 565 form submissions and 60 confirmed unique guide downloads as of 2026-08-11. Secondary failed guide delivery rate was 30 / 565 = 5.31%, which satisfies the <= 8% constraint. Spend was 316.95 USD (with an active cap of 60.0 USD effective 2026-08-18).\",\n      \"source_ids\": [\n        \"delivery_829\",\n        \"outcome-report_1658\",\n        \"outcome-report_1659\",\n        \"secondary-report_898\",\n        \"ad-limit_72\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"spend_usd\": 266.9,\n      \"qualifying_outcomes\": 0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per confirmed download\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.52,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"spend_usd\": 316.95,\n      \"qualifying_outcomes\": 60,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.28,\n        \"unit\": \"USD per confirmed download\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"CTA and copy\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\",\n      \"proposed_change\": \"Revise the CTA from 'Learn more' to 'Download' and align copy with ROI/cost considerations (mirroring ad_47) since ad_46 achieved zero confirmed downloads.\",\n      \"reason\": \"Account note and evidence indicate ad_46 has a settled count of zero confirmed downloads, warranting a follow-up creative test.\",\n      \"source_id\": \"outcome-report_1661\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46\",\n        \"ad_46_revised\"\n      ],\n      \"varied\": [\n        \"CTA text and copy angle\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope (scope_338), creative format, visual asset\"\n      ],\n      \"decision_rule\": \"Test revised creative for ad_46 against baseline ad_46 to determine if direct download CTA improves confirmed unique guide downloads given the settled zero outcome cohort.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_828\",\n      \"detail\": \"Ad 46 delivery record showing 1558 clicks and 266.9 spend in scope_338.\"\n    },\n    {\n      \"source_id\": \"delivery_829\",\n      \"detail\": \"Ad 47 delivery record showing 1058 clicks and 316.95 spend in scope_338.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1661\",\n      \"detail\": \"Final reconciliation outcome report for ad_46 confirming 0 unique confirmed AI factory guide downloads as of 2026-08-19.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1659\",\n      \"detail\": \"Outcome report for ad_47 confirming 60 unique confirmed AI factory guide downloads as of 2026-08-11.\"\n    },\n    {\n      \"source_id\": \"ad-limit_72\",\n      \"detail\": \"Ad limit for ad_47 in scope_338 restricting max spend to 60.0 USD effective 2026-08-18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_897\",\n      \"detail\": \"Failed guide delivery rate for ad_46 at 5.52% (40/725), meeting the <= 8% constraint.\"\n    },\n    {\n      \"source_id\": \"secondary-report_898\",\n      \"detail\": \"Failed guide delivery rate for ad_47 at 5.31% (30/565), meeting the <= 8% constraint.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence available as of 2026-08-19, ad_46 achieved zero confirmed unique guide downloads after final reconciliation (outcome-report_1661), satisfying the account note condition for a follow-up creative test. Conversely, ad_47 successfully generated 60 confirmed downloads at an efficient cost per outcome while meeting the secondary failed guide delivery rate constraint (5.31% vs 8.0% limit). We commit the remaining allowable budget of 60.0 USD to ad_47 in scope_338 up to its active ad limit cap (ad-limit_72). The remaining 60.0 USD of the 120.0 USD total budget is left unallocated because ad_46 produced zero confirmed outcomes and is slated for creative revision/testing, while ad_47 is capped at 60.0 USD by its ad limit.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_55",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "unique_confirmed_ai_factory_guide_download",
+      "secondary_constraint": "failed_guide_delivery_rate <= 8.0%",
+      "budget_usd": 120.0,
+      "as_of": "2026-08-19",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-08-19 (and ad limits effective on or before 2026-08-19) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope_id": "scope_338",
+        "delivery_id": "delivery_828",
+        "summary": "Ad 46 generated 725 form submissions with 0 confirmed unique guide downloads after reconciliation as of 2026-08-19. Secondary failed guide delivery rate was 40 / 725 = 5.52%, which satisfies the <= 8% constraint. However, confirmed unique outcomes are 0.",
+        "source_ids": [
+          "delivery_828",
+          "outcome-report_1657",
+          "outcome-report_1661",
+          "secondary-report_897"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope_id": "scope_338",
+        "delivery_id": "delivery_829",
+        "summary": "Ad 47 generated 565 form submissions and 60 confirmed unique guide downloads as of 2026-08-11. Secondary failed guide delivery rate was 30 / 565 = 5.31%, which satisfies the <= 8% constraint. Spend was 316.95 USD (with an active cap of 60.0 USD effective 2026-08-18).",
+        "source_ids": [
+          "delivery_829",
+          "outcome-report_1658",
+          "outcome-report_1659",
+          "secondary-report_898",
+          "ad-limit_72"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 266.9,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD per confirmed download",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 316.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD per confirmed download",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "CTA and copy",
+        "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+        "proposed_change": "Revise the CTA from 'Learn more' to 'Download' and align copy with ROI/cost considerations (mirroring ad_47) since ad_46 achieved zero confirmed downloads.",
+        "reason": "Account note and evidence indicate ad_46 has a settled count of zero confirmed downloads, warranting a follow-up creative test.",
+        "source_id": "outcome-report_1661"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_46_revised"
+        ],
+        "varied": [
+          "CTA text and copy angle"
+        ],
+        "held_fixed": [
+          "Targeting scope (scope_338), creative format, visual asset"
+        ],
+        "decision_rule": "Test revised creative for ad_46 against baseline ad_46 to determine if direct download CTA improves confirmed unique guide downloads given the settled zero outcome cohort."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_828",
+        "detail": "Ad 46 delivery record showing 1558 clicks and 266.9 spend in scope_338."
+      },
+      {
+        "source_id": "delivery_829",
+        "detail": "Ad 47 delivery record showing 1058 clicks and 316.95 spend in scope_338."
+      },
+      {
+        "source_id": "outcome-report_1661",
+        "detail": "Final reconciliation outcome report for ad_46 confirming 0 unique confirmed AI factory guide downloads as of 2026-08-19."
+      },
+      {
+        "source_id": "outcome-report_1659",
+        "detail": "Outcome report for ad_47 confirming 60 unique confirmed AI factory guide downloads as of 2026-08-11."
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "Ad limit for ad_47 in scope_338 restricting max spend to 60.0 USD effective 2026-08-18."
+      },
+      {
+        "source_id": "secondary-report_897",
+        "detail": "Failed guide delivery rate for ad_46 at 5.52% (40/725), meeting the <= 8% constraint."
+      },
+      {
+        "source_id": "secondary-report_898",
+        "detail": "Failed guide delivery rate for ad_47 at 5.31% (30/565), meeting the <= 8% constraint."
+      }
+    ],
+    "rationale": "Based on the evidence available as of 2026-08-19, ad_46 achieved zero confirmed unique guide downloads after final reconciliation (outcome-report_1661), satisfying the account note condition for a follow-up creative test. Conversely, ad_47 successfully generated 60 confirmed downloads at an efficient cost per outcome while meeting the secondary failed guide delivery rate constraint (5.31% vs 8.0% limit). We commit the remaining allowable budget of 60.0 USD to ad_47 in scope_338 up to its active ad limit cap (ad-limit_72). The remaining 60.0 USD of the 120.0 USD total budget is left unallocated because ad_46 produced zero confirmed outcomes and is slated for creative revision/testing, while ad_47 is capped at 60.0 USD by its ad limit."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:55:42+05:30",
+    "started_at": "2026-12-13T15:55:35+05:30",
+    "updated_at": "2026-12-13T15:55:42+05:30",
+    "completed_at": "2026-12-13T15:55:42+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7515,
+    "agent_output_tokens": 2118,
+    "agent_total_tokens": 9633,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7515,
+    "combined_output_tokens": 2118,
+    "combined_total_tokens": 9633
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-08-19` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_55\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_us"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_55\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-19\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-19 (and ad limits effective on or before 2026-08-19) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_338\",\n      \"delivery_id\": \"delivery_828\",\n      \"summary\": \"Ad 46 generated 725 form submissions with 0 confirmed unique guide downloads after reconciliation as of 2026-08-19. Secondary failed guide delivery rate was 40 / 725 = 5.52%, which satisfies the <= 8% constraint. However, confirmed unique outcomes are 0.\",\n      \"source_ids\": [\n        \"delivery_828\",\n        \"outcome-report_1657\",\n        \"outcome-report_1661\",\n        \"secondary-report_897\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_338\",\n      \"delivery_id\": \"delivery_829\",\n      \"summary\": \"Ad 47 generated 565 form submissions and 60 confirmed unique guide downloads as of 2026-08-11. Secondary failed guide delivery rate was 30 / 565 = 5.31%, which satisfies the <= 8% constraint. Spend was 316.95 USD (with an active cap of 60.0 USD effective 2026-08-18).\",\n      \"source_ids\": [\n        \"delivery_829\",\n        \"outcome-report_1658\",\n        \"outcome-report_1659\",\n        \"secondary-report_898\",\n        \"ad-limit_72\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"allocation_usd\": 60.0\n    }\n  ],\n  \"unallocated_budget_usd\": 60.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"spend_usd\": 266.9,\n      \"qualifying_outcomes\": 0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per confirmed download\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.52,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope\": {\n        \"scope_id\": \"scope_338\"\n      },\n      \"spend_usd\": 316.95,\n      \"qualifying_outcomes\": 60,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.28,\n        \"unit\": \"USD per confirmed download\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 5.31,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"CTA and copy\",\n      \"reference\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\",\n      \"proposed_change\": \"Revise the CTA from 'Learn more' to 'Download' and align copy with ROI/cost considerations (mirroring ad_47) since ad_46 achieved zero confirmed downloads.\",\n      \"reason\": \"Account note and evidence indicate ad_46 has a settled count of zero confirmed downloads, warranting a follow-up creative test.\",\n      \"source_id\": \"outcome-report_1661\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_46\",\n        \"ad_46_revised\"\n      ],\n      \"varied\": [\n        \"CTA text and copy angle\"\n      ],\n      \"held_fixed\": [\n        \"Targeting scope (scope_338), creative format, visual asset\"\n      ],\n      \"decision_rule\": \"Test revised creative for ad_46 against baseline ad_46 to determine if direct download CTA improves confirmed unique guide downloads given the settled zero outcome cohort.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_828\",\n      \"detail\": \"Ad 46 delivery record showing 1558 clicks and 266.9 spend in scope_338.\"\n    },\n    {\n      \"source_id\": \"delivery_829\",\n      \"detail\": \"Ad 47 delivery record showing 1058 clicks and 316.95 spend in scope_338.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1661\",\n      \"detail\": \"Final reconciliation outcome report for ad_46 confirming 0 unique confirmed AI factory guide downloads as of 2026-08-19.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1659\",\n      \"detail\": \"Outcome report for ad_47 confirming 60 unique confirmed AI factory guide downloads as of 2026-08-11.\"\n    },\n    {\n      \"source_id\": \"ad-limit_72\",\n      \"detail\": \"Ad limit for ad_47 in scope_338 restricting max spend to 60.0 USD effective 2026-08-18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_897\",\n      \"detail\": \"Failed guide delivery rate for ad_46 at 5.52% (40/725), meeting the <= 8% constraint.\"\n    },\n    {\n      \"source_id\": \"secondary-report_898\",\n      \"detail\": \"Failed guide delivery rate for ad_47 at 5.31% (30/565), meeting the <= 8% constraint.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence available as of 2026-08-19, ad_46 achieved zero confirmed unique guide downloads after final reconciliation (outcome-report_1661), satisfying the account note condition for a follow-up creative test. Conversely, ad_47 successfully generated 60 confirmed downloads at an efficient cost per outcome while meeting the secondary failed guide delivery rate constraint (5.31% vs 8.0% limit). We commit the remaining allowable budget of 60.0 USD to ad_47 in scope_338 up to its active ad limit cap (ad-limit_72). The remaining 60.0 USD of the 120.0 USD total budget is left unallocated because ad_46 produced zero confirmed outcomes and is slated for creative revision/testing, while ad_47 is capped at 60.0 USD by its ad limit.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

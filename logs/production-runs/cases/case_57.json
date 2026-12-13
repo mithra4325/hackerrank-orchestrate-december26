@@ -1,0 +1,335 @@
+{
+  "case_id": "case_57",
+  "original_request": {
+    "case_id": "case_57",
+    "campaign_id": "campaign_06",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-15",
+    "decision_deadline": "2026-03-19",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_57",
+    "campaign_id": "campaign_06",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+    "as_of": "2026-03-15",
+    "decision_deadline": "2026-03-19",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_57\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-03-15\",\n    \"key_rules\": [\n      \"Only eligible scopes (eligible == 1) may be funded: scope_1085 is the sole eligible scope in Dallas–Fort Worth; scope_1084 and scope_1086 are ineligible (eligible == 0).\",\n      \"delivery_1967 (referenced in the request) occurred on ineligible scope scope_1084 and therefore cannot be used as a direct funding benchmark or allocation target for this campaign.\",\n      \"Peer ads and ineligible delivery extracts cannot receive client budget allocation.\",\n      \"Secondary metric number_transfer_failure_rate must be <= 10.0% with settled evidence as of as_of.\",\n      \"sum(allocations) + unallocated_budget_usd must equal budget_usd (145.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1085\",\n      \"delivery_id\": \"delivery_1964\",\n      \"summary\": \"Ad ad_28 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 84 confirmed qualifying outcomes (four_distinct_lines_active_and_ports_complete) reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 84 = $5.10. The secondary metric (number_transfer_failure_rate) was 6.67% (numerator 12, denominator 180), which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1964\",\n        \"outcome-report_4128\",\n        \"secondary-report_2032\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_1085\",\n      \"delivery_id\": \"delivery_1965\",\n      \"summary\": \"Ad ad_29 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 68 confirmed qualifying outcomes reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 68 = $6.30. The secondary metric number_transfer_failure_rate was 6.67% (numerator 16, denominator 240), meeting the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1965\",\n        \"outcome-report_4130\",\n        \"secondary-report_2033\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1084\",\n      \"delivery_id\": \"delivery_1967\",\n      \"summary\": \"Reference extract delivery_1967 on scope_1084 (ineligible scope) showed spend of $404.44 and 1044 clicks, but scope_1084 is ineligible (eligible == 0) for this campaign and cannot be funded or targeted.\",\n      \"source_ids\": [\n        \"delivery_1967\",\n        \"eligible_scopes\",\n        \"ineligible_scopes\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"spend_usd\": 428.28,\n      \"qualifying_outcomes\": 84,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.1,\n        \"unit\": \"USD per qualifying outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"spend_usd\": 428.28,\n      \"qualifying_outcomes\": 68,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.3,\n        \"unit\": \"USD per qualifying outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"Ad Copy and CTA\",\n      \"reference\": \"ad_28\",\n      \"proposed_change\": \"Maintain ad_28 ('Shop Now' CTA with still media) as the primary funded creative on scope_1085.\",\n      \"reason\": \"ad_28 achieved a lower cost per confirmed outcome ($5.10) compared to ad_29 ($6.30) on the eligible scope scope_1085.\",\n      \"source_id\": \"delivery_1964\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"Ad creative format (still image vs. video) and CTA ('Shop Now' vs. 'Learn More')\"\n      ],\n      \"held_fixed\": [\n        \"Scope scope_1085, audience, and platform\"\n      ],\n      \"decision_rule\": \"If ad_28 maintains a lower confirmed cost per qualifying outcome than ad_29 with transfer failure rate <= 10.0%, allocate 100% of the remaining budget to ad_28.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1964\",\n      \"detail\": \"Delivery details for ad_28 on scope_1085 on 2026-03-04 with spend $428.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4128\",\n      \"detail\": \"84 confirmed qualifying outcomes for delivery_1964 reported on 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2032\",\n      \"detail\": \"Transfer failure rate of 6.67% (12/180) for delivery_1964.\"\n    },\n    {\n      \"source_id\": \"delivery_1965\",\n      \"detail\": \"Delivery details for ad_29 on scope_1085 on 2026-03-04 with spend $428.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4130\",\n      \"detail\": \"68 confirmed qualifying outcomes for delivery_1965 reported on 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2033\",\n      \"detail\": \"Transfer failure rate of 6.67% (16/240) for delivery_1965.\"\n    }\n  ],\n  \"rationale\": \"Reviewing the eligible scopes and historical evidence up to as_of (2026-03-15), scope_1085 is the sole eligible scope (eligible == 1) with a max spend of $145.00. While delivery_1967 was noted in the prompt as a reference extract, it occurred on scope_1084 which is ineligible (eligible == 0) and therefore cannot be funded. On scope_1085, two ads were tested: ad_28 and ad_29. Ad ad_28 delivered 84 confirmed qualifying outcomes for $428.28 spend, resulting in a confirmed cost per outcome of $5.10. Ad ad_29 delivered 68 confirmed outcomes for a cost per outcome of $6.30. Both ads met the secondary constraint (number_transfer_failure_rate of 6.67% <= 10.0%). Therefore, ad_28 on scope_1085 is the clear performance winner. Allocating the full campaign budget of $145.00 to ad_28 on scope_1085 maximizes confirmed qualifying outcomes while fully adhering to spending caps and eligibility rules.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.",
+          "Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.; Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 2,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_57",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "four_distinct_lines_active_and_ports_complete",
+      "secondary_constraint": "number_transfer_failure_rate <= 10.0%",
+      "budget_usd": 145.0,
+      "as_of": "2026-03-15",
+      "key_rules": [
+        "Only eligible scopes (eligible == 1) may be funded: scope_1085 is the sole eligible scope in Dallas–Fort Worth; scope_1084 and scope_1086 are ineligible (eligible == 0).",
+        "delivery_1967 (referenced in the request) occurred on ineligible scope scope_1084 and therefore cannot be used as a direct funding benchmark or allocation target for this campaign.",
+        "Peer ads and ineligible delivery extracts cannot receive client budget allocation.",
+        "Secondary metric number_transfer_failure_rate must be <= 10.0% with settled evidence as of as_of.",
+        "sum(allocations) + unallocated_budget_usd must equal budget_usd (145.0)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope_id": "scope_1085",
+        "delivery_id": "delivery_1964",
+        "summary": "Ad ad_28 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 84 confirmed qualifying outcomes (four_distinct_lines_active_and_ports_complete) reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 84 = $5.10. The secondary metric (number_transfer_failure_rate) was 6.67% (numerator 12, denominator 180), which meets the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1964",
+          "outcome-report_4128",
+          "secondary-report_2032"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope_id": "scope_1085",
+        "delivery_id": "delivery_1965",
+        "summary": "Ad ad_29 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 68 confirmed qualifying outcomes reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 68 = $6.30. The secondary metric number_transfer_failure_rate was 6.67% (numerator 16, denominator 240), meeting the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1965",
+          "outcome-report_4130",
+          "secondary-report_2033"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope_id": "scope_1084",
+        "delivery_id": "delivery_1967",
+        "summary": "Reference extract delivery_1967 on scope_1084 showed spend of $404.44 and 1044 clicks, but scope_1084 is ineligible (eligible == 0) for this campaign and cannot be funded or targeted.",
+        "source_ids": [
+          "delivery_1967",
+          "outcome-report_4134"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD per qualifying outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD per qualifying outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_28",
+        "element": "Ad Copy and CTA",
+        "reference": "ad_28",
+        "proposed_change": "Maintain ad_28 ('Shop Now' CTA with still media) as the primary funded creative on scope_1085.",
+        "reason": "ad_28 achieved a lower cost per confirmed outcome ($5.10) compared to ad_29 ($6.30) on the eligible scope scope_1085.",
+        "source_id": "delivery_1964"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_29"
+        ],
+        "varied": [
+          "Ad creative format (still image vs. video) and CTA ('Shop Now' vs. 'Learn More')"
+        ],
+        "held_fixed": [
+          "Scope scope_1085, audience, and platform"
+        ],
+        "decision_rule": "If ad_28 maintains a lower confirmed cost per qualifying outcome than ad_29 with transfer failure rate <= 10.0%, allocate 100% of the remaining budget to ad_28."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1964",
+        "detail": "Delivery details for ad_28 on scope_1085 on 2026-03-04 with spend $428.28."
+      },
+      {
+        "source_id": "outcome-report_4128",
+        "detail": "84 confirmed qualifying outcomes for delivery_1964 reported on 2026-03-12."
+      },
+      {
+        "source_id": "secondary-report_2032",
+        "detail": "Transfer failure rate of 6.67% (12/180) for delivery_1964."
+      },
+      {
+        "source_id": "delivery_1965",
+        "detail": "Delivery details for ad_29 on scope_1085 on 2026-03-04 with spend $428.28."
+      },
+      {
+        "source_id": "outcome-report_4130",
+        "detail": "68 confirmed qualifying outcomes for delivery_1965 reported on 2026-03-12."
+      },
+      {
+        "source_id": "secondary-report_2033",
+        "detail": "Transfer failure rate of 6.67% (16/240) for delivery_1965."
+      },
+      {
+        "source_id": "delivery_1967",
+        "detail": "Reference delivery_1967 on scope_1084 with spend $404.44."
+      },
+      {
+        "source_id": "outcome-report_4134",
+        "detail": "Outbound clicks report for delivery_1967."
+      }
+    ],
+    "rationale": "Reviewing the eligible scopes and historical evidence up to as_of (2026-03-15), scope_1085 is the sole eligible scope (eligible == 1) with a max spend of $145.00. While delivery_1967 was noted in the prompt as a reference extract, it occurred on scope_1084 which is ineligible (eligible == 0) and therefore cannot be funded. On scope_1085, two ads were tested: ad_28 and ad_29. Ad ad_28 delivered 84 confirmed qualifying outcomes for $428.28 spend, resulting in a confirmed cost per outcome of $5.10. Ad ad_29 delivered 68 confirmed outcomes for a cost per outcome of $6.30. Both ads met the secondary constraint (number_transfer_failure_rate of 6.67% <= 10.0%). Therefore, ad_28 on scope_1085 is the clear performance winner. Allocating the full campaign budget of $145.00 to ad_28 on scope_1085 maximizes confirmed qualifying outcomes while fully adhering to spending caps and eligibility rules."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:56:20+05:30",
+    "started_at": "2026-12-13T15:55:42+05:30",
+    "updated_at": "2026-12-13T15:56:20+05:30",
+    "completed_at": "2026-12-13T15:56:20+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 18669,
+    "agent_output_tokens": 4844,
+    "agent_total_tokens": 23513,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 18669,
+    "combined_output_tokens": 4844,
+    "combined_total_tokens": 23513
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-03-15` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_57\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"bud"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.\n2. Invalid `source_id` `in",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.\n2. Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_57\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"bud"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_57\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-03-15\",\n    \"key_rules\": [\n      \"Only eligible scopes (eligible == 1) may be funded: scope_1085 is the sole eligible scope in Dallas–Fort Worth; scope_1084 and scope_1086 are ineligible (eligible == 0).\",\n      \"delivery_1967 (referenced in the request) occurred on ineligible scope scope_1084 and therefore cannot be used as a direct funding benchmark or allocation target for this campaign.\",\n      \"Peer ads and ineligible delivery extracts cannot receive client budget allocation.\",\n      \"Secondary metric number_transfer_failure_rate must be <= 10.0% with settled evidence as of as_of.\",\n      \"sum(allocations) + unallocated_budget_usd must equal budget_usd (145.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1085\",\n      \"delivery_id\": \"delivery_1964\",\n      \"summary\": \"Ad ad_28 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 84 confirmed qualifying outcomes (four_distinct_lines_active_and_ports_complete) reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 84 = $5.10. The secondary metric (number_transfer_failure_rate) was 6.67% (numerator 12, denominator 180), which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1964\",\n        \"outcome-report_4128\",\n        \"secondary-report_2032\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_1085\",\n      \"delivery_id\": \"delivery_1965\",\n      \"summary\": \"Ad ad_29 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 68 confirmed qualifying outcomes reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 68 = $6.30. The secondary metric number_transfer_failure_rate was 6.67% (numerator 16, denominator 240), meeting the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1965\",\n        \"outcome-report_4130\",\n        \"secondary-report_2033\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1084\",\n      \"delivery_id\": \"delivery_1967\",\n      \"summary\": \"Reference extract delivery_1967 on scope_1084 (ineligible scope) showed spend of $404.44 and 1044 clicks, but scope_1084 is ineligible (eligible == 0) for this campaign and cannot be funded or targeted.\",\n      \"source_ids\": [\n        \"delivery_1967\",\n        \"eligible_scopes\",\n        \"ineligible_scopes\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"spend_usd\": 428.28,\n      \"qualifying_outcomes\": 84,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.1,\n        \"unit\": \"USD per qualifying outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"spend_usd\": 428.28,\n      \"qualifying_outcomes\": 68,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.3,\n        \"unit\": \"USD per qualifying outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"Ad Copy and CTA\",\n      \"reference\": \"ad_28\",\n      \"proposed_change\": \"Maintain ad_28 ('Shop Now' CTA with still media) as the primary funded creative on scope_1085.\",\n      \"reason\": \"ad_28 achieved a lower cost per confirmed outcome ($5.10) compared to ad_29 ($6.30) on the eligible scope scope_1085.\",\n      \"source_id\": \"delivery_1964\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"Ad creative format (still image vs. video) and CTA ('Shop Now' vs. 'Learn More')\"\n      ],\n      \"held_fixed\": [\n        \"Scope scope_1085, audience, and platform\"\n      ],\n      \"decision_rule\": \"If ad_28 maintains a lower confirmed cost per qualifying outcome than ad_29 with transfer failure rate <= 10.0%, allocate 100% of the remaining budget to ad_28.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1964\",\n      \"detail\": \"Delivery details for ad_28 on scope_1085 on 2026-03-04 with spend $428.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4128\",\n      \"detail\": \"84 confirmed qualifying outcomes for delivery_1964 reported on 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2032\",\n      \"detail\": \"Transfer failure rate of 6.67% (12/180) for delivery_1964.\"\n    },\n    {\n      \"source_id\": \"delivery_1965\",\n      \"detail\": \"Delivery details for ad_29 on scope_1085 on 2026-03-04 with spend $428.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4130\",\n      \"detail\": \"68 confirmed qualifying outcomes for delivery_1965 reported on 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2033\",\n      \"detail\": \"Transfer failure rate of 6.67% (16/240) for delivery_1965.\"\n    }\n  ],\n  \"rationale\": \"Reviewing the eligible scopes and historical evidence up to as_of (2026-03-15), scope_1085 is the sole eligible scope (eligible == 1) with a max spend of $145.00. While delivery_1967 was noted in the prompt as a reference extract, it occurred on scope_1084 which is ineligible (eligible == 0) and therefore cannot be funded. On scope_1085, two ads were tested: ad_28 and ad_29. Ad ad_28 delivered 84 confirmed qualifying outcomes for $428.28 spend, resulting in a confirmed cost per outcome of $5.10. Ad ad_29 delivered 68 confirmed outcomes for a cost per outcome of $6.30. Both ads met the secondary constraint (number_transfer_failure_rate of 6.67% <= 10.0%). Therefore, ad_28 on scope_1085 is the clear performance winner. Allocating the full campaign budget of $145.00 to ad_28 on scope_1085 maximizes confirmed qualifying outcomes while fully adhering to spending caps and eligibility rules.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_57\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"number_transfer_failure_rate <= 10.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-03-15\",\n    \"key_rules\": [\n      \"Only eligible scopes (eligible == 1) may be funded: scope_1085 is the sole eligible scope in Dallas–Fort Worth; scope_1084 and scope_1086 are ineligible (eligible == 0).\",\n      \"delivery_1967 (referenced in the request) occurred on ineligible scope scope_1084 and therefore cannot be used as a direct funding benchmark or allocation target for this campaign.\",\n      \"Peer ads and ineligible delivery extracts cannot receive client budget allocation.\",\n      \"Secondary metric number_transfer_failure_rate must be <= 10.0% with settled evidence as of as_of.\",\n      \"sum(allocations) + unallocated_budget_usd must equal budget_usd (145.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1085\",\n      \"delivery_id\": \"delivery_1964\",\n      \"summary\": \"Ad ad_28 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 84 confirmed qualifying outcomes (four_distinct_lines_active_and_ports_complete) reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 84 = $5.10. The secondary metric (number_transfer_failure_rate) was 6.67% (numerator 12, denominator 180), which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1964\",\n        \"outcome-report_4128\",\n        \"secondary-report_2032\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope_id\": \"scope_1085\",\n      \"delivery_id\": \"delivery_1965\",\n      \"summary\": \"Ad ad_29 delivered on scope_1085 on 2026-03-04 with spend of $428.28, generating 68 confirmed qualifying outcomes reported on 2026-03-12. This yields a confirmed cost per outcome of $428.28 / 68 = $6.30. The secondary metric number_transfer_failure_rate was 6.67% (numerator 16, denominator 240), meeting the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1965\",\n        \"outcome-report_4130\",\n        \"secondary-report_2033\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope_id\": \"scope_1084\",\n      \"delivery_id\": \"delivery_1967\",\n      \"summary\": \"Reference extract delivery_1967 on scope_1084 showed spend of $404.44 and 1044 clicks, but scope_1084 is ineligible (eligible == 0) for this campaign and cannot be funded or targeted.\",\n      \"source_ids\": [\n        \"delivery_1967\",\n        \"outcome-report_4134\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"spend_usd\": 428.28,\n      \"qualifying_outcomes\": 84,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.1,\n        \"unit\": \"USD per qualifying outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"scope\": {\n        \"scope_id\": \"scope_1085\"\n      },\n      \"spend_usd\": 428.28,\n      \"qualifying_outcomes\": 68,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.3,\n        \"unit\": \"USD per qualifying outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"number_transfer_failure_rate\",\n        \"value\": 6.67,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_28\",\n      \"element\": \"Ad Copy and CTA\",\n      \"reference\": \"ad_28\",\n      \"proposed_change\": \"Maintain ad_28 ('Shop Now' CTA with still media) as the primary funded creative on scope_1085.\",\n      \"reason\": \"ad_28 achieved a lower cost per confirmed outcome ($5.10) compared to ad_29 ($6.30) on the eligible scope scope_1085.\",\n      \"source_id\": \"delivery_1964\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_28\",\n        \"ad_29\"\n      ],\n      \"varied\": [\n        \"Ad creative format (still image vs. video) and CTA ('Shop Now' vs. 'Learn More')\"\n      ],\n      \"held_fixed\": [\n        \"Scope scope_1085, audience, and platform\"\n      ],\n      \"decision_rule\": \"If ad_28 maintains a lower confirmed cost per qualifying outcome than ad_29 with transfer failure rate <= 10.0%, allocate 100% of the remaining budget to ad_28.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1964\",\n      \"detail\": \"Delivery details for ad_28 on scope_1085 on 2026-03-04 with spend $428.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4128\",\n      \"detail\": \"84 confirmed qualifying outcomes for delivery_1964 reported on 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2032\",\n      \"detail\": \"Transfer failure rate of 6.67% (12/180) for delivery_1964.\"\n    },\n    {\n      \"source_id\": \"delivery_1965\",\n      \"detail\": \"Delivery details for ad_29 on scope_1085 on 2026-03-04 with spend $428.28.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4130\",\n      \"detail\": \"68 confirmed qualifying outcomes for delivery_1965 reported on 2026-03-12.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2033\",\n      \"detail\": \"Transfer failure rate of 6.67% (16/240) for delivery_1965.\"\n    },\n    {\n      \"source_id\": \"delivery_1967\",\n      \"detail\": \"Reference delivery_1967 on scope_1084 with spend $404.44.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4134\",\n      \"detail\": \"Outbound clicks report for delivery_1967.\"\n    }\n  ],\n  \"rationale\": \"Reviewing the eligible scopes and historical evidence up to as_of (2026-03-15), scope_1085 is the sole eligible scope (eligible == 1) with a max spend of $145.00. While delivery_1967 was noted in the prompt as a reference extract, it occurred on scope_1084 which is ineligible (eligible == 0) and therefore cannot be funded. On scope_1085, two ads were tested: ad_28 and ad_29. Ad ad_28 delivered 84 confirmed qualifying outcomes for $428.28 spend, resulting in a confirmed cost per outcome of $5.10. Ad ad_29 delivered 68 confirmed outcomes for a cost per outcome of $6.30. Both ads met the secondary constraint (number_transfer_failure_rate of 6.67% <= 10.0%). Therefore, ad_28 on scope_1085 is the clear performance winner. Allocating the full campaign budget of $145.00 to ad_28 on scope_1085 maximizes confirmed qualifying outcomes while fully adhering to spending caps and eligibility rules.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

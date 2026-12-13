@@ -1,0 +1,352 @@
+{
+  "case_id": "case_46",
+  "original_request": {
+    "case_id": "case_46",
+    "campaign_id": "campaign_13",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-11",
+    "decision_deadline": "2026-04-14",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "normalized_request": {
+    "case_id": "case_46",
+    "campaign_id": "campaign_13",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-11",
+    "decision_deadline": "2026-04-14",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_46\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-04-11\",\n    \"key_rules\": [\n      \"Only consider eligible scopes (scope_1082) and campaign ads (ad_source == 'campaign').\",\n      \"Respect ad-level and scope-level spending caps and limits.\",\n      \"Preserve null/pending status; never convert unconfirmed outcomes to zero or confirmed.\",\n      \"Total allocations plus unallocated budget must exactly equal budget_usd (135.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": \"delivery_1960\",\n      \"summary\": \"Ad 58 in scope_1082 (delivery_1960) generated spend of $310.15, 240 scheduled announcements, and 75 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 240 = 10.42% (which meets the <=12.0% constraint).\",\n      \"source_ids\": [\n        \"delivery_1960\",\n        \"outcome-report_4119\",\n        \"outcome-report_4120\",\n        \"secondary-report_2029\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": \"delivery_1961\",\n      \"summary\": \"Ad 61 in scope_1082 (delivery_1961) generated spend of $310.15, 255 scheduled announcements, and 55 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 255 = 9.80% (which meets the <=12.0% constraint).\",\n      \"source_ids\": [\n        \"delivery_1961\",\n        \"outcome-report_4121\",\n        \"outcome-report_4122\",\n        \"secondary-report_2030\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 162 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 163 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 59 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 60 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 62 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"spend_usd\": 310.15,\n      \"qualifying_outcomes\": 75.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1353,\n        \"unit\": \"USD per confirmed cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"spend_usd\": 310.15,\n      \"qualifying_outcomes\": 55.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6391,\n        \"unit\": \"USD per confirmed cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_58 vs ad_61\",\n      \"proposed_change\": \"Maintain concise call-to-action copy ('Schedule a test post\\nOpen on the calendar') as demonstrated by ad_58's superior cost per confirmed outcome compared to ad_61.\",\n      \"reason\": \"Ad 58 achieved a lower cost per confirmed cross-post ($4.14 vs $5.64) while maintaining compliance with the publication failure rate constraint.\",\n      \"source_id\": \"delivery_1960\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_162\"\n      ],\n      \"varied\": [\n        \"ad_copy and CTA variation\"\n      ],\n      \"held_fixed\": [\n        \"scope_1082\",\n        \"audience\",\n        \"platform\"\n      ],\n      \"decision_rule\": \"Evaluate whether adding preview destination details (ad_162) improves conversion efficiency over ad_58 without exceeding the 12% failure rate constraint.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 280.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1960\",\n      \"detail\": \"Delivery data for ad_58 in scope_1082 showing spend of $310.15 and 835 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_420\",\n      \"detail\": \"75 confirmed first cross-post outcomes for delivery_1960.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"Publication failure rate numerator 25, denominator 240 (10.42%) for delivery_1960.\"\n    },\n    {\n      \"source_id\": \"delivery_1961\",\n      \"detail\": \"Delivery data for ad_61 in scope_1082 showing spend of $310.15 and 786 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4122\",\n      \"detail\": \"55 confirmed first cross-post outcomes for delivery_1961.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2030\",\n      \"detail\": \"Publication failure rate numerator 25, denominator 255 (9.80%) for delivery_1961.\"\n    }\n  ],\n  \"rationale\": \"Eligible scope_1082 has a maximum spend limit of $135.00. Among eligible campaign ads tested in scope_1082, ad_58 achieved the lowest cost per confirmed outcome ($4.135 per confirmed cross-post based on 75 confirmed outcomes for $310.15 spend) while fully satisfying the secondary constraint of a two-channel publication failure rate <= 12.0% (actual: 10.42%). Ad_61 had a higher cost per outcome ($5.639). Other campaign ads (ad_162, ad_163, ad_59, ad_60, ad_62) have no historical delivery record in scope_1082. Therefore, allocating the entire available budget of $135.00 to ad_5id (ad_58) in scope_1082 maximizes confirmed outcomes efficiently while respecting all constraints and exhausting the budget cleanly.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid/unverified `source_id` in `evidence_refs[1]`: `outcome-report_420` does not exist in campaign `campaign_13` / case `case_46` by `2026-04-11`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid/unverified `source_id` in `evidence_refs[1]`: `outcome-report_420` does not exist in campaign `campaign_13` / case `case_46` by `2026-04-11`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_46",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_confirmed_two_channel_cross_post",
+      "secondary_constraint": "two_channel_publication_failure_rate <= 12.0%",
+      "budget_usd": 135.0,
+      "as_of": "2026-04-11",
+      "key_rules": [
+        "Only consider eligible scopes (scope_1082) and campaign ads (ad_source == 'campaign').",
+        "Respect ad-level and scope-level spending caps and limits.",
+        "Preserve null/pending status; never convert unconfirmed outcomes to zero or confirmed.",
+        "Total allocations plus unallocated budget must exactly equal budget_usd (135.0)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope_id": "scope_1082",
+        "delivery_id": "delivery_1960",
+        "summary": "Ad 58 in scope_1082 (delivery_1960) generated spend of $310.15, 240 scheduled announcements, and 75 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 240 = 10.42% (which meets the <=12.0% constraint).",
+        "source_ids": [
+          "delivery_1960",
+          "outcome-report_4119",
+          "outcome-report_4120",
+          "secondary-report_2029"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope_id": "scope_1082",
+        "delivery_id": "delivery_1961",
+        "summary": "Ad 61 in scope_1082 (delivery_1961) generated spend of $310.15, 255 scheduled announcements, and 55 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 255 = 9.80% (which meets the <=12.0% constraint).",
+        "source_ids": [
+          "delivery_1961",
+          "outcome-report_4121",
+          "outcome-report_4122",
+          "secondary-report_2030"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_162",
+        "scope_id": "scope_1082",
+        "delivery_id": null,
+        "summary": "Ad 162 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_163",
+        "scope_id": "scope_1082",
+        "delivery_id": null,
+        "summary": "Ad 163 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_59",
+        "scope_id": "scope_1082",
+        "delivery_id": null,
+        "summary": "Ad 59 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_60",
+        "scope_id": "scope_1082",
+        "delivery_id": null,
+        "summary": "Ad 60 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.",
+        "source_ids": []
+      },
+      {
+        "ad_variant_id": "ad_62",
+        "scope_id": "scope_1082",
+        "delivery_id": null,
+        "summary": "Ad 62 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.",
+        "source_ids": []
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 75.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1353,
+          "unit": "USD per confirmed cross-post",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 55.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6391,
+          "unit": "USD per confirmed cross-post",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "reference": "ad_58 vs ad_61",
+        "proposed_change": "Maintain concise call-to-action copy ('Schedule a test post\nOpen on the calendar') as demonstrated by ad_58's superior cost per confirmed outcome compared to ad_61.",
+        "reason": "Ad 58 achieved a lower cost per confirmed cross-post ($4.14 vs $5.64) while maintaining compliance with the publication failure rate constraint.",
+        "source_id": "delivery_1960"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_162"
+        ],
+        "varied": [
+          "ad_copy and CTA variation"
+        ],
+        "held_fixed": [
+          "scope_1082",
+          "audience",
+          "platform"
+        ],
+        "decision_rule": "Evaluate whether adding preview destination details (ad_162) improves conversion efficiency over ad_58 without exceeding the 12% failure rate constraint.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 280.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1960",
+        "detail": "Delivery data for ad_58 in scope_1082 showing spend of $310.15 and 835 clicks."
+      },
+      {
+        "source_id": "outcome-report_4120",
+        "detail": "75 confirmed first cross-post outcomes for delivery_1960."
+      },
+      {
+        "source_id": "secondary-report_2029",
+        "detail": "Publication failure rate numerator 25, denominator 240 (10.42%) for delivery_1960."
+      },
+      {
+        "source_id": "delivery_1961",
+        "detail": "Delivery data for ad_61 in scope_1082 showing spend of $310.15 and 786 clicks."
+      },
+      {
+        "source_id": "outcome-report_4122",
+        "detail": "55 confirmed first cross-post outcomes for delivery_1961."
+      },
+      {
+        "source_id": "secondary-report_2030",
+        "detail": "Publication failure rate numerator 25, denominator 255 (9.80%) for delivery_1961."
+      }
+    ],
+    "rationale": "Eligible scope_1082 has a maximum spend limit of $135.00. Among eligible campaign ads tested in scope_1082, ad_58 achieved the lowest cost per confirmed outcome ($4.135 per confirmed cross-post based on 75 confirmed outcomes for $310.15 spend) while fully satisfying the secondary constraint of a two-channel publication failure rate <= 12.0% (actual: 10.42%). Ad_61 had a higher cost per outcome ($5.639). Other campaign ads (ad_162, ad_163, ad_59, ad_60, ad_62) have no historical delivery record in scope_1082. Therefore, allocating the entire available budget of $135.00 to ad_58 in scope_1082 maximizes confirmed outcomes efficiently while respecting all constraints and exhausting the budget cleanly."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:54:06+05:30",
+    "started_at": "2026-12-13T15:53:39+05:30",
+    "updated_at": "2026-12-13T15:54:06+05:30",
+    "completed_at": "2026-12-13T15:54:06+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 17665,
+    "agent_output_tokens": 4953,
+    "agent_total_tokens": 22618,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 17665,
+    "combined_output_tokens": 4953,
+    "combined_total_tokens": 22618
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-04-11` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_46\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"bu"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid/unverified `source_id` in `evidence_refs[1]`: `outcome-report_420` does not exist in camp",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid/unverified `source_id` in `evidence_refs[1]`: `outcome-report_420` does not exist in campaign `campaign_13` / case `case_46` by `2026-04-11`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_46\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"bu"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_46\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-04-11\",\n    \"key_rules\": [\n      \"Only consider eligible scopes (scope_1082) and campaign ads (ad_source == 'campaign').\",\n      \"Respect ad-level and scope-level spending caps and limits.\",\n      \"Preserve null/pending status; never convert unconfirmed outcomes to zero or confirmed.\",\n      \"Total allocations plus unallocated budget must exactly equal budget_usd (135.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": \"delivery_1960\",\n      \"summary\": \"Ad 58 in scope_1082 (delivery_1960) generated spend of $310.15, 240 scheduled announcements, and 75 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 240 = 10.42% (which meets the <=12.0% constraint).\",\n      \"source_ids\": [\n        \"delivery_1960\",\n        \"outcome-report_4119\",\n        \"outcome-report_4120\",\n        \"secondary-report_2029\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": \"delivery_1961\",\n      \"summary\": \"Ad 61 in scope_1082 (delivery_1961) generated spend of $310.15, 255 scheduled announcements, and 55 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 255 = 9.80% (which meets the <=12.0% constraint).\",\n      \"source_ids\": [\n        \"delivery_1961\",\n        \"outcome-report_4121\",\n        \"outcome-report_4122\",\n        \"secondary-report_2030\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 162 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 163 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 59 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 60 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 62 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"spend_usd\": 310.15,\n      \"qualifying_outcomes\": 75.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1353,\n        \"unit\": \"USD per confirmed cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"spend_usd\": 310.15,\n      \"qualifying_outcomes\": 55.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6391,\n        \"unit\": \"USD per confirmed cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_58 vs ad_61\",\n      \"proposed_change\": \"Maintain concise call-to-action copy ('Schedule a test post\\nOpen on the calendar') as demonstrated by ad_58's superior cost per confirmed outcome compared to ad_61.\",\n      \"reason\": \"Ad 58 achieved a lower cost per confirmed cross-post ($4.14 vs $5.64) while maintaining compliance with the publication failure rate constraint.\",\n      \"source_id\": \"delivery_1960\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_162\"\n      ],\n      \"varied\": [\n        \"ad_copy and CTA variation\"\n      ],\n      \"held_fixed\": [\n        \"scope_1082\",\n        \"audience\",\n        \"platform\"\n      ],\n      \"decision_rule\": \"Evaluate whether adding preview destination details (ad_162) improves conversion efficiency over ad_58 without exceeding the 12% failure rate constraint.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 280.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1960\",\n      \"detail\": \"Delivery data for ad_58 in scope_1082 showing spend of $310.15 and 835 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_420\",\n      \"detail\": \"75 confirmed first cross-post outcomes for delivery_1960.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"Publication failure rate numerator 25, denominator 240 (10.42%) for delivery_1960.\"\n    },\n    {\n      \"source_id\": \"delivery_1961\",\n      \"detail\": \"Delivery data for ad_61 in scope_1082 showing spend of $310.15 and 786 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4122\",\n      \"detail\": \"55 confirmed first cross-post outcomes for delivery_1961.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2030\",\n      \"detail\": \"Publication failure rate numerator 25, denominator 255 (9.80%) for delivery_1961.\"\n    }\n  ],\n  \"rationale\": \"Eligible scope_1082 has a maximum spend limit of $135.00. Among eligible campaign ads tested in scope_1082, ad_58 achieved the lowest cost per confirmed outcome ($4.135 per confirmed cross-post based on 75 confirmed outcomes for $310.15 spend) while fully satisfying the secondary constraint of a two-channel publication failure rate <= 12.0% (actual: 10.42%). Ad_61 had a higher cost per outcome ($5.639). Other campaign ads (ad_162, ad_163, ad_59, ad_60, ad_62) have no historical delivery record in scope_1082. Therefore, allocating the entire available budget of $135.00 to ad_5id (ad_58) in scope_1082 maximizes confirmed outcomes efficiently while respecting all constraints and exhausting the budget cleanly.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_46\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-04-11\",\n    \"key_rules\": [\n      \"Only consider eligible scopes (scope_1082) and campaign ads (ad_source == 'campaign').\",\n      \"Respect ad-level and scope-level spending caps and limits.\",\n      \"Preserve null/pending status; never convert unconfirmed outcomes to zero or confirmed.\",\n      \"Total allocations plus unallocated budget must exactly equal budget_usd (135.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": \"delivery_1960\",\n      \"summary\": \"Ad 58 in scope_1082 (delivery_1960) generated spend of $310.15, 240 scheduled announcements, and 75 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 240 = 10.42% (which meets the <=12.0% constraint).\",\n      \"source_ids\": [\n        \"delivery_1960\",\n        \"outcome-report_4119\",\n        \"outcome-report_4120\",\n        \"secondary-report_2029\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": \"delivery_1961\",\n      \"summary\": \"Ad 61 in scope_1082 (delivery_1961) generated spend of $310.15, 255 scheduled announcements, and 55 confirmed first cross-posts, resulting in a secondary publication failure rate of 25 / 255 = 9.80% (which meets the <=12.0% constraint).\",\n      \"source_ids\": [\n        \"delivery_1961\",\n        \"outcome-report_4121\",\n        \"outcome-report_4122\",\n        \"secondary-report_2030\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 162 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_163\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 163 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 59 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_60\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 60 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    },\n    {\n      \"ad_variant_id\": \"ad_62\",\n      \"scope_id\": \"scope_1082\",\n      \"delivery_id\": null,\n      \"summary\": \"Ad 62 is an eligible campaign ad with no historical delivery recorded in scope_1082 up to as_of.\",\n      \"source_ids\": []\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"spend_usd\": 310.15,\n      \"qualifying_outcomes\": 75.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.1353,\n        \"unit\": \"USD per confirmed cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.42,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope\": {\n        \"scope_id\": \"scope_1082\"\n      },\n      \"spend_usd\": 310.15,\n      \"qualifying_outcomes\": 55.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.6391,\n        \"unit\": \"USD per confirmed cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 9.8,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_58 vs ad_61\",\n      \"proposed_change\": \"Maintain concise call-to-action copy ('Schedule a test post\\nOpen on the calendar') as demonstrated by ad_58's superior cost per confirmed outcome compared to ad_61.\",\n      \"reason\": \"Ad 58 achieved a lower cost per confirmed cross-post ($4.14 vs $5.64) while maintaining compliance with the publication failure rate constraint.\",\n      \"source_id\": \"delivery_1960\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_58\",\n        \"ad_162\"\n      ],\n      \"varied\": [\n        \"ad_copy and CTA variation\"\n      ],\n      \"held_fixed\": [\n        \"scope_1082\",\n        \"audience\",\n        \"platform\"\n      ],\n      \"decision_rule\": \"Evaluate whether adding preview destination details (ad_162) improves conversion efficiency over ad_58 without exceeding the 12% failure rate constraint.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 280.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1960\",\n      \"detail\": \"Delivery data for ad_58 in scope_1082 showing spend of $310.15 and 835 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4120\",\n      \"detail\": \"75 confirmed first cross-post outcomes for delivery_1960.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2029\",\n      \"detail\": \"Publication failure rate numerator 25, denominator 240 (10.42%) for delivery_1960.\"\n    },\n    {\n      \"source_id\": \"delivery_1961\",\n      \"detail\": \"Delivery data for ad_61 in scope_1082 showing spend of $310.15 and 786 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4122\",\n      \"detail\": \"55 confirmed first cross-post outcomes for delivery_1961.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2030\",\n      \"detail\": \"Publication failure rate numerator 25, denominator 255 (9.80%) for delivery_1961.\"\n    }\n  ],\n  \"rationale\": \"Eligible scope_1082 has a maximum spend limit of $135.00. Among eligible campaign ads tested in scope_1082, ad_58 achieved the lowest cost per confirmed outcome ($4.135 per confirmed cross-post based on 75 confirmed outcomes for $310.15 spend) while fully satisfying the secondary constraint of a two-channel publication failure rate <= 12.0% (actual: 10.42%). Ad_61 had a higher cost per outcome ($5.639). Other campaign ads (ad_162, ad_163, ad_59, ad_60, ad_62) have no historical delivery record in scope_1082. Therefore, allocating the entire available budget of $135.00 to ad_58 in scope_1082 maximizes confirmed outcomes efficiently while respecting all constraints and exhausting the budget cleanly.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

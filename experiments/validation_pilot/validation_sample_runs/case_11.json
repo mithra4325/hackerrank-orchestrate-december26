@@ -1,0 +1,422 @@
+{
+  "status": "passed",
+  "case_id": "case_11",
+  "model": "models/gemini-3.1-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_11",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "unique_confirmed_ai_factory_guide_download",
+      "secondary_constraint": "ai_factory_guide_delivery_success_rate >= 92.0%",
+      "budget_usd": 200.0,
+      "as_of": "2026-08-07",
+      "key_rules": [
+        "Prioritize cost-per-outcome efficiency.",
+        "Enforce secondary metric floor of 92% for delivery success rate.",
+        "Only fund eligible scopes (Northeast/West Coast).",
+        "Allocate remaining budget to strongest performers."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope_id": "scope_17",
+        "delivery_id": "delivery_170",
+        "summary": "Strongest cost-per-outcome in Northeast (USD 3.73) with 93.75% delivery success rate, meeting the 92% floor.",
+        "source_ids": [
+          "secondary-report_189",
+          "outcome-report_340"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope_id": "scope_96",
+        "delivery_id": "delivery_177",
+        "summary": "West Coast performance shows 82.6% delivery success rate, failing the 92% floor.",
+        "source_ids": [
+          "secondary-report_197"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope_id": "scope_96",
+        "delivery_id": "delivery_178",
+        "summary": "West Coast performance shows 94.1% delivery success rate, meeting the 92% floor, but with higher cost (USD 4.63).",
+        "source_ids": [
+          "secondary-report_198"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "allocation_usd": 66.0
+      }
+    ],
+    "unallocated_budget_usd": 56.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 3.7333,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 93.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 74.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 4.625,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 94.1176,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "CTA",
+        "reference": "Download",
+        "proposed_change": "Maintain current CTA",
+        "reason": "High performance and alignment with objective.",
+        "source_id": "outcome-report_340"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_47",
+          "ad_48"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "media_path"
+        ],
+        "decision_rule": "Roll out the ad with the lower cost-per-outcome that meets the 92% delivery success rate floor."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_189",
+        "detail": "Confirmed 93.75% delivery success rate for ad_47 in scope_17."
+      },
+      {
+        "source_id": "secondary-report_198",
+        "detail": "Confirmed 94.12% delivery success rate for ad_48 in scope_96."
+      }
+    ],
+    "rationale": "The Northeast (scope_17) and West Coast (scope_96) are the only eligible regions. Ad_47 in scope_17 is the most efficient performer meeting the 92% secondary metric floor. Ad_48 in scope_96 is the only West Coast ad meeting the 92% floor. Remaining budget is unallocated due to reaching scope spend caps (scope_17: 78 USD, scope_96: 66 USD) and lack of other eligible, compliant options."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 16,
+    "remaining": 0
+  },
+  "tool_trace": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_17",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_96",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_44",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_21",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_17",
+        "ad_id": "ad_47",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "ad_id": "ad_47",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_47"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_47"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_46"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_46"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_48"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_49"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_157"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_158"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_11",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_10"
+      },
+      "has_error": false
+    }
+  ],
+  "usage": {
+    "agent_turns": 17,
+    "agent_input_tokens": 320852,
+    "agent_output_tokens": 2561,
+    "agent_total_tokens": 323413,
+    "multimodal_calls": 2,
+    "multimodal_total_tokens": 2998,
+    "combined_input_tokens": 323330,
+    "combined_output_tokens": 3081,
+    "combined_total_tokens": 326411
+  },
+  "recovery": {
+    "case_id": "case_11",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-3.1-flash-lite"
+    ],
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 5.0,
+        "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1.003030352s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '1s'}]}}"
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 57.652753245,
+        "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 55.652753245s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55s'}]}}"
+      }
+    ],
+    "regeneration_attempts": 1,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-08-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_11\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"ai_factory_guide_delivery_success_rate >= 92.0%\",\n "
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.\n\nPlease rege"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-08-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 0,
+        "raw_text_preview": "{\n  \"case_id\": \"case_11\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"ai_factory_guide_delivery_success_rate >= 92.0%\",\n "
+      }
+    ],
+    "last_errors": [
+      "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.",
+      "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    ]
+  },
+  "elapsed_seconds": 163.07
+}

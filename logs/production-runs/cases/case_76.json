@@ -1,0 +1,322 @@
+{
+  "case_id": "case_76",
+  "original_request": {
+    "case_id": "case_76",
+    "campaign_id": "campaign_04",
+    "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "approved_poster_share_of_qr_entries",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 88.0
+  },
+  "normalized_request": {
+    "case_id": "case_76",
+    "campaign_id": "campaign_04",
+    "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "approved_poster_share_of_qr_entries",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": 88.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_76\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"approved_poster_share_of_qr_entries >= 88.0\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-12-11\",\n    \"key_rules\": [\n      \"Check source audit before comparing cost per confirmed gift claim.\",\n      \"Count only eligible claims confirmed for dispatch.\",\n      \"Audited secondary rate must be at least 88%.\",\n      \"Audited secondary rate is calculated by dividing audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.\",\n      \"Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd == budget_usd (135.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_353\",\n      \"delivery_id\": \"delivery_850\",\n      \"summary\": \"Ad ad_21 in scope_353 incurred USD 1234.08 historical spend, generated 288 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 4.28. Its secondary metric (approved_poster_share_of_qr_entries) is 90 / 108 = 83.33%, which violates the required threshold of >= 88%.\",\n      \"source_ids\": [\n        \"delivery_850\",\n        \"outcome-report_1710\",\n        \"secondary-report_2511\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_353\",\n      \"delivery_id\": \"delivery_851\",\n      \"summary\": \"Ad ad_23 in scope_353 incurred USD 1234.08 historical spend, generated 192 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 6.43. Its secondary metric (approved_poster_share_of_qr_entries) is 97 / 110 = 88.18%, which successfully meets the required threshold of >= 88%.\",\n      \"source_ids\": [\n        \"delivery_851\",\n        \"outcome-report_1712\",\n        \"secondary-report_2512\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_354\",\n      \"delivery_id\": \"delivery_852\",\n      \"summary\": \"Scope_354 is ineligible (eligible == 0, country IE, Dublin). Therefore, ad deliveries in scope_354 cannot be funded.\",\n      \"source_ids\": [\n        \"delivery_852\",\n        \"ineligible_scopes\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"spend_usd\": 1234.08,\n      \"qualifying_outcomes\": 192,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.4275,\n        \"unit\": \"USD per confirmed_eligible_gift_claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.1818,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"spend_usd\": 1234.08,\n      \"qualifying_outcomes\": 288,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.285,\n        \"unit\": \"USD per confirmed_eligible_gift_claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 83.3333,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"video_creative\",\n      \"reference\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\",\n      \"proposed_change\": \"Maintain ad_23 for Greater London YouTube delivery as it is the only compliant ad meeting the >=88% secondary constraint.\",\n      \"reason\": \"ad_21 achieves a lower cost per confirmed claim ($4.28 vs $6.43) but fails the secondary constraint (approved poster share of QR entries is 83.33%, below the 88% limit). ad_23 successfully passes the secondary constraint at 88.18%.\",\n      \"source_id\": \"secondary-report_2512\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_23\",\n        \"ad_19\"\n      ],\n      \"varied\": [\n        \"ad copy and video length/content\"\n      ],\n      \"held_fixed\": [\n        \"Greater London YouTube scope\",\n        \"CTA (Learn More)\"\n      ],\n      \"decision_rule\": \"If a new variant achieves a cost per confirmed gift claim lower than ad_23 while maintaining approved_poster_share_of_qr_entries >= 88%, scale allocation.\",\n      \"estimated_cost_usd\": 0.0,\n      \"available_for_test_usd\": 320.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_851\",\n      \"detail\": \"Historical delivery record for ad_23 in scope_353 showing USD 1234.08 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claim count of 192 for delivery_851.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for delivery_851 numerator 97, denominator 110 (88.18%).\"\n    },\n    {\n      \"source_id\": \"delivery_850\",\n      \"detail\": \"Historical delivery record for ad_21 in scope_353 showing USD 1234.08 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1710\",\n      \"detail\": \"Confirmed eligible gift claim count of 288 for delivery_850.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2511\",\n      \"detail\": \"Approved poster share of QR entries for delivery_850 numerator 90, denominator 108 (83.33%, failing secondary constraint).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads and scopes for campaign_04 under case_76 as of 2026-12-11. Eligible scope scope_353 (Greater London, YouTube) has a max spend of USD 135.0. Two campaign ads ran historically in scope_353: ad_21 and ad_23. While ad_21 achieved a lower cost per confirmed gift claim ($4.28 vs $6.43), its secondary metric (approved_poster_share_of_qr_entries) is 83.33% (90/108), which violates the mandatory campaign constraint of >= 88%. Ad ad_23 achieved 88.18% (97/110) on the secondary metric, successfully meeting the >= 88% requirement. Therefore, the entire available budget of USD 135.0 is allocated to ad_23 in scope_353, fully respecting spending caps, constraints, and budget reconciliation.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_76",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "confirmed_eligible_gift_claim",
+      "secondary_constraint": "approved_poster_share_of_qr_entries >= 88.0",
+      "budget_usd": 135.0,
+      "as_of": "2026-12-11",
+      "key_rules": [
+        "Check source audit before comparing cost per confirmed gift claim.",
+        "Count only eligible claims confirmed for dispatch.",
+        "Audited rate must be at least 88%.",
+        "Audited secondary rate is calculated by dividing audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+        "Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd == budget_usd (135.0)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope_id": "scope_353",
+        "delivery_id": "delivery_850",
+        "summary": "Ad ad_21 in scope_353 incurred USD 1234.08 historical spend, generated 288 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 4.28. Its secondary metric (approved_poster_share_of_qr_entries) is 90 / 108 = 83.33%, which violates the required threshold of >= 88%.",
+        "source_ids": [
+          "delivery_850",
+          "outcome-report_1710",
+          "secondary-report_2511"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope_id": "scope_353",
+        "delivery_id": "delivery_851",
+        "summary": "Ad ad_23 in scope_353 incurred USD 1234.08 historical spend, generated 192 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 6.43. Its secondary metric (approved_poster_share_of_qr_entries) is 97 / 110 = 88.18%, which successfully meets the required threshold of >= 88%.",
+        "source_ids": [
+          "delivery_851",
+          "outcome-report_1712",
+          "secondary-report_2512"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope_id": "scope_354",
+        "delivery_id": "delivery_852",
+        "summary": "Scope_354 is ineligible (eligible == 0, country IE, Dublin). Therefore, ad deliveries in scope_354 cannot be funded.",
+        "source_ids": [
+          "delivery_852",
+          "secondary-report_921"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.4275,
+          "unit": "USD per confirmed_eligible_gift_claim",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.1818,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.285,
+          "unit": "USD per confirmed_eligible_gift_claim",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 83.3333,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video_creative",
+        "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+        "proposed_change": "Maintain ad_23 for Greater London YouTube delivery as it is the only compliant ad meeting the >=88% secondary constraint.",
+        "reason": "ad_21 achieves a lower cost per confirmed claim ($4.28 vs $6.43) but fails the secondary constraint (approved poster share of QR entries is 83.33%, below the 88% limit). ad_23 successfully passes the secondary constraint at 88.18%.",
+        "source_id": "secondary-report_2512"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_23",
+          "ad_19"
+        ],
+        "varied": [
+          "ad copy and video length/content"
+        ],
+        "held_fixed": [
+          "Greater London YouTube scope",
+          "CTA (Learn More)"
+        ],
+        "decision_rule": "If a new variant achieves a cost per confirmed gift claim lower than ad_23 while maintaining approved_poster_share_of_qr_entries >= 88%, scale allocation.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 320.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_851",
+        "detail": "Historical delivery record for ad_23 in scope_353 showing USD 1234.08 spend."
+      },
+      {
+        "source_id": "outcome-report_1712",
+        "detail": "Confirmed eligible gift claim count of 192 for delivery_851."
+      },
+      {
+        "source_id": "secondary-report_2512",
+        "detail": "Approved poster share of QR entries for delivery_851 numerator 97, denominator 110 (88.18%)."
+      },
+      {
+        "source_id": "delivery_850",
+        "detail": "Historical delivery record for ad_21 in scope_353 showing USD 1234.08 spend."
+      },
+      {
+        "source_id": "outcome-report_1710",
+        "detail": "Confirmed eligible gift claim count of 288 for delivery_850."
+      },
+      {
+        "source_id": "secondary-report_2511",
+        "detail": "Approved poster share of QR entries for delivery_850 numerator 90, denominator 108 (83.33%, failing secondary constraint)."
+      },
+      {
+        "source_id": "secondary-report_921",
+        "detail": "Secondary report for delivery_852 in ineligible scope_354."
+      }
+    ],
+    "rationale": "We evaluated all eligible client ads and scopes for campaign_04 under case_76 as of 2026-12-11. Eligible scope scope_353 (Greater London, YouTube) has a max spend of USD 135.0. Two campaign ads ran historically in scope_353: ad_21 and ad_23. While ad_21 achieved a lower cost per confirmed gift claim ($4.28 vs $6.43), its secondary metric (approved_poster_share_of_qr_entries) is 83.33% (90/108), which violates the mandatory campaign constraint of >= 88%. Ad ad_23 achieved 88.18% (97/110) on the secondary metric, successfully meeting the >= 88% requirement. Therefore, the entire available budget of USD 135.0 is allocated to ad_23 in scope_353, fully respecting spending caps, constraints, and budget reconciliation."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:21:57+05:30",
+    "started_at": "2026-12-13T16:21:46+05:30",
+    "updated_at": "2026-12-13T16:21:57+05:30",
+    "completed_at": "2026-12-13T16:21:57+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 22480,
+    "agent_output_tokens": 4546,
+    "agent_total_tokens": 27026,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 22480,
+    "combined_output_tokens": 4546,
+    "combined_total_tokens": 27026
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-11` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_76\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"approved_poster_share_of_qr_entries >= 88.0\",\n    \"budget_usd\": "
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`.\n\nPlease regenerate the E",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_76\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"approved_poster_share_of_qr_entries >= 88.0\",\n    \"budget_usd\": "
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_76\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"approved_poster_share_of_qr_entries >= 88.0\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-12-11\",\n    \"key_rules\": [\n      \"Check source audit before comparing cost per confirmed gift claim.\",\n      \"Count only eligible claims confirmed for dispatch.\",\n      \"Audited secondary rate must be at least 88%.\",\n      \"Audited secondary rate is calculated by dividing audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.\",\n      \"Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd == budget_usd (135.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_353\",\n      \"delivery_id\": \"delivery_850\",\n      \"summary\": \"Ad ad_21 in scope_353 incurred USD 1234.08 historical spend, generated 288 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 4.28. Its secondary metric (approved_poster_share_of_qr_entries) is 90 / 108 = 83.33%, which violates the required threshold of >= 88%.\",\n      \"source_ids\": [\n        \"delivery_850\",\n        \"outcome-report_1710\",\n        \"secondary-report_2511\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_353\",\n      \"delivery_id\": \"delivery_851\",\n      \"summary\": \"Ad ad_23 in scope_353 incurred USD 1234.08 historical spend, generated 192 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 6.43. Its secondary metric (approved_poster_share_of_qr_entries) is 97 / 110 = 88.18%, which successfully meets the required threshold of >= 88%.\",\n      \"source_ids\": [\n        \"delivery_851\",\n        \"outcome-report_1712\",\n        \"secondary-report_2512\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_354\",\n      \"delivery_id\": \"delivery_852\",\n      \"summary\": \"Scope_354 is ineligible (eligible == 0, country IE, Dublin). Therefore, ad deliveries in scope_354 cannot be funded.\",\n      \"source_ids\": [\n        \"delivery_852\",\n        \"ineligible_scopes\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"spend_usd\": 1234.08,\n      \"qualifying_outcomes\": 192,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.4275,\n        \"unit\": \"USD per confirmed_eligible_gift_claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.1818,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"spend_usd\": 1234.08,\n      \"qualifying_outcomes\": 288,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.285,\n        \"unit\": \"USD per confirmed_eligible_gift_claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 83.3333,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"video_creative\",\n      \"reference\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\",\n      \"proposed_change\": \"Maintain ad_23 for Greater London YouTube delivery as it is the only compliant ad meeting the >=88% secondary constraint.\",\n      \"reason\": \"ad_21 achieves a lower cost per confirmed claim ($4.28 vs $6.43) but fails the secondary constraint (approved poster share of QR entries is 83.33%, below the 88% limit). ad_23 successfully passes the secondary constraint at 88.18%.\",\n      \"source_id\": \"secondary-report_2512\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_23\",\n        \"ad_19\"\n      ],\n      \"varied\": [\n        \"ad copy and video length/content\"\n      ],\n      \"held_fixed\": [\n        \"Greater London YouTube scope\",\n        \"CTA (Learn More)\"\n      ],\n      \"decision_rule\": \"If a new variant achieves a cost per confirmed gift claim lower than ad_23 while maintaining approved_poster_share_of_qr_entries >= 88%, scale allocation.\",\n      \"estimated_cost_usd\": 0.0,\n      \"available_for_test_usd\": 320.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_851\",\n      \"detail\": \"Historical delivery record for ad_23 in scope_353 showing USD 1234.08 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claim count of 192 for delivery_851.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for delivery_851 numerator 97, denominator 110 (88.18%).\"\n    },\n    {\n      \"source_id\": \"delivery_850\",\n      \"detail\": \"Historical delivery record for ad_21 in scope_353 showing USD 1234.08 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1710\",\n      \"detail\": \"Confirmed eligible gift claim count of 288 for delivery_850.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2511\",\n      \"detail\": \"Approved poster share of QR entries for delivery_850 numerator 90, denominator 108 (83.33%, failing secondary constraint).\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads and scopes for campaign_04 under case_76 as of 2026-12-11. Eligible scope scope_353 (Greater London, YouTube) has a max spend of USD 135.0. Two campaign ads ran historically in scope_353: ad_21 and ad_23. While ad_21 achieved a lower cost per confirmed gift claim ($4.28 vs $6.43), its secondary metric (approved_poster_share_of_qr_entries) is 83.33% (90/108), which violates the mandatory campaign constraint of >= 88%. Ad ad_23 achieved 88.18% (97/110) on the secondary metric, successfully meeting the >= 88% requirement. Therefore, the entire available budget of USD 135.0 is allocated to ad_23 in scope_353, fully respecting spending caps, constraints, and budget reconciliation.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_76\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"approved_poster_share_of_qr_entries >= 88.0\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-12-11\",\n    \"key_rules\": [\n      \"Check source audit before comparing cost per confirmed gift claim.\",\n      \"Count only eligible claims confirmed for dispatch.\",\n      \"Audited rate must be at least 88%.\",\n      \"Audited secondary rate is calculated by dividing audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.\",\n      \"Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd == budget_usd (135.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_353\",\n      \"delivery_id\": \"delivery_850\",\n      \"summary\": \"Ad ad_21 in scope_353 incurred USD 1234.08 historical spend, generated 288 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 4.28. Its secondary metric (approved_poster_share_of_qr_entries) is 90 / 108 = 83.33%, which violates the required threshold of >= 88%.\",\n      \"source_ids\": [\n        \"delivery_850\",\n        \"outcome-report_1710\",\n        \"secondary-report_2511\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_353\",\n      \"delivery_id\": \"delivery_851\",\n      \"summary\": \"Ad ad_23 in scope_353 incurred USD 1234.08 historical spend, generated 192 confirmed eligible gift claims, resulting in a cost per confirmed gift claim of USD 6.43. Its secondary metric (approved_poster_share_of_qr_entries) is 97 / 110 = 88.18%, which successfully meets the required threshold of >= 88%.\",\n      \"source_ids\": [\n        \"delivery_851\",\n        \"outcome-report_1712\",\n        \"secondary-report_2512\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope_id\": \"scope_354\",\n      \"delivery_id\": \"delivery_852\",\n      \"summary\": \"Scope_354 is ineligible (eligible == 0, country IE, Dublin). Therefore, ad deliveries in scope_354 cannot be funded.\",\n      \"source_ids\": [\n        \"delivery_852\",\n        \"secondary-report_921\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"spend_usd\": 1234.08,\n      \"qualifying_outcomes\": 192,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.4275,\n        \"unit\": \"USD per confirmed_eligible_gift_claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 88.1818,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"scope\": {\n        \"scope_id\": \"scope_353\"\n      },\n      \"spend_usd\": 1234.08,\n      \"qualifying_outcomes\": 288,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.285,\n        \"unit\": \"USD per confirmed_eligible_gift_claim\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"approved_poster_share_of_qr_entries\",\n        \"value\": 83.3333,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \">=\",\n        \"limit\": 88.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"video_creative\",\n      \"reference\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\",\n      \"proposed_change\": \"Maintain ad_23 for Greater London YouTube delivery as it is the only compliant ad meeting the >=88% secondary constraint.\",\n      \"reason\": \"ad_21 achieves a lower cost per confirmed claim ($4.28 vs $6.43) but fails the secondary constraint (approved poster share of QR entries is 83.33%, below the 88% limit). ad_23 successfully passes the secondary constraint at 88.18%.\",\n      \"source_id\": \"secondary-report_2512\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_23\",\n        \"ad_19\"\n      ],\n      \"varied\": [\n        \"ad copy and video length/content\"\n      ],\n      \"held_fixed\": [\n        \"Greater London YouTube scope\",\n        \"CTA (Learn More)\"\n      ],\n      \"decision_rule\": \"If a new variant achieves a cost per confirmed gift claim lower than ad_23 while maintaining approved_poster_share_of_qr_entries >= 88%, scale allocation.\",\n      \"estimated_cost_usd\": 0.0,\n      \"available_for_test_usd\": 320.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_851\",\n      \"detail\": \"Historical delivery record for ad_23 in scope_353 showing USD 1234.08 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1712\",\n      \"detail\": \"Confirmed eligible gift claim count of 192 for delivery_851.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2512\",\n      \"detail\": \"Approved poster share of QR entries for delivery_851 numerator 97, denominator 110 (88.18%).\"\n    },\n    {\n      \"source_id\": \"delivery_850\",\n      \"detail\": \"Historical delivery record for ad_21 in scope_353 showing USD 1234.08 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1710\",\n      \"detail\": \"Confirmed eligible gift claim count of 288 for delivery_850.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2511\",\n      \"detail\": \"Approved poster share of QR entries for delivery_850 numerator 90, denominator 108 (83.33%, failing secondary constraint).\"\n    },\n    {\n      \"source_id\": \"secondary-report_921\",\n      \"detail\": \"Secondary report for delivery_852 in ineligible scope_354.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads and scopes for campaign_04 under case_76 as of 2026-12-11. Eligible scope scope_353 (Greater London, YouTube) has a max spend of USD 135.0. Two campaign ads ran historically in scope_353: ad_21 and ad_23. While ad_21 achieved a lower cost per confirmed gift claim ($4.28 vs $6.43), its secondary metric (approved_poster_share_of_qr_entries) is 83.33% (90/108), which violates the mandatory campaign constraint of >= 88%. Ad ad_23 achieved 88.18% (97/110) on the secondary metric, successfully meeting the >= 88% requirement. Therefore, the entire available budget of USD 135.0 is allocated to ad_23 in scope_353, fully respecting spending caps, constraints, and budget reconciliation.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

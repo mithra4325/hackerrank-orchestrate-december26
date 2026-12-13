@@ -1,0 +1,337 @@
+{
+  "status": "passed",
+  "case_id": "case_06",
+  "model": "models/gemini-3.1-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_06",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "unique_confirmed_intended_guide_download",
+      "secondary_constraint": "guide_delivery_failure_rate <= 7.0%",
+      "budget_usd": 160.0,
+      "as_of": "2026-02-04",
+      "key_rules": [
+        "Calculate cost_per_outcome by dividing total spend by confirmed outcomes.",
+        "Only include ads with a guide_delivery_failure_rate <= 7.0%.",
+        "Allocate budget based on market-specific performance and caps.",
+        "Ensure all allocations are grounded in confirmed evidence."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope_id": "scope_02",
+        "delivery_id": "delivery_86",
+        "summary": "Ad 27 in the US (scope_02) achieved a cost_per_outcome of $2.8333 with a delivery failure rate of 5.26%, which meets the secondary constraint.",
+        "source_ids": [
+          "delivery_86",
+          "outcome-report_172",
+          "secondary-report_95"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope_id": "scope_104",
+        "delivery_id": "delivery_94",
+        "summary": "Ad 27 in Canada (scope_104) achieved a cost_per_outcome of $2.8421 with a delivery failure rate of 5.0%, which meets the secondary constraint.",
+        "source_ids": [
+          "delivery_94",
+          "outcome-report_188",
+          "secondary-report_104"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "allocation_usd": 86.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8333,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 5.2632,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8421,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_27",
+        "element": "ad_copy",
+        "reference": null,
+        "proposed_change": "None",
+        "reason": "Ad 27 is performing well and meets all constraints; no changes are recommended at this time.",
+        "source_id": null
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_86",
+        "detail": "Performance data for ad_27 in scope_02."
+      },
+      {
+        "source_id": "delivery_94",
+        "detail": "Performance data for ad_27 in scope_104."
+      }
+    ],
+    "rationale": "Ad 27 was selected for renewal because it consistently met the secondary constraint (guide_delivery_failure_rate <= 7.0%) in both the US and Canada, while maintaining a strong cost_per_outcome. The $160 budget was allocated by maximizing the spend in each market up to their respective caps (US: $74, Canada: $95), ensuring all funds are utilized effectively based on confirmed performance."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 10,
+    "remaining": 6
+  },
+  "tool_trace": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_104",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_02",
+        "ad_id": "ad_27",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_104",
+        "ad_id": "ad_27",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_104",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_104",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    }
+  ],
+  "usage": {
+    "agent_turns": 10,
+    "agent_input_tokens": 175276,
+    "agent_output_tokens": 3415,
+    "agent_total_tokens": 178691,
+    "multimodal_calls": 1,
+    "multimodal_total_tokens": 1585,
+    "combined_input_tokens": 176531,
+    "combined_output_tokens": 3745,
+    "combined_total_tokens": 180276
+  },
+  "recovery": {
+    "case_id": "case_06",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-3.1-flash-lite"
+    ],
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "regeneration_attempts": 1,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`decision_metrics[0]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatches requested objective `cost_per_outcome`.",
+          "`decision_metrics[1]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatches requested objective `cost_per_outcome`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-02-04` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-02-04` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 8,
+        "raw_text_preview": "{\n  \"case_id\": \"case_06\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_intended_guide_download\",\n    \"secondary_constraint\": \"guide_delivery_failure_rate <= 7.0%\",\n    \"budget_usd"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 8,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 8.\n\nErrors detected:\n1. `decision_metrics[0]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatche"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 6,
+        "raw_text_preview": "{\n  \"case_id\": \"case_06\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_intended_guide_download\",\n    \"secondary_constraint\": \"guide_delivery_failure_rate <= 7.0%\",\n    \"budget_usd"
+      }
+    ],
+    "last_errors": [
+      "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "`decision_metrics[0]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatches requested objective `cost_per_outcome`.; `decision_metrics[1]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatches requested objective `cost_per_outcome`."
+    ]
+  },
+  "elapsed_seconds": 46.86
+}

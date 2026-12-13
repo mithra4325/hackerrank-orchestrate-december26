@@ -1,0 +1,80 @@
+{
+  "case_id": "case_32",
+  "campaign_id": "campaign_22",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-07-12",
+  "budget_usd": 40.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 9436,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_102",
+      "scope_id": "scope_123",
+      "scope_summary": "Los Angeles/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_517",
+      "reference_delivery_date": "2026-07-02",
+      "evaluated_at_spend_usd": 36.0,
+      "predicted_confirmed_outcomes": 19.39,
+      "predicted_outcomes_per_usd": 0.3289,
+      "implied_cost_per_confirmed_outcome_usd": 1.86
+    }
+  ],
+  "elapsed_seconds": 1.76,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 4626,
+    "agent_output_tokens": 300,
+    "agent_total_tokens": 4926,
+    "turn_usages": [
+      {
+        "input_tokens": 4626,
+        "output_tokens": 300,
+        "total_tokens": 4926
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 4626,
+    "combined_output_tokens": 300,
+    "combined_total_tokens": 4926
+  },
+  "raw_response": "{\n  \"case_id\": \"case_32\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\",\n    \"secondary_constraint\": \"paid_pickup_cancellation_rate <= 8.0%\",\n    \"budget_usd\": 40.0,\n    \"as_of\": \"2026-07-12\",\n    \"key_rules\": [\n      \"Minimize cost per confirmed outcome\",\n      \"Respect secondary metric constraint (<= 8.0% cancellation rate)\",\n      \"Ensure total allocations plus unallocated budget equal $40.0\",\n      \"Ground all findings in retrieved evidence\"\n    ]\n  },\n  \"evidence_based_findings\": [],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 40.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [],\n  \"rationale\": \"Tool calling is required to inspect campaign brief, scope performance, ad limits, and A/B test evidence, but direct tool execution is not available in this output generation phase. Therefore, budget allocation is fully unallocated pending tool execution.\"\n}",
+  "decision": {
+    "case_id": "case_32",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "secondary_constraint": "paid_pickup_cancellation_rate <= 8.0%",
+      "budget_usd": 40.0,
+      "as_of": "2026-07-12",
+      "key_rules": [
+        "Minimize cost per confirmed outcome",
+        "Respect secondary metric constraint (<= 8.0% cancellation rate)",
+        "Ensure total allocations plus unallocated budget equal $40.0",
+        "Ground all findings in retrieved evidence"
+      ]
+    },
+    "evidence_based_findings": [],
+    "allocations": [],
+    "unallocated_budget_usd": 40.0,
+    "decision_metrics": [],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [],
+    "rationale": "Tool calling is required to inspect campaign brief, scope performance, ad limits, and A/B test evidence, but direct tool execution is not available in this output generation phase. Therefore, budget allocation is fully unallocated pending tool execution."
+  }
+}

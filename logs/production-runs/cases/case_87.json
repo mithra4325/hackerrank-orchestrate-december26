@@ -1,0 +1,232 @@
+{
+  "case_id": "case_87",
+  "original_request": {
+    "case_id": "case_87",
+    "campaign_id": "campaign_03",
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_87",
+    "campaign_id": "campaign_03",
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_87\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-06-02\",\n    \"key_rules\": [\n      \"Require at least 11 confirmed outcomes before funding an unproven option.\",\n      \"Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Preserve null and pending status; do not convert unknown or pending numerators to 0 or confirmed.\",\n      \"Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd = 130.0.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_360\",\n      \"delivery_id\": \"delivery_862\",\n      \"summary\": \"Ad 12 generated 102 attributed new installs and 13 confirmed first fulfilled app orders with $77.87 spend, achieving a cost per confirmed outcome of $5.99. Its seven-day uninstall rate is 7.84% (8/102), which meets the secondary constraint (<= 10%). However, ad_12 has an approved ad limit / spend cap of $65.00 effective 2026-06-01 (ad-limit_77), and it already incurred $77.87 in historical spend on 2026-05-22, meaning its remaining capacity under the current limit is 0.\",\n      \"source_ids\": [\n        \"delivery_862\",\n        \"outcome-report_1736\",\n        \"outcome-report_1737\",\n        \"secondary-report_931\",\n        \"ad-limit_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_360\",\n      \"delivery_id\": \"delivery_861\",\n      \"summary\": \"Ad 13 generated 122 attributed new installs and $77.87 spend, but its first fulfilled app orders count is null with qualification review still open and settling on 2026-06-05 (outcome-report_1738). Because the client rule requires at least 11 confirmed outcomes before funding an unproven option (and outcome confirmation is pending/unsettled), Ad 13 cannot be funded.\",\n      \"source_ids\": [\n        \"delivery_861\",\n        \"outcome-report_1735\",\n        \"outcome-report_1738\",\n        \"secondary-report_930\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 130.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"spend_usd\": 77.87,\n      \"qualifying_outcomes\": 13,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.99,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"spend_usd\": 77.87,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_862\",\n      \"detail\": \"Delivery 862 for ad_12 on scope_360 incurred $77.87 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1737\",\n      \"detail\": \"Outcome report 1737 recorded 13 confirmed first fulfilled attributed app orders for ad_12.\"\n    },\n    {\n      \"source_id\": \"ad-limit_77\",\n      \"detail\": \"Ad limit 77 established a max spend of $65.00 for ad_12 effective 2026-06-01.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1738\",\n      \"detail\": \"Outcome report 1738 shows ad_13 first fulfilled app orders count is null, with qualification review settling on 2026-06-05.\"\n    }\n  ],\n  \"rationale\": \"All eligible client ads (ad_12 and ad_13) and eligible scopes (scope_360) were systematically evaluated. Ad 12 achieved 13 confirmed outcomes at a cost of $5.99 per outcome and met the secondary constraint (7.84% uninstall rate vs 10% limit). However, ad_12's applicable ad spend cap (ad-limit_77) is $65.00 effective 2026-06-01, and it has already spent $77.87 historically, leaving zero remaining capacity. Ad 13 has pending/unsettled outcome reports (settling on 2026-06-05, after as_of 2026-06-02) and therefore fails the client requirement of having at least 11 confirmed outcomes before funding an unproven option. Consequently, no budget can be allocated to either ad today, and the full $130.00 remains unallocated.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_87",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_fulfilled_attributed_app_order",
+      "secondary_constraint": "seven_day_uninstall_rate <= 10.0%",
+      "budget_usd": 130.0,
+      "as_of": "2026-06-02",
+      "key_rules": [
+        "Require at least 11 confirmed outcomes before funding an unproven option.",
+        "Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.",
+        "Never allocate client budget to peer ads.",
+        "Preserve null and pending status; do not convert unknown or pending numerators to 0 or confirmed.",
+        "Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd = 130.0."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_360",
+        "delivery_id": "delivery_862",
+        "summary": "Ad 12 generated 102 attributed new installs and 13 confirmed first fulfilled app orders with $77.87 spend, achieving a cost per confirmed outcome of $5.99. Its seven-day uninstall rate is 7.84% (8/102), which meets the secondary constraint (<= 10%). However, ad_12 has an approved ad limit / spend cap of $65.00 effective 2026-06-01 (ad-limit_77), and it already incurred $77.87 in historical spend on 2026-05-22, meaning its remaining capacity under the current limit is 0.",
+        "source_ids": [
+          "delivery_862",
+          "outcome-report_1736",
+          "outcome-report_1737",
+          "secondary-report_931",
+          "ad-limit_77"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_360",
+        "delivery_id": "delivery_861",
+        "summary": "Ad 13 generated 122 attributed new installs and $77.87 spend, but its first fulfilled app orders count is null with qualification review still open and settling on 2026-06-05 (outcome-report_1738). Because the client rule requires at least 11 confirmed outcomes before funding an unproven option (and outcome confirmation is pending/unsettled), Ad 13 cannot be funded.",
+        "source_ids": [
+          "delivery_861",
+          "outcome-report_1735",
+          "outcome-report_1738",
+          "secondary-report_930"
+        ]
+      }
+    ],
+    "allocations": [],
+    "unallocated_budget_usd": 130.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD per outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD per outcome",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_862",
+        "detail": "Delivery 862 for ad_12 on scope_360 incurred $77.87 spend."
+      },
+      {
+        "source_id": "outcome-report_1737",
+        "detail": "Outcome report 1737 recorded 13 confirmed first fulfilled attributed app orders for ad_12."
+      },
+      {
+        "source_id": "ad-limit_77",
+        "detail": "Ad limit 77 established a max spend of $65.00 for ad_12 effective 2026-06-01."
+      },
+      {
+        "source_id": "outcome-report_1738",
+        "detail": "Outcome report 1738 shows ad_13 first fulfilled app orders count is null, with qualification review settling on 2026-06-05."
+      }
+    ],
+    "rationale": "All eligible client ads (ad_12 and ad_13) and eligible scopes (scope_360) were systematically evaluated. Ad 12 achieved 13 confirmed outcomes at a cost of $5.99 per outcome and met the secondary constraint (7.84% uninstall rate vs 10% limit). However, ad_12's applicable ad spend cap (ad-limit_77) is $65.00 effective 2026-06-01, and it has already spent $77.87 historically, leaving zero remaining capacity. Ad 13 has pending/unsettled outcome reports (settling on 2026-06-05, after as_of 2026-06-02) and therefore fails the client requirement of having at least 11 confirmed outcomes before funding an unproven option. Consequently, no budget can be allocated to either ad today, and the full $130.00 remains unallocated."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:33:02+05:30",
+    "started_at": "2026-12-13T16:32:57+05:30",
+    "updated_at": "2026-12-13T16:33:02+05:30",
+    "completed_at": "2026-12-13T16:33:02+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 9220,
+    "agent_output_tokens": 1648,
+    "agent_total_tokens": 10868,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 9220,
+    "combined_output_tokens": 1648,
+    "combined_total_tokens": 10868
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-06-02` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_87\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_87\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 10.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-06-02\",\n    \"key_rules\": [\n      \"Require at least 11 confirmed outcomes before funding an unproven option.\",\n      \"Only evidence reported on or before 2026-06-02 and ad limits effective on or before 2026-06-02 are valid.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Preserve null and pending status; do not convert unknown or pending numerators to 0 or confirmed.\",\n      \"Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd = 130.0.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope_id\": \"scope_360\",\n      \"delivery_id\": \"delivery_862\",\n      \"summary\": \"Ad 12 generated 102 attributed new installs and 13 confirmed first fulfilled app orders with $77.87 spend, achieving a cost per confirmed outcome of $5.99. Its seven-day uninstall rate is 7.84% (8/102), which meets the secondary constraint (<= 10%). However, ad_12 has an approved ad limit / spend cap of $65.00 effective 2026-06-01 (ad-limit_77), and it already incurred $77.87 in historical spend on 2026-05-22, meaning its remaining capacity under the current limit is 0.\",\n      \"source_ids\": [\n        \"delivery_862\",\n        \"outcome-report_1736\",\n        \"outcome-report_1737\",\n        \"secondary-report_931\",\n        \"ad-limit_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_360\",\n      \"delivery_id\": \"delivery_861\",\n      \"summary\": \"Ad 13 generated 122 attributed new installs and $77.87 spend, but its first fulfilled app orders count is null with qualification review still open and settling on 2026-06-05 (outcome-report_1738). Because the client rule requires at least 11 confirmed outcomes before funding an unproven option (and outcome confirmation is pending/unsettled), Ad 13 cannot be funded.\",\n      \"source_ids\": [\n        \"delivery_861\",\n        \"outcome-report_1735\",\n        \"outcome-report_1738\",\n        \"secondary-report_930\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 130.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"spend_usd\": 77.87,\n      \"qualifying_outcomes\": 13,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.99,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_360\"\n      },\n      \"spend_usd\": 77.87,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD per outcome\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 7.38,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_862\",\n      \"detail\": \"Delivery 862 for ad_12 on scope_360 incurred $77.87 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1737\",\n      \"detail\": \"Outcome report 1737 recorded 13 confirmed first fulfilled attributed app orders for ad_12.\"\n    },\n    {\n      \"source_id\": \"ad-limit_77\",\n      \"detail\": \"Ad limit 77 established a max spend of $65.00 for ad_12 effective 2026-06-01.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1738\",\n      \"detail\": \"Outcome report 1738 shows ad_13 first fulfilled app orders count is null, with qualification review settling on 2026-06-05.\"\n    }\n  ],\n  \"rationale\": \"All eligible client ads (ad_12 and ad_13) and eligible scopes (scope_360) were systematically evaluated. Ad 12 achieved 13 confirmed outcomes at a cost of $5.99 per outcome and met the secondary constraint (7.84% uninstall rate vs 10% limit). However, ad_12's applicable ad spend cap (ad-limit_77) is $65.00 effective 2026-06-01, and it has already spent $77.87 historically, leaving zero remaining capacity. Ad 13 has pending/unsettled outcome reports (settling on 2026-06-05, after as_of 2026-06-02) and therefore fails the client requirement of having at least 11 confirmed outcomes before funding an unproven option. Consequently, no budget can be allocated to either ad today, and the full $130.00 remains unallocated.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "case_id": "case_68",
+  "original_request": {
+    "case_id": "case_68",
+    "campaign_id": "campaign_20",
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-27",
+    "decision_deadline": "2026-09-30",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_68",
+    "campaign_id": "campaign_20",
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+    "as_of": "2026-09-27",
+    "decision_deadline": "2026-09-30",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_68\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-27\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-09-27 (and ad limits effective on or before 2026-09-27) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_1092\",\n      \"delivery_id\": \"delivery_1974\",\n      \"summary\": \"Ad 92 in scope 1092 delivered 195 retained eligible Air Monarch IV orders from 416 orders placed, with a spend of $885.82. Secondary return rate is 26 / 416 = 6.25% (reported on 2026-09-23), which meets the <= 10% constraint.\",\n      \"source_ids\": [\n        \"delivery_1974\",\n        \"outcome-report_4147\",\n        \"outcome-report_4148\",\n        \"secondary-report_2041\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_1092\",\n      \"delivery_id\": \"delivery_1975\",\n      \"summary\": \"Ad 93 in scope 1092 delivered 143 retained eligible Air Monarch IV orders from 816 orders placed, with a spend of $885.82. Secondary return rate is 60 / 816 = 7.35% (reported on 2026-09-23), which meets the <= 10% constraint.\",\n      \"source_ids\": [\n        \"delivery_1975\",\n        \"outcome-report_4149\",\n        \"outcome-report_4150\",\n        \"secondary-report_2042\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_95\",\n      \"scope_id\": \"scope_1091\",\n      \"delivery_id\": \"delivery_1977\",\n      \"summary\": \"Peer ad 95 (New Balance) under delivery_1977 achieved 1,269 engagement interactions with $603.54 spend and 72 verified in-store footwear sales, used as a benchmark for engagement target setting.\",\n      \"source_ids\": [\n        \"delivery_1977\",\n        \"outcome-report_4154\",\n        \"outcome-report_4155\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"spend_usd\": 885.82,\n      \"qualifying_outcomes\": 195.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.54,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"spend_usd\": 885.82,\n      \"qualifying_outcomes\": 143.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.19,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"CTA and Engagement Target\",\n      \"reference\": \"delivery_1977\",\n      \"proposed_change\": \"Incorporate New Balance's strong engagement interaction rate from delivery_1977 (1,269 interactions on 42,723 impressions = ~2.97% interaction rate) to set an explicit engagement target for future creative testing while maintaining the proven 'Shop Now' CTA and on/off field lifestyle messaging.\",\n      \"reason\": \"Peer ad_95 demonstrated high engagement efficiency (~2.97% interaction rate) which can inspire engagement targets for upcoming Nike creative tests.\",\n      \"source_id\": \"delivery_1977\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"varied\": [\n        \"Ad copy and imagery angle (lifestyle on/off field vs. work/durability)\"\n      ],\n      \"held_fixed\": [\n        \"Audience scope (scope_1092), platform, channel, and budget allocation\"\n      ],\n      \"decision_rule\": \"Select the creative variant that achieves a lower confirmed cost per retained eligible Air Monarch IV order while keeping the return rate at or below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1974\",\n      \"detail\": \"Ad 92 spend was $885.82 in scope_1092 on 2026-09-16.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4148\",\n      \"detail\": \"Ad 92 confirmed 195 retained eligible Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2041\",\n      \"detail\": \"Ad 92 eligible Air Monarch IV return rate is 6.25% (26 / 416), meeting the <=10% constraint.\"\n    },\n    {\n      \"source_id\": \"delivery_1975\",\n      \"detail\": \"Ad 93 spend was $885.82 in scope_1092 on 2026-09-16.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4150\",\n      \"detail\": \"Ad 93 confirmed 143 retained eligible Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2042\",\n      \"detail\": \"Ad 93 eligible Air Monarch IV return rate is 7.35% (60 / 816), meeting the <=10% constraint.\"\n    },\n    {\n      \"source_id\": \"delivery_1977\",\n      \"detail\": \"Peer ad 95 achieved 1,269 engagement interactions on 42,723 impressions ($603.54 spend), providing an engagement rate benchmark.\"\n    }\n  ],\n  \"rationale\": \"Evaluating the historical deliveries in scope_1092 shows that ad_92 achieved 195 confirmed retained eligible Air Monarch IV orders at a spend of $885.82, resulting in a cost per outcome of $4.54. Ad_93 achieved 143 confirmed retained orders for the same spend ($885.82), yielding a cost per outcome of $6.19. Both ads satisfy the secondary constraint requiring an eligible Air Monarch IV return rate <= 10.0% (ad_92 is at 6.25% and ad_93 is at 7.35%). Because ad_92 demonstrates superior cost-per-outcome efficiency ($4.54 vs $6.19), it is selected as the winning compliant ad to receive the full available client budget of $125.00 for scope_1092 (respecting scope max spend). Regarding the peer benchmark, New Balance ad_95 (delivery_1977) achieved 1,269 interactions across 42,723 impressions, which can be used to establish an engagement target (~3% interaction rate) for future creative tests. No budget is allocated to peer ads.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid `source_id` `outcome-report_4154` in `evidence_based_findings[2]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid `source_id` `outcome-report_4154` in `evidence_based_findings[2]`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_68",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_air_monarch_iv_order",
+      "secondary_constraint": "eligible_air_monarch_iv_return_rate <= 10.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-09-27",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-09-27 (and ad limits effective on or before 2026-09-27) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope_id": "scope_1092",
+        "delivery_id": "delivery_1974",
+        "summary": "Ad 92 in scope 1092 delivered 195 retained eligible Air Monarch IV orders from 416 orders placed, with a spend of $885.82. Secondary return rate is 26 / 416 = 6.25% (reported on 2026-09-23), which meets the <= 10% constraint.",
+        "source_ids": [
+          "delivery_1974",
+          "outcome-report_4147",
+          "outcome-report_4148",
+          "secondary-report_2041"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope_id": "scope_1092",
+        "delivery_id": "delivery_1975",
+        "summary": "Ad 93 in scope 1092 delivered 143 retained eligible Air Monarch IV orders from 816 orders placed, with a spend of $885.82. Secondary return rate is 60 / 816 = 7.35% (reported on 2026-09-23), which meets the <= 10% constraint.",
+        "source_ids": [
+          "delivery_1975",
+          "outcome-report_4149",
+          "outcome-report_4150",
+          "secondary-report_2042"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_95",
+        "scope_id": "scope_1091",
+        "delivery_id": "delivery_1977",
+        "summary": "Peer ad 95 (New Balance) under delivery_1977 achieved 1,269 interactions with $603.54 spend and 72 verified in-store footwear sales, used as a benchmark for engagement target setting.",
+        "source_ids": [
+          "delivery_1977",
+          "outcome-report_4155"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD per retained eligible order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 143.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD per retained eligible order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "CTA and Engagement Target",
+        "reference": "delivery_1977",
+        "proposed_change": "Incorporate New Balance's strong engagement interaction rate from delivery_1977 (1,269 interactions on 42,723 impressions = ~2.97% interaction rate) to set an explicit engagement target for future creative testing while maintaining the proven 'Shop Now' CTA and on/off field lifestyle messaging.",
+        "reason": "Peer ad_95 demonstrated high engagement efficiency (~2.97% interaction rate) which can inspire engagement targets for upcoming Nike creative tests.",
+        "source_id": "delivery_1977"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "varied": [
+          "Ad copy and imagery angle (lifestyle on/off field vs. work/durability)"
+        ],
+        "held_fixed": [
+          "Audience scope (scope_1092), platform, channel, and budget allocation"
+        ],
+        "decision_rule": "Select the creative variant that achieves a lower confirmed cost per retained eligible Air Monarch IV order while keeping the return rate at or below 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1974",
+        "detail": "Ad 92 spend was $885.82 in scope_1092 on 2026-09-16."
+      },
+      {
+        "source_id": "outcome-report_4148",
+        "detail": "Ad 92 confirmed 195 retained eligible Air Monarch IV orders."
+      },
+      {
+        "source_id": "secondary-report_2041",
+        "detail": "Ad 92 eligible Air Monarch IV return rate is 6.25% (26 / 416), meeting the <=10% constraint."
+      },
+      {
+        "source_id": "delivery_1975",
+        "detail": "Ad 93 spend was $885.82 in scope_1092 on 2026-09-16."
+      },
+      {
+        "source_id": "outcome-report_4150",
+        "detail": "Ad 93 confirmed 143 retained eligible Air Monarch IV orders."
+      },
+      {
+        "source_id": "secondary-report_2042",
+        "detail": "Ad 93 eligible Air Monarch IV return rate is 7.35% (60 / 816), meeting the <=10% constraint."
+      },
+      {
+        "source_id": "delivery_1977",
+        "detail": "Peer ad 95 achieved 1,269 interactions on 42,723 impressions ($603.54 spend), providing an engagement rate benchmark."
+      }
+    ],
+    "rationale": "Evaluating historical deliveries in scope_1092 shows that ad_92 achieved 195 confirmed retained eligible Air Monarch IV orders at a spend of $885.82, resulting in a cost per outcome of $4.54. Ad_93 achieved 143 confirmed retained orders for the same spend ($885.82), yielding a cost per outcome of $6.19. Both ads satisfy the secondary constraint requiring an eligible Air Monarch IV return rate <= 10.0% (ad_92 is at 6.25% and ad_93 is at 7.35%). Because ad_92 demonstrates superior cost-per-outcome efficiency ($4.54 vs $6.19), it is selected as the winning compliant ad to receive the full available client budget of $125.00 for scope_1092. Regarding the peer benchmark, New Balance ad_95 (delivery_1977) achieved 1,269 interactions across 42,723 impressions, which can be used to establish an engagement target (~3% interaction rate) for future creative tests. No budget is allocated to peer ads."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:09:58+05:30",
+    "started_at": "2026-12-13T16:09:35+05:30",
+    "updated_at": "2026-12-13T16:09:58+05:30",
+    "completed_at": "2026-12-13T16:09:58+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 22099,
+    "agent_output_tokens": 4757,
+    "agent_total_tokens": 26856,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 22099,
+    "combined_output_tokens": 4757,
+    "combined_total_tokens": 26856
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-09-27` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_68\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"bud"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_4154` in `evidence_based_findings[2]`.\n\nPlease regenerate the",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_4154` in `evidence_based_findings[2]`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_68\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"bud"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_68\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-27\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-09-27 (and ad limits effective on or before 2026-09-27) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_1092\",\n      \"delivery_id\": \"delivery_1974\",\n      \"summary\": \"Ad 92 in scope 1092 delivered 195 retained eligible Air Monarch IV orders from 416 orders placed, with a spend of $885.82. Secondary return rate is 26 / 416 = 6.25% (reported on 2026-09-23), which meets the <= 10% constraint.\",\n      \"source_ids\": [\n        \"delivery_1974\",\n        \"outcome-report_4147\",\n        \"outcome-report_4148\",\n        \"secondary-report_2041\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_1092\",\n      \"delivery_id\": \"delivery_1975\",\n      \"summary\": \"Ad 93 in scope 1092 delivered 143 retained eligible Air Monarch IV orders from 816 orders placed, with a spend of $885.82. Secondary return rate is 60 / 816 = 7.35% (reported on 2026-09-23), which meets the <= 10% constraint.\",\n      \"source_ids\": [\n        \"delivery_1975\",\n        \"outcome-report_4149\",\n        \"outcome-report_4150\",\n        \"secondary-report_2042\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_95\",\n      \"scope_id\": \"scope_1091\",\n      \"delivery_id\": \"delivery_1977\",\n      \"summary\": \"Peer ad 95 (New Balance) under delivery_1977 achieved 1,269 engagement interactions with $603.54 spend and 72 verified in-store footwear sales, used as a benchmark for engagement target setting.\",\n      \"source_ids\": [\n        \"delivery_1977\",\n        \"outcome-report_4154\",\n        \"outcome-report_4155\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"spend_usd\": 885.82,\n      \"qualifying_outcomes\": 195.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.54,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"spend_usd\": 885.82,\n      \"qualifying_outcomes\": 143.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.19,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"CTA and Engagement Target\",\n      \"reference\": \"delivery_1977\",\n      \"proposed_change\": \"Incorporate New Balance's strong engagement interaction rate from delivery_1977 (1,269 interactions on 42,723 impressions = ~2.97% interaction rate) to set an explicit engagement target for future creative testing while maintaining the proven 'Shop Now' CTA and on/off field lifestyle messaging.\",\n      \"reason\": \"Peer ad_95 demonstrated high engagement efficiency (~2.97% interaction rate) which can inspire engagement targets for upcoming Nike creative tests.\",\n      \"source_id\": \"delivery_1977\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"varied\": [\n        \"Ad copy and imagery angle (lifestyle on/off field vs. work/durability)\"\n      ],\n      \"held_fixed\": [\n        \"Audience scope (scope_1092), platform, channel, and budget allocation\"\n      ],\n      \"decision_rule\": \"Select the creative variant that achieves a lower confirmed cost per retained eligible Air Monarch IV order while keeping the return rate at or below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1974\",\n      \"detail\": \"Ad 92 spend was $885.82 in scope_1092 on 2026-09-16.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4148\",\n      \"detail\": \"Ad 92 confirmed 195 retained eligible Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2041\",\n      \"detail\": \"Ad 92 eligible Air Monarch IV return rate is 6.25% (26 / 416), meeting the <=10% constraint.\"\n    },\n    {\n      \"source_id\": \"delivery_1975\",\n      \"detail\": \"Ad 93 spend was $885.82 in scope_1092 on 2026-09-16.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4150\",\n      \"detail\": \"Ad 93 confirmed 143 retained eligible Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2042\",\n      \"detail\": \"Ad 93 eligible Air Monarch IV return rate is 7.35% (60 / 816), meeting the <=10% constraint.\"\n    },\n    {\n      \"source_id\": \"delivery_1977\",\n      \"detail\": \"Peer ad 95 achieved 1,269 engagement interactions on 42,723 impressions ($603.54 spend), providing an engagement rate benchmark.\"\n    }\n  ],\n  \"rationale\": \"Evaluating the historical deliveries in scope_1092 shows that ad_92 achieved 195 confirmed retained eligible Air Monarch IV orders at a spend of $885.82, resulting in a cost per outcome of $4.54. Ad_93 achieved 143 confirmed retained orders for the same spend ($885.82), yielding a cost per outcome of $6.19. Both ads satisfy the secondary constraint requiring an eligible Air Monarch IV return rate <= 10.0% (ad_92 is at 6.25% and ad_93 is at 7.35%). Because ad_92 demonstrates superior cost-per-outcome efficiency ($4.54 vs $6.19), it is selected as the winning compliant ad to receive the full available client budget of $125.00 for scope_1092 (respecting scope max spend). Regarding the peer benchmark, New Balance ad_95 (delivery_1977) achieved 1,269 interactions across 42,723 impressions, which can be used to establish an engagement target (~3% interaction rate) for future creative tests. No budget is allocated to peer ads.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_68\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-27\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-09-27 (and ad limits effective on or before 2026-09-27) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope_id\": \"scope_1092\",\n      \"delivery_id\": \"delivery_1974\",\n      \"summary\": \"Ad 92 in scope 1092 delivered 195 retained eligible Air Monarch IV orders from 416 orders placed, with a spend of $885.82. Secondary return rate is 26 / 416 = 6.25% (reported on 2026-09-23), which meets the <= 10% constraint.\",\n      \"source_ids\": [\n        \"delivery_1974\",\n        \"outcome-report_4147\",\n        \"outcome-report_4148\",\n        \"secondary-report_2041\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope_id\": \"scope_1092\",\n      \"delivery_id\": \"delivery_1975\",\n      \"summary\": \"Ad 93 in scope 1092 delivered 143 retained eligible Air Monarch IV orders from 816 orders placed, with a spend of $885.82. Secondary return rate is 60 / 816 = 7.35% (reported on 2026-09-23), which meets the <= 10% constraint.\",\n      \"source_ids\": [\n        \"delivery_1975\",\n        \"outcome-report_4149\",\n        \"outcome-report_4150\",\n        \"secondary-report_2042\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_95\",\n      \"scope_id\": \"scope_1091\",\n      \"delivery_id\": \"delivery_1977\",\n      \"summary\": \"Peer ad 95 (New Balance) under delivery_1977 achieved 1,269 interactions with $603.54 spend and 72 verified in-store footwear sales, used as a benchmark for engagement target setting.\",\n      \"source_ids\": [\n        \"delivery_1977\",\n        \"outcome-report_4155\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"spend_usd\": 885.82,\n      \"qualifying_outcomes\": 195.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.54,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 6.25,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_93\",\n      \"scope\": {\n        \"scope_id\": \"scope_1092\"\n      },\n      \"spend_usd\": 885.82,\n      \"qualifying_outcomes\": 143.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.19,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.35,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"CTA and Engagement Target\",\n      \"reference\": \"delivery_1977\",\n      \"proposed_change\": \"Incorporate New Balance's strong engagement interaction rate from delivery_1977 (1,269 interactions on 42,723 impressions = ~2.97% interaction rate) to set an explicit engagement target for future creative testing while maintaining the proven 'Shop Now' CTA and on/off field lifestyle messaging.\",\n      \"reason\": \"Peer ad_95 demonstrated high engagement efficiency (~2.97% interaction rate) which can inspire engagement targets for upcoming Nike creative tests.\",\n      \"source_id\": \"delivery_1977\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_92\",\n        \"ad_93\"\n      ],\n      \"varied\": [\n        \"Ad copy and imagery angle (lifestyle on/off field vs. work/durability)\"\n      ],\n      \"held_fixed\": [\n        \"Audience scope (scope_1092), platform, channel, and budget allocation\"\n      ],\n      \"decision_rule\": \"Select the creative variant that achieves a lower confirmed cost per retained eligible Air Monarch IV order while keeping the return rate at or below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1974\",\n      \"detail\": \"Ad 92 spend was $885.82 in scope_1092 on 2026-09-16.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4148\",\n      \"detail\": \"Ad 92 confirmed 195 retained eligible Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2041\",\n      \"detail\": \"Ad 92 eligible Air Monarch IV return rate is 6.25% (26 / 416), meeting the <=10% constraint.\"\n    },\n    {\n      \"source_id\": \"delivery_1975\",\n      \"detail\": \"Ad 93 spend was $885.82 in scope_1092 on 2026-09-16.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4150\",\n      \"detail\": \"Ad 93 confirmed 143 retained eligible Air Monarch IV orders.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2042\",\n      \"detail\": \"Ad 93 eligible Air Monarch IV return rate is 7.35% (60 / 816), meeting the <=10% constraint.\"\n    },\n    {\n      \"source_id\": \"delivery_1977\",\n      \"detail\": \"Peer ad 95 achieved 1,269 interactions on 42,723 impressions ($603.54 spend), providing an engagement rate benchmark.\"\n    }\n  ],\n  \"rationale\": \"Evaluating historical deliveries in scope_1092 shows that ad_92 achieved 195 confirmed retained eligible Air Monarch IV orders at a spend of $885.82, resulting in a cost per outcome of $4.54. Ad_93 achieved 143 confirmed retained orders for the same spend ($885.82), yielding a cost per outcome of $6.19. Both ads satisfy the secondary constraint requiring an eligible Air Monarch IV return rate <= 10.0% (ad_92 is at 6.25% and ad_93 is at 7.35%). Because ad_92 demonstrates superior cost-per-outcome efficiency ($4.54 vs $6.19), it is selected as the winning compliant ad to receive the full available client budget of $125.00 for scope_1092. Regarding the peer benchmark, New Balance ad_95 (delivery_1977) achieved 1,269 interactions across 42,723 impressions, which can be used to establish an engagement target (~3% interaction rate) for future creative tests. No budget is allocated to peer ads.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

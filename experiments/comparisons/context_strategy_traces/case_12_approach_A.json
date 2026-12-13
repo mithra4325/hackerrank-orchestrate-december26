@@ -1,0 +1,469 @@
+{
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "objective": "net_value",
+  "as_of": "2026-12-16",
+  "strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "api_error": null,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "inspected_ad_ids": [],
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 16340,
+    "agent_output_tokens": 2921,
+    "agent_total_tokens": 19261,
+    "turn_usages": [
+      {
+        "input_tokens": 16340,
+        "output_tokens": 2921,
+        "total_tokens": 19261
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 16340,
+    "combined_output_tokens": 2921,
+    "combined_total_tokens": 19261
+  },
+  "deterministic_audit": {
+    "valid_json": true,
+    "budget_usd": 125.0,
+    "allocated_sum_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "budget_reconciles": true,
+    "funded_pairs": [
+      "ad_53@scope_46",
+      "ad_53@scope_101"
+    ],
+    "total_eligible_pairs_count": 8,
+    "considered_eligible_pairs_count": 8,
+    "all_eligible_considered": true,
+    "missed_eligible_pairs": [],
+    "missed_compliant_fundable_pairs": [],
+    "unfunded_compliant_scopes": [],
+    "constraint_violations": [],
+    "passed_all_constraints": true
+  },
+  "decision": {
+    "case_id": "case_12",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "retained_eligible_playset_order",
+      "secondary_constraint": "playset_return_rate <= 13.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-12-16",
+      "key_rules": [
+        "Every dollar must be accounted for and sum of allocations plus unallocated budget equals $125.0.",
+        "Only eligible scopes in Northeast (scope_46) and Midwest (scope_101) with campaign ads are considered.",
+        "Secondary metric playset_return_rate must be <= 13.0% based on settled/reported data as of as_of.",
+        "Net value accounts for outcome value ($26.0 per retained order) minus ad spend."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope_id": "scope_46",
+        "delivery_id": "delivery_185",
+        "summary": "In scope_46 with ad_51, spend was $58.0 with 19 confirmed retained orders, resulting in a return rate of 4/23 = 17.39% (violates the <= 13% secondary constraint).",
+        "source_ids": [
+          "delivery_185",
+          "outcome-report_369",
+          "outcome-report_370",
+          "secondary-report_206"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope_id": "scope_46",
+        "delivery_id": "delivery_186",
+        "summary": "In scope_46 with ad_53, spend was $73.0 with 16 confirmed retained orders, and return rate of 1/17 = 5.88% (meets secondary constraint <= 13%).",
+        "source_ids": [
+          "delivery_186",
+          "outcome-report_371",
+          "outcome-report_372",
+          "secondary-report_207"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope_id": "scope_46",
+        "delivery_id": "delivery_187",
+        "summary": "In scope_46 with ad_52, spend was $80.0 with 12 confirmed retained orders, and return rate denominator is 13 with numerator null (settles on 2026-12-17, after as_of 2026-12-16).",
+        "source_ids": [
+          "delivery_187",
+          "outcome-report_373",
+          "outcome-report_374",
+          "secondary-report_208"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_46",
+        "delivery_id": "delivery_188",
+        "summary": "In scope_46 with ad_50, spend was $58.0 with 8 confirmed retained orders, and return rate of 1/9 = 11.11% (meets secondary constraint <= 13%).",
+        "source_ids": [
+          "delivery_188",
+          "outcome-report_375",
+          "outcome-report_376",
+          "secondary-report_210"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope_id": "scope_101",
+        "delivery_id": "delivery_193",
+        "summary": "In scope_101 with ad_51, spend was $76.0 with 18 confirmed retained orders, and return rate of 4/22 = 18.18% (violates <= 13% constraint).",
+        "source_ids": [
+          "delivery_193",
+          "outcome-report_385",
+          "outcome-report_386",
+          "secondary-report_215"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope_id": "scope_101",
+        "delivery_id": "delivery_194",
+        "summary": "In scope_101 with ad_53, spend was $61.0 with 15 confirmed retained orders, and return rate of 1/16 = 6.25% (meets secondary constraint <= 13%). Net contribution: 15 * $26 - $61 = $329.0, net contribution per dollar = $329.0 / $61 = $5.39.",
+        "source_ids": [
+          "delivery_194",
+          "outcome-report_387",
+          "outcome-report_388",
+          "secondary-report_216"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope_id": "scope_101",
+        "delivery_id": "delivery_195",
+        "summary": "In scope_101 with ad_52, spend was $72.0 with 13 confirmed retained orders, and return rate numerator is null (settles 2026-12-17, after as_of).",
+        "source_ids": [
+          "delivery_195",
+          "outcome-report_389",
+          "outcome-report_390",
+          "secondary-report_217"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_101",
+        "delivery_id": "delivery_196",
+        "summary": "In scope_101 with ad_50, spend was $76.0 with 8 confirmed retained orders, and return rate of 1/9 = 11.11% (meets secondary constraint <= 13%). Net contribution: 8 * $26 - $76 = $132.0, net contribution per dollar = $132.0 / $76 = $1.74.",
+        "source_ids": [
+          "delivery_196",
+          "outcome-report_391",
+          "outcome-report_392",
+          "secondary-report_219"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 73.0
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 52.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 16.0,
+        "primary": {
+          "name": "net_contribution_per_dollar",
+          "value": 4.7,
+          "unit": "USD/USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 5.88,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15.0,
+        "primary": {
+          "name": "net_contribution_per_dollar",
+          "value": 5.39,
+          "unit": "USD/USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 6.25,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_53",
+        "element": "Video & Copy",
+        "reference": "media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4",
+        "proposed_change": "Maintain and prioritize funding on ad_53 across eligible Northeast and Midwest inventory given its strong net contribution per dollar and compliant return rates.",
+        "reason": "ad_53 consistently achieves low return rates (<7%) and positive net contribution ($4.70+ per dollar spent).",
+        "source_id": "delivery_186"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_186",
+        "detail": "Delivery ID 186 spend $73.0 in scope_46 with ad_53."
+      },
+      {
+        "source_id": "delivery_194",
+        "detail": "Delivery ID 194 spend $61.0 in scope_101 with ad_53."
+      },
+      {
+        "source_id": "secondary-report_207",
+        "detail": "Return rate numerator 1, denominator 17 for delivery_186 (5.88%)."
+      },
+      {
+        "source_id": "secondary-report_216",
+        "detail": "Return rate numerator 1, denominator 16 for delivery_194 (6.25%)."
+      }
+    ],
+    "rationale": "To allocate the $125.0 budget before the playset shipping cutoff, we evaluate eligible campaign ads across the eligible Northeast (scope_46) and Midwest (scope_101) scopes while enforcing the secondary return rate constraint of <= 13.0%. For scope_46, ad_53 delivered 16 retained orders with $73.0 spend and a confirmed return rate of 5.88% (net contribution per dollar = ($16*26 - 73)/73 = $4.70). Ad_50 had a return rate of 11.11% but lower net contribution per dollar. Ad_51 violated the return rate constraint (17.39%), and ad_52 return rates are unsettled as of as_of (2026-12-16). For scope_101, ad_53 delivered 15 retained orders with $61.0 spend and a confirmed return rate of 6.25% (net contribution per dollar = ($15*26 - 61)/61 = $5.39). Ad_50 had a return rate of 11.11% with net contribution per dollar of $1.74. Ad_51 violated the return rate constraint, and ad_52 is unsettled. Therefore, the bookable winners are ad_53 in scope_46 ($73.0) and ad_53 in scope_101 ($52.0, utilizing remaining available budget), fully exhausting the $125.0 budget while respecting all constraints."
+  },
+  "raw_text": null,
+  "sample_reference": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 436.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 17.39,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 343.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 150.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 11.11,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 329.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 266.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 132.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 11.11,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 232.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 392.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 18.18,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": []
+  }
+}

@@ -1,0 +1,6760 @@
+{
+  "experiment_version": "2.0.0-zero-leakage",
+  "data_audit": {
+    "build_stats": {
+      "total_delivery_rows": 2155,
+      "peer_deliveries_excluded": 45,
+      "after_cutoff_excluded": 0,
+      "missing_outcome_stage_excluded": 42,
+      "pending_or_unsettled_excluded": 0,
+      "duplicate_signature_excluded": 70,
+      "usable_records": 1998
+    },
+    "distinct_campaigns": 30,
+    "distinct_ads": 207,
+    "distinct_cases": 525,
+    "eligible_1_count": 1320,
+    "eligible_0_count": 678,
+    "zero_confirmed_outcomes_count": 20,
+    "date_range": {
+      "min_delivery_date": "2025-02-18",
+      "max_delivery_date": "2026-12-09"
+    },
+    "target_distributions": {
+      "confirmed_outcomes": {
+        "count": 1998,
+        "min": 0.0,
+        "p25": 23.0,
+        "median": 77.0,
+        "p75": 147.0,
+        "p95": 266.0,
+        "max": 480.0,
+        "mean": 95.9645
+      },
+      "outcomes_per_usd": {
+        "count": 1998,
+        "min": 0.0,
+        "p25": 0.1414,
+        "median": 0.2063,
+        "p75": 0.2805,
+        "p95": 0.4242,
+        "max": 0.6364,
+        "mean": 0.221
+      },
+      "click_to_outcome_rate": {
+        "count": 1998,
+        "min": 0.0,
+        "p25": 0.0539,
+        "median": 0.0851,
+        "p75": 0.1309,
+        "p95": 0.2164,
+        "max": 0.3966,
+        "mean": 0.0981
+      },
+      "spend_usd": {
+        "count": 1998,
+        "min": 36.0,
+        "p25": 79.45,
+        "median": 446.95,
+        "p75": 751.77,
+        "p95": 1368.15,
+        "max": 4187.54,
+        "mean": 517.1428
+      }
+    },
+    "missing_value_pct": {
+      "spend_usd": 0.0,
+      "impressions": 0.0,
+      "clicks": 0.0,
+      "interactions": 0.0,
+      "video_starts": 57.01,
+      "scope_max_spend_usd": 40.24,
+      "region": 0.0,
+      "language": 0.2,
+      "secondary_rate": 0.3,
+      "funnel_count": 0.0,
+      "prior_ad_limit_max_spend": 100.0
+    }
+  },
+  "build_stats": {
+    "total_delivery_rows": 2155,
+    "peer_deliveries_excluded": 45,
+    "after_cutoff_excluded": 0,
+    "missing_outcome_stage_excluded": 42,
+    "pending_or_unsettled_excluded": 0,
+    "duplicate_signature_excluded": 70,
+    "usable_records": 1998
+  },
+  "near_duplicate_group_stats": {
+    "total_records": 1998,
+    "total_groups": 1979,
+    "multi_record_groups_count": 19,
+    "records_in_multi_groups": 38,
+    "max_group_size": 2
+  },
+  "split_metadata": {
+    "seed": 42,
+    "group_key": "split_group_id",
+    "total_records": 1998,
+    "total_groups": 1979,
+    "train_count": 1399,
+    "val_count": 300,
+    "test_count": 299,
+    "train_pct": 70.02,
+    "val_pct": 15.02,
+    "test_pct": 14.96,
+    "train_delivery_ids": [
+      "delivery_1702",
+      "delivery_1703",
+      "delivery_1704",
+      "delivery_1552",
+      "delivery_1849",
+      "delivery_1850",
+      "delivery_1851",
+      "delivery_1861",
+      "delivery_1862",
+      "delivery_1863",
+      "delivery_1254",
+      "delivery_1256",
+      "delivery_2020",
+      "delivery_2010",
+      "delivery_2362",
+      "delivery_2019",
+      "delivery_1989",
+      "delivery_1990",
+      "delivery_628",
+      "delivery_629",
+      "delivery_630",
+      "delivery_2008",
+      "delivery_2009",
+      "delivery_1773",
+      "delivery_1774",
+      "delivery_625",
+      "delivery_626",
+      "delivery_1138",
+      "delivery_1881",
+      "delivery_982",
+      "delivery_1137",
+      "delivery_981",
+      "delivery_1132",
+      "delivery_1200",
+      "delivery_1130",
+      "delivery_1131",
+      "delivery_2092",
+      "delivery_1198",
+      "delivery_2426",
+      "delivery_2427",
+      "delivery_2382",
+      "delivery_603",
+      "delivery_604",
+      "delivery_2420",
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289",
+      "delivery_596",
+      "delivery_598",
+      "delivery_1485",
+      "delivery_1486",
+      "delivery_1487",
+      "delivery_1488",
+      "delivery_1489",
+      "delivery_2015",
+      "delivery_2016",
+      "delivery_1920",
+      "delivery_1921",
+      "delivery_1923",
+      "delivery_1924",
+      "delivery_1925",
+      "delivery_599",
+      "delivery_601",
+      "delivery_593",
+      "delivery_595",
+      "delivery_2317",
+      "delivery_1812",
+      "delivery_1813",
+      "delivery_1941",
+      "delivery_2315",
+      "delivery_2316",
+      "delivery_2324",
+      "delivery_998",
+      "delivery_999",
+      "delivery_1877",
+      "delivery_1879",
+      "delivery_1971",
+      "delivery_2109",
+      "delivery_1557",
+      "delivery_1304",
+      "delivery_2107",
+      "delivery_2108",
+      "delivery_535",
+      "delivery_536",
+      "delivery_537",
+      "delivery_538",
+      "delivery_1522",
+      "delivery_1525",
+      "delivery_1526",
+      "delivery_1527",
+      "delivery_1622",
+      "delivery_1623",
+      "delivery_1624",
+      "delivery_1625",
+      "delivery_1626",
+      "delivery_1586",
+      "delivery_1587",
+      "delivery_1588",
+      "delivery_1589",
+      "delivery_1590",
+      "delivery_1591",
+      "delivery_1733",
+      "delivery_1734",
+      "delivery_1735",
+      "delivery_1736",
+      "delivery_1737",
+      "delivery_669",
+      "delivery_671",
+      "delivery_1266",
+      "delivery_539",
+      "delivery_540",
+      "delivery_541",
+      "delivery_542",
+      "delivery_1699",
+      "delivery_2162",
+      "delivery_523",
+      "delivery_525",
+      "delivery_526",
+      "delivery_527",
+      "delivery_528",
+      "delivery_1412",
+      "delivery_1413",
+      "delivery_2030",
+      "delivery_2198",
+      "delivery_672",
+      "delivery_673",
+      "delivery_563",
+      "delivery_1264",
+      "delivery_1753",
+      "delivery_1755",
+      "delivery_2067",
+      "delivery_2240",
+      "delivery_2160",
+      "delivery_2161",
+      "delivery_889",
+      "delivery_1826",
+      "delivery_1827",
+      "delivery_2131",
+      "delivery_2293",
+      "delivery_668",
+      "delivery_909",
+      "delivery_910",
+      "delivery_887",
+      "delivery_888",
+      "delivery_2065",
+      "delivery_1560",
+      "delivery_1561",
+      "delivery_1562",
+      "delivery_2034",
+      "delivery_2168",
+      "delivery_2320",
+      "delivery_1116",
+      "delivery_1117",
+      "delivery_1829",
+      "delivery_1830",
+      "delivery_1831",
+      "delivery_2166",
+      "delivery_663",
+      "delivery_665",
+      "delivery_780",
+      "delivery_962",
+      "delivery_963",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_201",
+      "delivery_2028",
+      "delivery_2029",
+      "delivery_21",
+      "delivery_216",
+      "delivery_2196",
+      "delivery_2197",
+      "delivery_203",
+      "delivery_209",
+      "delivery_211",
+      "delivery_212",
+      "delivery_1151",
+      "delivery_1153",
+      "delivery_204",
+      "delivery_205",
+      "delivery_206",
+      "delivery_208",
+      "delivery_210",
+      "delivery_1129",
+      "delivery_895",
+      "delivery_549",
+      "delivery_551",
+      "delivery_1295",
+      "delivery_1297",
+      "delivery_1146",
+      "delivery_1147",
+      "delivery_1190",
+      "delivery_552",
+      "delivery_553",
+      "delivery_554",
+      "delivery_750",
+      "delivery_752",
+      "delivery_1062",
+      "delivery_1128",
+      "delivery_2129",
+      "delivery_2130",
+      "delivery_2291",
+      "delivery_2292",
+      "delivery_2441",
+      "delivery_2442",
+      "delivery_2394",
+      "delivery_86",
+      "delivery_89",
+      "delivery_96",
+      "delivery_100",
+      "delivery_93",
+      "delivery_88",
+      "delivery_92",
+      "delivery_94",
+      "delivery_97",
+      "delivery_98",
+      "delivery_99",
+      "delivery_1243",
+      "delivery_1244",
+      "delivery_2033",
+      "delivery_2319",
+      "delivery_1951",
+      "delivery_1952",
+      "delivery_1954",
+      "delivery_407",
+      "delivery_412",
+      "delivery_414",
+      "delivery_418",
+      "delivery_408",
+      "delivery_415",
+      "delivery_416",
+      "delivery_420",
+      "delivery_2154",
+      "delivery_406",
+      "delivery_409",
+      "delivery_417",
+      "delivery_1604",
+      "delivery_1605",
+      "delivery_1606",
+      "delivery_1607",
+      "delivery_2344",
+      "delivery_1087",
+      "delivery_1088",
+      "delivery_1729",
+      "delivery_1815",
+      "delivery_1816",
+      "delivery_1817",
+      "delivery_1145",
+      "delivery_1545",
+      "delivery_896",
+      "delivery_897",
+      "delivery_2181",
+      "delivery_2271",
+      "delivery_898",
+      "delivery_899",
+      "delivery_900",
+      "delivery_1670",
+      "delivery_1671",
+      "delivery_1673",
+      "delivery_1674",
+      "delivery_1793",
+      "delivery_2261",
+      "delivery_2368",
+      "delivery_837",
+      "delivery_838",
+      "delivery_839",
+      "delivery_715",
+      "delivery_716",
+      "delivery_718",
+      "delivery_931",
+      "delivery_2063",
+      "delivery_2142",
+      "delivery_1668",
+      "delivery_2343",
+      "delivery_2085",
+      "delivery_1619",
+      "delivery_1620",
+      "delivery_104",
+      "delivery_105",
+      "delivery_109",
+      "delivery_101",
+      "delivery_1101",
+      "delivery_1102",
+      "delivery_113",
+      "delivery_114",
+      "delivery_2270",
+      "delivery_929",
+      "delivery_102",
+      "delivery_106",
+      "delivery_110",
+      "delivery_111",
+      "delivery_115",
+      "delivery_116",
+      "delivery_2259",
+      "delivery_2366",
+      "delivery_2367",
+      "delivery_1160",
+      "delivery_1161",
+      "delivery_555",
+      "delivery_556",
+      "delivery_557",
+      "delivery_769",
+      "delivery_770",
+      "delivery_2341",
+      "delivery_558",
+      "delivery_1962",
+      "delivery_1964",
+      "delivery_2153",
+      "delivery_2083",
+      "delivery_577",
+      "delivery_578",
+      "delivery_166",
+      "delivery_167",
+      "delivery_1370",
+      "delivery_1372",
+      "delivery_158",
+      "delivery_164",
+      "delivery_1882",
+      "delivery_825",
+      "delivery_826",
+      "delivery_827",
+      "delivery_154",
+      "delivery_155",
+      "delivery_160",
+      "delivery_161",
+      "delivery_162",
+      "delivery_165",
+      "delivery_168",
+      "delivery_1476",
+      "delivery_1477",
+      "delivery_1478",
+      "delivery_2121",
+      "delivery_1046",
+      "delivery_1047",
+      "delivery_1335",
+      "delivery_1337",
+      "delivery_2452",
+      "delivery_2460",
+      "delivery_2461",
+      "delivery_573",
+      "delivery_574",
+      "delivery_820",
+      "delivery_821",
+      "delivery_902",
+      "delivery_873",
+      "delivery_1015",
+      "delivery_2062",
+      "delivery_2140",
+      "delivery_2141",
+      "delivery_836",
+      "delivery_220",
+      "delivery_2267",
+      "delivery_228",
+      "delivery_230",
+      "delivery_234",
+      "delivery_235",
+      "delivery_621",
+      "delivery_622",
+      "delivery_623",
+      "delivery_219",
+      "delivery_221",
+      "delivery_232",
+      "delivery_2423",
+      "delivery_217",
+      "delivery_218",
+      "delivery_222",
+      "delivery_617",
+      "delivery_618",
+      "delivery_619",
+      "delivery_620",
+      "delivery_884",
+      "delivery_1539",
+      "delivery_1540",
+      "delivery_1541",
+      "delivery_1542",
+      "delivery_1543",
+      "delivery_1226",
+      "delivery_871",
+      "delivery_872",
+      "delivery_1013",
+      "delivery_1014",
+      "delivery_2119",
+      "delivery_2120",
+      "delivery_2231",
+      "delivery_2228",
+      "delivery_2447",
+      "delivery_974",
+      "delivery_1499",
+      "delivery_1500",
+      "delivery_786",
+      "delivery_788",
+      "delivery_841",
+      "delivery_581",
+      "delivery_583",
+      "delivery_1576",
+      "delivery_1577",
+      "delivery_1580",
+      "delivery_1581",
+      "delivery_584",
+      "delivery_585",
+      "delivery_586",
+      "delivery_834",
+      "delivery_835",
+      "delivery_1960",
+      "delivery_2038",
+      "delivery_2243",
+      "delivery_2333",
+      "delivery_288",
+      "delivery_296",
+      "delivery_297",
+      "delivery_300",
+      "delivery_857",
+      "delivery_285",
+      "delivery_289",
+      "delivery_291",
+      "delivery_292",
+      "delivery_294",
+      "delivery_299",
+      "delivery_1221",
+      "delivery_1223",
+      "delivery_2226",
+      "delivery_2227",
+      "delivery_286",
+      "delivery_287",
+      "delivery_295",
+      "delivery_882",
+      "delivery_883",
+      "delivery_1224",
+      "delivery_1225",
+      "delivery_2314",
+      "delivery_522",
+      "delivery_1779",
+      "delivery_1780",
+      "delivery_2134",
+      "delivery_973",
+      "delivery_2042",
+      "delivery_2229",
+      "delivery_2303",
+      "delivery_1955",
+      "delivery_1956",
+      "delivery_855",
+      "delivery_932",
+      "delivery_933",
+      "delivery_949",
+      "delivery_1997",
+      "delivery_1926",
+      "delivery_1929",
+      "delivery_1930",
+      "delivery_2251",
+      "delivery_792",
+      "delivery_793",
+      "delivery_794",
+      "delivery_2234",
+      "delivery_2150",
+      "delivery_2330",
+      "delivery_1662",
+      "delivery_2208",
+      "delivery_2209",
+      "delivery_1905",
+      "delivery_1907",
+      "delivery_1908",
+      "delivery_1910",
+      "delivery_1186",
+      "delivery_1841",
+      "delivery_1843",
+      "delivery_1845",
+      "delivery_1505",
+      "delivery_1506",
+      "delivery_1508",
+      "delivery_1509",
+      "delivery_2312",
+      "delivery_2313",
+      "delivery_1582",
+      "delivery_1583",
+      "delivery_1592",
+      "delivery_1593",
+      "delivery_1594",
+      "delivery_1595",
+      "delivery_1596",
+      "delivery_1597",
+      "delivery_719",
+      "delivery_721",
+      "delivery_687",
+      "delivery_688",
+      "delivery_689",
+      "delivery_1037",
+      "delivery_1039",
+      "delivery_1739",
+      "delivery_1740",
+      "delivery_1741",
+      "delivery_1742",
+      "delivery_1743",
+      "delivery_1744",
+      "delivery_1005",
+      "delivery_1006",
+      "delivery_119",
+      "delivery_133",
+      "delivery_1995",
+      "delivery_1996",
+      "delivery_2378",
+      "delivery_2379",
+      "delivery_2380",
+      "delivery_2387",
+      "delivery_2388",
+      "delivery_2389",
+      "delivery_849",
+      "delivery_117",
+      "delivery_125",
+      "delivery_128",
+      "delivery_129",
+      "delivery_130",
+      "delivery_132",
+      "delivery_690",
+      "delivery_691",
+      "delivery_118",
+      "delivery_1218",
+      "delivery_1220",
+      "delivery_1239",
+      "delivery_124",
+      "delivery_127",
+      "delivery_136",
+      "delivery_271",
+      "delivery_272",
+      "delivery_275",
+      "delivery_276",
+      "delivery_1781",
+      "delivery_1782",
+      "delivery_1785",
+      "delivery_2036",
+      "delivery_2037",
+      "delivery_2217",
+      "delivery_2241",
+      "delivery_2242",
+      "delivery_2347",
+      "delivery_269",
+      "delivery_279",
+      "delivery_282",
+      "delivery_270",
+      "delivery_273",
+      "delivery_274",
+      "delivery_277",
+      "delivery_1185",
+      "delivery_1040",
+      "delivery_1041",
+      "delivery_1084",
+      "delivery_1085",
+      "delivery_774",
+      "delivery_775",
+      "delivery_564",
+      "delivery_565",
+      "delivery_566",
+      "delivery_2418",
+      "delivery_2419",
+      "delivery_454",
+      "delivery_464",
+      "delivery_468",
+      "delivery_2040",
+      "delivery_2041",
+      "delivery_2301",
+      "delivery_2302",
+      "delivery_458",
+      "delivery_459",
+      "delivery_466",
+      "delivery_453",
+      "delivery_455",
+      "delivery_456",
+      "delivery_457",
+      "delivery_467",
+      "delivery_1067",
+      "delivery_1068",
+      "delivery_1139",
+      "delivery_1140",
+      "delivery_1237",
+      "delivery_971",
+      "delivery_675",
+      "delivery_676",
+      "delivery_2469",
+      "delivery_2470",
+      "delivery_2471",
+      "delivery_1763",
+      "delivery_2148",
+      "delivery_2328",
+      "delivery_2146",
+      "delivery_2206",
+      "delivery_45",
+      "delivery_53",
+      "delivery_57",
+      "delivery_62",
+      "delivery_47",
+      "delivery_50",
+      "delivery_55",
+      "delivery_63",
+      "delivery_907",
+      "delivery_908",
+      "delivery_1664",
+      "delivery_1665",
+      "delivery_51",
+      "delivery_52",
+      "delivery_60",
+      "delivery_61",
+      "delivery_2428",
+      "delivery_2429",
+      "delivery_1531",
+      "delivery_1534",
+      "delivery_1535",
+      "delivery_1536",
+      "delivery_1942",
+      "delivery_1944",
+      "delivery_1688",
+      "delivery_1691",
+      "delivery_1692",
+      "delivery_1178",
+      "delivery_1179",
+      "delivery_1180",
+      "delivery_756",
+      "delivery_758",
+      "delivery_861",
+      "delivery_862",
+      "delivery_863",
+      "delivery_864",
+      "delivery_2359",
+      "delivery_693",
+      "delivery_695",
+      "delivery_697",
+      "delivery_699",
+      "delivery_700",
+      "delivery_01",
+      "delivery_02",
+      "delivery_2345",
+      "delivery_2346",
+      "delivery_916",
+      "delivery_03",
+      "delivery_1858",
+      "delivery_1859",
+      "delivery_1860",
+      "delivery_2081",
+      "delivery_2194",
+      "delivery_2416",
+      "delivery_2417",
+      "delivery_04",
+      "delivery_2383",
+      "delivery_843",
+      "delivery_845",
+      "delivery_994",
+      "delivery_995",
+      "delivery_1764",
+      "delivery_1852",
+      "delivery_1853",
+      "delivery_1854",
+      "delivery_1856",
+      "delivery_1857",
+      "delivery_1496",
+      "delivery_1497",
+      "delivery_1498",
+      "delivery_1746",
+      "delivery_1747",
+      "delivery_1748",
+      "delivery_681",
+      "delivery_682",
+      "delivery_683",
+      "delivery_969",
+      "delivery_1890",
+      "delivery_1891",
+      "delivery_2402",
+      "delivery_2403",
+      "delivery_520",
+      "delivery_684",
+      "delivery_685",
+      "delivery_686",
+      "delivery_920",
+      "delivery_921",
+      "delivery_922",
+      "delivery_2357",
+      "delivery_854",
+      "delivery_975",
+      "delivery_2163",
+      "delivery_2164",
+      "delivery_914",
+      "delivery_915",
+      "delivery_1431",
+      "delivery_1432",
+      "delivery_1433",
+      "delivery_2074",
+      "delivery_2202",
+      "delivery_1283",
+      "delivery_2144",
+      "delivery_2145",
+      "delivery_2204",
+      "delivery_1168",
+      "delivery_437",
+      "delivery_440",
+      "delivery_438",
+      "delivery_439",
+      "delivery_441",
+      "delivery_447",
+      "delivery_1164",
+      "delivery_444",
+      "delivery_448",
+      "delivery_449",
+      "delivery_451",
+      "delivery_452",
+      "delivery_967",
+      "delivery_968",
+      "delivery_2070",
+      "delivery_2077",
+      "delivery_1512",
+      "delivery_1513",
+      "delivery_1514",
+      "delivery_1515",
+      "delivery_1516",
+      "delivery_1681",
+      "delivery_1682",
+      "delivery_1683",
+      "delivery_631",
+      "delivery_632",
+      "delivery_633",
+      "delivery_635",
+      "delivery_636",
+      "delivery_1075",
+      "delivery_1076",
+      "delivery_2404",
+      "delivery_2462",
+      "delivery_2464",
+      "delivery_880",
+      "delivery_1281",
+      "delivery_1282",
+      "delivery_1166",
+      "delivery_1167",
+      "delivery_1978",
+      "delivery_2079",
+      "delivery_2080",
+      "delivery_2193",
+      "delivery_305",
+      "delivery_314",
+      "delivery_2007",
+      "delivery_2297",
+      "delivery_307",
+      "delivery_308",
+      "delivery_312",
+      "delivery_315",
+      "delivery_316",
+      "delivery_1454",
+      "delivery_1456",
+      "delivery_1457",
+      "delivery_303",
+      "delivery_310",
+      "delivery_905",
+      "delivery_1847",
+      "delivery_1885",
+      "delivery_1886",
+      "delivery_1887",
+      "delivery_1060",
+      "delivery_1800",
+      "delivery_1801",
+      "delivery_1802",
+      "delivery_1472",
+      "delivery_1473",
+      "delivery_518",
+      "delivery_985",
+      "delivery_1056",
+      "delivery_1057",
+      "delivery_1120",
+      "delivery_2410",
+      "delivery_2411",
+      "delivery_2412",
+      "delivery_2413",
+      "delivery_2415",
+      "delivery_679",
+      "delivery_378",
+      "delivery_379",
+      "delivery_380",
+      "delivery_2011",
+      "delivery_2200",
+      "delivery_2201",
+      "delivery_374",
+      "delivery_376",
+      "delivery_386",
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174",
+      "delivery_1631",
+      "delivery_1634",
+      "delivery_1635",
+      "delivery_371",
+      "delivery_372",
+      "delivery_377",
+      "delivery_383",
+      "delivery_384",
+      "delivery_385",
+      "delivery_903",
+      "delivery_904",
+      "delivery_2005",
+      "delivery_2006",
+      "delivery_2296",
+      "delivery_432",
+      "delivery_435",
+      "delivery_436",
+      "delivery_831",
+      "delivery_832",
+      "delivery_833",
+      "delivery_421",
+      "delivery_429",
+      "delivery_431",
+      "delivery_434",
+      "delivery_804",
+      "delivery_805",
+      "delivery_806",
+      "delivery_983",
+      "delivery_984",
+      "delivery_1058",
+      "delivery_1059",
+      "delivery_1564",
+      "delivery_1565",
+      "delivery_1567",
+      "delivery_1568",
+      "delivery_1994",
+      "delivery_425",
+      "delivery_426",
+      "delivery_428",
+      "delivery_430",
+      "delivery_433",
+      "delivery_657",
+      "delivery_658",
+      "delivery_661",
+      "delivery_662",
+      "delivery_1113",
+      "delivery_1114",
+      "delivery_1115",
+      "delivery_2069",
+      "delivery_2179",
+      "delivery_637",
+      "delivery_639",
+      "delivery_1970",
+      "delivery_2424",
+      "delivery_2425",
+      "delivery_2088",
+      "delivery_2307",
+      "delivery_1679",
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050",
+      "delivery_176",
+      "delivery_180",
+      "delivery_182",
+      "delivery_183",
+      "delivery_184",
+      "delivery_640",
+      "delivery_641",
+      "delivery_642",
+      "delivery_171",
+      "delivery_1993",
+      "delivery_175",
+      "delivery_177",
+      "delivery_830",
+      "delivery_701",
+      "delivery_702",
+      "delivery_703",
+      "delivery_1968",
+      "delivery_1969",
+      "delivery_1214",
+      "delivery_2338",
+      "delivery_704",
+      "delivery_705",
+      "delivery_706",
+      "delivery_1292",
+      "delivery_1724",
+      "delivery_1694",
+      "delivery_1010",
+      "delivery_828",
+      "delivery_829",
+      "delivery_1548",
+      "delivery_1549",
+      "delivery_2116",
+      "delivery_2171",
+      "delivery_2190",
+      "delivery_1000",
+      "delivery_2178",
+      "delivery_2283",
+      "delivery_2284",
+      "delivery_1055",
+      "delivery_1213",
+      "delivery_912",
+      "delivery_913",
+      "delivery_1290",
+      "delivery_2086",
+      "delivery_2087",
+      "delivery_2305",
+      "delivery_2306",
+      "delivery_1976",
+      "delivery_2224",
+      "delivery_1645",
+      "delivery_1646",
+      "delivery_1647",
+      "delivery_2385",
+      "delivery_470",
+      "delivery_471",
+      "delivery_479",
+      "delivery_481",
+      "delivery_483",
+      "delivery_484",
+      "delivery_469",
+      "delivery_473",
+      "delivery_1725",
+      "delivery_1726",
+      "delivery_606",
+      "delivery_1775",
+      "delivery_1776",
+      "delivery_1777",
+      "delivery_1778",
+      "delivery_2105",
+      "delivery_1705",
+      "delivery_1706",
+      "delivery_1235",
+      "delivery_1314",
+      "delivery_1316",
+      "delivery_2221",
+      "delivery_2390",
+      "delivery_2458",
+      "delivery_608",
+      "delivery_610",
+      "delivery_651",
+      "delivery_652",
+      "delivery_1716",
+      "delivery_1717",
+      "delivery_1719",
+      "delivery_647",
+      "delivery_648",
+      "delivery_649",
+      "delivery_650",
+      "delivery_244",
+      "delivery_245",
+      "delivery_247",
+      "delivery_643",
+      "delivery_644",
+      "delivery_645",
+      "delivery_646",
+      "delivery_2169",
+      "delivery_2188",
+      "delivery_2189",
+      "delivery_238",
+      "delivery_242",
+      "delivery_248",
+      "delivery_249",
+      "delivery_251",
+      "delivery_252",
+      "delivery_2254",
+      "delivery_2376",
+      "delivery_239",
+      "delivery_240",
+      "delivery_246",
+      "delivery_1081",
+      "delivery_1082",
+      "delivery_1083",
+      "delivery_800",
+      "delivery_846",
+      "delivery_847",
+      "delivery_1030",
+      "delivery_1253",
+      "delivery_1250",
+      "delivery_966",
+      "delivery_1974",
+      "delivery_1975",
+      "delivery_2056",
+      "delivery_2222",
+      "delivery_2223",
+      "delivery_338",
+      "delivery_351",
+      "delivery_1097",
+      "delivery_1123",
+      "delivery_1821",
+      "delivery_1822",
+      "delivery_1823",
+      "delivery_2112",
+      "delivery_344",
+      "delivery_348",
+      "delivery_337",
+      "delivery_340",
+      "delivery_342",
+      "delivery_346",
+      "delivery_347",
+      "delivery_350",
+      "delivery_1345",
+      "delivery_1346",
+      "delivery_2046",
+      "delivery_879",
+      "delivery_1043",
+      "delivery_1696",
+      "delivery_964",
+      "delivery_965",
+      "delivery_1251",
+      "delivery_1252",
+      "delivery_2214",
+      "delivery_391",
+      "delivery_400",
+      "delivery_402",
+      "delivery_1248",
+      "delivery_1249",
+      "delivery_1280",
+      "delivery_390",
+      "delivery_396",
+      "delivery_398",
+      "delivery_399",
+      "delivery_403",
+      "delivery_404",
+      "delivery_395",
+      "delivery_401",
+      "delivery_2311",
+      "delivery_1095",
+      "delivery_1121",
+      "delivery_1985",
+      "delivery_1986",
+      "delivery_2103",
+      "delivery_2104",
+      "delivery_2277",
+      "delivery_2355",
+      "delivery_2111",
+      "delivery_2000",
+      "delivery_654",
+      "delivery_656",
+      "delivery_878",
+      "delivery_1240",
+      "delivery_1241",
+      "delivery_2045",
+      "delivery_2397",
+      "delivery_2398",
+      "delivery_2399",
+      "delivery_2465",
+      "delivery_2467",
+      "delivery_353",
+      "delivery_355",
+      "delivery_359",
+      "delivery_360",
+      "delivery_361",
+      "delivery_364",
+      "delivery_365",
+      "delivery_367",
+      "delivery_989",
+      "delivery_354",
+      "delivery_357",
+      "delivery_358",
+      "delivery_362",
+      "delivery_363",
+      "delivery_1278",
+      "delivery_1279",
+      "delivery_366",
+      "delivery_1208",
+      "delivery_1053",
+      "delivery_1148",
+      "delivery_1149",
+      "delivery_1150",
+      "delivery_2138",
+      "delivery_2245",
+      "delivery_2246",
+      "delivery_2253",
+      "delivery_487",
+      "delivery_491",
+      "delivery_500",
+      "delivery_2212",
+      "delivery_493",
+      "delivery_494",
+      "delivery_490",
+      "delivery_495",
+      "delivery_497",
+      "delivery_498",
+      "delivery_2476",
+      "delivery_2477",
+      "delivery_2478",
+      "delivery_1983",
+      "delivery_2186",
+      "delivery_2055",
+      "delivery_2157",
+      "delivery_1769",
+      "delivery_1770",
+      "delivery_1998",
+      "delivery_1999",
+      "delivery_1207",
+      "delivery_1051",
+      "delivery_1639",
+      "delivery_1644",
+      "delivery_570",
+      "delivery_572",
+      "delivery_1656",
+      "delivery_1657",
+      "delivery_1658",
+      "delivery_567",
+      "delivery_569",
+      "delivery_1310",
+      "delivery_2407",
+      "delivery_2408",
+      "delivery_2409",
+      "delivery_2438",
+      "delivery_2439",
+      "delivery_2440",
+      "delivery_140",
+      "delivery_145",
+      "delivery_148",
+      "delivery_151",
+      "delivery_152",
+      "delivery_137",
+      "delivery_141",
+      "delivery_142",
+      "delivery_143",
+      "delivery_150",
+      "delivery_1893",
+      "delivery_1894",
+      "delivery_1895",
+      "delivery_1896",
+      "delivery_1897",
+      "delivery_1898",
+      "delivery_2443",
+      "delivery_2444",
+      "delivery_2480",
+      "delivery_146",
+      "delivery_147",
+      "delivery_149",
+      "delivery_2122",
+      "delivery_1446",
+      "delivery_1449",
+      "delivery_1450",
+      "delivery_2275",
+      "delivery_2354",
+      "delivery_1089",
+      "delivery_1090",
+      "delivery_946",
+      "delivery_1312",
+      "delivery_2136",
+      "delivery_1064",
+      "delivery_1302",
+      "delivery_519",
+      "delivery_1720",
+      "delivery_1721",
+      "delivery_2365",
+      "delivery_1981",
+      "delivery_2184",
+      "delivery_2185",
+      "delivery_942",
+      "delivery_2281",
+      "delivery_2289",
+      "delivery_503",
+      "delivery_505",
+      "delivery_508",
+      "delivery_509",
+      "delivery_514",
+      "delivery_810",
+      "delivery_1602",
+      "delivery_1603",
+      "delivery_322",
+      "delivery_323",
+      "delivery_327",
+      "delivery_332",
+      "delivery_334",
+      "delivery_2102",
+      "delivery_317",
+      "delivery_319",
+      "delivery_320",
+      "delivery_324",
+      "delivery_325",
+      "delivery_328",
+      "delivery_330",
+      "delivery_501",
+      "delivery_504",
+      "delivery_506",
+      "delivery_1274",
+      "delivery_321",
+      "delivery_326",
+      "delivery_333",
+      "delivery_1156",
+      "delivery_1275",
+      "delivery_1276",
+      "delivery_2258",
+      "delivery_2327",
+      "delivery_1094",
+      "delivery_2060",
+      "delivery_2237",
+      "delivery_1393",
+      "delivery_1394",
+      "delivery_1395",
+      "delivery_1398",
+      "delivery_816",
+      "delivery_940",
+      "delivery_941",
+      "delivery_1616",
+      "delivery_1617",
+      "delivery_1618",
+      "delivery_2300",
+      "delivery_2364",
+      "delivery_543",
+      "delivery_544",
+      "delivery_1832",
+      "delivery_1833",
+      "delivery_1835",
+      "delivery_1836",
+      "delivery_1837",
+      "delivery_69",
+      "delivery_70",
+      "delivery_73",
+      "delivery_1107",
+      "delivery_1109",
+      "delivery_1272",
+      "delivery_1273",
+      "delivery_1613",
+      "delivery_1614",
+      "delivery_547",
+      "delivery_548",
+      "delivery_71",
+      "delivery_74",
+      "delivery_75",
+      "delivery_80",
+      "delivery_84",
+      "delivery_1154",
+      "delivery_1155",
+      "delivery_65",
+      "delivery_66",
+      "delivery_68",
+      "delivery_82",
+      "delivery_83",
+      "delivery_850",
+      "delivery_851",
+      "delivery_1171",
+      "delivery_1414",
+      "delivery_1415",
+      "delivery_1416",
+      "delivery_1713",
+      "delivery_1714",
+      "delivery_1715",
+      "delivery_1917",
+      "delivery_1918",
+      "delivery_1919",
+      "delivery_939",
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_762",
+      "delivery_763",
+      "delivery_764",
+      "delivery_2101",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_611",
+      "delivery_612",
+      "delivery_1461",
+      "delivery_1462",
+      "delivery_1464",
+      "delivery_1465",
+      "delivery_1466",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_1417",
+      "delivery_1418",
+      "delivery_1419",
+      "delivery_2256",
+      "delivery_1092",
+      "delivery_1093",
+      "delivery_2047",
+      "delivery_2093",
+      "delivery_2094",
+      "delivery_2325",
+      "delivery_2374",
+      "delivery_587",
+      "delivery_1072",
+      "delivery_1074",
+      "delivery_1434",
+      "delivery_1436",
+      "delivery_1437",
+      "delivery_1438",
+      "delivery_1439",
+      "delivery_186",
+      "delivery_1864",
+      "delivery_1865",
+      "delivery_188",
+      "delivery_1888",
+      "delivery_1889",
+      "delivery_190",
+      "delivery_192",
+      "delivery_198",
+      "delivery_199",
+      "delivery_2454",
+      "delivery_2455",
+      "delivery_1019",
+      "delivery_1358",
+      "delivery_1360",
+      "delivery_1361",
+      "delivery_1362",
+      "delivery_1363",
+      "delivery_1391",
+      "delivery_1392",
+      "delivery_1490",
+      "delivery_1491",
+      "delivery_1492",
+      "delivery_1494",
+      "delivery_1495",
+      "delivery_189",
+      "delivery_191",
+      "delivery_194",
+      "delivery_195",
+      "delivery_196",
+      "delivery_2058",
+      "delivery_255",
+      "delivery_257",
+      "delivery_259",
+      "delivery_260",
+      "delivery_261",
+      "delivery_263",
+      "delivery_264",
+      "delivery_266",
+      "delivery_815",
+      "delivery_1003",
+      "delivery_1004",
+      "delivery_1201",
+      "delivery_1270",
+      "delivery_1271",
+      "delivery_1293",
+      "delivery_1294",
+      "delivery_1809",
+      "delivery_1810",
+      "delivery_193",
+      "delivery_197",
+      "delivery_2235",
+      "delivery_2236",
+      "delivery_2430",
+      "delivery_2431",
+      "delivery_2432",
+      "delivery_2433",
+      "delivery_2434",
+      "delivery_2435",
+      "delivery_253",
+      "delivery_254",
+      "delivery_258",
+      "delivery_265",
+      "delivery_267",
+      "delivery_532",
+      "delivery_533",
+      "delivery_534",
+      "delivery_590",
+      "delivery_591",
+      "delivery_592",
+      "delivery_616",
+      "delivery_935",
+      "delivery_936",
+      "delivery_953",
+      "delivery_954",
+      "delivery_957",
+      "delivery_1752",
+      "delivery_1911",
+      "delivery_1913",
+      "delivery_1914",
+      "delivery_1915",
+      "delivery_1916",
+      "delivery_256",
+      "delivery_262",
+      "delivery_268",
+      "delivery_1757",
+      "delivery_1758",
+      "delivery_1759",
+      "delivery_1761",
+      "delivery_2025",
+      "delivery_2026",
+      "delivery_2298",
+      "delivery_2299",
+      "delivery_529",
+      "delivery_530",
+      "delivery_531",
+      "delivery_1169",
+      "delivery_2001",
+      "delivery_2002",
+      "delivery_2021",
+      "delivery_2022",
+      "delivery_2125",
+      "delivery_2126",
+      "delivery_2279",
+      "delivery_2287",
+      "delivery_2288",
+      "delivery_2349",
+      "delivery_2350",
+      "delivery_937"
+    ],
+    "val_delivery_ids": [
+      "delivery_1551",
+      "delivery_1991",
+      "delivery_2018",
+      "delivery_2381",
+      "delivery_602",
+      "delivery_2421",
+      "delivery_2017",
+      "delivery_594",
+      "delivery_1940",
+      "delivery_1878",
+      "delivery_1305",
+      "delivery_1306",
+      "delivery_1524",
+      "delivery_1621",
+      "delivery_1738",
+      "delivery_1698",
+      "delivery_674",
+      "delivery_562",
+      "delivery_1265",
+      "delivery_911",
+      "delivery_988",
+      "delivery_666",
+      "delivery_986",
+      "delivery_987",
+      "delivery_1118",
+      "delivery_781",
+      "delivery_782",
+      "delivery_08",
+      "delivery_07",
+      "delivery_207",
+      "delivery_213",
+      "delivery_215",
+      "delivery_1152",
+      "delivery_214",
+      "delivery_550",
+      "delivery_1296",
+      "delivery_1127",
+      "delivery_90",
+      "delivery_91",
+      "delivery_1242",
+      "delivery_1953",
+      "delivery_413",
+      "delivery_1086",
+      "delivery_1814",
+      "delivery_1144",
+      "delivery_1546",
+      "delivery_1547",
+      "delivery_2272",
+      "delivery_1675",
+      "delivery_1103",
+      "delivery_1669",
+      "delivery_1875",
+      "delivery_1876",
+      "delivery_108",
+      "delivery_107",
+      "delivery_930",
+      "delivery_2260",
+      "delivery_560",
+      "delivery_2152",
+      "delivery_2084",
+      "delivery_579",
+      "delivery_1371",
+      "delivery_153",
+      "delivery_156",
+      "delivery_163",
+      "delivery_1883",
+      "delivery_1884",
+      "delivery_1045",
+      "delivery_1336",
+      "delivery_2451",
+      "delivery_575",
+      "delivery_576",
+      "delivery_901",
+      "delivery_2061",
+      "delivery_236",
+      "delivery_624",
+      "delivery_224",
+      "delivery_227",
+      "delivery_233",
+      "delivery_2135",
+      "delivery_1501",
+      "delivery_1503",
+      "delivery_1504",
+      "delivery_842",
+      "delivery_582",
+      "delivery_1578",
+      "delivery_1579",
+      "delivery_1961",
+      "delivery_2332",
+      "delivery_934",
+      "delivery_290",
+      "delivery_293",
+      "delivery_1222",
+      "delivery_298",
+      "delivery_972",
+      "delivery_950",
+      "delivery_951",
+      "delivery_1931",
+      "delivery_1906",
+      "delivery_1909",
+      "delivery_2098",
+      "delivery_1038",
+      "delivery_131",
+      "delivery_135",
+      "delivery_121",
+      "delivery_126",
+      "delivery_280",
+      "delivery_1784",
+      "delivery_284",
+      "delivery_1184",
+      "delivery_776",
+      "delivery_1032",
+      "delivery_1033",
+      "delivery_2445",
+      "delivery_461",
+      "delivery_460",
+      "delivery_463",
+      "delivery_465",
+      "delivery_1238",
+      "delivery_970",
+      "delivery_1762",
+      "delivery_2329",
+      "delivery_46",
+      "delivery_56",
+      "delivery_59",
+      "delivery_49",
+      "delivery_54",
+      "delivery_1943",
+      "delivery_1687",
+      "delivery_694",
+      "delivery_2165",
+      "delivery_698",
+      "delivery_1765",
+      "delivery_1165",
+      "delivery_1745",
+      "delivery_1749",
+      "delivery_1750",
+      "delivery_1892",
+      "delivery_1787",
+      "delivery_853",
+      "delivery_976",
+      "delivery_1428",
+      "delivery_1430",
+      "delivery_2013",
+      "delivery_1163",
+      "delivery_443",
+      "delivery_1686",
+      "delivery_1300",
+      "delivery_1301",
+      "delivery_2406",
+      "delivery_309",
+      "delivery_301",
+      "delivery_302",
+      "delivery_306",
+      "delivery_311",
+      "delivery_1452",
+      "delivery_1848",
+      "delivery_1189",
+      "delivery_678",
+      "delivery_680",
+      "delivery_370",
+      "delivery_381",
+      "delivery_1187",
+      "delivery_1632",
+      "delivery_1633",
+      "delivery_369",
+      "delivery_382",
+      "delivery_387",
+      "delivery_388",
+      "delivery_2295",
+      "delivery_1563",
+      "delivery_659",
+      "delivery_660",
+      "delivery_2068",
+      "delivery_2285",
+      "delivery_638",
+      "delivery_170",
+      "delivery_178",
+      "delivery_174",
+      "delivery_179",
+      "delivery_2118",
+      "delivery_1722",
+      "delivery_1723",
+      "delivery_1002",
+      "delivery_2177",
+      "delivery_1054",
+      "delivery_1212",
+      "delivery_2386",
+      "delivery_475",
+      "delivery_477",
+      "delivery_480",
+      "delivery_472",
+      "delivery_605",
+      "delivery_1236",
+      "delivery_1257",
+      "delivery_1258",
+      "delivery_1315",
+      "delivery_2392",
+      "delivery_2456",
+      "delivery_2457",
+      "delivery_609",
+      "delivery_2170",
+      "delivery_2247",
+      "delivery_237",
+      "delivery_1044",
+      "delivery_798",
+      "delivery_2158",
+      "delivery_345",
+      "delivery_339",
+      "delivery_349",
+      "delivery_394",
+      "delivery_397",
+      "delivery_1096",
+      "delivery_1231",
+      "delivery_2110",
+      "delivery_655",
+      "delivery_2044",
+      "delivery_2466",
+      "delivery_368",
+      "delivery_356",
+      "delivery_2175",
+      "delivery_2252",
+      "delivery_489",
+      "delivery_1229",
+      "delivery_488",
+      "delivery_492",
+      "delivery_2264",
+      "delivery_499",
+      "delivery_2486",
+      "delivery_1206",
+      "delivery_1640",
+      "delivery_1642",
+      "delivery_1643",
+      "delivery_1873",
+      "delivery_1659",
+      "delivery_568",
+      "delivery_710",
+      "delivery_885",
+      "delivery_886",
+      "delivery_2396",
+      "delivery_2479",
+      "delivery_2481",
+      "delivery_714",
+      "delivery_1448",
+      "delivery_2276",
+      "delivery_2353",
+      "delivery_1298",
+      "delivery_1313",
+      "delivery_2049",
+      "delivery_2137",
+      "delivery_2174",
+      "delivery_1065",
+      "delivery_1982",
+      "delivery_2003",
+      "delivery_2023",
+      "delivery_2127",
+      "delivery_2351",
+      "delivery_502",
+      "delivery_512",
+      "delivery_515",
+      "delivery_318",
+      "delivery_331",
+      "delivery_335",
+      "delivery_513",
+      "delivery_329",
+      "delivery_336",
+      "delivery_1396",
+      "delivery_2027",
+      "delivery_2363",
+      "delivery_67",
+      "delivery_78",
+      "delivery_1615",
+      "delivery_72",
+      "delivery_76",
+      "delivery_79",
+      "delivery_852",
+      "delivery_2100",
+      "delivery_42",
+      "delivery_613",
+      "delivery_1768",
+      "delivery_2372",
+      "delivery_2373",
+      "delivery_2449",
+      "delivery_2450",
+      "delivery_2326",
+      "delivery_2375",
+      "delivery_588",
+      "delivery_589",
+      "delivery_1073",
+      "delivery_1020",
+      "delivery_1359",
+      "delivery_1493",
+      "delivery_2059",
+      "delivery_1202",
+      "delivery_1811",
+      "delivery_614",
+      "delivery_956",
+      "delivery_1912",
+      "delivery_1756",
+      "delivery_1170"
+    ],
+    "test_delivery_ids": [
+      "delivery_1553",
+      "delivery_1255",
+      "delivery_627",
+      "delivery_1880",
+      "delivery_1136",
+      "delivery_980",
+      "delivery_2400",
+      "delivery_2401",
+      "delivery_1199",
+      "delivery_597",
+      "delivery_1484",
+      "delivery_1922",
+      "delivery_600",
+      "delivery_1973",
+      "delivery_997",
+      "delivery_1972",
+      "delivery_1558",
+      "delivery_1559",
+      "delivery_1523",
+      "delivery_670",
+      "delivery_524",
+      "delivery_561",
+      "delivery_1754",
+      "delivery_1828",
+      "delivery_667",
+      "delivery_2066",
+      "delivery_2167",
+      "delivery_664",
+      "delivery_961",
+      "delivery_202",
+      "delivery_2273",
+      "delivery_1191",
+      "delivery_751",
+      "delivery_1061",
+      "delivery_1063",
+      "delivery_923",
+      "delivery_893",
+      "delivery_894",
+      "delivery_2393",
+      "delivery_95",
+      "delivery_85",
+      "delivery_87",
+      "delivery_2032",
+      "delivery_2183",
+      "delivery_2318",
+      "delivery_1949",
+      "delivery_1950",
+      "delivery_411",
+      "delivery_410",
+      "delivery_1966",
+      "delivery_405",
+      "delivery_419",
+      "delivery_1727",
+      "delivery_1728",
+      "delivery_2053",
+      "delivery_2182",
+      "delivery_1672",
+      "delivery_1792",
+      "delivery_2342",
+      "delivery_112",
+      "delivery_2051",
+      "delivery_2052",
+      "delivery_103",
+      "delivery_1162",
+      "delivery_768",
+      "delivery_559",
+      "delivery_2334",
+      "delivery_1965",
+      "delivery_580",
+      "delivery_157",
+      "delivery_159",
+      "delivery_1373",
+      "delivery_1338",
+      "delivery_2453",
+      "delivery_2459",
+      "delivery_2339",
+      "delivery_2340",
+      "delivery_2210",
+      "delivery_226",
+      "delivery_229",
+      "delivery_2422",
+      "delivery_223",
+      "delivery_225",
+      "delivery_231",
+      "delivery_1544",
+      "delivery_2448",
+      "delivery_1502",
+      "delivery_787",
+      "delivery_840",
+      "delivery_521",
+      "delivery_2099",
+      "delivery_2133",
+      "delivery_2230",
+      "delivery_856",
+      "delivery_1927",
+      "delivery_1928",
+      "delivery_1663",
+      "delivery_1842",
+      "delivery_1844",
+      "delivery_1846",
+      "delivery_1507",
+      "delivery_1510",
+      "delivery_720",
+      "delivery_2097",
+      "delivery_123",
+      "delivery_848",
+      "delivery_122",
+      "delivery_134",
+      "delivery_692",
+      "delivery_120",
+      "delivery_1219",
+      "delivery_1783",
+      "delivery_1786",
+      "delivery_278",
+      "delivery_283",
+      "delivery_281",
+      "delivery_1031",
+      "delivery_2446",
+      "delivery_462",
+      "delivery_1066",
+      "delivery_677",
+      "delivery_2468",
+      "delivery_2149",
+      "delivery_64",
+      "delivery_58",
+      "delivery_906",
+      "delivery_48",
+      "delivery_1532",
+      "delivery_1533",
+      "delivery_996",
+      "delivery_757",
+      "delivery_696",
+      "delivery_2215",
+      "delivery_2216",
+      "delivery_2384",
+      "delivery_844",
+      "delivery_1855",
+      "delivery_1788",
+      "delivery_2358",
+      "delivery_1429",
+      "delivery_2205",
+      "delivery_445",
+      "delivery_446",
+      "delivery_450",
+      "delivery_442",
+      "delivery_1980",
+      "delivery_1511",
+      "delivery_1684",
+      "delivery_1685",
+      "delivery_634",
+      "delivery_1077",
+      "delivery_2405",
+      "delivery_2463",
+      "delivery_881",
+      "delivery_1979",
+      "delivery_2192",
+      "delivery_304",
+      "delivery_313",
+      "delivery_1453",
+      "delivery_1455",
+      "delivery_517",
+      "delivery_1119",
+      "delivery_2414",
+      "delivery_373",
+      "delivery_375",
+      "delivery_1188",
+      "delivery_2012",
+      "delivery_1630",
+      "delivery_1945",
+      "delivery_1946",
+      "delivery_2436",
+      "delivery_2437",
+      "delivery_423",
+      "delivery_424",
+      "delivery_422",
+      "delivery_427",
+      "delivery_1566",
+      "delivery_2075",
+      "delivery_2076",
+      "delivery_1680",
+      "delivery_172",
+      "delivery_173",
+      "delivery_181",
+      "delivery_1992",
+      "delivery_169",
+      "delivery_1012",
+      "delivery_1693",
+      "delivery_1695",
+      "delivery_1011",
+      "delivery_1550",
+      "delivery_2117",
+      "delivery_1001",
+      "delivery_1291",
+      "delivery_476",
+      "delivery_478",
+      "delivery_482",
+      "delivery_474",
+      "delivery_607",
+      "delivery_1987",
+      "delivery_2391",
+      "delivery_653",
+      "delivery_1718",
+      "delivery_241",
+      "delivery_250",
+      "delivery_2377",
+      "delivery_243",
+      "delivery_799",
+      "delivery_1227",
+      "delivery_1228",
+      "delivery_2115",
+      "delivery_352",
+      "delivery_341",
+      "delivery_2113",
+      "delivery_2114",
+      "delivery_343",
+      "delivery_1028",
+      "delivery_1029",
+      "delivery_1042",
+      "delivery_1697",
+      "delivery_392",
+      "delivery_393",
+      "delivery_389",
+      "delivery_1122",
+      "delivery_877",
+      "delivery_990",
+      "delivery_486",
+      "delivery_1230",
+      "delivery_2213",
+      "delivery_485",
+      "delivery_496",
+      "delivery_2124",
+      "delivery_2482",
+      "delivery_2483",
+      "delivery_2484",
+      "delivery_2054",
+      "delivery_2156",
+      "delivery_2371",
+      "delivery_1052",
+      "delivery_1641",
+      "delivery_571",
+      "delivery_1874",
+      "delivery_1660",
+      "delivery_1661",
+      "delivery_1311",
+      "delivery_707",
+      "delivery_708",
+      "delivery_709",
+      "delivery_138",
+      "delivery_144",
+      "delivery_2395",
+      "delivery_139",
+      "delivery_2123",
+      "delivery_711",
+      "delivery_712",
+      "delivery_713",
+      "delivery_1447",
+      "delivery_1451",
+      "delivery_1091",
+      "delivery_947",
+      "delivery_948",
+      "delivery_1299",
+      "delivery_2095",
+      "delivery_2173",
+      "delivery_1277",
+      "delivery_1303",
+      "delivery_507",
+      "delivery_510",
+      "delivery_811",
+      "delivery_511",
+      "delivery_516",
+      "delivery_1397",
+      "delivery_545",
+      "delivery_1834",
+      "delivery_81",
+      "delivery_1108",
+      "delivery_546",
+      "delivery_77",
+      "delivery_40",
+      "delivery_1463",
+      "delivery_44",
+      "delivery_1766",
+      "delivery_1767",
+      "delivery_2257",
+      "delivery_2048",
+      "delivery_1435",
+      "delivery_185",
+      "delivery_200",
+      "delivery_1021",
+      "delivery_814",
+      "delivery_1262",
+      "delivery_1263",
+      "delivery_187",
+      "delivery_615",
+      "delivery_952",
+      "delivery_955",
+      "delivery_1751",
+      "delivery_1760",
+      "delivery_2280",
+      "delivery_938"
+    ]
+  },
+  "feature_sets": {
+    "numeric_features": [
+      "spend_usd",
+      "log_spend_usd",
+      "eligible",
+      "has_scope_cap",
+      "scope_max_spend_usd",
+      "ad_copy_len",
+      "has_ad_copy",
+      "has_cta",
+      "media_count",
+      "prior_ad_deliveries",
+      "prior_ad_spend_sum",
+      "prior_ad_outcomes_sum",
+      "prior_ad_outcomes_per_usd",
+      "prior_ad_last_outcomes_per_usd",
+      "prior_ad_ctr",
+      "prior_ad_cvr",
+      "prior_ad_cpc",
+      "prior_ad_avg_spend",
+      "prior_ad_secondary_rate",
+      "prior_ad_region_deliveries",
+      "prior_ad_region_outcomes_per_usd",
+      "prior_ad_region_cvr",
+      "prior_camp_deliveries",
+      "prior_camp_spend_sum",
+      "prior_camp_outcomes_sum",
+      "prior_camp_outcomes_per_usd",
+      "prior_camp_ctr",
+      "prior_camp_cvr",
+      "prior_camp_secondary_rate",
+      "prior_channel_deliveries",
+      "prior_channel_outcomes_per_usd",
+      "expected_outcomes_from_ad_prior",
+      "expected_outcomes_from_camp_prior"
+    ],
+    "experiment_A_categorical": [
+      "creative_format",
+      "platform",
+      "channel",
+      "device",
+      "os",
+      "age_band",
+      "country",
+      "cta_label",
+      "language"
+    ],
+    "experiment_B_categorical": [
+      "creative_format",
+      "platform",
+      "channel",
+      "device",
+      "os",
+      "age_band",
+      "country",
+      "cta_label",
+      "language",
+      "date_period"
+    ],
+    "experiment_A_feature_count": 42,
+    "experiment_B_feature_count": 43,
+    "date_period_bins_train_only": {
+      "n_periods": 8,
+      "train_min_date": "2025-02-18",
+      "train_max_date": "2026-12-09",
+      "total_span_days": 660,
+      "intervals": [
+        {
+          "label": "period_00",
+          "start_ordinal": 739300,
+          "end_ordinal_exclusive": 739382,
+          "start_date": "2025-02-18",
+          "end_date_inclusive": "2025-05-10"
+        },
+        {
+          "label": "period_01",
+          "start_ordinal": 739382,
+          "end_ordinal_exclusive": 739465,
+          "start_date": "2025-05-11",
+          "end_date_inclusive": "2025-08-01"
+        },
+        {
+          "label": "period_02",
+          "start_ordinal": 739465,
+          "end_ordinal_exclusive": 739547,
+          "start_date": "2025-08-02",
+          "end_date_inclusive": "2025-10-22"
+        },
+        {
+          "label": "period_03",
+          "start_ordinal": 739547,
+          "end_ordinal_exclusive": 739630,
+          "start_date": "2025-10-23",
+          "end_date_inclusive": "2026-01-13"
+        },
+        {
+          "label": "period_04",
+          "start_ordinal": 739630,
+          "end_ordinal_exclusive": 739712,
+          "start_date": "2026-01-14",
+          "end_date_inclusive": "2026-04-05"
+        },
+        {
+          "label": "period_05",
+          "start_ordinal": 739712,
+          "end_ordinal_exclusive": 739795,
+          "start_date": "2026-04-06",
+          "end_date_inclusive": "2026-06-27"
+        },
+        {
+          "label": "period_06",
+          "start_ordinal": 739795,
+          "end_ordinal_exclusive": 739877,
+          "start_date": "2026-06-28",
+          "end_date_inclusive": "2026-09-17"
+        },
+        {
+          "label": "period_07",
+          "start_ordinal": 739877,
+          "end_ordinal_exclusive": 739960,
+          "start_date": "2026-09-18",
+          "end_date_inclusive": "2026-12-09"
+        }
+      ]
+    }
+  },
+  "selection_protocol": {
+    "selected_using_split": "validation_only",
+    "test_used_in_fit": false,
+    "test_used_in_tuning": false,
+    "retrained_on_val_or_test": false,
+    "selected_models_by_val": {
+      "A_no_date": {
+        "outcomes": "hist_gradient_boosting",
+        "rate": "hist_gradient_boosting"
+      },
+      "B_with_date_period": {
+        "outcomes": "hist_gradient_boosting",
+        "rate": "hist_gradient_boosting"
+      }
+    }
+  },
+  "leakage_audit": {
+    "all_checks_passed": true,
+    "checks_count": 10,
+    "passed_count": 10,
+    "checks": [
+      {
+        "check": "1_target_separation",
+        "passed": true,
+        "details": {
+          "forbidden_in_A": [],
+          "forbidden_in_B": [],
+          "max_train_feature_target_corr": 0.7878,
+          "max_corr_feature": "spend_usd"
+        }
+      },
+      {
+        "check": "2_no_post_outcome_features",
+        "passed": true,
+        "details": {
+          "forbidden_post_outcome_in_A": [],
+          "forbidden_post_outcome_in_B": []
+        }
+      },
+      {
+        "check": "3_no_identifier_leakage",
+        "passed": true,
+        "details": {
+          "forbidden_ids_in_A": [],
+          "forbidden_ids_in_B": []
+        }
+      },
+      {
+        "check": "4_peer_exclusion",
+        "passed": true,
+        "details": {
+          "peer_ads_in_dataset_count": 0
+        }
+      },
+      {
+        "check": "5_split_exclusivity_and_coverage",
+        "passed": true,
+        "details": {
+          "train_n": 1399,
+          "val_n": 300,
+          "test_n": 299,
+          "overlaps": {
+            "train_val": 0,
+            "train_test": 0,
+            "val_test": 0
+          },
+          "union_matches_total": true
+        }
+      },
+      {
+        "check": "6_duplicate_and_near_duplicate_isolation",
+        "passed": true,
+        "details": {
+          "exact_6tuple_dups_in_dataset": 0,
+          "cross_split_5tuple": 0,
+          "cross_split_ad_impr_clicks_spend": 0,
+          "cross_split_camp_impr_clicks_spend_outcomes": 0,
+          "cross_split_group_ids": 0
+        }
+      },
+      {
+        "check": "7_no_val_test_target_in_features",
+        "passed": true,
+        "details": {
+          "experiment_A_features_invariant_to_val_test_perturbation": true,
+          "experiment_B_features_invariant_to_val_test_perturbation": true
+        }
+      },
+      {
+        "check": "8_preprocessing_fit_on_train_only",
+        "passed": true,
+        "details": {
+          "experiment_A": {
+            "medians_match_train": true,
+            "scaler_means_match_train": true,
+            "scaler_differs_from_full_dataset": true,
+            "ohe_categories_train_only": true
+          },
+          "experiment_B": {
+            "medians_match_train": true,
+            "scaler_means_match_train": true,
+            "scaler_differs_from_full_dataset": true,
+            "ohe_categories_train_only": true
+          }
+        }
+      },
+      {
+        "check": "9_date_period_encoding_isolation",
+        "passed": true,
+        "details": {
+          "experiment_A_has_zero_date_features": true,
+          "only_difference_between_A_and_B_is_date_period": true,
+          "date_bins_fit_strictly_on_train_dates": true,
+          "train_min_date": "2025-02-18",
+          "train_max_date": "2026-12-09"
+        }
+      },
+      {
+        "check": "10_test_isolation_protocol",
+        "passed": true,
+        "details": {
+          "selected_using_split": "validation_only",
+          "test_used_in_fit": false,
+          "test_used_in_tuning": false,
+          "retrained_on_val_or_test": false,
+          "selected_models_by_val": {
+            "A_no_date": {
+              "outcomes": "hist_gradient_boosting",
+              "rate": "hist_gradient_boosting"
+            },
+            "B_with_date_period": {
+              "outcomes": "hist_gradient_boosting",
+              "rate": "hist_gradient_boosting"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "experiments": {
+    "A_no_date": {
+      "outcomes": {
+        "target_column": "confirmed_outcomes",
+        "selected_on_val": "hist_gradient_boosting",
+        "models": {
+          "dummy_baseline": {
+            "selected_config": "median",
+            "train": {
+              "n": 1399,
+              "mae": 67.1801,
+              "rmse": 89.4552,
+              "medae": 57.0,
+              "r2": -0.0511,
+              "derived_outcomes_per_usd_mae": 0.3397,
+              "derived_cpo_mae_usd": 4.4473,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 69.85,
+              "rmse": 92.5158,
+              "medae": 58.0,
+              "r2": -0.0333,
+              "derived_outcomes_per_usd_mae": 0.3745,
+              "derived_cpo_mae_usd": 4.8066,
+              "derived_cpo_valid_n": 296
+            },
+            "test": {
+              "n": 299,
+              "mae": 61.7224,
+              "rmse": 79.0339,
+              "medae": 55.0,
+              "r2": -0.02,
+              "derived_outcomes_per_usd_mae": 0.3498,
+              "derived_cpo_mae_usd": 4.0476,
+              "derived_cpo_valid_n": 297
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 0.0,
+              "rmse_improvement_pct": 0.0
+            },
+            "test_residuals": {
+              "mean_error": 11.0736,
+              "std_error": 78.2543,
+              "p05": -67.0,
+              "p10": -64.0,
+              "p25": -55.0,
+              "p50": -10.0,
+              "p75": 56.0,
+              "p90": 130.0,
+              "p95": 160.0,
+              "abs_p90": 130.0,
+              "abs_max": 306.0
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 78.0,
+                "error": 306.0,
+                "abs_error": 306.0
+              },
+              {
+                "delivery_id": "delivery_1021",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1718.73,
+                "actual": 338.0,
+                "predicted": 78.0,
+                "error": 260.0,
+                "abs_error": 260.0
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 78.0,
+                "error": 252.0,
+                "abs_error": 252.0
+              },
+              {
+                "delivery_id": "delivery_2215",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_13",
+                "delivery_date": "2026-05-26",
+                "spend_usd": 1414.72,
+                "actual": 320.0,
+                "predicted": 78.0,
+                "error": 242.0,
+                "abs_error": 242.0
+              },
+              {
+                "delivery_id": "delivery_1945",
+                "campaign_id": "campaign_21",
+                "ad_id": "ad_97",
+                "delivery_date": "2026-07-08",
+                "spend_usd": 1642.35,
+                "actual": 315.0,
+                "predicted": 78.0,
+                "error": 237.0,
+                "abs_error": 237.0
+              },
+              {
+                "delivery_id": "delivery_1510",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_86",
+                "delivery_date": "2026-04-19",
+                "spend_usd": 1806.2,
+                "actual": 310.0,
+                "predicted": 78.0,
+                "error": 232.0,
+                "abs_error": 232.0
+              },
+              {
+                "delivery_id": "delivery_2459",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_41",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1671.74,
+                "actual": 308.0,
+                "predicted": 78.0,
+                "error": 230.0,
+                "abs_error": 230.0
+              },
+              {
+                "delivery_id": "delivery_1277",
+                "campaign_id": "campaign_11",
+                "ad_id": "ad_50",
+                "delivery_date": "2026-11-05",
+                "spend_usd": 1489.2,
+                "actual": 300.0,
+                "predicted": 78.0,
+                "error": 222.0,
+                "abs_error": 222.0
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 57.5
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 82.8571
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 81.9
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 59.1111
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 39.25
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 46.5556
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 49.3
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 66.4
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 152.8333
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 42.6667
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 71.1818
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 26.6667
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 43.2667
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 66.0
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 115.75
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 32.7273
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 43.0
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 82.25
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 95.3636
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 59.8
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 131.4
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 52.0
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 40.5333
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 63.1667
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 61.3077
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 88.2727
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 102.0
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 50.5833
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 44.2857
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 44.6087
+              }
+            }
+          },
+          "random_forest": {
+            "selected_config": "rf_d12_leaf3",
+            "train": {
+              "n": 1399,
+              "mae": 14.5133,
+              "rmse": 23.5375,
+              "medae": 7.0398,
+              "r2": 0.9272,
+              "derived_outcomes_per_usd_mae": 0.0313,
+              "derived_cpo_mae_usd": 1.0647,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 25.5939,
+              "rmse": 40.4398,
+              "medae": 11.0429,
+              "r2": 0.8026,
+              "derived_outcomes_per_usd_mae": 0.0591,
+              "derived_cpo_mae_usd": 1.9484,
+              "derived_cpo_valid_n": 296
+            },
+            "test": {
+              "n": 299,
+              "mae": 23.9877,
+              "rmse": 37.2328,
+              "medae": 11.8261,
+              "r2": 0.7736,
+              "derived_outcomes_per_usd_mae": 0.0548,
+              "derived_cpo_mae_usd": 1.5782,
+              "derived_cpo_valid_n": 297
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 61.14,
+              "rmse_improvement_pct": 52.89
+            },
+            "test_residuals": {
+              "mean_error": -0.4387,
+              "std_error": 37.2302,
+              "p05": -62.7702,
+              "p10": -43.19,
+              "p25": -11.8732,
+              "p50": -0.1966,
+              "p75": 11.3333,
+              "p90": 46.2507,
+              "p95": 58.8485,
+              "abs_p90": 62.1607,
+              "abs_max": 199.6949
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 184.3051,
+                "error": 199.6949,
+                "abs_error": 199.6949
+              },
+              {
+                "delivery_id": "delivery_1397",
+                "campaign_id": "campaign_04",
+                "ad_id": "ad_21",
+                "delivery_date": "2026-11-22",
+                "spend_usd": 1673.82,
+                "actual": 180.0,
+                "predicted": 304.9681,
+                "error": -124.9681,
+                "abs_error": 124.9681
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 205.635,
+                "error": 124.365,
+                "abs_error": 124.365
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 216.0,
+                "predicted": 94.3751,
+                "error": 121.6249,
+                "abs_error": 121.6249
+              },
+              {
+                "delivery_id": "delivery_1760",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-07",
+                "spend_usd": 1035.76,
+                "actual": 88.0,
+                "predicted": 205.7458,
+                "error": -117.7458,
+                "abs_error": 117.7458
+              },
+              {
+                "delivery_id": "delivery_1435",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_68",
+                "delivery_date": "2026-12-03",
+                "spend_usd": 929.6,
+                "actual": 90.0,
+                "predicted": 199.9013,
+                "error": -109.9013,
+                "abs_error": 109.9013
+              },
+              {
+                "delivery_id": "delivery_1950",
+                "campaign_id": "campaign_25",
+                "ad_id": "ad_118",
+                "delivery_date": "2026-02-01",
+                "spend_usd": 1059.12,
+                "actual": 84.0,
+                "predicted": 183.413,
+                "error": -99.413,
+                "abs_error": 99.413
+              },
+              {
+                "delivery_id": "delivery_1660",
+                "campaign_id": "campaign_08",
+                "ad_id": "ad_37",
+                "delivery_date": "2026-10-23",
+                "spend_usd": 1824.24,
+                "actual": 144.0,
+                "predicted": 241.4303,
+                "error": -97.4303,
+                "abs_error": 97.4303
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 16.8219
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 43.41
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 26.3298
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 35.4861
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 6.5539
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 15.5679
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 21.6005
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 37.2641
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 53.496
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 15.9096
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 21.9011
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 9.9616
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 14.2283
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 26.6073
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 97.8328
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 12.2981
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 17.3843
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 31.8394
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 48.4762
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 14.2304
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 37.2995
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 21.8401
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 14.6738
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 24.8032
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 22.7282
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 19.484
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 25.0424
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 9.8519
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 27.9889
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 19.1439
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "selected_config": "hgb_d6_lr05",
+            "train": {
+              "n": 1399,
+              "mae": 12.6521,
+              "rmse": 18.8815,
+              "medae": 7.2888,
+              "r2": 0.9532,
+              "derived_outcomes_per_usd_mae": 0.0346,
+              "derived_cpo_mae_usd": 1.0734,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 24.2757,
+              "rmse": 38.4,
+              "medae": 12.2681,
+              "r2": 0.822,
+              "derived_outcomes_per_usd_mae": 0.0585,
+              "derived_cpo_mae_usd": 1.861,
+              "derived_cpo_valid_n": 296
+            },
+            "test": {
+              "n": 299,
+              "mae": 23.3839,
+              "rmse": 36.828,
+              "medae": 11.1178,
+              "r2": 0.7785,
+              "derived_outcomes_per_usd_mae": 0.0554,
+              "derived_cpo_mae_usd": 1.5985,
+              "derived_cpo_valid_n": 297
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 62.11,
+              "rmse_improvement_pct": 53.4
+            },
+            "test_residuals": {
+              "mean_error": -0.9944,
+              "std_error": 36.8146,
+              "p05": -63.5196,
+              "p10": -42.8593,
+              "p25": -12.8089,
+              "p50": -0.865,
+              "p75": 9.089,
+              "p90": 40.3296,
+              "p95": 63.7622,
+              "abs_p90": 63.7393,
+              "abs_max": 179.1819
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_1397",
+                "campaign_id": "campaign_04",
+                "ad_id": "ad_21",
+                "delivery_date": "2026-11-22",
+                "spend_usd": 1673.82,
+                "actual": 180.0,
+                "predicted": 359.1819,
+                "error": -179.1819,
+                "abs_error": 179.1819
+              },
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 213.8523,
+                "error": 170.1477,
+                "abs_error": 170.1477
+              },
+              {
+                "delivery_id": "delivery_1435",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_68",
+                "delivery_date": "2026-12-03",
+                "spend_usd": 929.6,
+                "actual": 90.0,
+                "predicted": 222.5984,
+                "error": -132.5984,
+                "abs_error": 132.5984
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 208.0,
+                "predicted": 95.9401,
+                "error": 112.0599,
+                "abs_error": 112.0599
+              },
+              {
+                "delivery_id": "delivery_1021",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1718.73,
+                "actual": 338.0,
+                "predicted": 227.2167,
+                "error": 110.7833,
+                "abs_error": 110.7833
+              },
+              {
+                "delivery_id": "delivery_1760",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-07",
+                "spend_usd": 1035.76,
+                "actual": 88.0,
+                "predicted": 190.6296,
+                "error": -102.6296,
+                "abs_error": 102.6296
+              },
+              {
+                "delivery_id": "delivery_1718",
+                "campaign_id": "campaign_14",
+                "ad_id": "ad_64",
+                "delivery_date": "2026-09-06",
+                "spend_usd": 1107.47,
+                "actual": 156.0,
+                "predicted": 257.222,
+                "error": -101.222,
+                "abs_error": 101.222
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 232.2995,
+                "error": 97.7005,
+                "abs_error": 97.7005
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 16.928
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 49.0098
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 26.3094
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 36.6259
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 10.4728
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 14.8636
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 27.9939
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 31.5431
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 48.0187
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 14.8212
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 20.7056
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 4.1931
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 14.4198
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 26.9223
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 86.8415
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 12.7333
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 12.3194
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 38.3996
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 35.6113
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 16.2195
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 30.5174
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 25.0236
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 12.9319
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 29.3295
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 21.0177
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 20.2846
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 30.1298
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 6.6617
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 27.9475
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 16.4761
+              }
+            }
+          },
+          "svr": {
+            "selected_config": "rbf_C50",
+            "train": {
+              "n": 1399,
+              "mae": 21.3479,
+              "rmse": 38.4986,
+              "medae": 7.1244,
+              "r2": 0.8053,
+              "derived_outcomes_per_usd_mae": 0.0421,
+              "derived_cpo_mae_usd": 1.3997,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 28.242,
+              "rmse": 44.8353,
+              "medae": 13.9227,
+              "r2": 0.7573,
+              "derived_outcomes_per_usd_mae": 0.081,
+              "derived_cpo_mae_usd": 2.2807,
+              "derived_cpo_valid_n": 295
+            },
+            "test": {
+              "n": 299,
+              "mae": 25.3682,
+              "rmse": 38.7219,
+              "medae": 13.7707,
+              "r2": 0.7552,
+              "derived_outcomes_per_usd_mae": 0.067,
+              "derived_cpo_mae_usd": 1.8212,
+              "derived_cpo_valid_n": 296
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 58.9,
+              "rmse_improvement_pct": 51.01
+            },
+            "test_residuals": {
+              "mean_error": 3.2456,
+              "std_error": 38.5857,
+              "p05": -48.1514,
+              "p10": -35.2845,
+              "p25": -13.1376,
+              "p50": -0.6297,
+              "p75": 15.6159,
+              "p90": 50.639,
+              "p95": 75.8041,
+              "abs_p90": 64.2706,
+              "abs_max": 176.9268
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 207.0732,
+                "error": 176.9268,
+                "abs_error": 176.9268
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 194.6198,
+                "error": 135.3802,
+                "abs_error": 135.3802
+              },
+              {
+                "delivery_id": "delivery_1874",
+                "campaign_id": "campaign_08",
+                "ad_id": "ad_38",
+                "delivery_date": "2026-10-22",
+                "spend_usd": 1049.22,
+                "actual": 72.0,
+                "predicted": 202.5527,
+                "error": -130.5527,
+                "abs_error": 130.5527
+              },
+              {
+                "delivery_id": "delivery_1685",
+                "campaign_id": "campaign_18",
+                "ad_id": "ad_81",
+                "delivery_date": "2026-06-19",
+                "spend_usd": 1851.28,
+                "actual": 176.0,
+                "predicted": 306.3111,
+                "error": -130.3111,
+                "abs_error": 130.3111
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 216.0,
+                "predicted": 97.7559,
+                "error": 118.2441,
+                "abs_error": 118.2441
+              },
+              {
+                "delivery_id": "delivery_1792",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_41",
+                "delivery_date": "2026-02-12",
+                "spend_usd": 1212.64,
+                "actual": 273.0,
+                "predicted": 158.5272,
+                "error": 114.4728,
+                "abs_error": 114.4728
+              },
+              {
+                "delivery_id": "delivery_2215",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_13",
+                "delivery_date": "2026-05-26",
+                "spend_usd": 1414.72,
+                "actual": 320.0,
+                "predicted": 206.134,
+                "error": 113.866,
+                "abs_error": 113.866
+              },
+              {
+                "delivery_id": "delivery_1435",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_68",
+                "delivery_date": "2026-12-03",
+                "spend_usd": 929.6,
+                "actual": 90.0,
+                "predicted": 198.7679,
+                "error": -108.7679,
+                "abs_error": 108.7679
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 23.0083
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 48.8288
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 33.4206
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 29.3257
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 11.8798
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 11.7828
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 25.1787
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 34.3542
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 70.2301
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 18.0942
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 21.7664
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 7.0668
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 12.472
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 28.8411
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 86.3679
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 6.4361
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 19.849
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 44.6849
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 44.7483
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 7.332
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 41.2616
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 23.0229
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 17.983
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 28.4693
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 22.3249
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 26.4896
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 33.3207
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 14.8951
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 25.6246
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 17.9204
+              }
+            }
+          }
+        }
+      },
+      "rate": {
+        "target_column": "outcomes_per_usd",
+        "selected_on_val": "hist_gradient_boosting",
+        "models": {
+          "dummy_baseline": {
+            "selected_config": "median",
+            "train": {
+              "n": 1399,
+              "mae": 0.0836,
+              "rmse": 0.107,
+              "medae": 0.0696,
+              "r2": -0.0194,
+              "derived_outcomes_mae": 37.6813,
+              "derived_outcomes_rmse": 62.8131,
+              "derived_outcomes_r2": 0.4817
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0856,
+              "rmse": 0.1119,
+              "medae": 0.0699,
+              "r2": -0.0269,
+              "derived_outcomes_mae": 34.9438,
+              "derived_outcomes_rmse": 58.3624,
+              "derived_outcomes_r2": 0.5888
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0804,
+              "rmse": 0.1048,
+              "medae": 0.0608,
+              "r2": -0.0182,
+              "derived_outcomes_mae": 31.296,
+              "derived_outcomes_rmse": 48.5199,
+              "derived_outcomes_r2": 0.6156
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 0.0,
+              "rmse_improvement_pct": 0.0
+            },
+            "test_residuals": {
+              "mean_error": 0.014,
+              "std_error": 0.1038,
+              "p05": -0.1197,
+              "p10": -0.1001,
+              "p25": -0.0592,
+              "p50": -0.0079,
+              "p75": 0.0621,
+              "p90": 0.1734,
+              "p95": 0.2249,
+              "abs_p90": 0.1838,
+              "abs_max": 0.3224
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2059,
+                "error": 0.3224,
+                "abs_error": 0.3224
+              },
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2059,
+                "error": 0.3224,
+                "abs_error": 0.3224
+              },
+              {
+                "delivery_id": "delivery_283",
+                "campaign_id": "campaign_16",
+                "ad_id": "ad_72",
+                "delivery_date": "2026-04-28",
+                "spend_usd": 54.0,
+                "actual": 0.5,
+                "predicted": 0.2059,
+                "error": 0.2941,
+                "abs_error": 0.2941
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.2059,
+                "error": 0.2941,
+                "abs_error": 0.2941
+              },
+              {
+                "delivery_id": "delivery_250",
+                "campaign_id": "campaign_14",
+                "ad_id": "ad_63",
+                "delivery_date": "2026-09-08",
+                "spend_usd": 57.0,
+                "actual": 0.4912,
+                "predicted": 0.2059,
+                "error": 0.2853,
+                "abs_error": 0.2853
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.2059,
+                "error": 0.2669,
+                "abs_error": 0.2669
+              },
+              {
+                "delivery_id": "delivery_450",
+                "campaign_id": "campaign_26",
+                "ad_id": "ad_126",
+                "delivery_date": "2026-06-13",
+                "spend_usd": 52.0,
+                "actual": 0.4615,
+                "predicted": 0.2059,
+                "error": 0.2557,
+                "abs_error": 0.2557
+              },
+              {
+                "delivery_id": "delivery_343",
+                "campaign_id": "campaign_20",
+                "ad_id": "ad_92",
+                "delivery_date": "2026-09-18",
+                "spend_usd": 51.0,
+                "actual": 0.451,
+                "predicted": 0.2059,
+                "error": 0.2451,
+                "abs_error": 0.2451
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0685
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.078
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.0413
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.1071
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.055
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0671
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.1092
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.1092
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.1167
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0823
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0622
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0315
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0631
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.142
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0989
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0889
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.0726
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0749
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0797
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.0826
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.1023
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.1066
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0631
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0974
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0579
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.08
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0803
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0835
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0733
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0795
+              }
+            }
+          },
+          "random_forest": {
+            "selected_config": "rf_d12_leaf3",
+            "train": {
+              "n": 1399,
+              "mae": 0.0321,
+              "rmse": 0.0414,
+              "medae": 0.0258,
+              "r2": 0.847,
+              "derived_outcomes_mae": 16.0511,
+              "derived_outcomes_rmse": 25.8068,
+              "derived_outcomes_r2": 0.9125
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0585,
+              "rmse": 0.0785,
+              "medae": 0.0476,
+              "r2": 0.4948,
+              "derived_outcomes_mae": 24.5137,
+              "derived_outcomes_rmse": 39.5306,
+              "derived_outcomes_r2": 0.8114
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0548,
+              "rmse": 0.0711,
+              "medae": 0.0467,
+              "r2": 0.5311,
+              "derived_outcomes_mae": 23.8572,
+              "derived_outcomes_rmse": 36.6399,
+              "derived_outcomes_r2": 0.7808
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 31.84,
+              "rmse_improvement_pct": 32.16
+            },
+            "test_residuals": {
+              "mean_error": -0.0003,
+              "std_error": 0.0711,
+              "p05": -0.1024,
+              "p10": -0.0844,
+              "p25": -0.0502,
+              "p50": -0.0024,
+              "p75": 0.0405,
+              "p90": 0.0818,
+              "p95": 0.1151,
+              "abs_p90": 0.1064,
+              "abs_max": 0.3188
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2096,
+                "error": 0.3188,
+                "abs_error": 0.3188
+              },
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2521,
+                "error": 0.2762,
+                "abs_error": 0.2762
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.2508,
+                "error": 0.222,
+                "abs_error": 0.222
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 0.4201,
+                "predicted": 0.2109,
+                "error": 0.2092,
+                "abs_error": 0.2092
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.3198,
+                "error": 0.1802,
+                "abs_error": 0.1802
+              },
+              {
+                "delivery_id": "delivery_64",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_14",
+                "delivery_date": "2026-05-13",
+                "spend_usd": 72.0,
+                "actual": 0.2222,
+                "predicted": 0.4023,
+                "error": -0.1801,
+                "abs_error": 0.1801
+              },
+              {
+                "delivery_id": "delivery_893",
+                "campaign_id": "campaign_24",
+                "ad_id": "ad_113",
+                "delivery_date": "2026-01-20",
+                "spend_usd": 383.05,
+                "actual": 0.0,
+                "predicted": 0.1678,
+                "error": -0.1678,
+                "abs_error": 0.1678
+              },
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 0.3812,
+                "predicted": 0.2188,
+                "error": 0.1624,
+                "abs_error": 0.1624
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0443
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.0577
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.0695
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.0537
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.0439
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.05
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.0623
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.0578
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.0831
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0732
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0502
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.019
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0566
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.0753
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0777
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0482
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.025
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0549
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0746
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.0282
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.0506
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.0595
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0547
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0489
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0379
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.0348
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0696
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0303
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0623
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0731
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "selected_config": "hgb_d6_lr05",
+            "train": {
+              "n": 1399,
+              "mae": 0.0278,
+              "rmse": 0.0363,
+              "medae": 0.022,
+              "r2": 0.8828,
+              "derived_outcomes_mae": 13.5617,
+              "derived_outcomes_rmse": 22.9104,
+              "derived_outcomes_r2": 0.9311
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0577,
+              "rmse": 0.0783,
+              "medae": 0.0465,
+              "r2": 0.4974,
+              "derived_outcomes_mae": 23.6506,
+              "derived_outcomes_rmse": 38.8952,
+              "derived_outcomes_r2": 0.8174
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.055,
+              "rmse": 0.071,
+              "medae": 0.0448,
+              "r2": 0.5324,
+              "derived_outcomes_mae": 24.0895,
+              "derived_outcomes_rmse": 37.5025,
+              "derived_outcomes_r2": 0.7703
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 31.59,
+              "rmse_improvement_pct": 32.25
+            },
+            "test_residuals": {
+              "mean_error": 0.0001,
+              "std_error": 0.071,
+              "p05": -0.1083,
+              "p10": -0.083,
+              "p25": -0.0485,
+              "p50": -0.0011,
+              "p75": 0.043,
+              "p90": 0.0755,
+              "p95": 0.0983,
+              "abs_p90": 0.1083,
+              "abs_max": 0.3365
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.1918,
+                "error": 0.3365,
+                "abs_error": 0.3365
+              },
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2266,
+                "error": 0.3017,
+                "abs_error": 0.3017
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 0.4201,
+                "predicted": 0.1681,
+                "error": 0.252,
+                "abs_error": 0.252
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.2747,
+                "error": 0.1981,
+                "abs_error": 0.1981
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.3289,
+                "error": 0.1711,
+                "abs_error": 0.1711
+              },
+              {
+                "delivery_id": "delivery_692",
+                "campaign_id": "campaign_27",
+                "ad_id": "ad_128",
+                "delivery_date": "2026-04-25",
+                "spend_usd": 554.96,
+                "actual": 0.4036,
+                "predicted": 0.2359,
+                "error": 0.1677,
+                "abs_error": 0.1677
+              },
+              {
+                "delivery_id": "delivery_607",
+                "campaign_id": "campaign_14",
+                "ad_id": "ad_64",
+                "delivery_date": "2026-08-30",
+                "spend_usd": 439.32,
+                "actual": 0.437,
+                "predicted": 0.2695,
+                "error": 0.1675,
+                "abs_error": 0.1675
+              },
+              {
+                "delivery_id": "delivery_893",
+                "campaign_id": "campaign_24",
+                "ad_id": "ad_113",
+                "delivery_date": "2026-01-20",
+                "spend_usd": 383.05,
+                "actual": 0.0,
+                "predicted": 0.1651,
+                "error": -0.1651,
+                "abs_error": 0.1651
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0495
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.0611
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.0696
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.0413
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.0422
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0465
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.0711
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.0579
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.0854
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0771
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.048
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0314
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0588
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.0742
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0762
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0454
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.027
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0525
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0682
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.039
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.0537
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.0586
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0392
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0554
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0376
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.0343
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0838
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0339
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0667
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0707
+              }
+            }
+          },
+          "svr": {
+            "selected_config": "rbf_C1",
+            "train": {
+              "n": 1399,
+              "mae": 0.0252,
+              "rmse": 0.0348,
+              "medae": 0.0201,
+              "r2": 0.8919,
+              "derived_outcomes_mae": 11.6779,
+              "derived_outcomes_rmse": 18.199,
+              "derived_outcomes_r2": 0.9565
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0638,
+              "rmse": 0.0868,
+              "medae": 0.0459,
+              "r2": 0.3827,
+              "derived_outcomes_mae": 26.0614,
+              "derived_outcomes_rmse": 45.3796,
+              "derived_outcomes_r2": 0.7514
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0598,
+              "rmse": 0.0785,
+              "medae": 0.0483,
+              "r2": 0.4278,
+              "derived_outcomes_mae": 25.8842,
+              "derived_outcomes_rmse": 40.8279,
+              "derived_outcomes_r2": 0.7278
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 25.62,
+              "rmse_improvement_pct": 25.1
+            },
+            "test_residuals": {
+              "mean_error": -0.0011,
+              "std_error": 0.0785,
+              "p05": -0.1265,
+              "p10": -0.1033,
+              "p25": -0.0511,
+              "p50": 0.0018,
+              "p75": 0.0457,
+              "p90": 0.087,
+              "p95": 0.1208,
+              "abs_p90": 0.1255,
+              "abs_max": 0.2979
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2304,
+                "error": 0.2979,
+                "abs_error": 0.2979
+              },
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2591,
+                "error": 0.2693,
+                "abs_error": 0.2693
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 0.4201,
+                "predicted": 0.1618,
+                "error": 0.2583,
+                "abs_error": 0.2583
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.2571,
+                "error": 0.2429,
+                "abs_error": 0.2429
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.2375,
+                "error": 0.2353,
+                "abs_error": 0.2353
+              },
+              {
+                "delivery_id": "delivery_2273",
+                "campaign_id": "campaign_05",
+                "ad_id": "ad_25",
+                "delivery_date": "2026-01-14",
+                "spend_usd": 87.21,
+                "actual": 0.2752,
+                "predicted": 0.5018,
+                "error": -0.2266,
+                "abs_error": 0.2266
+              },
+              {
+                "delivery_id": "delivery_1533",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_13",
+                "delivery_date": "2026-05-18",
+                "spend_usd": 593.44,
+                "actual": 0.1348,
+                "predicted": 0.359,
+                "error": -0.2242,
+                "abs_error": 0.2242
+              },
+              {
+                "delivery_id": "delivery_134",
+                "campaign_id": "campaign_07",
+                "ad_id": "ad_36",
+                "delivery_date": "2026-04-25",
+                "spend_usd": 52.0,
+                "actual": 0.4423,
+                "predicted": 0.2482,
+                "error": 0.1941,
+                "abs_error": 0.1941
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0657
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.0582
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.0649
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.0445
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.0664
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0562
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.0838
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.067
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.1066
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0699
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0459
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0431
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0623
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.0664
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0707
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0365
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.0551
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0603
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0846
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.0557
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.0551
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.0754
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0473
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0556
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0451
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.0374
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.067
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0541
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0484
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0692
+              }
+            }
+          }
+        }
+      }
+    },
+    "B_with_date_period": {
+      "outcomes": {
+        "target_column": "confirmed_outcomes",
+        "selected_on_val": "hist_gradient_boosting",
+        "models": {
+          "dummy_baseline": {
+            "selected_config": "median",
+            "train": {
+              "n": 1399,
+              "mae": 67.1801,
+              "rmse": 89.4552,
+              "medae": 57.0,
+              "r2": -0.0511,
+              "derived_outcomes_per_usd_mae": 0.3397,
+              "derived_cpo_mae_usd": 4.4473,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 69.85,
+              "rmse": 92.5158,
+              "medae": 58.0,
+              "r2": -0.0333,
+              "derived_outcomes_per_usd_mae": 0.3745,
+              "derived_cpo_mae_usd": 4.8066,
+              "derived_cpo_valid_n": 296
+            },
+            "test": {
+              "n": 299,
+              "mae": 61.7224,
+              "rmse": 79.0339,
+              "medae": 55.0,
+              "r2": -0.02,
+              "derived_outcomes_per_usd_mae": 0.3498,
+              "derived_cpo_mae_usd": 4.0476,
+              "derived_cpo_valid_n": 297
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 0.0,
+              "rmse_improvement_pct": 0.0
+            },
+            "test_residuals": {
+              "mean_error": 11.0736,
+              "std_error": 78.2543,
+              "p05": -67.0,
+              "p10": -64.0,
+              "p25": -55.0,
+              "p50": -10.0,
+              "p75": 56.0,
+              "p90": 130.0,
+              "p95": 160.0,
+              "abs_p90": 130.0,
+              "abs_max": 306.0
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 78.0,
+                "error": 306.0,
+                "abs_error": 306.0
+              },
+              {
+                "delivery_id": "delivery_1021",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1718.73,
+                "actual": 338.0,
+                "predicted": 78.0,
+                "error": 260.0,
+                "abs_error": 260.0
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 78.0,
+                "error": 252.0,
+                "abs_error": 252.0
+              },
+              {
+                "delivery_id": "delivery_2215",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_13",
+                "delivery_date": "2026-05-26",
+                "spend_usd": 1414.72,
+                "actual": 320.0,
+                "predicted": 78.0,
+                "error": 242.0,
+                "abs_error": 242.0
+              },
+              {
+                "delivery_id": "delivery_1945",
+                "campaign_id": "campaign_21",
+                "ad_id": "ad_97",
+                "delivery_date": "2026-07-08",
+                "spend_usd": 1642.35,
+                "actual": 315.0,
+                "predicted": 78.0,
+                "error": 237.0,
+                "abs_error": 237.0
+              },
+              {
+                "delivery_id": "delivery_1510",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_86",
+                "delivery_date": "2026-04-19",
+                "spend_usd": 1806.2,
+                "actual": 310.0,
+                "predicted": 78.0,
+                "error": 232.0,
+                "abs_error": 232.0
+              },
+              {
+                "delivery_id": "delivery_2459",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_41",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1671.74,
+                "actual": 308.0,
+                "predicted": 78.0,
+                "error": 230.0,
+                "abs_error": 230.0
+              },
+              {
+                "delivery_id": "delivery_1277",
+                "campaign_id": "campaign_11",
+                "ad_id": "ad_50",
+                "delivery_date": "2026-11-05",
+                "spend_usd": 1489.2,
+                "actual": 300.0,
+                "predicted": 78.0,
+                "error": 222.0,
+                "abs_error": 222.0
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 57.5
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 82.8571
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 81.9
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 59.1111
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 39.25
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 46.5556
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 49.3
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 66.4
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 152.8333
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 42.6667
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 71.1818
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 26.6667
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 43.2667
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 66.0
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 115.75
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 32.7273
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 43.0
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 82.25
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 95.3636
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 59.8
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 131.4
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 52.0
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 40.5333
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 63.1667
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 61.3077
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 88.2727
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 102.0
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 50.5833
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 44.2857
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 44.6087
+              }
+            }
+          },
+          "random_forest": {
+            "selected_config": "rf_d12_leaf3",
+            "train": {
+              "n": 1399,
+              "mae": 14.5112,
+              "rmse": 23.5251,
+              "medae": 7.0466,
+              "r2": 0.9273,
+              "derived_outcomes_per_usd_mae": 0.0313,
+              "derived_cpo_mae_usd": 1.0643,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 25.6996,
+              "rmse": 40.5278,
+              "medae": 10.996,
+              "r2": 0.8017,
+              "derived_outcomes_per_usd_mae": 0.0594,
+              "derived_cpo_mae_usd": 1.9559,
+              "derived_cpo_valid_n": 296
+            },
+            "test": {
+              "n": 299,
+              "mae": 23.9492,
+              "rmse": 37.1951,
+              "medae": 11.0985,
+              "r2": 0.7741,
+              "derived_outcomes_per_usd_mae": 0.0548,
+              "derived_cpo_mae_usd": 1.5774,
+              "derived_cpo_valid_n": 297
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 61.2,
+              "rmse_improvement_pct": 52.94
+            },
+            "test_residuals": {
+              "mean_error": -0.479,
+              "std_error": 37.192,
+              "p05": -63.2056,
+              "p10": -43.388,
+              "p25": -10.9719,
+              "p50": -0.3753,
+              "p75": 11.0848,
+              "p90": 45.6842,
+              "p95": 59.6668,
+              "abs_p90": 62.4284,
+              "abs_max": 200.0555
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 183.9445,
+                "error": 200.0555,
+                "abs_error": 200.0555
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 206.4467,
+                "error": 123.5533,
+                "abs_error": 123.5533
+              },
+              {
+                "delivery_id": "delivery_1397",
+                "campaign_id": "campaign_04",
+                "ad_id": "ad_21",
+                "delivery_date": "2026-11-22",
+                "spend_usd": 1673.82,
+                "actual": 180.0,
+                "predicted": 302.5482,
+                "error": -122.5482,
+                "abs_error": 122.5482
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 216.0,
+                "predicted": 93.8663,
+                "error": 122.1337,
+                "abs_error": 122.1337
+              },
+              {
+                "delivery_id": "delivery_1760",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-07",
+                "spend_usd": 1035.76,
+                "actual": 88.0,
+                "predicted": 205.3536,
+                "error": -117.3536,
+                "abs_error": 117.3536
+              },
+              {
+                "delivery_id": "delivery_1435",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_68",
+                "delivery_date": "2026-12-03",
+                "spend_usd": 929.6,
+                "actual": 90.0,
+                "predicted": 200.0229,
+                "error": -110.0229,
+                "abs_error": 110.0229
+              },
+              {
+                "delivery_id": "delivery_1950",
+                "campaign_id": "campaign_25",
+                "ad_id": "ad_118",
+                "delivery_date": "2026-02-01",
+                "spend_usd": 1059.12,
+                "actual": 84.0,
+                "predicted": 184.5265,
+                "error": -100.5265,
+                "abs_error": 100.5265
+              },
+              {
+                "delivery_id": "delivery_1660",
+                "campaign_id": "campaign_08",
+                "ad_id": "ad_37",
+                "delivery_date": "2026-10-23",
+                "spend_usd": 1824.24,
+                "actual": 144.0,
+                "predicted": 243.8484,
+                "error": -99.8484,
+                "abs_error": 99.8484
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 16.7872
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 43.1964
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 25.3227
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 35.4787
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 6.5884
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 15.2786
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 21.7572
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 37.0093
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 52.9356
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 15.857
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 22.0713
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 10.0201
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 14.1458
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 26.6548
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 98.286
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 12.087
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 17.5217
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 31.1953
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 48.8565
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 14.3816
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 38.1216
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 21.5707
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 14.6904
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 24.5434
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 22.8919
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 19.5972
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 24.9909
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 9.646
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 28.0614
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 19.4598
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "selected_config": "hgb_d5_lr03",
+            "train": {
+              "n": 1399,
+              "mae": 18.1295,
+              "rmse": 27.9508,
+              "medae": 10.0169,
+              "r2": 0.8974,
+              "derived_outcomes_per_usd_mae": 0.0437,
+              "derived_cpo_mae_usd": 1.3626,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 24.6279,
+              "rmse": 39.036,
+              "medae": 12.6507,
+              "r2": 0.816,
+              "derived_outcomes_per_usd_mae": 0.06,
+              "derived_cpo_mae_usd": 1.9399,
+              "derived_cpo_valid_n": 296
+            },
+            "test": {
+              "n": 299,
+              "mae": 23.8708,
+              "rmse": 36.5939,
+              "medae": 12.8678,
+              "r2": 0.7813,
+              "derived_outcomes_per_usd_mae": 0.0557,
+              "derived_cpo_mae_usd": 1.6042,
+              "derived_cpo_valid_n": 297
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 61.33,
+              "rmse_improvement_pct": 53.7
+            },
+            "test_residuals": {
+              "mean_error": -0.4367,
+              "std_error": 36.5913,
+              "p05": -59.9205,
+              "p10": -47.8725,
+              "p25": -13.9698,
+              "p50": -0.7326,
+              "p75": 11.2187,
+              "p90": 45.0896,
+              "p95": 63.456,
+              "abs_p90": 60.6458,
+              "abs_max": 184.5234
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 199.4766,
+                "error": 184.5234,
+                "abs_error": 184.5234
+              },
+              {
+                "delivery_id": "delivery_1397",
+                "campaign_id": "campaign_04",
+                "ad_id": "ad_21",
+                "delivery_date": "2026-11-22",
+                "spend_usd": 1673.82,
+                "actual": 180.0,
+                "predicted": 343.4921,
+                "error": -163.4921,
+                "abs_error": 163.4921
+              },
+              {
+                "delivery_id": "delivery_1435",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_68",
+                "delivery_date": "2026-12-03",
+                "spend_usd": 929.6,
+                "actual": 90.0,
+                "predicted": 202.8514,
+                "error": -112.8514,
+                "abs_error": 112.8514
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 220.0963,
+                "error": 109.9037,
+                "abs_error": 109.9037
+              },
+              {
+                "delivery_id": "delivery_1718",
+                "campaign_id": "campaign_14",
+                "ad_id": "ad_64",
+                "delivery_date": "2026-09-06",
+                "spend_usd": 1107.47,
+                "actual": 156.0,
+                "predicted": 257.2465,
+                "error": -101.2465,
+                "abs_error": 101.2465
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 216.0,
+                "predicted": 114.994,
+                "error": 101.006,
+                "abs_error": 101.006
+              },
+              {
+                "delivery_id": "delivery_1021",
+                "campaign_id": "campaign_02",
+                "ad_id": "ad_09",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1718.73,
+                "actual": 338.0,
+                "predicted": 240.9657,
+                "error": 97.0343,
+                "abs_error": 97.0343
+              },
+              {
+                "delivery_id": "delivery_1685",
+                "campaign_id": "campaign_18",
+                "ad_id": "ad_81",
+                "delivery_date": "2026-06-19",
+                "spend_usd": 1851.28,
+                "actual": 176.0,
+                "predicted": 266.2709,
+                "error": -90.2709,
+                "abs_error": 90.2709
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 18.6423
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 50.3838
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 26.5695
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 36.2575
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 10.2416
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 14.4184
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 25.4614
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 37.3895
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 50.6329
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 15.4536
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 21.1921
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 4.8025
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 13.4329
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 32.1196
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 85.6409
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 9.7888
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 17.2844
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 35.8507
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 34.867
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 10.6646
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 39.2716
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 22.4913
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 13.9834
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 24.6169
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 23.956
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 19.9695
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 33.4882
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 10.1869
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 28.7174
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 18.5683
+              }
+            }
+          },
+          "svr": {
+            "selected_config": "rbf_C50",
+            "train": {
+              "n": 1399,
+              "mae": 21.1866,
+              "rmse": 38.2442,
+              "medae": 6.6925,
+              "r2": 0.8079,
+              "derived_outcomes_per_usd_mae": 0.0418,
+              "derived_cpo_mae_usd": 1.3882,
+              "derived_cpo_valid_n": 1385
+            },
+            "val": {
+              "n": 300,
+              "mae": 28.1598,
+              "rmse": 44.6375,
+              "medae": 14.1353,
+              "r2": 0.7595,
+              "derived_outcomes_per_usd_mae": 0.0807,
+              "derived_cpo_mae_usd": 2.2723,
+              "derived_cpo_valid_n": 295
+            },
+            "test": {
+              "n": 299,
+              "mae": 25.2252,
+              "rmse": 38.6757,
+              "medae": 13.7412,
+              "r2": 0.7557,
+              "derived_outcomes_per_usd_mae": 0.0668,
+              "derived_cpo_mae_usd": 1.7896,
+              "derived_cpo_valid_n": 296
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 59.13,
+              "rmse_improvement_pct": 51.06
+            },
+            "test_residuals": {
+              "mean_error": 3.0635,
+              "std_error": 38.5542,
+              "p05": -48.7549,
+              "p10": -36.3832,
+              "p25": -13.3633,
+              "p50": -1.2989,
+              "p75": 15.4121,
+              "p90": 50.9105,
+              "p95": 75.2921,
+              "abs_p90": 65.2493,
+              "abs_max": 175.1629
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 384.0,
+                "predicted": 208.8371,
+                "error": 175.1629,
+                "abs_error": 175.1629
+              },
+              {
+                "delivery_id": "delivery_2453",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_45",
+                "delivery_date": "2026-03-13",
+                "spend_usd": 1121.01,
+                "actual": 330.0,
+                "predicted": 193.1213,
+                "error": 136.8787,
+                "abs_error": 136.8787
+              },
+              {
+                "delivery_id": "delivery_1874",
+                "campaign_id": "campaign_08",
+                "ad_id": "ad_38",
+                "delivery_date": "2026-10-22",
+                "spend_usd": 1049.22,
+                "actual": 72.0,
+                "predicted": 204.7849,
+                "error": -132.7849,
+                "abs_error": 132.7849
+              },
+              {
+                "delivery_id": "delivery_1685",
+                "campaign_id": "campaign_18",
+                "ad_id": "ad_81",
+                "delivery_date": "2026-06-19",
+                "spend_usd": 1851.28,
+                "actual": 176.0,
+                "predicted": 306.2436,
+                "error": -130.2436,
+                "abs_error": 130.2436
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 216.0,
+                "predicted": 96.3976,
+                "error": 119.6024,
+                "abs_error": 119.6024
+              },
+              {
+                "delivery_id": "delivery_1792",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_41",
+                "delivery_date": "2026-02-12",
+                "spend_usd": 1212.64,
+                "actual": 273.0,
+                "predicted": 156.8404,
+                "error": 116.1596,
+                "abs_error": 116.1596
+              },
+              {
+                "delivery_id": "delivery_2215",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_13",
+                "delivery_date": "2026-05-26",
+                "spend_usd": 1414.72,
+                "actual": 320.0,
+                "predicted": 208.2892,
+                "error": 111.7108,
+                "abs_error": 111.7108
+              },
+              {
+                "delivery_id": "delivery_1435",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_68",
+                "delivery_date": "2026-12-03",
+                "spend_usd": 929.6,
+                "actual": 90.0,
+                "predicted": 198.4259,
+                "error": -108.4259,
+                "abs_error": 108.4259
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 22.3359
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 48.146
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 32.2805
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 28.5373
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 11.1542
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 11.5054
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 25.0676
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 34.7792
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 71.3964
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 18.01
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 21.5614
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 7.079
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 12.7457
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 29.1362
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 84.5711
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 6.2428
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 20.1992
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 44.2039
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 45.3417
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 7.017
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 41.6936
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 22.6527
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 17.5447
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 27.8846
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 22.9333
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 25.8854
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 33.2466
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 15.541
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 26.1149
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 17.4385
+              }
+            }
+          }
+        }
+      },
+      "rate": {
+        "target_column": "outcomes_per_usd",
+        "selected_on_val": "hist_gradient_boosting",
+        "models": {
+          "dummy_baseline": {
+            "selected_config": "median",
+            "train": {
+              "n": 1399,
+              "mae": 0.0836,
+              "rmse": 0.107,
+              "medae": 0.0696,
+              "r2": -0.0194,
+              "derived_outcomes_mae": 37.6813,
+              "derived_outcomes_rmse": 62.8131,
+              "derived_outcomes_r2": 0.4817
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0856,
+              "rmse": 0.1119,
+              "medae": 0.0699,
+              "r2": -0.0269,
+              "derived_outcomes_mae": 34.9438,
+              "derived_outcomes_rmse": 58.3624,
+              "derived_outcomes_r2": 0.5888
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0804,
+              "rmse": 0.1048,
+              "medae": 0.0608,
+              "r2": -0.0182,
+              "derived_outcomes_mae": 31.296,
+              "derived_outcomes_rmse": 48.5199,
+              "derived_outcomes_r2": 0.6156
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 0.0,
+              "rmse_improvement_pct": 0.0
+            },
+            "test_residuals": {
+              "mean_error": 0.014,
+              "std_error": 0.1038,
+              "p05": -0.1197,
+              "p10": -0.1001,
+              "p25": -0.0592,
+              "p50": -0.0079,
+              "p75": 0.0621,
+              "p90": 0.1734,
+              "p95": 0.2249,
+              "abs_p90": 0.1838,
+              "abs_max": 0.3224
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2059,
+                "error": 0.3224,
+                "abs_error": 0.3224
+              },
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2059,
+                "error": 0.3224,
+                "abs_error": 0.3224
+              },
+              {
+                "delivery_id": "delivery_283",
+                "campaign_id": "campaign_16",
+                "ad_id": "ad_72",
+                "delivery_date": "2026-04-28",
+                "spend_usd": 54.0,
+                "actual": 0.5,
+                "predicted": 0.2059,
+                "error": 0.2941,
+                "abs_error": 0.2941
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.2059,
+                "error": 0.2941,
+                "abs_error": 0.2941
+              },
+              {
+                "delivery_id": "delivery_250",
+                "campaign_id": "campaign_14",
+                "ad_id": "ad_63",
+                "delivery_date": "2026-09-08",
+                "spend_usd": 57.0,
+                "actual": 0.4912,
+                "predicted": 0.2059,
+                "error": 0.2853,
+                "abs_error": 0.2853
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.2059,
+                "error": 0.2669,
+                "abs_error": 0.2669
+              },
+              {
+                "delivery_id": "delivery_450",
+                "campaign_id": "campaign_26",
+                "ad_id": "ad_126",
+                "delivery_date": "2026-06-13",
+                "spend_usd": 52.0,
+                "actual": 0.4615,
+                "predicted": 0.2059,
+                "error": 0.2557,
+                "abs_error": 0.2557
+              },
+              {
+                "delivery_id": "delivery_343",
+                "campaign_id": "campaign_20",
+                "ad_id": "ad_92",
+                "delivery_date": "2026-09-18",
+                "spend_usd": 51.0,
+                "actual": 0.451,
+                "predicted": 0.2059,
+                "error": 0.2451,
+                "abs_error": 0.2451
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0685
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.078
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.0413
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.1071
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.055
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0671
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.1092
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.1092
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.1167
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0823
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0622
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0315
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0631
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.142
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0989
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0889
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.0726
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0749
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0797
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.0826
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.1023
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.1066
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0631
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0974
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0579
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.08
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0803
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0835
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0733
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0795
+              }
+            }
+          },
+          "random_forest": {
+            "selected_config": "rf_d12_leaf3",
+            "train": {
+              "n": 1399,
+              "mae": 0.0321,
+              "rmse": 0.0414,
+              "medae": 0.0259,
+              "r2": 0.8471,
+              "derived_outcomes_mae": 16.0325,
+              "derived_outcomes_rmse": 25.7874,
+              "derived_outcomes_r2": 0.9127
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0584,
+              "rmse": 0.0784,
+              "medae": 0.0482,
+              "r2": 0.496,
+              "derived_outcomes_mae": 24.4635,
+              "derived_outcomes_rmse": 39.4606,
+              "derived_outcomes_r2": 0.812
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0547,
+              "rmse": 0.071,
+              "medae": 0.0462,
+              "r2": 0.532,
+              "derived_outcomes_mae": 23.725,
+              "derived_outcomes_rmse": 36.5272,
+              "derived_outcomes_r2": 0.7821
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 31.97,
+              "rmse_improvement_pct": 32.25
+            },
+            "test_residuals": {
+              "mean_error": 0.0001,
+              "std_error": 0.071,
+              "p05": -0.1037,
+              "p10": -0.083,
+              "p25": -0.0489,
+              "p50": -0.0019,
+              "p75": 0.0414,
+              "p90": 0.082,
+              "p95": 0.1133,
+              "abs_p90": 0.1073,
+              "abs_max": 0.3174
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.211,
+                "error": 0.3174,
+                "abs_error": 0.3174
+              },
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2468,
+                "error": 0.2815,
+                "abs_error": 0.2815
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.25,
+                "error": 0.2228,
+                "abs_error": 0.2228
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 0.4201,
+                "predicted": 0.2095,
+                "error": 0.2106,
+                "abs_error": 0.2106
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.3185,
+                "error": 0.1815,
+                "abs_error": 0.1815
+              },
+              {
+                "delivery_id": "delivery_64",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_14",
+                "delivery_date": "2026-05-13",
+                "spend_usd": 72.0,
+                "actual": 0.2222,
+                "predicted": 0.4035,
+                "error": -0.1812,
+                "abs_error": 0.1812
+              },
+              {
+                "delivery_id": "delivery_893",
+                "campaign_id": "campaign_24",
+                "ad_id": "ad_113",
+                "delivery_date": "2026-01-20",
+                "spend_usd": 383.05,
+                "actual": 0.0,
+                "predicted": 0.1665,
+                "error": -0.1665,
+                "abs_error": 0.1665
+              },
+              {
+                "delivery_id": "delivery_814",
+                "campaign_id": "campaign_15",
+                "ad_id": "ad_67",
+                "delivery_date": "2026-12-04",
+                "spend_usd": 1007.36,
+                "actual": 0.3812,
+                "predicted": 0.2203,
+                "error": 0.1609,
+                "abs_error": 0.1609
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0455
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.0577
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.07
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.0529
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.044
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0506
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.0619
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.0578
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.0835
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.073
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0503
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0148
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0569
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.0746
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0781
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0481
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.0255
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.055
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0745
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.0287
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.0505
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.0595
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0534
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0489
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0371
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.0354
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0701
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0303
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0618
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0728
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "selected_config": "hgb_d6_lr05",
+            "train": {
+              "n": 1399,
+              "mae": 0.0276,
+              "rmse": 0.0359,
+              "medae": 0.0211,
+              "r2": 0.8851,
+              "derived_outcomes_mae": 13.442,
+              "derived_outcomes_rmse": 22.6232,
+              "derived_outcomes_r2": 0.9328
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0578,
+              "rmse": 0.0785,
+              "medae": 0.0461,
+              "r2": 0.4952,
+              "derived_outcomes_mae": 23.8515,
+              "derived_outcomes_rmse": 38.5638,
+              "derived_outcomes_r2": 0.8205
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0548,
+              "rmse": 0.0713,
+              "medae": 0.0441,
+              "r2": 0.5287,
+              "derived_outcomes_mae": 24.0051,
+              "derived_outcomes_rmse": 37.6354,
+              "derived_outcomes_r2": 0.7687
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 31.84,
+              "rmse_improvement_pct": 31.97
+            },
+            "test_residuals": {
+              "mean_error": -0.0003,
+              "std_error": 0.0713,
+              "p05": -0.1062,
+              "p10": -0.0814,
+              "p25": -0.0478,
+              "p50": -0.0026,
+              "p75": 0.0427,
+              "p90": 0.0749,
+              "p95": 0.0977,
+              "abs_p90": 0.1049,
+              "abs_max": 0.345
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.1833,
+                "error": 0.345,
+                "abs_error": 0.345
+              },
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2238,
+                "error": 0.3046,
+                "abs_error": 0.3046
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 0.4201,
+                "predicted": 0.1501,
+                "error": 0.27,
+                "abs_error": 0.27
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.2801,
+                "error": 0.1927,
+                "abs_error": 0.1927
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.3188,
+                "error": 0.1812,
+                "abs_error": 0.1812
+              },
+              {
+                "delivery_id": "delivery_1012",
+                "campaign_id": "campaign_10",
+                "ad_id": "ad_46",
+                "delivery_date": "2026-07-28",
+                "spend_usd": 80.16,
+                "actual": 0.0749,
+                "predicted": 0.246,
+                "error": -0.1711,
+                "abs_error": 0.1711
+              },
+              {
+                "delivery_id": "delivery_692",
+                "campaign_id": "campaign_27",
+                "ad_id": "ad_128",
+                "delivery_date": "2026-04-25",
+                "spend_usd": 554.96,
+                "actual": 0.4036,
+                "predicted": 0.2329,
+                "error": 0.1707,
+                "abs_error": 0.1707
+              },
+              {
+                "delivery_id": "delivery_893",
+                "campaign_id": "campaign_24",
+                "ad_id": "ad_113",
+                "delivery_date": "2026-01-20",
+                "spend_usd": 383.05,
+                "actual": 0.0,
+                "predicted": 0.1589,
+                "error": -0.1589,
+                "abs_error": 0.1589
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0478
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.0659
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.071
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.04
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.0452
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0499
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.0685
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.0551
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.092
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0742
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0471
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0376
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0585
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.0704
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0801
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.044
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.0255
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0526
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0701
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.039
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.052
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.0579
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0402
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0539
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0389
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.0348
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0808
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0334
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0675
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0685
+              }
+            }
+          },
+          "svr": {
+            "selected_config": "rbf_C1",
+            "train": {
+              "n": 1399,
+              "mae": 0.025,
+              "rmse": 0.0344,
+              "medae": 0.0201,
+              "r2": 0.8944,
+              "derived_outcomes_mae": 11.5919,
+              "derived_outcomes_rmse": 17.9493,
+              "derived_outcomes_r2": 0.9577
+            },
+            "val": {
+              "n": 300,
+              "mae": 0.0635,
+              "rmse": 0.0865,
+              "medae": 0.0478,
+              "r2": 0.3873,
+              "derived_outcomes_mae": 25.8428,
+              "derived_outcomes_rmse": 45.5513,
+              "derived_outcomes_r2": 0.7495
+            },
+            "test": {
+              "n": 299,
+              "mae": 0.0591,
+              "rmse": 0.0783,
+              "medae": 0.0457,
+              "r2": 0.4311,
+              "derived_outcomes_mae": 25.4416,
+              "derived_outcomes_rmse": 40.2843,
+              "derived_outcomes_r2": 0.735
+            },
+            "vs_dummy_test": {
+              "mae_improvement_pct": 26.49,
+              "rmse_improvement_pct": 25.29
+            },
+            "test_residuals": {
+              "mean_error": -0.0011,
+              "std_error": 0.0783,
+              "p05": -0.1266,
+              "p10": -0.1011,
+              "p25": -0.0507,
+              "p50": 0.0006,
+              "p75": 0.0429,
+              "p90": 0.0872,
+              "p95": 0.1211,
+              "abs_p90": 0.1266,
+              "abs_max": 0.3054
+            },
+            "largest_test_errors": [
+              {
+                "delivery_id": "delivery_709",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-24",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2229,
+                "error": 0.3054,
+                "abs_error": 0.3054
+              },
+              {
+                "delivery_id": "delivery_580",
+                "campaign_id": "campaign_09",
+                "ad_id": "ad_42",
+                "delivery_date": "2026-03-06",
+                "spend_usd": 495.12,
+                "actual": 0.4201,
+                "predicted": 0.1449,
+                "error": 0.2752,
+                "abs_error": 0.2752
+              },
+              {
+                "delivery_id": "delivery_713",
+                "campaign_id": "campaign_30",
+                "ad_id": "ad_187",
+                "delivery_date": "2026-10-27",
+                "spend_usd": 170.35,
+                "actual": 0.5283,
+                "predicted": 0.2593,
+                "error": 0.269,
+                "abs_error": 0.269
+              },
+              {
+                "delivery_id": "delivery_517",
+                "campaign_id": "campaign_22",
+                "ad_id": "ad_102",
+                "delivery_date": "2026-07-02",
+                "spend_usd": 36.0,
+                "actual": 0.5,
+                "predicted": 0.259,
+                "error": 0.241,
+                "abs_error": 0.241
+              },
+              {
+                "delivery_id": "delivery_2422",
+                "campaign_id": "campaign_19",
+                "ad_id": "ad_85",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 456.88,
+                "actual": 0.4728,
+                "predicted": 0.235,
+                "error": 0.2378,
+                "abs_error": 0.2378
+              },
+              {
+                "delivery_id": "delivery_2273",
+                "campaign_id": "campaign_05",
+                "ad_id": "ad_25",
+                "delivery_date": "2026-01-14",
+                "spend_usd": 87.21,
+                "actual": 0.2752,
+                "predicted": 0.5034,
+                "error": -0.2282,
+                "abs_error": 0.2282
+              },
+              {
+                "delivery_id": "delivery_1533",
+                "campaign_id": "campaign_03",
+                "ad_id": "ad_13",
+                "delivery_date": "2026-05-18",
+                "spend_usd": 593.44,
+                "actual": 0.1348,
+                "predicted": 0.3594,
+                "error": -0.2246,
+                "abs_error": 0.2246
+              },
+              {
+                "delivery_id": "delivery_226",
+                "campaign_id": "campaign_13",
+                "ad_id": "ad_60",
+                "delivery_date": "2026-03-20",
+                "spend_usd": 67.0,
+                "actual": 0.2388,
+                "predicted": 0.4321,
+                "error": -0.1933,
+                "abs_error": 0.1933
+              }
+            ],
+            "per_campaign_test_mae": {
+              "campaign_01": {
+                "n": 8,
+                "mae": 0.0609
+              },
+              "campaign_02": {
+                "n": 7,
+                "mae": 0.0559
+              },
+              "campaign_03": {
+                "n": 10,
+                "mae": 0.0658
+              },
+              "campaign_04": {
+                "n": 9,
+                "mae": 0.0451
+              },
+              "campaign_05": {
+                "n": 8,
+                "mae": 0.0679
+              },
+              "campaign_06": {
+                "n": 9,
+                "mae": 0.0499
+              },
+              "campaign_07": {
+                "n": 10,
+                "mae": 0.0833
+              },
+              "campaign_08": {
+                "n": 10,
+                "mae": 0.0665
+              },
+              "campaign_09": {
+                "n": 6,
+                "mae": 0.1068
+              },
+              "campaign_10": {
+                "n": 12,
+                "mae": 0.0681
+              },
+              "campaign_11": {
+                "n": 11,
+                "mae": 0.0453
+              },
+              "campaign_12": {
+                "n": 3,
+                "mae": 0.0445
+              },
+              "campaign_13": {
+                "n": 15,
+                "mae": 0.0613
+              },
+              "campaign_14": {
+                "n": 7,
+                "mae": 0.0701
+              },
+              "campaign_15": {
+                "n": 4,
+                "mae": 0.0688
+              },
+              "campaign_16": {
+                "n": 11,
+                "mae": 0.0361
+              },
+              "campaign_17": {
+                "n": 8,
+                "mae": 0.0571
+              },
+              "campaign_18": {
+                "n": 12,
+                "mae": 0.0578
+              },
+              "campaign_19": {
+                "n": 11,
+                "mae": 0.0844
+              },
+              "campaign_20": {
+                "n": 10,
+                "mae": 0.0516
+              },
+              "campaign_21": {
+                "n": 5,
+                "mae": 0.055
+              },
+              "campaign_22": {
+                "n": 8,
+                "mae": 0.0758
+              },
+              "campaign_23": {
+                "n": 15,
+                "mae": 0.0468
+              },
+              "campaign_24": {
+                "n": 12,
+                "mae": 0.0568
+              },
+              "campaign_25": {
+                "n": 13,
+                "mae": 0.0435
+              },
+              "campaign_26": {
+                "n": 11,
+                "mae": 0.0388
+              },
+              "campaign_27": {
+                "n": 5,
+                "mae": 0.0642
+              },
+              "campaign_28": {
+                "n": 12,
+                "mae": 0.0548
+              },
+              "campaign_29": {
+                "n": 14,
+                "mae": 0.0492
+              },
+              "campaign_30": {
+                "n": 23,
+                "mae": 0.0676
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "final_test_predictions_csv": "code/evaluation/ml_final_test_predictions.csv",
+  "saved_metadata": {
+    "model_version": "2.0.0-zero-leakage",
+    "split_protocol": "grouped_random_70_15_15",
+    "random_seed": 42,
+    "training_rows": 1399,
+    "validation_rows": 300,
+    "test_rows": 299,
+    "training_campaigns": 30,
+    "training_date_range": {
+      "min_delivery_date": "2025-02-18",
+      "max_delivery_date": "2026-12-09"
+    },
+    "outcomes_model": {
+      "experiment": "A_no_date",
+      "algorithm": "hist_gradient_boosting",
+      "config": "hgb_d6_lr05",
+      "artifact": "outcomes_model.joblib",
+      "feature_columns": [
+        "spend_usd",
+        "log_spend_usd",
+        "eligible",
+        "has_scope_cap",
+        "scope_max_spend_usd",
+        "ad_copy_len",
+        "has_ad_copy",
+        "has_cta",
+        "media_count",
+        "prior_ad_deliveries",
+        "prior_ad_spend_sum",
+        "prior_ad_outcomes_sum",
+        "prior_ad_outcomes_per_usd",
+        "prior_ad_last_outcomes_per_usd",
+        "prior_ad_ctr",
+        "prior_ad_cvr",
+        "prior_ad_cpc",
+        "prior_ad_avg_spend",
+        "prior_ad_secondary_rate",
+        "prior_ad_region_deliveries",
+        "prior_ad_region_outcomes_per_usd",
+        "prior_ad_region_cvr",
+        "prior_camp_deliveries",
+        "prior_camp_spend_sum",
+        "prior_camp_outcomes_sum",
+        "prior_camp_outcomes_per_usd",
+        "prior_camp_ctr",
+        "prior_camp_cvr",
+        "prior_camp_secondary_rate",
+        "prior_channel_deliveries",
+        "prior_channel_outcomes_per_usd",
+        "expected_outcomes_from_ad_prior",
+        "expected_outcomes_from_camp_prior",
+        "creative_format",
+        "platform",
+        "channel",
+        "device",
+        "os",
+        "age_band",
+        "country",
+        "cta_label",
+        "language"
+      ],
+      "date_bins": null,
+      "val_metrics": {
+        "n": 300,
+        "mae": 24.2757,
+        "rmse": 38.4,
+        "medae": 12.2681,
+        "r2": 0.822,
+        "derived_outcomes_per_usd_mae": 0.0585,
+        "derived_cpo_mae_usd": 1.861,
+        "derived_cpo_valid_n": 296
+      },
+      "test_metrics": {
+        "n": 299,
+        "mae": 23.3839,
+        "rmse": 36.828,
+        "medae": 11.1178,
+        "r2": 0.7785,
+        "derived_outcomes_per_usd_mae": 0.0554,
+        "derived_cpo_mae_usd": 1.5985,
+        "derived_cpo_valid_n": 297
+      },
+      "residual_p10": -42.8593,
+      "residual_p90": 40.3296,
+      "residual_abs_p90": 63.7393
+    },
+    "rate_model": {
+      "experiment": "A_no_date",
+      "algorithm": "hist_gradient_boosting",
+      "config": "hgb_d6_lr05",
+      "artifact": "rate_model.joblib",
+      "feature_columns": [
+        "spend_usd",
+        "log_spend_usd",
+        "eligible",
+        "has_scope_cap",
+        "scope_max_spend_usd",
+        "ad_copy_len",
+        "has_ad_copy",
+        "has_cta",
+        "media_count",
+        "prior_ad_deliveries",
+        "prior_ad_spend_sum",
+        "prior_ad_outcomes_sum",
+        "prior_ad_outcomes_per_usd",
+        "prior_ad_last_outcomes_per_usd",
+        "prior_ad_ctr",
+        "prior_ad_cvr",
+        "prior_ad_cpc",
+        "prior_ad_avg_spend",
+        "prior_ad_secondary_rate",
+        "prior_ad_region_deliveries",
+        "prior_ad_region_outcomes_per_usd",
+        "prior_ad_region_cvr",
+        "prior_camp_deliveries",
+        "prior_camp_spend_sum",
+        "prior_camp_outcomes_sum",
+        "prior_camp_outcomes_per_usd",
+        "prior_camp_ctr",
+        "prior_camp_cvr",
+        "prior_camp_secondary_rate",
+        "prior_channel_deliveries",
+        "prior_channel_outcomes_per_usd",
+        "expected_outcomes_from_ad_prior",
+        "expected_outcomes_from_camp_prior",
+        "creative_format",
+        "platform",
+        "channel",
+        "device",
+        "os",
+        "age_band",
+        "country",
+        "cta_label",
+        "language"
+      ],
+      "date_bins": null,
+      "val_metrics": {
+        "n": 300,
+        "mae": 0.0577,
+        "rmse": 0.0783,
+        "medae": 0.0465,
+        "r2": 0.4974,
+        "derived_outcomes_mae": 23.6506,
+        "derived_outcomes_rmse": 38.8952,
+        "derived_outcomes_r2": 0.8174
+      },
+      "test_metrics": {
+        "n": 299,
+        "mae": 0.055,
+        "rmse": 0.071,
+        "medae": 0.0448,
+        "r2": 0.5324,
+        "derived_outcomes_mae": 24.0895,
+        "derived_outcomes_rmse": 37.5025,
+        "derived_outcomes_r2": 0.7703
+      },
+      "residual_p10": -0.083,
+      "residual_p90": 0.0755,
+      "residual_abs_p90": 0.1083
+    }
+  }
+}

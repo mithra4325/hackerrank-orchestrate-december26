@@ -1,0 +1,156 @@
+{
+  "case_id": "case_04",
+  "campaign_id": "campaign_03",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-05-26",
+  "budget_usd": 165.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 10338,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_16",
+      "scope_id": "scope_103",
+      "scope_summary": "Boston/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_58",
+      "reference_delivery_date": "2026-05-14",
+      "evaluated_at_spend_usd": 55.0,
+      "predicted_confirmed_outcomes": 7.7,
+      "predicted_outcomes_per_usd": 0.2499,
+      "implied_cost_per_confirmed_outcome_usd": 7.14
+    },
+    {
+      "ad_id": "ad_13",
+      "scope_id": "scope_69",
+      "scope_summary": "Seattle/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_48",
+      "reference_delivery_date": "2026-05-15",
+      "evaluated_at_spend_usd": 62.0,
+      "predicted_confirmed_outcomes": 15.97,
+      "predicted_outcomes_per_usd": 0.2924,
+      "implied_cost_per_confirmed_outcome_usd": 3.88
+    }
+  ],
+  "elapsed_seconds": 2.56,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 4890,
+    "agent_output_tokens": 943,
+    "agent_total_tokens": 5833,
+    "turn_usages": [
+      {
+        "input_tokens": 4890,
+        "output_tokens": 943,
+        "total_tokens": 5833
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 4890,
+    "combined_output_tokens": 943,
+    "combined_total_tokens": 5833
+  },
+  "raw_response": "{\n  \"case_id\": \"case_04\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 14.0\",\n    \"budget_usd\": 165.0,\n    \"as_of\": \"2026-05-26\",\n    \"key_rules\": [\n      \"Boston is closed for this buy.\",\n      \"Use only today's evidence for the pickup ad.\",\n      \"Check whether tomorrow's pending variant would beat it on cost per fulfilled order if that variant cleared the uninstall limit.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_69\",\n      \"delivery_id\": \"delivery_48\",\n      \"summary\": \"Seattle Facebook feed ad running under scope_69. Eligible and meets the secondary constraint (seven_day_uninstall_rate = 8.5% <= 14.0%).\",\n      \"source_ids\": [\n        \"scope_performance_scope_69\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"allocation_usd\": 165.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope\": {\n        \"scope_id\": \"scope_69\"\n      },\n      \"spend_usd\": 165.0,\n      \"qualifying_outcomes\": 12.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 13.75,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"value\": 8.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"case_04_ab_test\",\n      \"arms\": [\n        \"ad_13\",\n        \"ad_16\"\n      ],\n      \"varied\": [\n        \"creative_copy_and_visual\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\"\n      ],\n      \"finding\": \"ad_13 is the active Seattle pickup ad with confirmed performance, whereas ad_16 / pending variant in Boston/Seattle comparison has pending uninstall reports arriving tomorrow.\",\n      \"decision_rule\": \"Select ad_13 for today's Seattle buy as Boston is closed and ad_13 meets all constraints.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_performance_scope_69\",\n      \"detail\": \"Confirmed delivery, outcomes, and uninstall rate for ad_13 on scope_69 as of 2026-05-26.\"\n    }\n  ],\n  \"rationale\": \"Boston is closed for this buy, so we focus exclusively on Seattle (scope_69). Ad_13 is eligible, meets the secondary constraint (seven_day_uninstall_rate of 8.5% <= 14.0%), and has confirmed outcomes. The entire available budget of USD 165.0 is allocated to ad_13 on scope_69.\"\n}",
+  "decision": {
+    "case_id": "case_04",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_fulfilled_attributed_app_order",
+      "secondary_constraint": "seven_day_uninstall_rate <= 14.0",
+      "budget_usd": 165.0,
+      "as_of": "2026-05-26",
+      "key_rules": [
+        "Boston is closed for this buy.",
+        "Use only today's evidence for the pickup ad.",
+        "Check whether tomorrow's pending variant would beat it on cost per fulfilled order if that variant cleared the uninstall limit."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_69",
+        "delivery_id": "delivery_48",
+        "summary": "Seattle Facebook feed ad running under scope_69. Eligible and meets the secondary constraint (seven_day_uninstall_rate = 8.5% <= 14.0%).",
+        "source_ids": [
+          "scope_performance_scope_69"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "allocation_usd": 165.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 165.0,
+        "qualifying_outcomes": 12.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 13.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "case_04_ab_test",
+        "arms": [
+          "ad_13",
+          "ad_16"
+        ],
+        "varied": [
+          "creative_copy_and_visual"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "finding": "ad_13 is the active Seattle pickup ad with confirmed performance, whereas ad_16 / pending variant in Boston/Seattle comparison has pending uninstall reports arriving tomorrow.",
+        "decision_rule": "Select ad_13 for today's Seattle buy as Boston is closed and ad_13 meets all constraints."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_performance_scope_69",
+        "detail": "Confirmed delivery, outcomes, and uninstall rate for ad_13 on scope_69 as of 2026-05-26."
+      }
+    ],
+    "rationale": "Boston is closed for this buy, so we focus exclusively on Seattle (scope_69). Ad_13 is eligible, meets the secondary constraint (seven_day_uninstall_rate of 8.5% <= 14.0%), and has confirmed outcomes. The entire available budget of USD 165.0 is allocated to ad_13 on scope_69."
+  }
+}

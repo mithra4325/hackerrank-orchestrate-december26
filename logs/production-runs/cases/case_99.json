@@ -1,0 +1,926 @@
+{
+  "case_id": "case_99",
+  "original_request": {
+    "case_id": "case_99",
+    "campaign_id": "campaign_15",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_99",
+    "campaign_id": "campaign_15",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "budget_usd": 145.0,
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_99\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_featured_multipack_order\",\n    \"secondary_constraint\": \"stock_related_cancellation_rate <= 8.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-12-20\",\n    \"key_rules\": [\n      \"Only eligible scopes (scope_1111) and campaign ads are funded.\",\n      \"Check effective spend caps and ensure sum of allocations does not exceed max_spend_usd.\",\n      \"Ground all findings and metrics in retrieved historical delivery and outcome reports up to as_of.\",\n      \"Never fund peer ads; use peer ads or past deliveries solely as benchmarks.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1111\",\n      \"delivery_id\": \"delivery_2001\",\n      \"summary\": \"Ad ad_67 in scope_1111 delivered 108,052 impressions, 1,988 clicks, and generated 252 confirmed fulfilled featured multipack orders at a confirmed cost per outcome of $5.5822. Its stock-related cancellation rate was 4.4444% (28 cancellations / 630 orders started), which successfully meets the <= 8.0% secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_2001\",\n        \"outcome-report_4203\",\n        \"outcome-report_4204\",\n        \"outcome-report_4209\",\n        \"secondary-report_2065\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_1111\",\n      \"delivery_id\": \"delivery_2002\",\n      \"summary\": \"Ad ad_68 in scope_1111 delivered 102,842 impressions, 2,688 clicks, and generated 196 confirmed fulfilled featured multipack orders at a confirmed cost per outcome of $7.1771. Its stock-related cancellation rate was 6.383% (42 cancellations / 658 orders started), which meets the <= 8.0% secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_2002\",\n        \"outcome-report_4205\",\n        \"outcome-report_4206\",\n        \"secondary-report_2066\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1110\",\n      \"delivery_id\": \"delivery_2004\",\n      \"summary\": \"Past delivery delivery_2004 in ineligible scope scope_1110 (referenced as delivery_2004 extract) generated 112,336 impressions, 2,338 clicks, 9,492 landing page sessions, and 322 engaged sessions, providing a comparative benchmark for past campaign performance but ineligible for direct budget allocation.\",\n      \"source_ids\": [\n        \"delivery_2004\",\n        \"outcome-report_4210\",\n        \"outcome-report_4211\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"spend_usd\": 1406.72,\n      \"qualifying_outcomes\": 252,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.5822,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 4.4444,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"spend_usd\": 1406.72,\n      \"qualifying_outcomes\": 196,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.1771,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.383,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_166\",\n      \"proposed_change\": \"Incorporate the prefix copy from ad_166 ('Check participating retailers for the featured multipack before the holidays.') to test if clarity on festive retail availability improves conversion efficiency.\",\n      \"reason\": \"ad_67 demonstrated superior cost per confirmed outcome ($5.58 vs $7.18 for ad_68), and combining its winning creative baseline with explicit holiday retailer checking prompts could further boost engagement.\",\n      \"source_id\": \"delivery_2001\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_67\",\n        \"ad_166\"\n      ],\n      \"varied\": [\n        \"Opening headline copy ('Check participating retailers for the featured multipack before the holidays.')\"\n      ],\n      \"held_fixed\": [\n        \"Video asset (media/red-bull/festive-plans-1-1141689365129194.mp4)\",\n        \"Call to action ('Learn more')\",\n        \"Target audience and scope (scope_1111)\"\n      ],\n      \"decision_rule\": \"Allocate future test allowance to test ad_166 against ad_67 if additional testing budget is authorized, selecting the variant that yields a lower cost per fulfilled featured multipack order while maintaining a stock-related cancellation rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2001\",\n      \"detail\": \"Delivery metrics for ad_67 in scope_1111 showing $1406.72 spend, 1988 clicks, and 108052 impressions.\"\n    },\n    {\n      \"source_id\": \"delivery_2002\",\n      \"detail\": \"Delivery metrics for ad_68 in scope_1111 showing $1406.72 spend, 2688 clicks, and 102842 impressions.\"\n    },\n    {\n      \"source_id\": \"delivery_2004\",\n      \"detail\": \"Reference extract delivery_2004 providing historical benchmark data for scope_1110.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4204\",\n      \"detail\": \"Confirmed outcome count of 252 fulfilled featured multipack orders for delivery_2001 (ad_67).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4206\",\n      \"detail\": \"Confirmed outcome count of 196 fulfilled featured multipack orders for delivery_2002 (ad_68).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2065\",\n      \"detail\": \"Stock-related cancellation rate of 4.4444% (28/630) for delivery_2001.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2066\",\n      \"detail\": \"Stock-related cancellation rate of 6.3830% (42/658) for delivery_2002.\"\n    }\n  ],\n  \"rationale\": \"Reviewing delivery_2004 and historical performance across eligible and ineligible scopes confirms that scope_1111 is the sole eligible scope for Greater London iOS users. Between the eligible ads running in scope_1111 (ad_67 and ad_68), ad_67 achieved the superior cost per confirmed outcome ($5.5822 vs $7.1771) while maintaining an excellent stock-related cancellation rate of 4.4444% (well below the 8.0% constraint). Ad_68 also met the secondary constraint (6.3830%), but ad_67 demonstrated higher efficiency in generating fulfilled featured multipack orders. Therefore, the entire available budget of $145.00 is allocated to ad_67 in scope_1111, fully exhausting the budget without violating spending caps.\"\n}",
+  "tool_calls": [
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_67",
+        "as_of": "2026-12-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_68",
+        "as_of": "2026-12-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_166",
+        "as_of": "2026-12-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_69",
+        "as_of": "2026-12-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_70",
+        "as_of": "2026-12-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_67"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_68"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_166"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_69"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_70"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_99",
+        "as_of": "2026-12-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_67"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_68"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_166"
+      },
+      "has_error": false
+    }
+  ],
+  "tool_results": [
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_67",
+        "as_of": "2026-12-20"
+      },
+      "result": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_67",
+        "ad_source": "campaign",
+        "as_of": "2026-12-20",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 145.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 145.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_68",
+        "as_of": "2026-12-20"
+      },
+      "result": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_68",
+        "ad_source": "campaign",
+        "as_of": "2026-12-20",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 145.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 145.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_166",
+        "as_of": "2026-12-20"
+      },
+      "result": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_166",
+        "ad_source": "campaign",
+        "as_of": "2026-12-20",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 145.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 145.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_69",
+        "as_of": "2026-12-20"
+      },
+      "result": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_69",
+        "ad_source": "campaign",
+        "as_of": "2026-12-20",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 145.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 145.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_70",
+        "as_of": "2026-12-20"
+      },
+      "result": {
+        "scope_id": "scope_1111",
+        "ad_id": "ad_70",
+        "ad_source": "campaign",
+        "as_of": "2026-12-20",
+        "scope_eligible": 1,
+        "scope_max_spend_usd": 145.0,
+        "ad_limit_id": null,
+        "ad_max_spend_usd": null,
+        "remaining_capacity": null,
+        "effective_on": null,
+        "reported_on": null,
+        "restriction_reason": null,
+        "effective_spend_cap_usd": 145.0,
+        "applicable_records_count": 0,
+        "excluded_future_effective_count": 0
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_67"
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_1111",
+          "case_id": "case_99",
+          "country": "GB",
+          "region": "Greater London",
+          "audience": "Hosts checking multipack stock at participating retailers",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 145.0
+        },
+        "as_of": "2026-12-20",
+        "deliveries_count": 1,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_2001",
+            "scope_id": "scope_1111",
+            "ad_id": "ad_67",
+            "ad_source": "campaign",
+            "brand": "Red Bull",
+            "delivery_date": "2026-12-09",
+            "impressions": 108052,
+            "clicks": 1988,
+            "ctr_pct": 1.8399,
+            "interactions": 2618,
+            "video_starts": 38094,
+            "spend_usd": 1406.72,
+            "confirmed_outcomes": 252,
+            "cost_per_confirmed_outcome_usd": 5.5822,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_4204",
+                "event": "fulfilled_featured_multipack_order",
+                "stage": "outcome",
+                "count": 252,
+                "reported_on": "2026-12-14",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_4209",
+                "event": "outbound_click",
+                "stage": "funnel",
+                "count": 1988,
+                "reported_on": "2026-12-10",
+                "settles_on": null,
+                "measurement_definition": "Paid outbound clicks. Reporting window 2026-12-03 through 2026-12-09.",
+                "status": "confirmed"
+              },
+              {
+                "report_id": "outcome-report_4203",
+                "event": "retailer_order_started",
+                "stage": "funnel",
+                "count": 630,
+                "reported_on": "2026-12-11",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_2065",
+                "metric": "stock_related_cancellation_rate",
+                "numerator": 28,
+                "denominator": 630,
+                "rate_pct": 4.4444,
+                "window_days": 3,
+                "reported_on": "2026-12-14",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_67",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_2001"
+            ],
+            "total_spend_usd": 1406.72,
+            "total_impressions": 108052,
+            "total_clicks": 1988,
+            "ctr_pct": 1.8399,
+            "confirmed_outcomes": 252,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 5.5822
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_68"
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_1111",
+          "case_id": "case_99",
+          "country": "GB",
+          "region": "Greater London",
+          "audience": "Hosts checking multipack stock at participating retailers",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 145.0
+        },
+        "as_of": "2026-12-20",
+        "deliveries_count": 1,
+        "deliveries": [
+          {
+            "delivery_id": "delivery_2002",
+            "scope_id": "scope_1111",
+            "ad_id": "ad_68",
+            "ad_source": "campaign",
+            "brand": "Red Bull",
+            "delivery_date": "2026-12-09",
+            "impressions": 102842,
+            "clicks": 2688,
+            "ctr_pct": 2.6137,
+            "interactions": 3738,
+            "video_starts": 36330,
+            "spend_usd": 1406.72,
+            "confirmed_outcomes": 196,
+            "cost_per_confirmed_outcome_usd": 7.1771,
+            "cost_per_confirmed_outcome_status": "confirmed",
+            "outcome_events": [
+              {
+                "report_id": "outcome-report_4206",
+                "event": "fulfilled_featured_multipack_order",
+                "stage": "outcome",
+                "count": 196,
+                "reported_on": "2026-12-14",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "funnel_events": [
+              {
+                "report_id": "outcome-report_4205",
+                "event": "retailer_order_started",
+                "stage": "funnel",
+                "count": 658,
+                "reported_on": "2026-12-11",
+                "settles_on": null,
+                "measurement_definition": null,
+                "status": "confirmed"
+              }
+            ],
+            "pending_outcomes_count": 0,
+            "secondary_metrics": [
+              {
+                "report_id": "secondary-report_2066",
+                "metric": "stock_related_cancellation_rate",
+                "numerator": 42,
+                "denominator": 658,
+                "rate_pct": 6.383,
+                "window_days": 3,
+                "reported_on": "2026-12-13",
+                "settles_on": null,
+                "status": "confirmed"
+              }
+            ]
+          }
+        ],
+        "ad_summaries": [
+          {
+            "ad_id": "ad_68",
+            "ad_source": "campaign",
+            "delivery_ids": [
+              "delivery_2002"
+            ],
+            "total_spend_usd": 1406.72,
+            "total_impressions": 102842,
+            "total_clicks": 2688,
+            "ctr_pct": 2.6137,
+            "confirmed_outcomes": 196,
+            "has_pending_outcomes": false,
+            "cost_per_confirmed_outcome_usd": 7.1771
+          }
+        ]
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_166"
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_1111",
+          "case_id": "case_99",
+          "country": "GB",
+          "region": "Greater London",
+          "audience": "Hosts checking multipack stock at participating retailers",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 145.0
+        },
+        "as_of": "2026-12-20",
+        "deliveries_count": 0,
+        "deliveries": [],
+        "ad_summaries": []
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_69"
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_1111",
+          "case_id": "case_99",
+          "country": "GB",
+          "region": "Greater London",
+          "audience": "Hosts checking multipack stock at participating retailers",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 145.0
+        },
+        "as_of": "2026-12-20",
+        "deliveries_count": 0,
+        "deliveries": [],
+        "ad_summaries": []
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_1111",
+        "as_of": "2026-12-20",
+        "ad_id": "ad_70"
+      },
+      "result": {
+        "scope": {
+          "scope_id": "scope_1111",
+          "case_id": "case_99",
+          "country": "GB",
+          "region": "Greater London",
+          "audience": "Hosts checking multipack stock at participating retailers",
+          "platform": "Facebook",
+          "channel": "facebook_feed",
+          "device": "mobile",
+          "os": "iOS",
+          "language": "en-GB",
+          "age_band": "18+",
+          "eligible": 1,
+          "max_spend_usd": 145.0
+        },
+        "as_of": "2026-12-20",
+        "deliveries_count": 0,
+        "deliveries": [],
+        "ad_summaries": []
+      }
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_99",
+        "as_of": "2026-12-20"
+      },
+      "result": {
+        "case_id": "case_99",
+        "as_of": "2026-12-20",
+        "comparisons": []
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_67"
+      },
+      "result": {
+        "ad_id": "ad_67",
+        "campaign_id": "campaign_15",
+        "brand": "Red Bull",
+        "ad_source": "campaign",
+        "ad_copy": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+        "cta": "Learn more",
+        "creative_format": "video",
+        "media_paths": [
+          "media/red-bull/festive-plans-1-1141689365129194.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\red-bull\\festive-plans-1-1141689365129194.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_68"
+      },
+      "result": {
+        "ad_id": "ad_68",
+        "campaign_id": "campaign_15",
+        "brand": "Red Bull",
+        "ad_source": "campaign",
+        "ad_copy": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+        "cta": "Learn more",
+        "creative_format": "video",
+        "media_paths": [
+          "media/red-bull/festive-plans-2-4732549503647523.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\red-bull\\festive-plans-2-4732549503647523.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_166"
+      },
+      "result": {
+        "ad_id": "ad_166",
+        "campaign_id": "campaign_15",
+        "brand": "Red Bull",
+        "ad_source": "campaign",
+        "ad_copy": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+        "cta": "Learn more",
+        "creative_format": "video",
+        "media_paths": [
+          "media/red-bull/festive-plans-1-1141689365129194.mp4"
+        ],
+        "resolved_media_paths": [
+          "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\media\\red-bull\\festive-plans-1-1141689365129194.mp4"
+        ],
+        "missing_media_paths": [],
+        "media_types": [
+          "video"
+        ]
+      }
+    }
+  ],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 33.121770043,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.121770043s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '31s'}]}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_99",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "fulfilled_featured_multipack_order",
+      "secondary_constraint": "stock_related_cancellation_rate <= 8.0%",
+      "budget_usd": 145.0,
+      "as_of": "2026-12-20",
+      "key_rules": [
+        "Only eligible scopes (scope_1111) and campaign ads are funded.",
+        "Check effective spend caps and ensure sum of allocations does not exceed max_spend_usd.",
+        "Ground all findings and metrics in retrieved historical delivery and outcome reports up to as_of.",
+        "Never fund peer ads; use peer ads or past deliveries solely as benchmarks."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope_id": "scope_1111",
+        "delivery_id": "delivery_2001",
+        "summary": "Ad ad_67 in scope_1111 delivered 108,052 impressions, 1,988 clicks, and generated 252 confirmed fulfilled featured multipack orders at a confirmed cost per outcome of $5.5822. Its stock-related cancellation rate was 4.4444% (28 cancellations / 630 orders started), which successfully meets the <= 8.0% secondary constraint.",
+        "source_ids": [
+          "delivery_2001",
+          "outcome-report_4203",
+          "outcome-report_4204",
+          "outcome-report_4209",
+          "secondary-report_2065"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope_id": "scope_1111",
+        "delivery_id": "delivery_2002",
+        "summary": "Ad ad_68 in scope_1111 delivered 102,842 impressions, 2,688 clicks, and generated 196 confirmed fulfilled featured multipack orders at a confirmed cost per outcome of $7.1771. Its stock-related cancellation rate was 6.383% (42 cancellations / 658 orders started), which meets the <= 8.0% secondary constraint.",
+        "source_ids": [
+          "delivery_2002",
+          "outcome-report_4205",
+          "outcome-report_4206",
+          "secondary-report_2066"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope_id": "scope_1110",
+        "delivery_id": "delivery_2004",
+        "summary": "Past delivery delivery_2004 in ineligible scope scope_1110 (referenced as delivery_2004 extract) generated 112,336 impressions, 2,338 clicks, 9,492 landing page sessions, and 322 engaged sessions, providing a comparative benchmark for past campaign performance but ineligible for direct budget allocation.",
+        "source_ids": [
+          "delivery_2004",
+          "outcome-report_4210",
+          "outcome-report_4211"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5822,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.4444,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.1771,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.383,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "ad_copy",
+        "reference": "ad_166",
+        "proposed_change": "Incorporate the prefix copy from ad_166 ('Check participating retailers for the featured multipack before the holidays.') to test if clarity on festive retail availability improves conversion efficiency.",
+        "reason": "ad_67 demonstrated superior cost per confirmed outcome ($5.58 vs $7.18 for ad_68), and combining its winning creative baseline with explicit holiday retailer checking prompts could further boost engagement.",
+        "source_id": "delivery_2001"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_166"
+        ],
+        "varied": [
+          "Opening headline copy ('Check participating retailers for the featured multipack before the holidays.')"
+        ],
+        "held_fixed": [
+          "Video asset (media/red-bull/festive-plans-1-1141689365129194.mp4)",
+          "Call to action ('Learn more')",
+          "Target audience and scope (scope_1111)"
+        ],
+        "decision_rule": "Allocate future test allowance to test ad_166 against ad_67 if additional testing budget is authorized, selecting the variant that yields a lower cost per fulfilled featured multipack order while maintaining a stock-related cancellation rate <= 8.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2001",
+        "detail": "Delivery metrics for ad_67 in scope_1111 showing $1406.72 spend, 1988 clicks, and 108052 impressions."
+      },
+      {
+        "source_id": "delivery_2002",
+        "detail": "Delivery metrics for ad_68 in scope_1111 showing $1406.72 spend, 2688 clicks, and 102842 impressions."
+      },
+      {
+        "source_id": "delivery_2004",
+        "detail": "Reference extract delivery_2004 providing historical benchmark data for scope_1110."
+      },
+      {
+        "source_id": "outcome-report_4204",
+        "detail": "Confirmed outcome count of 252 fulfilled featured multipack orders for delivery_2001 (ad_67)."
+      },
+      {
+        "source_id": "outcome-report_4206",
+        "detail": "Confirmed outcome count of 196 fulfilled featured multipack orders for delivery_2002 (ad_68)."
+      },
+      {
+        "source_id": "secondary-report_2065",
+        "detail": "Stock-related cancellation rate of 4.4444% (28/630) for delivery_2001."
+      },
+      {
+        "source_id": "secondary-report_2066",
+        "detail": "Stock-related cancellation rate of 6.3830% (42/658) for delivery_2002."
+      }
+    ],
+    "rationale": "Reviewing delivery_2004 and historical performance across eligible and ineligible scopes confirms that scope_1111 is the sole eligible scope for Greater London iOS users. Between the eligible ads running in scope_1111 (ad_67 and ad_68), ad_67 achieved the superior cost per confirmed outcome ($5.5822 vs $7.1771) while maintaining an excellent stock-related cancellation rate of 4.4444% (well below the 8.0% constraint). Ad_68 also met the secondary constraint (6.3830%), but ad_67 demonstrated higher efficiency in generating fulfilled featured multipack orders. Therefore, the entire available budget of $145.00 is allocated to ad_67 in scope_1111, fully exhausting the budget without violating spending caps."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:35:14+05:30",
+    "started_at": "2026-12-13T16:34:18+05:30",
+    "updated_at": "2026-12-13T16:35:14+05:30",
+    "completed_at": "2026-12-13T16:35:14+05:30"
+  },
+  "usage": {
+    "agent_turns": 15,
+    "agent_input_tokens": 145787,
+    "agent_output_tokens": 2980,
+    "agent_total_tokens": 148767,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 145787,
+    "combined_output_tokens": 2980,
+    "combined_total_tokens": 148767
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 14,
+      "remaining": 2
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-20` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 2,
+          "raw_text_preview": "{\n  \"case_id\": \"case_99\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_featured_multipack_order\",\n    \"secondary_constraint\": \"stock_related_cancellation_rate <= 8.0%\",\n    \"budget_usd\":"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_99\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"fulfilled_featured_multipack_order\",\n    \"secondary_constraint\": \"stock_related_cancellation_rate <= 8.0%\",\n    \"budget_usd\": 145.0,\n    \"as_of\": \"2026-12-20\",\n    \"key_rules\": [\n      \"Only eligible scopes (scope_1111) and campaign ads are funded.\",\n      \"Check effective spend caps and ensure sum of allocations does not exceed max_spend_usd.\",\n      \"Ground all findings and metrics in retrieved historical delivery and outcome reports up to as_of.\",\n      \"Never fund peer ads; use peer ads or past deliveries solely as benchmarks.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1111\",\n      \"delivery_id\": \"delivery_2001\",\n      \"summary\": \"Ad ad_67 in scope_1111 delivered 108,052 impressions, 1,988 clicks, and generated 252 confirmed fulfilled featured multipack orders at a confirmed cost per outcome of $5.5822. Its stock-related cancellation rate was 4.4444% (28 cancellations / 630 orders started), which successfully meets the <= 8.0% secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_2001\",\n        \"outcome-report_4203\",\n        \"outcome-report_4204\",\n        \"outcome-report_4209\",\n        \"secondary-report_2065\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_1111\",\n      \"delivery_id\": \"delivery_2002\",\n      \"summary\": \"Ad ad_68 in scope_1111 delivered 102,842 impressions, 2,688 clicks, and generated 196 confirmed fulfilled featured multipack orders at a confirmed cost per outcome of $7.1771. Its stock-related cancellation rate was 6.383% (42 cancellations / 658 orders started), which meets the <= 8.0% secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_2002\",\n        \"outcome-report_4205\",\n        \"outcome-report_4206\",\n        \"secondary-report_2066\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1110\",\n      \"delivery_id\": \"delivery_2004\",\n      \"summary\": \"Past delivery delivery_2004 in ineligible scope scope_1110 (referenced as delivery_2004 extract) generated 112,336 impressions, 2,338 clicks, 9,492 landing page sessions, and 322 engaged sessions, providing a comparative benchmark for past campaign performance but ineligible for direct budget allocation.\",\n      \"source_ids\": [\n        \"delivery_2004\",\n        \"outcome-report_4210\",\n        \"outcome-report_4211\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"allocation_usd\": 145.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"spend_usd\": 1406.72,\n      \"qualifying_outcomes\": 252,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.5822,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 4.4444,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope\": {\n        \"scope_id\": \"scope_1111\"\n      },\n      \"spend_usd\": 1406.72,\n      \"qualifying_outcomes\": 196,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.1771,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.383,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_166\",\n      \"proposed_change\": \"Incorporate the prefix copy from ad_166 ('Check participating retailers for the featured multipack before the holidays.') to test if clarity on festive retail availability improves conversion efficiency.\",\n      \"reason\": \"ad_67 demonstrated superior cost per confirmed outcome ($5.58 vs $7.18 for ad_68), and combining its winning creative baseline with explicit holiday retailer checking prompts could further boost engagement.\",\n      \"source_id\": \"delivery_2001\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_67\",\n        \"ad_166\"\n      ],\n      \"varied\": [\n        \"Opening headline copy ('Check participating retailers for the featured multipack before the holidays.')\"\n      ],\n      \"held_fixed\": [\n        \"Video asset (media/red-bull/festive-plans-1-1141689365129194.mp4)\",\n        \"Call to action ('Learn more')\",\n        \"Target audience and scope (scope_1111)\"\n      ],\n      \"decision_rule\": \"Allocate future test allowance to test ad_166 against ad_67 if additional testing budget is authorized, selecting the variant that yields a lower cost per fulfilled featured multipack order while maintaining a stock-related cancellation rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2001\",\n      \"detail\": \"Delivery metrics for ad_67 in scope_1111 showing $1406.72 spend, 1988 clicks, and 108052 impressions.\"\n    },\n    {\n      \"source_id\": \"delivery_2002\",\n      \"detail\": \"Delivery metrics for ad_68 in scope_1111 showing $1406.72 spend, 2688 clicks, and 102842 impressions.\"\n    },\n    {\n      \"source_id\": \"delivery_2004\",\n      \"detail\": \"Reference extract delivery_2004 providing historical benchmark data for scope_1110.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4204\",\n      \"detail\": \"Confirmed outcome count of 252 fulfilled featured multipack orders for delivery_2001 (ad_67).\"\n    },\n    {\n      \"source_id\": \"outcome-report_4206\",\n      \"detail\": \"Confirmed outcome count of 196 fulfilled featured multipack orders for delivery_2002 (ad_68).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2065\",\n      \"detail\": \"Stock-related cancellation rate of 4.4444% (28/630) for delivery_2001.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2066\",\n      \"detail\": \"Stock-related cancellation rate of 6.3830% (42/658) for delivery_2002.\"\n    }\n  ],\n  \"rationale\": \"Reviewing delivery_2004 and historical performance across eligible and ineligible scopes confirms that scope_1111 is the sole eligible scope for Greater London iOS users. Between the eligible ads running in scope_1111 (ad_67 and ad_68), ad_67 achieved the superior cost per confirmed outcome ($5.5822 vs $7.1771) while maintaining an excellent stock-related cancellation rate of 4.4444% (well below the 8.0% constraint). Ad_68 also met the secondary constraint (6.3830%), but ad_67 demonstrated higher efficiency in generating fulfilled featured multipack orders. Therefore, the entire available budget of $145.00 is allocated to ad_67 in scope_1111, fully exhausting the budget without violating spending caps.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "case_id": "case_47",
+  "original_request": {
+    "case_id": "case_47",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0
+  },
+  "normalized_request": {
+    "case_id": "case_47",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": 135.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 12.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_47\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-04-10\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-04-10 (and ad limits effective on or before 2026-04-10) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_177\",\n      \"delivery_id\": \"delivery_599\",\n      \"summary\": \"Control ad in US Eastern (ab-test_47, arm_01) with caption opening 'Schedule a test post' and button 'Schedule a test post'. Delivered 48 confirmed first cross-posts on $453.12 spend, with a secondary failure rate of 40 / 356 = 11.236%.\",\n      \"source_ids\": [\n        \"delivery_599\",\n        \"outcome-report_1253\",\n        \"outcome-report_1254\",\n        \"secondary-report_691\",\n        \"ab-test_47\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope_id\": \"scope_177\",\n      \"delivery_id\": \"delivery_600\",\n      \"summary\": \"Treatment ad in US Eastern (ab-test_47, arm_02) with added opening line 'Open the preview and check both publishing destinations.' Delivered 104 confirmed first cross-posts on $453.12 spend, achieving a lower cost per outcome ($4.36 vs $9.44) and a secondary failure rate of 40 / 372 = 10.753%, meeting the <= 12.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_600\",\n        \"outcome-report_1255\",\n        \"outcome-report_1256\",\n        \"secondary-report_692\",\n        \"ab-test_47\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"spend_usd\": 453.12,\n      \"qualifying_outcomes\": 104.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.3569,\n        \"unit\": \"USD per confirmed first cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.7527,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"spend_usd\": 453.12,\n      \"qualifying_outcomes\": 48.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.44,\n        \"unit\": \"USD per confirmed first cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 11.236,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"element\": \"Ad copy opening line\",\n      \"reference\": \"ab-test_47\",\n      \"proposed_change\": \"Retain and scale the winning creative edit: 'Open the preview and check both publishing destinations.'\",\n      \"reason\": \"Controlled A/B testing demonstrated that adding this opening line to the control copy (ad_58) more than doubled confirmed first cross-posts (from 48 to 104) and reduced cost per confirmed outcome from $9.44 to $4.36 while keeping the publication failure rate well within the 12% limit (10.75%).\",\n      \"source_id\": \"ab-test_47\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_47\",\n      \"arms\": [\n        \"arm_01 (delivery_599 / ad_58)\",\n        \"arm_02 (delivery_600 / ad_162)\"\n      ],\n      \"varied\": [\n        \"Ad copy opening line ('Open the preview and check both publishing destinations.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility ('Small marketing teams writing their first cross-post')\",\n        \"Platform and placement (workspace home prompt in US Eastern)\",\n        \"Delivery dates (2025-10-11)\",\n        \"Media asset, offer, original body copy, CTA label, and total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line ('Open the preview and check both publishing destinations.') significantly improved performance, increasing confirmed qualifying outcomes from 48 to 104 and lowering cost per confirmed outcome from $9.44 to $4.36, with both arms successfully satisfying the secondary publication failure rate constraint (< 12%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_599\",\n      \"detail\": \"Control delivery record for ad_58 in scope_177 showing $453.12 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_600\",\n      \"detail\": \"Treatment delivery record for ad_162 in scope_177 showing $453.12 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1254\",\n      \"detail\": \"Confirmed 48 first cross-post outcomes for ad_58.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1256\",\n      \"detail\": \"Confirmed 104 first cross-post outcomes for ad_162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_691\",\n      \"detail\": \"Secondary failure rate for ad_58: 40 / 356 = 11.24%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_692\",\n      \"detail\": \"Secondary failure rate for ad_162: 40 / 372 = 10.75%.\"\n    },\n    {\n      \"source_id\": \"ab-test_47\",\n      \"comparison_id\": \"ab-test_47\",\n      \"detail\": \"A/B test comparison validating the creative edit between ad_58 and ad_162.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads (ad_162, ad_163, ad_58, ad_59, ad_60, ad_61, ad_62) across the eligible scope (scope_177). Based on rigorous A/B test evidence (ab-test_47), the single creative edit introduced in ad_162 ('Open the preview and check both publishing destinations.') successfully increased confirmed qualifying outcomes from 48 to 104 and lowered the cost per confirmed outcome to $4.36 (compared to $9.44 for control ad_58). Furthermore, ad_162 fully complies with the secondary constraint, achieving a publication failure rate of 10.75% (well below the 12.0% limit). Therefore, the entire available budget of $135.00 for scope_177 is allocated to winning ad_162. No budget is left unallocated.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_47",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_confirmed_two_channel_cross_post",
+      "secondary_constraint": "two_channel_publication_failure_rate <= 12.0%",
+      "budget_usd": 135.0,
+      "as_of": "2026-04-10",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-04-10 (and ad limits effective on or before 2026-04-10) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope_id": "scope_177",
+        "delivery_id": "delivery_599",
+        "summary": "Control ad in US Eastern (ab-test_47, arm_01) with caption opening 'Schedule a test post' and button 'Schedule a test post'. Delivered 48 confirmed first cross-posts on $453.12 spend, with a secondary failure rate of 40 / 356 = 11.236%.",
+        "source_ids": [
+          "delivery_599",
+          "outcome-report_1253",
+          "outcome-report_1254",
+          "secondary-report_691",
+          "ab-test_47"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_162",
+        "scope_id": "scope_177",
+        "delivery_id": "delivery_600",
+        "summary": "Treatment ad in US Eastern (ab-test_47, arm_02) with added opening line 'Open the preview and check both publishing destinations.' Delivered 104 confirmed first cross-posts on $453.12 spend, achieving a lower cost per outcome ($4.36 vs $9.44) and a secondary failure rate of 40 / 372 = 10.753%, meeting the <= 12.0% constraint.",
+        "source_ids": [
+          "delivery_600",
+          "outcome-report_1255",
+          "outcome-report_1256",
+          "secondary-report_692",
+          "ab-test_47"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 104.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.3569,
+          "unit": "USD per confirmed first cross-post",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.7527,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 48.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD per confirmed first cross-post",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.236,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "Ad copy opening line",
+        "reference": "ab-test_47",
+        "proposed_change": "Retain and scale the winning creative edit: 'Open the preview and check both publishing destinations.'",
+        "reason": "Controlled A/B testing demonstrated that adding this opening line to the control copy (ad_58) more than doubled confirmed first cross-posts (from 48 to 104) and reduced cost per confirmed outcome from $9.44 to $4.36 while keeping the publication failure rate well within the 12% limit (10.75%).",
+        "source_id": "ab-test_47"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01 (delivery_599 / ad_58)",
+          "arm_02 (delivery_600 / ad_162)"
+        ],
+        "varied": [
+          "Ad copy opening line ('Open the preview and check both publishing destinations.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility ('Small marketing teams writing their first cross-post')",
+          "Platform and placement (workspace home prompt in US Eastern)",
+          "Delivery dates (2025-10-11)",
+          "Media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "finding": "Adding the opening line ('Open the preview and check both publishing destinations.') significantly improved performance, increasing confirmed qualifying outcomes from 48 to 104 and lowering cost per confirmed outcome from $9.44 to $4.36, with both arms successfully satisfying the secondary publication failure rate constraint (< 12%)."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_599",
+        "detail": "Control delivery record for ad_58 in scope_177 showing $453.12 spend."
+      },
+      {
+        "source_id": "delivery_600",
+        "detail": "Treatment delivery record for ad_162 in scope_177 showing $453.12 spend."
+      },
+      {
+        "source_id": "outcome-report_1254",
+        "detail": "Confirmed 48 first cross-post outcomes for ad_58."
+      },
+      {
+        "source_id": "outcome-report_1256",
+        "detail": "Confirmed 104 first cross-post outcomes for ad_162."
+      },
+      {
+        "source_id": "secondary-report_691",
+        "detail": "Secondary failure rate for ad_58: 40 / 356 = 11.24%."
+      },
+      {
+        "source_id": "secondary-report_692",
+        "detail": "Secondary failure rate for ad_162: 40 / 372 = 10.75%."
+      },
+      {
+        "source_id": "ab-test_47",
+        "comparison_id": "ab-test_47",
+        "detail": "A/B test comparison validating the creative edit between ad_58 and ad_162."
+      }
+    ],
+    "rationale": "We evaluated all eligible client ads (ad_162, ad_163, ad_58, ad_59, ad_60, ad_61, ad_62) across the eligible scope (scope_177). Based on rigorous A/B test evidence (ab-test_47), the single creative edit introduced in ad_162 ('Open the preview and check both publishing destinations.') successfully increased confirmed qualifying outcomes from 48 to 104 and lowered the cost per confirmed outcome to $4.36 (compared to $9.44 for control ad_58). Furthermore, ad_162 fully complies with the secondary constraint, achieving a publication failure rate of 10.75% (well below the 12.0% limit). Therefore, the entire available budget of $135.00 for scope_177 is allocated to winning ad_162. No budget is left unallocated."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:54:12+05:30",
+    "started_at": "2026-12-13T15:54:06+05:30",
+    "updated_at": "2026-12-13T15:54:12+05:30",
+    "completed_at": "2026-12-13T15:54:12+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7406,
+    "agent_output_tokens": 2268,
+    "agent_total_tokens": 9674,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7406,
+    "combined_output_tokens": 2268,
+    "combined_total_tokens": 9674
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-04-10` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_47\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"bu"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_47\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_confirmed_two_channel_cross_post\",\n    \"secondary_constraint\": \"two_channel_publication_failure_rate <= 12.0%\",\n    \"budget_usd\": 135.0,\n    \"as_of\": \"2026-04-10\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-04-10 (and ad limits effective on or before 2026-04-10) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_177\",\n      \"delivery_id\": \"delivery_599\",\n      \"summary\": \"Control ad in US Eastern (ab-test_47, arm_01) with caption opening 'Schedule a test post' and button 'Schedule a test post'. Delivered 48 confirmed first cross-posts on $453.12 spend, with a secondary failure rate of 40 / 356 = 11.236%.\",\n      \"source_ids\": [\n        \"delivery_599\",\n        \"outcome-report_1253\",\n        \"outcome-report_1254\",\n        \"secondary-report_691\",\n        \"ab-test_47\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope_id\": \"scope_177\",\n      \"delivery_id\": \"delivery_600\",\n      \"summary\": \"Treatment ad in US Eastern (ab-test_47, arm_02) with added opening line 'Open the preview and check both publishing destinations.' Delivered 104 confirmed first cross-posts on $453.12 spend, achieving a lower cost per outcome ($4.36 vs $9.44) and a secondary failure rate of 40 / 372 = 10.753%, meeting the <= 12.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_600\",\n        \"outcome-report_1255\",\n        \"outcome-report_1256\",\n        \"secondary-report_692\",\n        \"ab-test_47\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"spend_usd\": 453.12,\n      \"qualifying_outcomes\": 104.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.3569,\n        \"unit\": \"USD per confirmed first cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 10.7527,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope\": {\n        \"scope_id\": \"scope_177\"\n      },\n      \"spend_usd\": 453.12,\n      \"qualifying_outcomes\": 48.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.44,\n        \"unit\": \"USD per confirmed first cross-post\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"two_channel_publication_failure_rate\",\n        \"value\": 11.236,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 12.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_162\",\n      \"element\": \"Ad copy opening line\",\n      \"reference\": \"ab-test_47\",\n      \"proposed_change\": \"Retain and scale the winning creative edit: 'Open the preview and check both publishing destinations.'\",\n      \"reason\": \"Controlled A/B testing demonstrated that adding this opening line to the control copy (ad_58) more than doubled confirmed first cross-posts (from 48 to 104) and reduced cost per confirmed outcome from $9.44 to $4.36 while keeping the publication failure rate well within the 12% limit (10.75%).\",\n      \"source_id\": \"ab-test_47\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_47\",\n      \"arms\": [\n        \"arm_01 (delivery_599 / ad_58)\",\n        \"arm_02 (delivery_600 / ad_162)\"\n      ],\n      \"varied\": [\n        \"Ad copy opening line ('Open the preview and check both publishing destinations.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility ('Small marketing teams writing their first cross-post')\",\n        \"Platform and placement (workspace home prompt in US Eastern)\",\n        \"Delivery dates (2025-10-11)\",\n        \"Media asset, offer, original body copy, CTA label, and total arm spend\"\n      ],\n      \"finding\": \"Adding the opening line ('Open the preview and check both publishing destinations.') significantly improved performance, increasing confirmed qualifying outcomes from 48 to 104 and lowering cost per confirmed outcome from $9.44 to $4.36, with both arms successfully satisfying the secondary publication failure rate constraint (< 12%).\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_599\",\n      \"detail\": \"Control delivery record for ad_58 in scope_177 showing $453.12 spend.\"\n    },\n    {\n      \"source_id\": \"delivery_600\",\n      \"detail\": \"Treatment delivery record for ad_162 in scope_177 showing $453.12 spend.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1254\",\n      \"detail\": \"Confirmed 48 first cross-post outcomes for ad_58.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1256\",\n      \"detail\": \"Confirmed 104 first cross-post outcomes for ad_162.\"\n    },\n    {\n      \"source_id\": \"secondary-report_691\",\n      \"detail\": \"Secondary failure rate for ad_58: 40 / 356 = 11.24%.\"\n    },\n    {\n      \"source_id\": \"secondary-report_692\",\n      \"detail\": \"Secondary failure rate for ad_162: 40 / 372 = 10.75%.\"\n    },\n    {\n      \"source_id\": \"ab-test_47\",\n      \"comparison_id\": \"ab-test_47\",\n      \"detail\": \"A/B test comparison validating the creative edit between ad_58 and ad_162.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads (ad_162, ad_163, ad_58, ad_59, ad_60, ad_61, ad_62) across the eligible scope (scope_177). Based on rigorous A/B test evidence (ab-test_47), the single creative edit introduced in ad_162 ('Open the preview and check both publishing destinations.') successfully increased confirmed qualifying outcomes from 48 to 104 and lowered the cost per confirmed outcome to $4.36 (compared to $9.44 for control ad_58). Furthermore, ad_162 fully complies with the secondary constraint, achieving a publication failure rate of 10.75% (well below the 12.0% limit). Therefore, the entire available budget of $135.00 for scope_177 is allocated to winning ad_162. No budget is left unallocated.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

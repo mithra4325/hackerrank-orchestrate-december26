@@ -1,0 +1,82 @@
+{
+  "case_id": "case_23",
+  "campaign_id": "campaign_22",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-07-19",
+  "budget_usd": 137.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7341,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 8.08,
+  "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_22"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_06",
+        "as_of": "2026-07-19",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_59",
+        "as_of": "2026-07-19",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_79",
+        "as_of": "2026-07-19",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_98",
+        "as_of": "2026-07-19",
+        "ad_id": null
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 0,
+    "agent_input_tokens": 0,
+    "agent_output_tokens": 0,
+    "agent_total_tokens": 0,
+    "turn_usages": [],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 0,
+    "combined_output_tokens": 0,
+    "combined_total_tokens": 0
+  },
+  "raw_response": null,
+  "decision": null
+}

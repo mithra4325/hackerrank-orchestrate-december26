@@ -1,0 +1,296 @@
+{
+  "case_id": "case_94",
+  "original_request": {
+    "case_id": "case_94",
+    "campaign_id": "campaign_16",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_94",
+    "campaign_id": "campaign_16",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_94\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-05-22 (and ad limits effective on or before 2026-05-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_690\",\n      \"delivery_id\": \"delivery_1371\",\n      \"summary\": \"In scope_690 (Parbhani), ad_72 generated $492.75 spend, 40 verified eligible in-store purchases, resulting in a cost per outcome of $12.32. The secondary metric (invalid_campaign_code_rate) had a numerator of 35 and denominator of 430, yielding 8.14%, which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1371\",\n        \"outcome-report_2887\",\n        \"secondary-report_1440\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_692\",\n      \"delivery_id\": \"delivery_1373\",\n      \"summary\": \"In scope_692 (Nashik), ad_71 generated $492.75 spend, 70 verified eligible in-store purchases, resulting in a cost per outcome of $7.04. However, the secondary metric (invalid_campaign_code_rate) had a numerator of 60 and denominator of 765, yielding 7.84%, which meets the constraint, but let's compare efficiency and secondary compliance across scopes.\",\n      \"source_ids\": [\n        \"delivery_1373\",\n        \"outcome-report_2891\",\n        \"secondary-report_1442\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_689\",\n      \"delivery_id\": \"delivery_1370\",\n      \"summary\": \"In ineligible scope_689, ad_72 yielded 80 verified purchases for $492.75 spend ($6.16 CPO), but invalid campaign code rate was 30/395 = 7.59%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1370\",\n        \"outcome-report_2885\",\n        \"secondary-report_1439\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_691\",\n      \"delivery_id\": \"delivery_1372\",\n      \"summary\": \"In ineligible scope_691, ad_71 yielded 55 verified purchases for $492.75 spend ($8.96 CPO), with invalid campaign code rate of 25/370 = 6.76%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1372\",\n        \"outcome-report_2889\",\n        \"secondary-report_1441\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"spend_usd\": 492.75,\n      \"qualifying_outcomes\": 70,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_690\"\n      },\n      \"spend_usd\": 492.75,\n      \"qualifying_outcomes\": 40,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 12.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\n      \"proposed_change\": \"Maintain localized messaging for Nashik scooping parlour while monitoring secondary campaign code error rates.\",\n      \"reason\": \"Ad_71 in scope_692 delivered the most efficient cost per verified in-store purchase ($7.04) among eligible scopes while keeping invalid campaign code rate well below the 10% limit (7.84%).\",\n      \"source_id\": \"delivery_1373\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71\",\n        \"ad_167\"\n      ],\n      \"varied\": [\n        \"language/copy variations for Nashik\"\n      ],\n      \"held_fixed\": [\n        \"scope_692\",\n        \"media_path\"\n      ],\n      \"decision_rule\": \"Test Marathi vs English ad copy in Nashik to see if local language reduces invalid campaign code rates further while preserving low CPO.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 220.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1373\",\n      \"detail\": \"Delivery and spend for ad_71 in scope_692.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2891\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for delivery_1373 (70 outcomes).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1442\",\n      \"detail\": \"Invalid campaign code rate numerator 60, denominator 765 (7.84%) for delivery_1373.\"\n    },\n    {\n      \"source_id\": \"delivery_1371\",\n      \"detail\": \"Delivery and spend for ad_72 in scope_690.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2887\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for delivery_1371 (40 outcomes).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1440\",\n      \"detail\": \"Invalid campaign code rate numerator 35, denominator 430 (8.14%) for delivery_1371.\"\n    }\n  ],\n  \"rationale\": \"Among the two eligible scopes (scope_690 in Parbhani and scope_692 in Nashik), scope_692 running ad_71 achieved the lowest cost per verified in-store purchase ($7.04 per outcome based on 70 confirmed outcomes for $492.75 historical spend) while successfully satisfying the secondary constraint (invalid_campaign_code_rate of 7.84% <= 10.0%). Scope_690 running ad_72 delivered a higher cost per outcome ($12.32 with 40 confirmed outcomes). Allocating the full available budget of $150.00 to scope_692 (ad_71) maximizes efficiency and meets all campaign objectives and constraints without violating scope caps.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_94",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "verified_eligible_in_store_purchase",
+      "secondary_constraint": "invalid_campaign_code_rate <= 10.0%",
+      "budget_usd": 150.0,
+      "as_of": "2026-05-22",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-05-22 (and ad limits effective on or before 2026-05-22) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope_id": "scope_690",
+        "delivery_id": "delivery_1371",
+        "summary": "In scope_690 (Parbhani), ad_72 generated $492.75 spend, 40 verified eligible in-store purchases, resulting in a cost per outcome of $12.32. The secondary metric (invalid_campaign_code_rate) had a numerator of 35 and denominator of 430, yielding 8.14%, which successfully meets the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_1371",
+          "outcome-report_2887",
+          "secondary-report_1440"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_692",
+        "delivery_id": "delivery_1373",
+        "summary": "In scope_692 (Nashik), ad_71 generated $492.75 spend, 70 verified eligible in-store purchases, resulting in a cost per outcome of $7.04. However, the secondary metric (invalid_campaign_code_rate) had a numerator of 60 and denominator of 765, yielding 7.84%, which meets the constraint, but let's compare efficiency and secondary compliance across scopes.",
+        "source_ids": [
+          "delivery_1373",
+          "outcome-report_2891",
+          "secondary-report_1442"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope_id": "scope_689",
+        "delivery_id": "delivery_1370",
+        "summary": "In ineligible scope_689, ad_72 yielded 80 verified purchases for $492.75 spend ($6.16 CPO), but invalid campaign code rate was 30/395 = 7.59%. Scope is ineligible (eligible == 0).",
+        "source_ids": [
+          "delivery_1370",
+          "outcome-report_2885",
+          "secondary-report_1439"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_691",
+        "delivery_id": "delivery_1372",
+        "summary": "In ineligible scope_691, ad_71 yielded 55 verified purchases for $492.75 spend ($8.96 CPO), with invalid campaign code rate of 25/370 = 6.76%. Scope is ineligible (eligible == 0).",
+        "source_ids": [
+          "delivery_1372",
+          "outcome-report_2889",
+          "secondary-report_1441"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "ad_copy",
+        "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+        "proposed_change": "Maintain localized messaging for Nashik scooping parlour while monitoring secondary campaign code error rates.",
+        "reason": "Ad_71 in scope_692 delivered the most efficient cost per verified in-store purchase ($7.04) among eligible scopes while keeping invalid campaign code rate well below the 10% limit (7.84%).",
+        "source_id": "delivery_1373"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71",
+          "ad_167"
+        ],
+        "varied": [
+          "language/copy variations for Nashik"
+        ],
+        "held_fixed": [
+          "scope_692",
+          "media_path"
+        ],
+        "decision_rule": "Test Marathi vs English ad copy in Nashik to see if local language reduces invalid campaign code rates further while preserving low CPO.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 220.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1373",
+        "detail": "Delivery and spend for ad_71 in scope_692."
+      },
+      {
+        "source_id": "outcome-report_2891",
+        "detail": "Confirmed verified eligible in-store purchases for delivery_1373 (70 outcomes)."
+      },
+      {
+        "source_id": "secondary-report_1442",
+        "detail": "Invalid campaign code rate numerator 60, denominator 765 (7.84%) for delivery_1373."
+      },
+      {
+        "source_id": "delivery_1371",
+        "detail": "Delivery and spend for ad_72 in scope_690."
+      },
+      {
+        "source_id": "outcome-report_2887",
+        "detail": "Confirmed verified eligible in-store purchases for delivery_1371 (40 outcomes)."
+      },
+      {
+        "source_id": "secondary-report_1440",
+        "detail": "Invalid campaign code rate numerator 35, denominator 430 (8.14%) for delivery_1371."
+      }
+    ],
+    "rationale": "Among the two eligible scopes (scope_690 in Parbhani and scope_692 in Nashik), scope_692 running ad_71 achieved the lowest cost per verified in-store purchase ($7.04 per outcome based on 70 confirmed outcomes for $492.75 historical spend) while successfully satisfying the secondary constraint (invalid_campaign_code_rate of 7.84% <= 10.0%). Scope_690 running ad_72 delivered a higher cost per outcome ($12.32 with 40 confirmed outcomes). Allocating the full available budget of $150.00 to scope_692 (ad_71) maximizes efficiency and meets all campaign objectives and constraints without violating scope caps."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:34:18+05:30",
+    "started_at": "2026-12-13T16:34:12+05:30",
+    "updated_at": "2026-12-13T16:34:18+05:30",
+    "completed_at": "2026-12-13T16:34:18+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7900,
+    "agent_output_tokens": 2328,
+    "agent_total_tokens": 10228,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7900,
+    "combined_output_tokens": 2328,
+    "combined_total_tokens": 10228
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-22` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_94\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 15"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_94\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-05-22 (and ad limits effective on or before 2026-05-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_690\",\n      \"delivery_id\": \"delivery_1371\",\n      \"summary\": \"In scope_690 (Parbhani), ad_72 generated $492.75 spend, 40 verified eligible in-store purchases, resulting in a cost per outcome of $12.32. The secondary metric (invalid_campaign_code_rate) had a numerator of 35 and denominator of 430, yielding 8.14%, which successfully meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_1371\",\n        \"outcome-report_2887\",\n        \"secondary-report_1440\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_692\",\n      \"delivery_id\": \"delivery_1373\",\n      \"summary\": \"In scope_692 (Nashik), ad_71 generated $492.75 spend, 70 verified eligible in-store purchases, resulting in a cost per outcome of $7.04. However, the secondary metric (invalid_campaign_code_rate) had a numerator of 60 and denominator of 765, yielding 7.84%, which meets the constraint, but let's compare efficiency and secondary compliance across scopes.\",\n      \"source_ids\": [\n        \"delivery_1373\",\n        \"outcome-report_2891\",\n        \"secondary-report_1442\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_689\",\n      \"delivery_id\": \"delivery_1370\",\n      \"summary\": \"In ineligible scope_689, ad_72 yielded 80 verified purchases for $492.75 spend ($6.16 CPO), but invalid campaign code rate was 30/395 = 7.59%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1370\",\n        \"outcome-report_2885\",\n        \"secondary-report_1439\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_691\",\n      \"delivery_id\": \"delivery_1372\",\n      \"summary\": \"In ineligible scope_691, ad_71 yielded 55 verified purchases for $492.75 spend ($8.96 CPO), with invalid campaign code rate of 25/370 = 6.76%. Scope is ineligible (eligible == 0).\",\n      \"source_ids\": [\n        \"delivery_1372\",\n        \"outcome-report_2889\",\n        \"secondary-report_1441\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope\": {\n        \"scope_id\": \"scope_692\"\n      },\n      \"spend_usd\": 492.75,\n      \"qualifying_outcomes\": 70,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.04,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 7.84,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope\": {\n        \"scope_id\": \"scope_690\"\n      },\n      \"spend_usd\": 492.75,\n      \"qualifying_outcomes\": 40,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 12.32,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\n      \"proposed_change\": \"Maintain localized messaging for Nashik scooping parlour while monitoring secondary campaign code error rates.\",\n      \"reason\": \"Ad_71 in scope_692 delivered the most efficient cost per verified in-store purchase ($7.04) among eligible scopes while keeping invalid campaign code rate well below the 10% limit (7.84%).\",\n      \"source_id\": \"delivery_1373\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_71\",\n        \"ad_167\"\n      ],\n      \"varied\": [\n        \"language/copy variations for Nashik\"\n      ],\n      \"held_fixed\": [\n        \"scope_692\",\n        \"media_path\"\n      ],\n      \"decision_rule\": \"Test Marathi vs English ad copy in Nashik to see if local language reduces invalid campaign code rates further while preserving low CPO.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 220.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1373\",\n      \"detail\": \"Delivery and spend for ad_71 in scope_692.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2891\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for delivery_1373 (70 outcomes).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1442\",\n      \"detail\": \"Invalid campaign code rate numerator 60, denominator 765 (7.84%) for delivery_1373.\"\n    },\n    {\n      \"source_id\": \"delivery_1371\",\n      \"detail\": \"Delivery and spend for ad_72 in scope_690.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2887\",\n      \"detail\": \"Confirmed verified eligible in-store purchases for delivery_1371 (40 outcomes).\"\n    },\n    {\n      \"source_id\": \"secondary-report_1440\",\n      \"detail\": \"Invalid campaign code rate numerator 35, denominator 430 (8.14%) for delivery_1371.\"\n    }\n  ],\n  \"rationale\": \"Among the two eligible scopes (scope_690 in Parbhani and scope_692 in Nashik), scope_692 running ad_71 achieved the lowest cost per verified in-store purchase ($7.04 per outcome based on 70 confirmed outcomes for $492.75 historical spend) while successfully satisfying the secondary constraint (invalid_campaign_code_rate of 7.84% <= 10.0%). Scope_690 running ad_72 delivered a higher cost per outcome ($12.32 with 40 confirmed outcomes). Allocating the full available budget of $150.00 to scope_692 (ad_71) maximizes efficiency and meets all campaign objectives and constraints without violating scope caps.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

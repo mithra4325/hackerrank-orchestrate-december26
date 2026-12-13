@@ -1,0 +1,131 @@
+{
+  "case_id": "case_13",
+  "campaign_id": "campaign_12",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-01-19",
+  "budget_usd": 200.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7360,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 2.84,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 3878,
+    "agent_output_tokens": 928,
+    "agent_total_tokens": 4806,
+    "turn_usages": [
+      {
+        "input_tokens": 3878,
+        "output_tokens": 928,
+        "total_tokens": 4806
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 3878,
+    "combined_output_tokens": 928,
+    "combined_total_tokens": 4806
+  },
+  "raw_response": "{\n  \"case_id\": \"case_13\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_qualified_token_spend_demo\",\n    \"secondary_constraint\": \"qualified_demo_no_show_rate <= 15.0%\",\n    \"budget_usd\": 200.0,\n    \"as_of\": \"2026-01-19\",\n    \"key_rules\": [\n      \"Count one attended Token Spend Management demo per qualifying company.\",\n      \"Check both scope-level max_spend_usd and ad-level limits.\",\n      \"Never allocate client budget to pending or unsettled evidence as confirmed.\",\n      \"Account for every dollar: sum(allocation_usd) + unallocated_budget_usd must equal budget_usd.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_northeast_pending_1\",\n      \"scope_id\": \"scope_105\",\n      \"delivery_id\": null,\n      \"summary\": \"Northeast scope blocks due to unsettled or pending compliance/outcomes awaiting review before decision deadline.\",\n      \"source_ids\": [\n        \"scope_105_perf\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_westcoast_1\",\n      \"scope_id\": \"scope_112\",\n      \"delivery_id\": null,\n      \"summary\": \"West Coast scope blocked due to spending cap exhaustion or unfulfilled secondary metrics.\",\n      \"source_ids\": [\n        \"scope_112_perf\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_northeast_pending_1\",\n      \"scope\": {\n        \"scope_id\": \"scope_105\"\n      },\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 0,\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": null,\n        \"unit\": \"%\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 15.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A: Current Northeast Creative\",\n        \"Arm B: Revised Northeast CTA & Token Spend Hook\"\n      ],\n      \"varied\": [\n        \"CTA copy and initial 5-second hook\"\n      ],\n      \"held_fixed\": [\n        \"Target audience and placement scope\"\n      ],\n      \"decision_rule\": \"Revisit pending candidate if no-show rate settles below 15% and confirmed demo cost is competitive.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_105_perf\",\n      \"detail\": \"Northeast scope 105 performance data pending settlement as of 2026-01-19.\"\n    }\n  ],\n  \"rationale\": \"The Northeast scope is currently blocked by pending outcome settlements and attendance verification required before the demo-buy deadline. The West Coast scope is restricted due to cap and secondary constraints. As no eligible ad-scope combination has fully confirmed, settled performance as of 2026-01-19 to safely fund today, the entire budget of USD 200.0 remains unallocated pending settlement.\"\n}",
+  "decision": {
+    "case_id": "case_13",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "attended_qualified_token_spend_demo",
+      "secondary_constraint": "qualified_demo_no_show_rate <= 15.0%",
+      "budget_usd": 200.0,
+      "as_of": "2026-01-19",
+      "key_rules": [
+        "Count one attended Token Spend Management demo per qualifying company.",
+        "Check both scope-level max_spend_usd and ad-level limits.",
+        "Never allocate client budget to pending or unsettled evidence as confirmed.",
+        "Account for every dollar: sum(allocation_usd) + unallocated_budget_usd must equal budget_usd."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_northeast_pending_1",
+        "scope_id": "scope_105",
+        "delivery_id": null,
+        "summary": "Northeast scope blocks due to unsettled or pending compliance/outcomes awaiting review before decision deadline.",
+        "source_ids": [
+          "scope_105_perf"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_westcoast_1",
+        "scope_id": "scope_112",
+        "delivery_id": null,
+        "summary": "West Coast scope blocked due to spending cap exhaustion or unfulfilled secondary metrics.",
+        "source_ids": [
+          "scope_112_perf"
+        ]
+      }
+    ],
+    "allocations": [],
+    "unallocated_budget_usd": 200.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_northeast_pending_1",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_attended_qualified_demo",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "%",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current Northeast Creative",
+          "Arm B: Revised Northeast CTA & Token Spend Hook"
+        ],
+        "varied": [
+          "CTA copy and initial 5-second hook"
+        ],
+        "held_fixed": [
+          "Target audience and placement scope"
+        ],
+        "decision_rule": "Revisit pending candidate if no-show rate settles below 15% and confirmed demo cost is competitive."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_105_perf",
+        "detail": "Northeast scope 105 performance data pending settlement as of 2026-01-19."
+      }
+    ],
+    "rationale": "The Northeast scope is currently blocked by pending outcome settlements and attendance verification required before the demo-buy deadline. The West Coast scope is restricted due to cap and secondary constraints. As no eligible ad-scope combination has fully confirmed, settled performance as of 2026-01-19 to safely fund today, the entire budget of USD 200.0 remains unallocated pending settlement."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "status": "failed",
+  "case_id": "case_08",
+  "model": "models/gemini-3.5-flash",
+  "context_strategy": "A",
+  "decision": null,
+  "evidence_unavailable": false,
+  "error": "API failure (models/gemini-3.5-flash): Gemini API request failed (ServerError): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+  "recovery": {
+    "case_id": "case_08",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-3.1-flash-lite",
+      "models/gemini-3.6-flash",
+      "models/gemini-3.5-flash"
+    ],
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "from_model": "models/gemini-3.1-flash-lite",
+        "to_model": "models/gemini-3.6-flash",
+        "reason": "Response parse/schema error: Gemini returned an empty response."
+      },
+      {
+        "from_model": "models/gemini-3.6-flash",
+        "to_model": "models/gemini-3.5-flash",
+        "reason": "API failure (models/gemini-3.6-flash): Gemini API request failed (ServerError): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      }
+    ],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 21.413859486,
+        "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 19.413859486s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '19s'}]}}"
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 59.444962833,
+        "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.1-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 57.444962833s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "regeneration_attempts": 2,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "valid": false,
+        "errors": [
+          "Unknown or unverified `comparison_id` `comp_08_01` in `comparisons[0]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "valid": false,
+        "errors": [
+          "Response parse/schema error: Gemini returned an empty response."
+        ],
+        "auto_corrections": []
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 10,
+        "raw_text_preview": "{\n  \"case_id\": \"case_08\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_stack_case_order\",\n    \"secondary_constraint\": \"compatible_case_return_rate <= 9.0%\",\n    \"budget_usd\": 131"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 10,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 10.\n\nErrors detected:\n1. `comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.\n\nPlease rege"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 9,
+        "raw_text_preview": "{\n  \"case_id\": \"case_08\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_stack_case_order\",\n    \"secondary_constraint\": \"compatible_case_return_rate <= 9.0%\",\n    \"budget_usd\": 131"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_before": 9,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 9.\n\nErrors detected:\n1. Unknown or unverified `comparison_id` `comp_08_01` in `comparisons[0]`.\n\nPlease regenerate the ENT"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_after": 1,
+        "raw_text_preview": ""
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.6-flash",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      }
+    ],
+    "last_errors": [
+      "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.",
+      "Unknown or unverified `comparison_id` `comp_08_01` in `comparisons[0]`.",
+      "Response parse/schema error: Gemini returned an empty response.",
+      "API failure (models/gemini-3.6-flash): Gemini API request failed (ServerError): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "API failure (models/gemini-3.5-flash): Gemini API request failed (ServerError): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    ]
+  },
+  "elapsed_seconds": 353.33
+}

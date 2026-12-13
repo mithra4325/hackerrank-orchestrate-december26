@@ -1,0 +1,373 @@
+{
+  "status": "passed",
+  "case_id": "case_04",
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_04",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_fulfilled_attributed_app_order",
+      "secondary_constraint": "seven_day_uninstall_rate <= 14.0%",
+      "budget_usd": 165.0,
+      "as_of": "2026-05-26",
+      "key_rules": [
+        "Seattle is open (scope_69 max spend USD 81.0), Boston is closed.",
+        "Cost per outcome equals spend divided by confirmed qualifying outcomes.",
+        "Respect scope-level max_spend_usd (scope_69 cap is USD 81.0).",
+        "Respect secondary 7-day uninstall rate constraint <= 14.0% with settled/confirmed data as of as_of.",
+        "Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd == budget_usd."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_14",
+        "scope_id": "scope_69",
+        "delivery_id": "delivery_45",
+        "summary": "Delivery 45 for ad_14 in Seattle (scope_69) spent $64.0, generated 38 attributed new installs and 19 first fulfilled attributed app orders (outcome-report_89, outcome-report_90), with 7 uninstalls out of 38 (18.42% uninstall rate, secondary-report_50), which violates the 14% ceiling.",
+        "source_ids": [
+          "delivery_45",
+          "outcome-report_89",
+          "outcome-report_90",
+          "secondary-report_50"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_16",
+        "scope_id": "scope_69",
+        "delivery_id": "delivery_46",
+        "summary": "Delivery 46 for ad_16 in Seattle (scope_69) spent $67.0, generated 30 attributed new installs and 17 first fulfilled attributed app orders (outcome-report_91, outcome-report_92), with 1 uninstall out of 30 (3.33% uninstall rate, secondary-report_51), meeting the <=14% uninstall rate constraint. Cost per outcome is $67.0 / 17 = $3.94.",
+        "source_ids": [
+          "delivery_46",
+          "outcome-report_91",
+          "outcome-report_92",
+          "secondary-report_51"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_15",
+        "scope_id": "scope_69",
+        "delivery_id": "delivery_47",
+        "summary": "Delivery 47 for ad_15 in Seattle (scope_69) spent $76.0, generated 48 attributed new installs and 13 first fulfilled attributed app orders (outcome-report_93, outcome-report_94). However, its 7-day uninstall rate report secondary-report_52 settles on 2026-05-27, meaning the secondary constraint is pending/unsettled as of as_of 2026-05-26.",
+        "source_ids": [
+          "delivery_47",
+          "outcome-report_93",
+          "outcome-report_94",
+          "secondary-report_52"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_69",
+        "delivery_id": "delivery_48",
+        "summary": "Delivery 48 for ad_13 in Seattle (scope_69) spent $62.0, generated 39 attributed new installs and 10 first fulfilled attributed app orders (outcome-report_95, outcome-report_96), with 1 uninstall out of 39 (2.56% uninstall rate, secondary-report_54). Cost per outcome is $62.0 / 10 = $6.20.",
+        "source_ids": [
+          "delivery_48",
+          "outcome-report_95",
+          "outcome-report_96",
+          "secondary-report_54"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_69",
+        "delivery_id": "delivery_49",
+        "summary": "Delivery 49 for ad_12 in Seattle (scope_69) spent $68.0, generated 39 attributed new installs and 6 first fulfilled attributed app orders (outcome-report_97, outcome-report_98), with 1 uninstall out of 39 (2.56% uninstall rate, secondary-report_55). Cost per outcome is $68.0 / 6 = $11.33.",
+        "source_ids": [
+          "delivery_49",
+          "outcome-report_97",
+          "outcome-report_98",
+          "secondary-report_55"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_16",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "allocation_usd": 67.0
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "allocation_usd": 14.0
+      }
+    ],
+    "unallocated_budget_usd": 84.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_16",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        },
+        "scope": {
+          "scope_id": "scope_69"
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_16",
+        "element": "ad_copy",
+        "reference": "Order in the app and pay your way: App, cash or card. Whatever you use, you earn Rewards. 🤩",
+        "proposed_change": "Maintain winning copy highlighting payment flexibility and rewards, as ad_16 achieved the lowest confirmed cost per outcome ($3.94) while meeting the secondary uninstall constraint.",
+        "reason": "Demonstrated superior conversion efficiency among compliant variants.",
+        "source_id": "delivery_46"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_15",
+          "ad_16"
+        ],
+        "varied": [
+          "ad_copy",
+          "media"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "platform",
+          "audience"
+        ],
+        "finding": "",
+        "decision_rule": "If ad_15's pending uninstall report clearing on 2026-05-27 shows a 7-day uninstall rate <= 14.0% and its projected cost per outcome is lower than ad_16 ($3.94), fund ad_15 for future orders; otherwise retain ad_16.",
+        "estimated_cost_usd": 76.0,
+        "available_for_test_usd": 280.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_46",
+        "detail": "Ad 16 delivery in Seattle on 2026-05-13 with $67.0 spend."
+      },
+      {
+        "source_id": "outcome-report_91",
+        "detail": "Attributed new install count for delivery_46 is 30."
+      },
+      {
+        "source_id": "outcome-report_92",
+        "detail": "First fulfilled attributed app order count for delivery_46 is 17."
+      },
+      {
+        "source_id": "secondary-report_51",
+        "detail": "7-day uninstall rate numerator 1, denominator 30 (3.33%) for delivery_46."
+      },
+      {
+        "source_id": "delivery_48",
+        "detail": "Ad 13 delivery in Seattle on 2026-05-15 with $62.0 spend."
+      },
+      {
+        "source_id": "outcome-report_95",
+        "detail": "Attributed new install count for delivery_48 is 39."
+      },
+      {
+        "source_id": "outcome-report_96",
+        "detail": "First fulfilled attributed app order count for delivery_48 is 10."
+      },
+      {
+        "source_id": "secondary-report_54",
+        "detail": "7-day uninstall rate numerator 1, denominator 39 (2.56%) for delivery_48."
+      },
+      {
+        "source_id": "delivery_49",
+        "detail": "Ad 12 delivery in Seattle on 2026-05-15 with $68.0 spend."
+      },
+      {
+        "source_id": "outcome-report_97",
+        "detail": "Attributed new install count for delivery_49 is 39."
+      },
+      {
+        "source_id": "outcome-report_98",
+        "detail": "First fulfilled attributed app order count for delivery_49 is 6."
+      },
+      {
+        "source_id": "secondary-report_55",
+        "detail": "7-day uninstall rate numerator 1, denominator 39 (2.56%) for delivery_49."
+      },
+      {
+        "source_id": "delivery_45",
+        "detail": "Ad 14 delivery in Seattle on 2026-05-13 with $64.0 spend."
+      },
+      {
+        "source_id": "secondary-report_50",
+        "detail": "7-day uninstall rate numerator 7, denominator 38 (18.42%) for delivery_45, violating the <=14% ceiling."
+      },
+      {
+        "source_id": "secondary-report_52",
+        "detail": "Ad 15 delivery uninstall rate report settling on 2026-05-27 (pending as of as_of 2026-05-26)."
+      }
+    ],
+    "rationale": "Boston is closed and Seattle (scope_69) has a strict max spend limit of USD 81.0. To strictly respect this scope cap while allocating up to the total budget of USD 165.0, we fund the best-performing compliant ads up to the USD 81.0 limit: ad_16 is allocated $67.0 (its full historical spend in delivery_46 with a confirmed 3.33% uninstall rate and $3.94 cost per outcome) and ad_13 is allocated $14.0 (partial allocation from delivery_48 which had a confirmed 2.56% uninstall rate and $6.20 cost per outcome), bringing total scope spend to exactly $81.0. The remaining budget of $84.0 ($165.0 - $81.0) is left unallocated due to the strict scope max_spend_usd cap of $81.0 on scope_69, coupled with Boston being closed and other ads having either violated secondary constraints (ad_14 at 18.42%) or pending unsettled uninstall reports as of as_of 2026-05-26 (ad_15 settling on 2026-05-27)."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [
+      "Normalized `decision_metrics[2].scope_id` to `scope.scope_id`."
+    ],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 0,
+    "remaining": 16
+  },
+  "tool_trace": [],
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 40490,
+    "agent_output_tokens": 6976,
+    "agent_total_tokens": 47466,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 40490,
+    "combined_output_tokens": 6976,
+    "combined_total_tokens": 47466
+  },
+  "recovery": {
+    "case_id": "case_04",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite"
+    ],
+    "model_switches": [],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "regeneration_attempts": 1,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Scope cap exceeded on `scope_69` across ads (3 allocations): total $165.00 > scope `max_spend_usd`=$81.00 (excess $84.00).",
+          "Numerical mismatch in `decision_metrics[2]` (ad_12@scope_69): `spend_usd`=36.0 != DB spend 68.0."
+        ],
+        "warnings": [
+          "Normalized `decision_metrics[2].scope_id` to `scope.scope_id`."
+        ],
+        "auto_corrections": [],
+        "material_change_required": true
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Normalized `decision_metrics[2].scope_id` to `scope.scope_id`."
+        ],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-26` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_04\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 14.0%\",\n    \"budget_usd\": 165"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Scope cap exceeded on `scope_69` across ads (3 allocations): total $165.00 > scope `max_spend_usd"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_04\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_fulfilled_attributed_app_order\",\n    \"secondary_constraint\": \"seven_day_uninstall_rate <= 14.0%\",\n    \"budget_usd\": 165"
+      }
+    ],
+    "last_errors": [
+      "Scope cap exceeded on `scope_69` across ads (3 allocations): total $165.00 > scope `max_spend_usd`=$81.00 (excess $84.00).; Numerical mismatch in `decision_metrics[2]` (ad_12@scope_69): `spend_usd`=36.0 != DB spend 68.0."
+    ]
+  },
+  "elapsed_seconds": 25.77
+}

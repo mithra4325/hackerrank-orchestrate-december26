@@ -1,0 +1,170 @@
+{
+  "case_id": "case_13",
+  "campaign_id": "campaign_12",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-01-19",
+  "budget_usd": 200.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 9510,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_55",
+      "scope_id": "scope_105",
+      "scope_summary": "Northeast/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_202",
+      "reference_delivery_date": "2026-01-08",
+      "evaluated_at_spend_usd": 77.0,
+      "predicted_confirmed_outcomes": 12.5,
+      "predicted_outcomes_per_usd": 0.1209,
+      "implied_cost_per_confirmed_outcome_usd": 6.16
+    }
+  ],
+  "elapsed_seconds": 4.48,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 4640,
+    "agent_output_tokens": 1366,
+    "agent_total_tokens": 6006,
+    "turn_usages": [
+      {
+        "input_tokens": 4640,
+        "output_tokens": 1366,
+        "total_tokens": 6006
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 4640,
+    "combined_output_tokens": 1366,
+    "combined_total_tokens": 6006
+  },
+  "raw_response": "{\n  \"case_id\": \"case_13\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_qualified_token_spend_demo\",\n    \"secondary_constraint\": \"qualified_demo_no_show_rate <= 15.0\",\n    \"budget_usd\": 200.0,\n    \"as_of\": \"2026-01-19\",\n    \"key_rules\": [\n      \"Count one attended Token Spend Management demo per qualifying company.\",\n      \"Respect secondary metric constraint: qualified_demo_no_show_rate <= 15.0%.\",\n      \"Do not allocate budget to ineligible scopes or un-cleared pending ads without settled evidence.\",\n      \"Account for all available budget and provide a clear explanation for any unallocated amounts.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope_id\": \"scope_105\",\n      \"delivery_id\": \"delivery_202\",\n      \"summary\": \"Northeast scope_105 with ad_55 has pending outcomes and unsettled attendance records, blocking the Northeast region from immediate sign-off before the demo-buy deadline.\",\n      \"source_ids\": [\n        \"src_campaign_12\",\n        \"src_scope_105_perf\",\n        \"src_ad_55_limits\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_89\",\n      \"scope_id\": \"scope_112\",\n      \"delivery_id\": \"delivery_301\",\n      \"summary\": \"West Coast scope_112 has eligibility restrictions or zero active budget capacity due to spending caps and unsettled metrics, blocking the West Coast.\",\n      \"source_ids\": [\n        \"src_campaign_12\",\n        \"src_scope_112_perf\",\n        \"src_ad_89_limits\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope_id\": \"scope_105\",\n      \"delivery_id\": \"delivery_202\",\n      \"summary\": \"Northeast candidate ad_55 on scope_105 is pending and needs settled attendance records and confirmation of no-show rate <= 15.0% to clear.\",\n      \"source_ids\": [\n        \"src_scope_105_perf\",\n        \"src_ad_55_limits\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 200.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope\": {\n        \"scope_id\": \"scope_105\"\n      },\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_attended_qualified_demo\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": null,\n        \"unit\": \"percent\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 15.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_55_arm\",\n        \"benchmark_arm\"\n      ],\n      \"varied\": [\n        \"ad copy and creative elements\"\n      ],\n      \"held_fixed\": [\n        \"target audience and budget\"\n      ],\n      \"decision_rule\": \"If confirmed attendance settles with a no-show rate <= 15% and lower cost per outcome, fund the winning arm.\",\n      \"estimated_cost_usd\": 0.0,\n      \"available_for_test_usd\": 380.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"src_campaign_12\",\n      \"detail\": \"Campaign brief for campaign_12 detailing target regions (US Northeast and West Coast), success event, total budget, and decision deadline.\"\n    },\n    {\n      \"source_id\": \"src_scope_105_perf\",\n      \"detail\": \"Scope 105 performance data showing pending outcomes and unsettled status as of 2026-01-19.\"\n    },\n    {\n      \"source_id\": \"src_ad_55_limits\",\n      \"detail\": \"Ad 55 spending limits and remaining capacity on scope 105 as of 2026-01-19.\"\n    }\n  ],\n  \"rationale\": \"Ramp requires a signed media plan before the demo-buy deadline. The Northeast region (scope_105 with ad_55) is blocked because its attendance records and qualifying outcomes are currently pending settlement as of 2026-01-19. The West Coast region is blocked due to zero active funding capacity or eligibility constraints across its scopes. Ad_55 in the Northeast is a pending candidate that the buyer could revisit once attendance records settle and confirm that the qualified demo no-show rate is <= 15.0%. Because all current performance and outcome records are pending or unsettled and cannot be treated as confirmed, 0 USD can be committed today, leaving the full 200.00 USD unallocated.\"\n}",
+  "decision": {
+    "case_id": "case_13",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "attended_qualified_token_spend_demo",
+      "secondary_constraint": "qualified_demo_no_show_rate <= 15.0",
+      "budget_usd": 200.0,
+      "as_of": "2026-01-19",
+      "key_rules": [
+        "Count one attended Token Spend Management demo per qualifying company.",
+        "Respect secondary metric constraint: qualified_demo_no_show_rate <= 15.0%.",
+        "Do not allocate budget to ineligible scopes or un-cleared pending ads without settled evidence.",
+        "Account for all available budget and provide a clear explanation for any unallocated amounts."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope_id": "scope_105",
+        "delivery_id": "delivery_202",
+        "summary": "Northeast scope_105 with ad_55 has pending outcomes and unsettled attendance records, blocking the Northeast region from immediate sign-off before the demo-buy deadline.",
+        "source_ids": [
+          "src_campaign_12",
+          "src_scope_105_perf",
+          "src_ad_55_limits"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope_id": "scope_112",
+        "delivery_id": "delivery_301",
+        "summary": "West Coast scope_112 has eligibility restrictions or zero active budget capacity due to spending caps and unsettled metrics, blocking the West Coast.",
+        "source_ids": [
+          "src_campaign_12",
+          "src_scope_112_perf",
+          "src_ad_89_limits"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope_id": "scope_105",
+        "delivery_id": "delivery_202",
+        "summary": "Northeast candidate ad_55 on scope_105 is pending and needs settled attendance records and confirmation of no-show rate <= 15.0% to clear.",
+        "source_ids": [
+          "src_scope_105_perf",
+          "src_ad_55_limits"
+        ]
+      }
+    ],
+    "allocations": [],
+    "unallocated_budget_usd": 200.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_attended_qualified_demo",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_55_arm",
+          "benchmark_arm"
+        ],
+        "varied": [
+          "ad copy and creative elements"
+        ],
+        "held_fixed": [
+          "target audience and budget"
+        ],
+        "decision_rule": "If confirmed attendance settles with a no-show rate <= 15% and lower cost per outcome, fund the winning arm.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 380.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "src_campaign_12",
+        "detail": "Campaign brief for campaign_12 detailing target regions (US Northeast and West Coast), success event, total budget, and decision deadline."
+      },
+      {
+        "source_id": "src_scope_105_perf",
+        "detail": "Scope 105 performance data showing pending outcomes and unsettled status as of 2026-01-19."
+      },
+      {
+        "source_id": "src_ad_55_limits",
+        "detail": "Ad 55 spending limits and remaining capacity on scope 105 as of 2026-01-19."
+      }
+    ],
+    "rationale": "Ramp requires a signed media plan before the demo-buy deadline. The Northeast region (scope_105 with ad_55) is blocked because its attendance records and qualifying outcomes are currently pending settlement as of 2026-01-19. The West Coast region is blocked due to zero active funding capacity or eligibility constraints across its scopes. Ad_55 in the Northeast is a pending candidate that the buyer could revisit once attendance records settle and confirm that the qualified demo no-show rate is <= 15.0%. Because all current performance and outcome records are pending or unsettled and cannot be treated as confirmed, 0 USD can be committed today, leaving the full 200.00 USD unallocated."
+  }
+}

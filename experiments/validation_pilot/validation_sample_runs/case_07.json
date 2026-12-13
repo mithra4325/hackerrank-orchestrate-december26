@@ -1,0 +1,296 @@
+{
+  "status": "passed",
+  "case_id": "case_07",
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_07",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "four_distinct_lines_active_and_ports_complete",
+      "secondary_constraint": "port_completion_failure_rate <= 14.0",
+      "budget_usd": 200.0,
+      "as_of": "2026-03-10",
+      "key_rules": [
+        "Respect scope max_spend_usd caps: scope_92 max spend is $65.0, scope_48 max spend is $78.0.",
+        "Every dollar must be accounted for: sum(allocations) + unallocated_budget_usd == $200.0.",
+        "Verify secondary metric (port_completion_failure_rate <= 14.0%).",
+        "Do not invent comparison_ids; use null when status == proposed or omit/use available test IDs if applicable."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_31",
+        "scope_id": "scope_92",
+        "delivery_id": "delivery_102",
+        "summary": "In scope_92 (Dallas–Fort Worth, spend cap $65.0), ad_31 generated $66.0 historical spend, 13 confirmed qualifying outcomes, and a port completion failure rate of 7.14% (compliant <= 14%).",
+        "source_ids": [
+          "delivery_102",
+          "outcome-report_204",
+          "secondary-report_113"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope_id": "scope_48",
+        "delivery_id": "delivery_110",
+        "summary": "In scope_48 (Houston, spend cap $78.0), ad_28 generated $73.0 historical spend, 13 confirmed qualifying outcomes, and a port completion failure rate of 7.14% (compliant <= 14%).",
+        "source_ids": [
+          "delivery_110",
+          "outcome-report_220",
+          "secondary-report_122"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 78.0
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 13.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD per qualifying household",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 13.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD per qualifying household",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_31",
+        "element": "CTA and Offer Display",
+        "reference": "ad_31",
+        "proposed_change": "Maximize allocation up to scope_92 spend cap ($65.0).",
+        "reason": "Dallas–Fort Worth scope_92 has a strict max spend of $65.0 and ad_31 delivers compliant outcomes at $5.08 per outcome.",
+        "source_ids": [
+          "delivery_102",
+          "outcome-report_204",
+          "secondary-report_113"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "element": "CTA and Offer Display",
+        "reference": "ad_28",
+        "proposed_change": "Maximize allocation up to scope_48 spend cap ($78.0).",
+        "reason": "Houston scope_48 has a strict max spend of $78.0 and ad_28 delivers compliant outcomes at $5.62 per outcome.",
+        "source_ids": [
+          "delivery_110",
+          "outcome-report_220",
+          "secondary-report_122"
+        ]
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_102",
+        "detail": "Historical delivery for ad_31 in scope_92."
+      },
+      {
+        "source_id": "outcome-report_204",
+        "detail": "13 confirmed qualifying outcomes for delivery_102."
+      },
+      {
+        "source_id": "secondary-report_113",
+        "detail": "Port completion failure rate of 7.14% for delivery_102."
+      },
+      {
+        "source_id": "delivery_110",
+        "detail": "Historical delivery for ad_28 in scope_48."
+      },
+      {
+        "source_id": "outcome-report_220",
+        "detail": "13 confirmed qualifying outcomes for delivery_110."
+      },
+      {
+        "source_id": "secondary-report_122",
+        "detail": "Port completion failure rate of 7.14% for delivery_110."
+      }
+    ],
+    "rationale": "To respect the strict scope spend caps ($65.0 for scope_92 and $78.0 for scope_48) while maximizing fundable compliant performance (ad_31 in scope_92 and ad_28 in scope_48), allocations are capped exactly at their respective scope maximums ($65.0 and $78.0). This totals $143.0 in allocations. The remaining $57.0 of the $200.0 budget is left unallocated because spending beyond scope caps is prohibited and other ad-scope combinations either violate the port completion failure rate constraint (>14%) or have unsettled secondary metrics."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 0,
+    "remaining": 16
+  },
+  "tool_trace": [],
+  "usage": {
+    "agent_turns": 3,
+    "agent_input_tokens": 54388,
+    "agent_output_tokens": 8032,
+    "agent_total_tokens": 62420,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 54388,
+    "combined_output_tokens": 8032,
+    "combined_total_tokens": 62420
+  },
+  "recovery": {
+    "case_id": "case_07",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite"
+    ],
+    "model_switches": [],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "regeneration_attempts": 2,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": false,
+        "errors": [
+          "Capacity exceeded for `ad_31@scope_92`: allocated $100.00 > verified effective cap $65.00 (ad_max=None, scope_max=65.0, remaining_capacity=None); excess $35.00 is material or zero-cap.",
+          "Capacity exceeded for `ad_28@scope_48`: allocated $100.00 > verified effective cap $78.00 (ad_max=None, scope_max=78.0, remaining_capacity=None); excess $22.00 is material or zero-cap.",
+          "Scope cap exceeded on `scope_92` across ads (1 allocations): total $100.00 > scope `max_spend_usd`=$65.00 (excess $35.00).",
+          "Scope cap exceeded on `scope_48` across ads (1 allocations): total $100.00 > scope `max_spend_usd`=$78.00 (excess $22.00).",
+          "Unknown or unverified `comparison_id` `comp_analysis_case_07` in `comparisons[0]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": true
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 2,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-03-10` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_07\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"port_completion_failure_rate <= 14.0\",\n    \"budg"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.\n\nPlease rege"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_07\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"port_completion_failure_rate <= 14.0\",\n    \"budg"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Capacity exceeded for `ad_31@scope_92`: allocated $100.00 > verified effective cap $65.00 (ad_max"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_07\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"four_distinct_lines_active_and_ports_complete\",\n    \"secondary_constraint\": \"port_completion_failure_rate <= 14.0\",\n    \"budg"
+      }
+    ],
+    "last_errors": [
+      "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.",
+      "Capacity exceeded for `ad_31@scope_92`: allocated $100.00 > verified effective cap $65.00 (ad_max=None, scope_max=65.0, remaining_capacity=None); excess $35.00 is material or zero-cap.; Capacity exceeded for `ad_28@scope_48`: allocated $100.00 > verified effective cap $78.00 (ad_max=None, scope_max=78.0, remaining_capacity=None); excess $22.00 is material or zero-cap.; Scope cap exceeded on `scope_92` across ads (1 allocations): total $100.00 > scope `max_spend_usd`=$65.00 (excess $35.00).; Scope cap exceeded on `scope_48` across ads (1 allocations): total $100.00 > scope `max_spend_usd`=$78.00 (excess $22.00).; Unknown or unverified `comparison_id` `comp_analysis_case_07` in `comparisons[0]`."
+    ]
+  },
+  "elapsed_seconds": 40.57
+}

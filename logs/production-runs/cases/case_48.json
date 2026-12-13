@@ -1,0 +1,264 @@
+{
+  "case_id": "case_48",
+  "original_request": {
+    "case_id": "case_48",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0
+  },
+  "normalized_request": {
+    "case_id": "case_48",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": 130.0,
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 20.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_48\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_qualified_token_spend_demo\",\n    \"secondary_constraint\": \"qualified_demo_no_show_rate <= 20.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-01-16\",\n    \"key_rules\": [\n      \"Count one attended Token Spend Management demo per qualifying company.\",\n      \"Only include evidence reported on or before 2026-01-16.\",\n      \"Respect secondary constraint qualified_demo_no_show_rate <= 20.0%.\",\n      \"Do not allocate client budget to peer ads.\",\n      \"Sum of allocations plus unallocated budget must equal total budget ($130.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope_id\": \"scope_173\",\n      \"delivery_id\": \"delivery_593\",\n      \"summary\": \"Ramp control ad_54 in Northeast (scope_173) spent $342.36, generated 44 confirmed attended qualified token spend demos, resulting in a cost per outcome of $7.78. Its secondary qualified demo no-show rate was reported as 33 / 176 = 18.75%, which satisfies the <= 20.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_593\",\n        \"outcome-report_1242\",\n        \"secondary-report_685\",\n        \"ab-test_48\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope_id\": \"scope_173\",\n      \"delivery_id\": \"delivery_594\",\n      \"summary\": \"Ramp treatment ad_160 in Northeast (scope_173) spent $342.36, generated 100 confirmed attended qualified token spend demos, resulting in a cost per outcome of $3.42. Its secondary qualified demo no-show rate was reported as 24 / 125 = 19.20%, which satisfies the <= 20.0% constraint. Compared to control ad_54, adding the opening line 'See which team owns a charge before your next AI-spend review.' significantly improved attended qualified demos.\",\n      \"source_ids\": [\n        \"delivery_594\",\n        \"outcome-report_1244\",\n        \"secondary-report_686\",\n        \"ab-test_48\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope_id\": \"scope_174\",\n      \"delivery_id\": \"delivery_595\",\n      \"summary\": \"Ramp ad_55 in West Coast (scope_174) spent $291.00, generated 120 confirmed attended qualified token spend demos with a no-show rate of 34 / 174 = 19.54%. However, scope_174 is ineligible (eligible = 0) for this campaign scope.\",\n      \"source_ids\": [\n        \"delivery_595\",\n        \"outcome-report_1246\",\n        \"secondary-report_687\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"spend_usd\": 342.36,\n      \"qualifying_outcomes\": 100,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.42,\n        \"unit\": \"USD per attended qualified demo\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 19.2,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_54 vs ad_160\",\n      \"proposed_change\": \"Include the opening hook line 'See which team owns a charge before your next AI-spend review.' in finance-targeted AI spend ads.\",\n      \"reason\": \"A/B test ab-test_48 demonstrates that adding this single opening line increased confirmed attended qualified demos from 44 to 100 and lowered cost per outcome from $7.78 to $3.42 while keeping the no-show rate at 19.20% (under the 20% limit).\",\n      \"source_id\": \"ab-test_48\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_48\",\n      \"arms\": [\n        \"arm_01 (ad_54)\",\n        \"arm_02 (ad_160)\"\n      ],\n      \"varied\": [\n        \"Opening line in ad copy ('See which team owns a charge before your next AI-spend review.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility (Finance leads trying to trace AI charges to teams)\",\n        \"Platform and placement (LinkedIn feed)\",\n        \"Delivery dates (2025-10-13)\",\n        \"Media asset (ai-cost-ownership-2699190287187759.jpg)\",\n        \"Offer, original body copy, CTA label ('Learn More'), and total arm spend ($342.36)\"\n      ],\n      \"finding\": \"Arm B (ad_160) generated 100 confirmed attended qualified demos at $3.42/outcome with a 19.20% no-show rate, outperforming Arm A (ad_54) which generated 44 confirmed outcomes at $7.78/outcome with an 18.75% no-show rate.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_594\",\n      \"detail\": \"Ad ad_160 delivered in scope_173 with spend $342.36 on 2025-10-13.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1244\",\n      \"detail\": \"Reported 100 attended_qualified_token_spend_demo outcomes for delivery_594 on 2025-10-18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_686\",\n      \"detail\": \"Reported qualified_demo_no_show_rate numerator 24, denominator 125 (19.20%) for delivery_594 on 2025-10-23.\"\n    },\n    {\n      \"source_id\": \"ab-test_48\",\n      \"comparison_id\": \"ab-test_48\",\n      \"detail\": \"A/B test comparing control ad_54 (arm_01) and treatment ad_160 (arm_02) in Northeast on 2025-10-13.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence from A/B test ab-test_48, adding the opening hook line 'See which team owns a charge before your next AI-spend review.' (ad_160) successfully decreased the cost per attended qualified demo from $7.78 (ad_54) to $3.42 while maintaining a compliant qualified demo no-show rate of 19.20% (below the 20.0% ceiling). Eligible scope scope_173 permits a maximum spend of $130.00. Accordingly, the full $130.00 budget is allocated to the winning creative variant ad_160 in scope_173.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_48",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "attended_qualified_token_spend_demo",
+      "secondary_constraint": "qualified_demo_no_show_rate <= 20.0%",
+      "budget_usd": 130.0,
+      "as_of": "2026-01-16",
+      "key_rules": [
+        "Count one attended Token Spend Management demo per qualifying company.",
+        "Only include evidence reported on or before 2026-01-16.",
+        "Respect secondary constraint qualified_demo_no_show_rate <= 20.0%.",
+        "Do not allocate client budget to peer ads.",
+        "Sum of allocations plus unallocated budget must equal total budget ($130.0)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope_id": "scope_173",
+        "delivery_id": "delivery_593",
+        "summary": "Ramp control ad_54 in Northeast (scope_173) spent $342.36, generated 44 confirmed attended qualified token spend demos, resulting in a cost per outcome of $7.78. Its secondary qualified demo no-show rate was reported as 33 / 176 = 18.75%, which satisfies the <= 20.0% constraint.",
+        "source_ids": [
+          "delivery_593",
+          "outcome-report_1242",
+          "secondary-report_685",
+          "ab-test_48"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_160",
+        "scope_id": "scope_173",
+        "delivery_id": "delivery_594",
+        "summary": "Ramp treatment ad_160 in Northeast (scope_173) spent $342.36, generated 100 confirmed attended qualified token spend demos, resulting in a cost per outcome of $3.42. Its secondary qualified demo no-show rate was reported as 24 / 125 = 19.20%, which satisfies the <= 20.0% constraint. Compared to control ad_54, adding the opening line 'See which team owns a charge before your next AI-spend review.' significantly improved attended qualified demos.",
+        "source_ids": [
+          "delivery_594",
+          "outcome-report_1244",
+          "secondary-report_686",
+          "ab-test_48"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope_id": "scope_174",
+        "delivery_id": "delivery_595",
+        "summary": "Ramp ad_55 in West Coast (scope_174) spent $291.00, generated 120 confirmed attended qualified token spend demos with a no-show rate of 34 / 174 = 19.54%. However, scope_174 is ineligible (eligible = 0) for this campaign scope.",
+        "source_ids": [
+          "delivery_595",
+          "outcome-report_1246",
+          "secondary-report_687"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "USD per attended qualified demo",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.2,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "ad_copy",
+        "reference": "ad_54 vs ad_160",
+        "proposed_change": "Include the opening hook line 'See which team owns a charge before your next AI-spend review.' in finance-targeted AI spend ads.",
+        "reason": "A/B test ab-test_48 demonstrates that adding this single opening line increased confirmed attended qualified demos from 44 to 100 and lowered cost per outcome from $7.78 to $3.42 while keeping the no-show rate at 19.20% (under the 20% limit).",
+        "source_id": "ab-test_48"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01 (ad_54)",
+          "arm_02 (ad_160)"
+        ],
+        "varied": [
+          "Opening line in ad copy ('See which team owns a charge before your next AI-spend review.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility (Finance leads trying to trace AI charges to teams)",
+          "Platform and placement (LinkedIn feed)",
+          "Delivery dates (2025-10-13)",
+          "Media asset (ai-cost-ownership-2699190287187759.jpg)",
+          "Offer, original body copy, CTA label ('Learn More'), and total arm spend ($342.36)"
+        ],
+        "finding": "Arm B (ad_160) generated 100 confirmed attended qualified demos at $3.42/outcome with a 19.20% no-show rate, outperforming Arm A (ad_54) which generated 44 confirmed outcomes at $7.78/outcome with an 18.75% no-show rate."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_594",
+        "detail": "Ad ad_160 delivered in scope_173 with spend $342.36 on 2025-10-13."
+      },
+      {
+        "source_id": "outcome-report_1244",
+        "detail": "Reported 100 attended_qualified_token_spend_demo outcomes for delivery_594 on 2025-10-18."
+      },
+      {
+        "source_id": "secondary-report_686",
+        "detail": "Reported qualified_demo_no_show_rate numerator 24, denominator 125 (19.20%) for delivery_594 on 2025-10-23."
+      },
+      {
+        "source_id": "ab-test_48",
+        "comparison_id": "ab-test_48",
+        "detail": "A/B test comparing control ad_54 (arm_01) and treatment ad_160 (arm_02) in Northeast on 2025-10-13."
+      }
+    ],
+    "rationale": "Based on the evidence from A/B test ab-test_48, adding the opening hook line 'See which team owns a charge before your next AI-spend review.' (ad_160) successfully decreased the cost per attended qualified demo from $7.78 (ad_54) to $3.42 while maintaining a compliant qualified demo no-show rate of 19.20% (below the 20.0% ceiling). Eligible scope scope_173 permits a maximum spend of $130.00. Accordingly, the full $130.00 budget is allocated to the winning creative variant ad_160 in scope_173."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:54:30+05:30",
+    "started_at": "2026-12-13T15:54:12+05:30",
+    "updated_at": "2026-12-13T15:54:30+05:30",
+    "completed_at": "2026-12-13T15:54:30+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7596,
+    "agent_output_tokens": 2087,
+    "agent_total_tokens": 9683,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7596,
+    "combined_output_tokens": 2087,
+    "combined_total_tokens": 9683
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-01-16` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_48\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_qualified_token_spend_demo\",\n    \"secondary_constraint\": \"qualified_demo_no_show_rate <= 20.0%\",\n    \"budget_usd\": 1"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_48\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"attended_qualified_token_spend_demo\",\n    \"secondary_constraint\": \"qualified_demo_no_show_rate <= 20.0%\",\n    \"budget_usd\": 130.0,\n    \"as_of\": \"2026-01-16\",\n    \"key_rules\": [\n      \"Count one attended Token Spend Management demo per qualifying company.\",\n      \"Only include evidence reported on or before 2026-01-16.\",\n      \"Respect secondary constraint qualified_demo_no_show_rate <= 20.0%.\",\n      \"Do not allocate client budget to peer ads.\",\n      \"Sum of allocations plus unallocated budget must equal total budget ($130.0).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope_id\": \"scope_173\",\n      \"delivery_id\": \"delivery_593\",\n      \"summary\": \"Ramp control ad_54 in Northeast (scope_173) spent $342.36, generated 44 confirmed attended qualified token spend demos, resulting in a cost per outcome of $7.78. Its secondary qualified demo no-show rate was reported as 33 / 176 = 18.75%, which satisfies the <= 20.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_593\",\n        \"outcome-report_1242\",\n        \"secondary-report_685\",\n        \"ab-test_48\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope_id\": \"scope_173\",\n      \"delivery_id\": \"delivery_594\",\n      \"summary\": \"Ramp treatment ad_160 in Northeast (scope_173) spent $342.36, generated 100 confirmed attended qualified token spend demos, resulting in a cost per outcome of $3.42. Its secondary qualified demo no-show rate was reported as 24 / 125 = 19.20%, which satisfies the <= 20.0% constraint. Compared to control ad_54, adding the opening line 'See which team owns a charge before your next AI-spend review.' significantly improved attended qualified demos.\",\n      \"source_ids\": [\n        \"delivery_594\",\n        \"outcome-report_1244\",\n        \"secondary-report_686\",\n        \"ab-test_48\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope_id\": \"scope_174\",\n      \"delivery_id\": \"delivery_595\",\n      \"summary\": \"Ramp ad_55 in West Coast (scope_174) spent $291.00, generated 120 confirmed attended qualified token spend demos with a no-show rate of 34 / 174 = 19.54%. However, scope_174 is ineligible (eligible = 0) for this campaign scope.\",\n      \"source_ids\": [\n        \"delivery_595\",\n        \"outcome-report_1246\",\n        \"secondary-report_687\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"allocation_usd\": 130.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"scope\": {\n        \"scope_id\": \"scope_173\"\n      },\n      \"spend_usd\": 342.36,\n      \"qualifying_outcomes\": 100,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.42,\n        \"unit\": \"USD per attended qualified demo\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"qualified_demo_no_show_rate\",\n        \"value\": 19.2,\n        \"unit\": \"percentage\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 20.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_160\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"ad_54 vs ad_160\",\n      \"proposed_change\": \"Include the opening hook line 'See which team owns a charge before your next AI-spend review.' in finance-targeted AI spend ads.\",\n      \"reason\": \"A/B test ab-test_48 demonstrates that adding this single opening line increased confirmed attended qualified demos from 44 to 100 and lowered cost per outcome from $7.78 to $3.42 while keeping the no-show rate at 19.20% (under the 20% limit).\",\n      \"source_id\": \"ab-test_48\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_48\",\n      \"arms\": [\n        \"arm_01 (ad_54)\",\n        \"arm_02 (ad_160)\"\n      ],\n      \"varied\": [\n        \"Opening line in ad copy ('See which team owns a charge before your next AI-spend review.')\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility (Finance leads trying to trace AI charges to teams)\",\n        \"Platform and placement (LinkedIn feed)\",\n        \"Delivery dates (2025-10-13)\",\n        \"Media asset (ai-cost-ownership-2699190287187759.jpg)\",\n        \"Offer, original body copy, CTA label ('Learn More'), and total arm spend ($342.36)\"\n      ],\n      \"finding\": \"Arm B (ad_160) generated 100 confirmed attended qualified demos at $3.42/outcome with a 19.20% no-show rate, outperforming Arm A (ad_54) which generated 44 confirmed outcomes at $7.78/outcome with an 18.75% no-show rate.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_594\",\n      \"detail\": \"Ad ad_160 delivered in scope_173 with spend $342.36 on 2025-10-13.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1244\",\n      \"detail\": \"Reported 100 attended_qualified_token_spend_demo outcomes for delivery_594 on 2025-10-18.\"\n    },\n    {\n      \"source_id\": \"secondary-report_686\",\n      \"detail\": \"Reported qualified_demo_no_show_rate numerator 24, denominator 125 (19.20%) for delivery_594 on 2025-10-23.\"\n    },\n    {\n      \"source_id\": \"ab-test_48\",\n      \"comparison_id\": \"ab-test_48\",\n      \"detail\": \"A/B test comparing control ad_54 (arm_01) and treatment ad_160 (arm_02) in Northeast on 2025-10-13.\"\n    }\n  ],\n  \"rationale\": \"Based on the evidence from A/B test ab-test_48, adding the opening hook line 'See which team owns a charge before your next AI-spend review.' (ad_160) successfully decreased the cost per attended qualified demo from $7.78 (ad_54) to $3.42 while maintaining a compliant qualified demo no-show rate of 19.20% (below the 20.0% ceiling). Eligible scope scope_173 permits a maximum spend of $130.00. Accordingly, the full $130.00 budget is allocated to the winning creative variant ad_160 in scope_173.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

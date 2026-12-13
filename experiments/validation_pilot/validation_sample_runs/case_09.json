@@ -1,0 +1,416 @@
+{
+  "status": "passed",
+  "case_id": "case_09",
+  "model": "models/gemini-3.1-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_09",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_completed_eligible_trade_in_estimate",
+      "secondary_constraint": "trade_in_estimate_disqualification_rate <= 12.0%",
+      "budget_usd": 200.0,
+      "as_of": "2026-11-07",
+      "key_rules": [
+        "Prioritize ads with lower cost per confirmed outcome.",
+        "Ensure secondary metric (disqualification rate) is <= 12.0%.",
+        "Respect scope-level max spend caps.",
+        "Only use confirmed outcomes for cost calculations."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope_id": "scope_118",
+        "delivery_id": "delivery_138",
+        "summary": "Ad 38 (iPhone trade-in) in California (iOS) achieved a cost per outcome of $3.28 and a disqualification rate of 5.26%, which meets the secondary constraint.",
+        "source_ids": [
+          "delivery_138",
+          "outcome-report_276",
+          "secondary-report_153"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope_id": "scope_90",
+        "delivery_id": "delivery_148",
+        "summary": "Ad 38 (iPhone trade-in) in New York (Android) achieved a cost per outcome of $4.46 and a disqualification rate of 7.14%, which meets the secondary constraint.",
+        "source_ids": [
+          "delivery_148",
+          "outcome-report_296",
+          "secondary-report_165"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "allocation_usd": 59.0
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "allocation_usd": 58.0
+      }
+    ],
+    "unallocated_budget_usd": 83.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.2778,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 5.2632,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4615,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 7.1429,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_38",
+        "element": "copy",
+        "reference": "Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.",
+        "proposed_change": "None",
+        "reason": "This variant is the most effective choice that meets the secondary constraint in both markets.",
+        "source_id": "delivery_138"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_138",
+        "detail": "Performance data for Ad 38 in California."
+      },
+      {
+        "source_id": "delivery_148",
+        "detail": "Performance data for Ad 38 in New York."
+      },
+      {
+        "source_id": "secondary-report_153",
+        "detail": "Disqualification rate for Ad 38 in California (5.26%)."
+      },
+      {
+        "source_id": "secondary-report_165",
+        "detail": "Disqualification rate for Ad 38 in New York (7.14%)."
+      }
+    ],
+    "rationale": "Ad 38 was selected because it is the only creative that consistently meets the client's secondary constraint (disqualification rate <= 12%) in both California and New York. Other ads, such as Ad 37, showed higher disqualification rates (20%) that violated the constraint. The budget was allocated based on the historical spend of the compliant ad variant in each scope. The remaining 83 USD is unallocated because no other ad variants met the secondary constraint, and we are not authorized to spend on non-compliant ads."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 16,
+    "remaining": 0
+  },
+  "tool_trace": [
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_37"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_38"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_39"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_40"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_37"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_38"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_118",
+        "as_of": "2026-11-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_90",
+        "as_of": "2026-11-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_118",
+        "ad_id": "ad_37",
+        "as_of": "2026-11-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_118",
+        "ad_id": "ad_38",
+        "as_of": "2026-11-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_90",
+        "ad_id": "ad_37",
+        "as_of": "2026-11-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_90",
+        "ad_id": "ad_38",
+        "as_of": "2026-11-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_09",
+        "as_of": "2026-11-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_09",
+        "as_of": "2026-11-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_118",
+        "as_of": "2026-11-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_90",
+        "as_of": "2026-11-07",
+        "ad_id": null
+      },
+      "has_error": false
+    }
+  ],
+  "usage": {
+    "agent_turns": 12,
+    "agent_input_tokens": 194974,
+    "agent_output_tokens": 5695,
+    "agent_total_tokens": 200669,
+    "multimodal_calls": 2,
+    "multimodal_total_tokens": 2943,
+    "combined_input_tokens": 197459,
+    "combined_output_tokens": 6153,
+    "combined_total_tokens": 203612
+  },
+  "recovery": {
+    "case_id": "case_09",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-3.1-flash-lite"
+    ],
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "regeneration_attempts": 2,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "valid": false,
+        "errors": [
+          "Unknown or unverified `comparison_id` `comp_09_01` in `comparisons[0]`.",
+          "Numerical mismatch in `decision_metrics[0]` (ad_38@scope_118): `spend_usd`=98.0 != DB spend 59.0.",
+          "Numerical mismatch in `decision_metrics[1]` (ad_38@scope_90): `spend_usd`=66.0 != DB spend 58.0."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-11-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-11-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 4,
+        "raw_text_preview": "{\n  \"case_id\": \"case_09\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_completed_eligible_trade_in_estimate\",\n    \"secondary_constraint\": \"trade_in_estimate_disqualification_rate <= 12.0%\",\n"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 4,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 4.\n\nErrors detected:\n1. `comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.\n\nPlease regen"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 2,
+        "raw_text_preview": "{\n  \"case_id\": \"case_09\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_completed_eligible_trade_in_estimate\",\n    \"secondary_constraint\": \"trade_in_estimate_disqualification_rate <= 12.0%\",\n"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_before": 2,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 2.\n\nErrors detected:\n1. Unknown or unverified `comparison_id` `comp_09_01` in `comparisons[0]`.\n2. Numerical mismatch in `"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_after": 0,
+        "raw_text_preview": "{\n  \"case_id\": \"case_09\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_completed_eligible_trade_in_estimate\",\n    \"secondary_constraint\": \"trade_in_estimate_disqualification_rate <= 12.0%\",\n"
+      }
+    ],
+    "last_errors": [
+      "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.",
+      "Unknown or unverified `comparison_id` `comp_09_01` in `comparisons[0]`.; Numerical mismatch in `decision_metrics[0]` (ad_38@scope_118): `spend_usd`=98.0 != DB spend 59.0.; Numerical mismatch in `decision_metrics[1]` (ad_38@scope_90): `spend_usd`=66.0 != DB spend 58.0."
+    ]
+  },
+  "elapsed_seconds": 54.57
+}

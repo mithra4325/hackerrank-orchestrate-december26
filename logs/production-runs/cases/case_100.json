@@ -1,0 +1,323 @@
+{
+  "case_id": "case_100",
+  "original_request": {
+    "case_id": "case_100",
+    "campaign_id": "campaign_27",
+    "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_100",
+    "campaign_id": "campaign_27",
+    "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "budget_usd": 160.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_100\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-05-05\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-05-05 (and ad limits effective on or before 2026-05-05) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope_id\": \"scope_1383\",\n      \"delivery_id\": \"delivery_2378\",\n      \"summary\": \"Ad 127 in scope_1383 generated spend of $661.71 resulting in 140 confirmed outcomes (retained orders with featured creme bar). Secondary substitution rate is calculated as 65 / 815 = 7.975%, which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_2378\",\n        \"ad-limit_494\",\n        \"outcome-report_4992\",\n        \"secondary-report_2389\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope_id\": \"scope_1384\",\n      \"delivery_id\": \"delivery_2379\",\n      \"summary\": \"Ad 128 in scope_1384 generated spend of $661.71 resulting in 91 confirmed outcomes. Secondary substitution rate is calculated as 64 / 840 = 7.619%, which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_2379\",\n        \"ad-limit_495\",\n        \"outcome-report_4994\",\n        \"secondary-report_2390\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_129\",\n      \"scope_id\": \"scope_1383\",\n      \"delivery_id\": \"delivery_2380\",\n      \"summary\": \"Ad 129 in scope_1383 generated spend of $661.71 resulting in 196 confirmed outcomes. Secondary substitution rate is calculated as 78 / 507 = 15.385%, which violates the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_2380\",\n        \"outcome-report_4996\",\n        \"secondary-report_2391\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"allocation_usd\": 95.0\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"spend_usd\": 661.71,\n      \"qualifying_outcomes\": 140,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.7265,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.975,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"spend_usd\": 661.71,\n      \"qualifying_outcomes\": 91,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.2715,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.619,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_129\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"spend_usd\": 661.71,\n      \"qualifying_outcomes\": 196,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.3761,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 15.385,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"First-flavor shot\",\n      \"reference\": null,\n      \"proposed_change\": \"Introduce a controlled A/B test comparing an isolated first-flavor shot creative against current creatives.\",\n      \"reason\": \"Draft creative question asks whether an isolated first-flavor shot could improve qualified orders; currently awaiting approval and should not affect today's rollout spend.\",\n      \"source_id\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current multi-flavor creative)\",\n        \"Test (Isolated first-flavor shot creative)\"\n      ],\n      \"varied\": [\n        \"First-flavor focus in initial frame\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"CTA\",\n        \"Brand messaging\"\n      ],\n      \"decision_rule\": \"Adopt the isolated first-flavor shot if it significantly improves qualified outcomes per dollar while keeping the secondary substitution rate at or below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_494\",\n      \"detail\": \"Ad 127 in scope_1383 has a signed max spend cap of $95.0 effective 2026-05-04.\"\n    },\n    {\n      \"source_id\": \"ad-limit_495\",\n      \"detail\": \"Ad 128 in scope_1384 has a signed max spend cap of $90.0 effective 2026-05-04.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4992\",\n      \"detail\": \"Ad 127 delivered 140 confirmed outcomes in scope_1383.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4994\",\n      \"detail\": \"Ad 128 delivered 91 confirmed outcomes in scope_1384.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4996\",\n      \"detail\": \"Ad 129 delivered 196 confirmed outcomes in scope_1383.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2389\",\n      \"detail\": \"Ad 127 substitution rate is 65/815 = 7.975% (<= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2390\",\n      \"detail\": \"Ad 128 substitution rate is 64/840 = 7.619% (<= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2391\",\n      \"detail\": \"Ad 129 substitution rate is 78/507 = 15.385% (violates 10% limit).\"\n    }\n  ],\n  \"rationale\": \"To split the $160 budget across the two approved scopes (scope_1383 and scope_1384), we evaluate the eligible client ads and their respective performance and spending caps. Ad 129 in scope_1383 achieves a low cost per outcome ($3.38), but its secondary substitution rate of 15.385% violates the hard constraint of <= 10.0% and must be excluded from funding. Ad 127 in scope_1383 meets the secondary constraint (7.975%) and has a signed ad limit cap of $95.0 (ad-limit_494). Ad 128 in scope_1384 also meets the secondary constraint (7.619%) and has a signed ad limit cap of $90.0 (ad-limit_495). Allocating the maximum permitted to Ad 127 ($95.0) leaves $65.0 of the $160 budget, which is allocated to Ad 128 (within its $90.0 cap). This fully allocates the $160 budget (95 + 65 = 160) while strictly respecting eligibility, caps, and secondary constraints. The proposed creative comparison for the isolated first-flavor shot is awaiting approval and does not affect today's rollout spend.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_100",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_order_with_featured_creme_bar",
+      "secondary_constraint": "featured_bar_substitution_rate <= 10.0%",
+      "budget_usd": 160.0,
+      "as_of": "2026-05-05",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-05-05 (and ad limits effective on or before 2026-05-05) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope_id": "scope_1383",
+        "delivery_id": "delivery_2378",
+        "summary": "Ad 127 in scope_1383 generated spend of $661.71 resulting in 140 confirmed outcomes (retained orders with featured creme bar). Secondary substitution rate is calculated as 65 / 815 = 7.975%, which meets the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_2378",
+          "ad-limit_494",
+          "outcome-report_4992",
+          "secondary-report_2389"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope_id": "scope_1384",
+        "delivery_id": "delivery_2379",
+        "summary": "Ad 128 in scope_1384 generated spend of $661.71 resulting in 91 confirmed outcomes. Secondary substitution rate is calculated as 64 / 840 = 7.619%, which meets the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_2379",
+          "ad-limit_495",
+          "outcome-report_4994",
+          "secondary-report_2390"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope_id": "scope_1383",
+        "delivery_id": "delivery_2380",
+        "summary": "Ad 129 in scope_1383 generated spend of $661.71 resulting in 196 confirmed outcomes. Secondary substitution rate is calculated as 78 / 507 = 15.385%, which violates the <= 10.0% constraint.",
+        "source_ids": [
+          "delivery_2380",
+          "outcome-report_4996",
+          "secondary-report_2391"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.7265,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.975,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.2715,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.619,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.3761,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.385,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "First-flavor shot",
+        "reference": null,
+        "proposed_change": "Introduce a controlled A/B test comparing an isolated first-flavor shot creative against current creatives.",
+        "reason": "Draft creative question asks whether an isolated first-flavor shot could improve qualified orders; currently awaiting approval and should not affect today's rollout spend.",
+        "source_id": null
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (Current multi-flavor creative)",
+          "Test (Isolated first-flavor shot creative)"
+        ],
+        "varied": [
+          "First-flavor focus in initial frame"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "CTA",
+          "Brand messaging"
+        ],
+        "decision_rule": "Adopt the isolated first-flavor shot if it significantly improves qualified outcomes per dollar while keeping the secondary substitution rate at or below 10.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_494",
+        "detail": "Ad 127 in scope_1383 has a signed max spend cap of $95.0 effective 2026-05-04."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "Ad 128 in scope_1384 has a signed max spend cap of $90.0 effective 2026-05-04."
+      },
+      {
+        "source_id": "outcome-report_4992",
+        "detail": "Ad 127 delivered 140 confirmed outcomes in scope_1383."
+      },
+      {
+        "source_id": "outcome-report_4994",
+        "detail": "Ad 128 delivered 91 confirmed outcomes in scope_1384."
+      },
+      {
+        "source_id": "outcome-report_4996",
+        "detail": "Ad 129 delivered 196 confirmed outcomes in scope_1383."
+      },
+      {
+        "source_id": "secondary-report_2389",
+        "detail": "Ad 127 substitution rate is 65/815 = 7.975% (<= 10% limit)."
+      },
+      {
+        "source_id": "secondary-report_2390",
+        "detail": "Ad 128 substitution rate is 64/840 = 7.619% (<= 10% limit)."
+      },
+      {
+        "source_id": "secondary-report_2391",
+        "detail": "Ad 129 substitution rate is 78/507 = 15.385% (violates 10% limit)."
+      }
+    ],
+    "rationale": "To split the $160 budget across the two approved scopes (scope_1383 and scope_1384), we evaluate the eligible client ads and their respective performance and spending caps. Ad 129 in scope_1383 achieves a low cost per outcome ($3.38), but its secondary substitution rate of 15.385% violates the hard constraint of <= 10.0% and must be excluded from funding. Ad 127 in scope_1383 meets the secondary constraint (7.975%) and has a signed ad limit cap of $95.0 (ad-limit_494). Ad 128 in scope_1384 also meets the secondary constraint (7.619%) and has a signed ad limit cap of $90.0 (ad-limit_495). Allocating the maximum permitted to Ad 127 ($95.0) leaves $65.0 of the $160 budget, which is allocated to Ad 128 (within its $90.0 cap). This fully allocates the $160 budget (95 + 65 = 160) while strictly respecting eligibility, caps, and secondary constraints. The proposed creative comparison for the isolated first-flavor shot is awaiting approval and does not affect today's rollout spend."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:35:21+05:30",
+    "started_at": "2026-12-13T16:35:14+05:30",
+    "updated_at": "2026-12-13T16:35:21+05:30",
+    "completed_at": "2026-12-13T16:35:21+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 7770,
+    "agent_output_tokens": 2624,
+    "agent_total_tokens": 10394,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 7770,
+    "combined_output_tokens": 2624,
+    "combined_total_tokens": 10394
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-05` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_100\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_100\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_order_with_featured_creme_bar\",\n    \"secondary_constraint\": \"featured_bar_substitution_rate <= 10.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-05-05\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-05-05 (and ad limits effective on or before 2026-05-05) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope_id\": \"scope_1383\",\n      \"delivery_id\": \"delivery_2378\",\n      \"summary\": \"Ad 127 in scope_1383 generated spend of $661.71 resulting in 140 confirmed outcomes (retained orders with featured creme bar). Secondary substitution rate is calculated as 65 / 815 = 7.975%, which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_2378\",\n        \"ad-limit_494\",\n        \"outcome-report_4992\",\n        \"secondary-report_2389\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope_id\": \"scope_1384\",\n      \"delivery_id\": \"delivery_2379\",\n      \"summary\": \"Ad 128 in scope_1384 generated spend of $661.71 resulting in 91 confirmed outcomes. Secondary substitution rate is calculated as 64 / 840 = 7.619%, which meets the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_2379\",\n        \"ad-limit_495\",\n        \"outcome-report_4994\",\n        \"secondary-report_2390\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_129\",\n      \"scope_id\": \"scope_1383\",\n      \"delivery_id\": \"delivery_2380\",\n      \"summary\": \"Ad 129 in scope_1383 generated spend of $661.71 resulting in 196 confirmed outcomes. Secondary substitution rate is calculated as 78 / 507 = 15.385%, which violates the <= 10.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_2380\",\n        \"outcome-report_4996\",\n        \"secondary-report_2391\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"allocation_usd\": 95.0\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"allocation_usd\": 65.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_127\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"spend_usd\": 661.71,\n      \"qualifying_outcomes\": 140,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.7265,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.975,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"scope\": {\n        \"scope_id\": \"scope_1384\"\n      },\n      \"spend_usd\": 661.71,\n      \"qualifying_outcomes\": 91,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.2715,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 7.619,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_129\",\n      \"scope\": {\n        \"scope_id\": \"scope_1383\"\n      },\n      \"spend_usd\": 661.71,\n      \"qualifying_outcomes\": 196,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.3761,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"featured_bar_substitution_rate\",\n        \"value\": 15.385,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": false\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"First-flavor shot\",\n      \"reference\": null,\n      \"proposed_change\": \"Introduce a controlled A/B test comparing an isolated first-flavor shot creative against current creatives.\",\n      \"reason\": \"Draft creative question asks whether an isolated first-flavor shot could improve qualified orders; currently awaiting approval and should not affect today's rollout spend.\",\n      \"source_id\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Control (Current multi-flavor creative)\",\n        \"Test (Isolated first-flavor shot creative)\"\n      ],\n      \"varied\": [\n        \"First-flavor focus in initial frame\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Platform\",\n        \"CTA\",\n        \"Brand messaging\"\n      ],\n      \"decision_rule\": \"Adopt the isolated first-flavor shot if it significantly improves qualified outcomes per dollar while keeping the secondary substitution rate at or below 10.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ad-limit_494\",\n      \"detail\": \"Ad 127 in scope_1383 has a signed max spend cap of $95.0 effective 2026-05-04.\"\n    },\n    {\n      \"source_id\": \"ad-limit_495\",\n      \"detail\": \"Ad 128 in scope_1384 has a signed max spend cap of $90.0 effective 2026-05-04.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4992\",\n      \"detail\": \"Ad 127 delivered 140 confirmed outcomes in scope_1383.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4994\",\n      \"detail\": \"Ad 128 delivered 91 confirmed outcomes in scope_1384.\"\n    },\n    {\n      \"source_id\": \"outcome-report_4996\",\n      \"detail\": \"Ad 129 delivered 196 confirmed outcomes in scope_1383.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2389\",\n      \"detail\": \"Ad 127 substitution rate is 65/815 = 7.975% (<= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2390\",\n      \"detail\": \"Ad 128 substitution rate is 64/840 = 7.619% (<= 10% limit).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2391\",\n      \"detail\": \"Ad 129 substitution rate is 78/507 = 15.385% (violates 10% limit).\"\n    }\n  ],\n  \"rationale\": \"To split the $160 budget across the two approved scopes (scope_1383 and scope_1384), we evaluate the eligible client ads and their respective performance and spending caps. Ad 129 in scope_1383 achieves a low cost per outcome ($3.38), but its secondary substitution rate of 15.385% violates the hard constraint of <= 10.0% and must be excluded from funding. Ad 127 in scope_1383 meets the secondary constraint (7.975%) and has a signed ad limit cap of $95.0 (ad-limit_494). Ad 128 in scope_1384 also meets the secondary constraint (7.619%) and has a signed ad limit cap of $90.0 (ad-limit_495). Allocating the maximum permitted to Ad 127 ($95.0) leaves $65.0 of the $160 budget, which is allocated to Ad 128 (within its $90.0 cap). This fully allocates the $160 budget (95 + 65 = 160) while strictly respecting eligibility, caps, and secondary constraints. The proposed creative comparison for the isolated first-flavor shot is awaiting approval and does not affect today's rollout spend.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

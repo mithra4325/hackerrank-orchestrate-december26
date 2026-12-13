@@ -1,0 +1,305 @@
+{
+  "case_id": "case_78",
+  "original_request": {
+    "case_id": "case_78",
+    "campaign_id": "campaign_20",
+    "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_78",
+    "campaign_id": "campaign_20",
+    "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": 125.0,
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_78\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-25\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-09-25 (and ad limits effective on or before 2026-09-25) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope_id\": \"scope_1104\",\n      \"delivery_id\": \"delivery_1992\",\n      \"summary\": \"Completed pilot arm (Arm 02) using ad_219 (media: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg). Achieved 93 confirmed retained eligible orders out of 399 orders placed, with 28 returns (7.02% return rate).\",\n      \"source_ids\": [\n        \"delivery_1992\",\n        \"ad-limit_927\",\n        \"outcome-report_5270\",\n        \"secondary-report_2056\",\n        \"ab-test_78\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope_id\": \"scope_1104\",\n      \"delivery_id\": \"delivery_1993\",\n      \"summary\": \"Completed pilot arm (Arm 01) using ad_218 (media: media/nike/air-monarch-work-3422506447952881.jpg). Achieved 69 confirmed retained eligible orders out of 322 orders placed, with 23 returns (7.14% return rate).\",\n      \"source_ids\": [\n        \"delivery_1993\",\n        \"ad-limit_928\",\n        \"outcome-report_5271\",\n        \"secondary-report_2057\",\n        \"ab-test_78\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"spend_usd\": 518.14,\n      \"qualifying_outcomes\": 93,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"spend_usd\": 518.14,\n      \"qualifying_outcomes\": 69,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.51,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"SKU presentation / colorway\",\n      \"reference\": \"ad-limit_927\",\n      \"proposed_change\": \"Maintain the white SKU display (ad_219, media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) as mandated by the signed trafficking handoff. Propose a follow-up test varying the CTA or secondary messaging copy while keeping the approved white upper and contrasting Swoosh visual fixed.\",\n      \"reason\": \"ad_219 outperformed ad_218 in confirmed retained eligible orders (93 vs 69) and lower cost per outcome ($5.57 vs $7.51) while complying with the secondary return rate constraint (<10%). The signed handoff designates the white SKU presentation as the approved standard for this placement.\",\n      \"source_id\": \"ad-limit_927\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Creative presentation and SKU variant (ad_218 all-black work shoe vs ad_219 white upper on/off field shoe)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience (scope_1104), placement, delivery dates, qualifying cohort, offer, and destination.\"\n      ],\n      \"finding\": \"Arm 02 (ad_219) outperformed Arm 01 (ad_218) by delivering 93 confirmed retained eligible orders versus 69, resulting in a lower cost per retained order ($5.57 vs $7.51). Both arms successfully met the secondary return rate constraint of <= 10% (7.02% and 7.14% respectively).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A (Control): ad_219 with standard CTA 'Shop Now'\",\n        \"Arm B (Variant): ad_219 with modified CTA 'See available sizes'\"\n      ],\n      \"varied\": [\n        \"Call to Action (CTA)\"\n      ],\n      \"held_fixed\": [\n        \"Approved white SKU creative presentation (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg), audience (scope_1104), platform, offer, and destination.\"\n      ],\n      \"decision_rule\": \"Fund the arm that achieves the lowest cost per retained eligible Air Monarch IV order while maintaining an eligible return rate <= 10.0% by the decision deadline.\",\n      \"estimated_cost_usd\": 125.0,\n      \"available_for_test_usd\": 270.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1992\",\n      \"detail\": \"Delivery data for ad_219 in scope_1104 showing spend of $518.14 and 1,211 clicks.\"\n    },\n    {\n      \"source_id\": \"delivery_1993\",\n      \"detail\": \"Delivery data for ad_218 in scope_1104 showing spend of $518.14 and 705 clicks.\"\n    },\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff effective 2026-09-24 specifying that the white SKU display (ad_219) is the only approved presentation for this placement.\"\n    },\n    {\n      \"source_id\": \"ad-limit_928\",\n      \"detail\": \"Ad limit for ad_218 effective 2026-09-24 noting the white SKU requirement.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Final attributed outcome report for delivery_1992 (ad_219) recording 93 retained eligible Air Monarch IV orders on 2026-09-25.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5271\",\n      \"detail\": \"Final attributed outcome report for delivery_1993 (ad_218) recording 69 retained eligible Air Monarch IV orders on 2026-09-25.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Return rate report for delivery_1992 showing 28 returns out of 399 orders (7.02%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2057\",\n      \"detail\": \"Return rate report for delivery_1993 showing 23 returns out of 322 orders (7.14%).\"\n    },\n    {\n      \"source_id\": \"ab-test_78\",\n      \"comparison_id\": \"ab-test_78\",\n      \"detail\": \"Account experiment export documenting the completed A/B comparison between ad_218 (arm_01) and ad_219 (arm_02).\"\n    }\n  ],\n  \"rationale\": \"Evaluation of completed test ab-test_78 confirms that ad_219 (Arm 02) outperformed ad_218 (Arm 01) under scope_1104, generating 93 confirmed retained eligible Air Monarch IV orders at a cost of $5.57 per outcome compared to ad_218's 69 confirmed orders at $7.51 per outcome. Both ads successfully met the secondary return rate constraint (<10% return rate). Furthermore, the signed trafficking handoff (ad-limit_927) explicitly mandates that the white SKU display (ad_219) is the only approved presentation for this retail inventory placement. Consequently, the entire $125.00 available budget is allocated to ad_219 on scope_1104 up to its verified spend limit, leaving $0.00 unallocated.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_78",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "retained_eligible_air_monarch_iv_order",
+      "secondary_constraint": "eligible_air_monarch_iv_return_rate <= 10.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-09-25",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-09-25 (and ad limits effective on or before 2026-09-25) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope_id": "scope_1104",
+        "delivery_id": "delivery_1992",
+        "summary": "Completed pilot arm (Arm 02) using ad_219 (media: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg). Achieved 93 confirmed retained eligible orders out of 399 orders placed, with 28 returns (7.02% return rate).",
+        "source_ids": [
+          "delivery_1992",
+          "ad-limit_927",
+          "outcome-report_5270",
+          "secondary-report_2056",
+          "ab-test_78"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope_id": "scope_1104",
+        "delivery_id": "delivery_1993",
+        "summary": "Completed pilot arm (Arm 01) using ad_218 (media: media/nike/air-monarch-work-3422506447952881.jpg). Achieved 69 confirmed retained eligible orders out of 322 orders placed, with 23 returns (7.14% return rate).",
+        "source_ids": [
+          "delivery_1993",
+          "ad-limit_928",
+          "outcome-report_5271",
+          "secondary-report_2057",
+          "ab-test_78"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD per retained eligible order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "USD per retained eligible order",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "SKU presentation / colorway",
+        "reference": "ad-limit_927",
+        "proposed_change": "Maintain the white SKU display (ad_219, media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) as mandated by the signed trafficking handoff. Propose a follow-up test varying the CTA or secondary messaging copy while keeping the approved white upper and contrasting Swoosh visual fixed.",
+        "reason": "ad_219 outperformed ad_218 in confirmed retained eligible orders (93 vs 69) and lower cost per outcome ($5.57 vs $7.51) while complying with the secondary return rate constraint (<10%). The signed handoff designates the white SKU presentation as the approved standard for this placement.",
+        "source_id": "ad-limit_927"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_78",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Creative presentation and SKU variant (ad_218 all-black work shoe vs ad_219 white upper on/off field shoe)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience (scope_1104), placement, delivery dates, qualifying cohort, offer, and destination."
+        ],
+        "finding": "Arm 02 (ad_219) outperformed Arm 01 (ad_218) by delivering 93 confirmed retained eligible orders versus 69, resulting in a lower cost per retained order ($5.57 vs $7.51). Both arms successfully met the secondary return rate constraint of <= 10% (7.02% and 7.14% respectively)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A (Control): ad_219 with standard CTA 'Shop Now'",
+          "Arm B (Variant): ad_219 with modified CTA 'See available sizes'"
+        ],
+        "varied": [
+          "Call to Action (CTA)"
+        ],
+        "held_fixed": [
+          "Approved white SKU creative presentation (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg), audience (scope_1104), platform, offer, and destination."
+        ],
+        "decision_rule": "Fund the arm that achieves the lowest cost per retained eligible Air Monarch IV order while maintaining an eligible return rate <= 10.0% by the decision deadline.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 270.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_1992",
+        "detail": "Delivery data for ad_219 in scope_1104 showing spend of $518.14 and 1,211 clicks."
+      },
+      {
+        "source_id": "delivery_1993",
+        "detail": "Delivery data for ad_218 in scope_1104 showing spend of $518.14 and 705 clicks."
+      },
+      {
+        "source_id": "ad-limit_927",
+        "detail": "Signed trafficking handoff effective 2026-09-24 specifying that the white SKU display (ad_219) is the only approved presentation for this placement."
+      },
+      {
+        "source_id": "ad-limit_928",
+        "detail": "Ad limit for ad_218 effective 2026-09-24 noting the white SKU requirement."
+      },
+      {
+        "source_id": "outcome-report_5270",
+        "detail": "Final attributed outcome report for delivery_1992 (ad_219) recording 93 retained eligible Air Monarch IV orders on 2026-09-25."
+      },
+      {
+        "source_id": "outcome-report_5271",
+        "detail": "Final attributed outcome report for delivery_1993 (ad_218) recording 69 retained eligible Air Monarch IV orders on 2026-09-25."
+      },
+      {
+        "source_id": "secondary-report_2056",
+        "detail": "Return rate report for delivery_1992 showing 28 returns out of 399 orders (7.02%)."
+      },
+      {
+        "source_id": "secondary-report_2057",
+        "detail": "Return rate report for delivery_1993 showing 23 returns out of 322 orders (7.14%)."
+      },
+      {
+        "source_id": "ab-test_78",
+        "comparison_id": "ab-test_78",
+        "detail": "Account experiment export documenting the completed A/B comparison between ad_218 (arm_01) and ad_219 (arm_02)."
+      }
+    ],
+    "rationale": "Evaluation of completed test ab-test_78 confirms that ad_219 (Arm 02) outperformed ad_218 (Arm 01) under scope_1104, generating 93 confirmed retained eligible Air Monarch IV orders at a cost of $5.57 per outcome compared to ad_218's 69 confirmed orders at $7.51 per outcome. Both ads successfully met the secondary return rate constraint (<10% return rate). Furthermore, the signed trafficking handoff (ad-limit_927) explicitly mandates that the white SKU display (ad_219) is the only approved presentation for this retail inventory placement. Consequently, the entire $125.00 available budget is allocated to ad_219 on scope_1104 up to its verified spend limit, leaving $0.00 unallocated."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:22:16+05:30",
+    "started_at": "2026-12-13T16:22:09+05:30",
+    "updated_at": "2026-12-13T16:22:16+05:30",
+    "completed_at": "2026-12-13T16:22:16+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 11036,
+    "agent_output_tokens": 2734,
+    "agent_total_tokens": 13770,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 11036,
+    "combined_output_tokens": 2734,
+    "combined_total_tokens": 13770
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-09-25` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_78\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"bud"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_78\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"retained_eligible_air_monarch_iv_order\",\n    \"secondary_constraint\": \"eligible_air_monarch_iv_return_rate <= 10.0%\",\n    \"budget_usd\": 125.0,\n    \"as_of\": \"2026-09-25\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-09-25 (and ad limits effective on or before 2026-09-25) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope_id\": \"scope_1104\",\n      \"delivery_id\": \"delivery_1992\",\n      \"summary\": \"Completed pilot arm (Arm 02) using ad_219 (media: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg). Achieved 93 confirmed retained eligible orders out of 399 orders placed, with 28 returns (7.02% return rate).\",\n      \"source_ids\": [\n        \"delivery_1992\",\n        \"ad-limit_927\",\n        \"outcome-report_5270\",\n        \"secondary-report_2056\",\n        \"ab-test_78\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope_id\": \"scope_1104\",\n      \"delivery_id\": \"delivery_1993\",\n      \"summary\": \"Completed pilot arm (Arm 01) using ad_218 (media: media/nike/air-monarch-work-3422506447952881.jpg). Achieved 69 confirmed retained eligible orders out of 322 orders placed, with 23 returns (7.14% return rate).\",\n      \"source_ids\": [\n        \"delivery_1993\",\n        \"ad-limit_928\",\n        \"outcome-report_5271\",\n        \"secondary-report_2057\",\n        \"ab-test_78\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"allocation_usd\": 125.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"spend_usd\": 518.14,\n      \"qualifying_outcomes\": 93,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.57,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.02,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope\": {\n        \"scope_id\": \"scope_1104\"\n      },\n      \"spend_usd\": 518.14,\n      \"qualifying_outcomes\": 69,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.51,\n        \"unit\": \"USD per retained eligible order\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"eligible_air_monarch_iv_return_rate\",\n        \"value\": 7.14,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_219\",\n      \"element\": \"SKU presentation / colorway\",\n      \"reference\": \"ad-limit_927\",\n      \"proposed_change\": \"Maintain the white SKU display (ad_219, media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) as mandated by the signed trafficking handoff. Propose a follow-up test varying the CTA or secondary messaging copy while keeping the approved white upper and contrasting Swoosh visual fixed.\",\n      \"reason\": \"ad_219 outperformed ad_218 in confirmed retained eligible orders (93 vs 69) and lower cost per outcome ($5.57 vs $7.51) while complying with the secondary return rate constraint (<10%). The signed handoff designates the white SKU presentation as the approved standard for this placement.\",\n      \"source_id\": \"ad-limit_927\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_78\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Creative presentation and SKU variant (ad_218 all-black work shoe vs ad_219 white upper on/off field shoe)\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience (scope_1104), placement, delivery dates, qualifying cohort, offer, and destination.\"\n      ],\n      \"finding\": \"Arm 02 (ad_219) outperformed Arm 01 (ad_218) by delivering 93 confirmed retained eligible orders versus 69, resulting in a lower cost per retained order ($5.57 vs $7.51). Both arms successfully met the secondary return rate constraint of <= 10% (7.02% and 7.14% respectively).\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A (Control): ad_219 with standard CTA 'Shop Now'\",\n        \"Arm B (Variant): ad_219 with modified CTA 'See available sizes'\"\n      ],\n      \"varied\": [\n        \"Call to Action (CTA)\"\n      ],\n      \"held_fixed\": [\n        \"Approved white SKU creative presentation (media/nike/air-monarch-on-and-off-field-1362780035846833.jpg), audience (scope_1104), platform, offer, and destination.\"\n      ],\n      \"decision_rule\": \"Fund the arm that achieves the lowest cost per retained eligible Air Monarch IV order while maintaining an eligible return rate <= 10.0% by the decision deadline.\",\n      \"estimated_cost_usd\": 125.0,\n      \"available_for_test_usd\": 270.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1992\",\n      \"detail\": \"Delivery data for ad_219 in scope_1104 showing spend of $518.14 and 1,211 clicks.\"\n    },\n    {\n      \"source_id\": \"delivery_1993\",\n      \"detail\": \"Delivery data for ad_218 in scope_1104 showing spend of $518.14 and 705 clicks.\"\n    },\n    {\n      \"source_id\": \"ad-limit_927\",\n      \"detail\": \"Signed trafficking handoff effective 2026-09-24 specifying that the white SKU display (ad_219) is the only approved presentation for this placement.\"\n    },\n    {\n      \"source_id\": \"ad-limit_928\",\n      \"detail\": \"Ad limit for ad_218 effective 2026-09-24 noting the white SKU requirement.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5270\",\n      \"detail\": \"Final attributed outcome report for delivery_1992 (ad_219) recording 93 retained eligible Air Monarch IV orders on 2026-09-25.\"\n    },\n    {\n      \"source_id\": \"outcome-report_5271\",\n      \"detail\": \"Final attributed outcome report for delivery_1993 (ad_218) recording 69 retained eligible Air Monarch IV orders on 2026-09-25.\"\n    },\n    {\n      \"source_id\": \"secondary-report_2056\",\n      \"detail\": \"Return rate report for delivery_1992 showing 28 returns out of 399 orders (7.02%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_2057\",\n      \"detail\": \"Return rate report for delivery_1993 showing 23 returns out of 322 orders (7.14%).\"\n    },\n    {\n      \"source_id\": \"ab-test_78\",\n      \"comparison_id\": \"ab-test_78\",\n      \"detail\": \"Account experiment export documenting the completed A/B comparison between ad_218 (arm_01) and ad_219 (arm_02).\"\n    }\n  ],\n  \"rationale\": \"Evaluation of completed test ab-test_78 confirms that ad_219 (Arm 02) outperformed ad_218 (Arm 01) under scope_1104, generating 93 confirmed retained eligible Air Monarch IV orders at a cost of $5.57 per outcome compared to ad_218's 69 confirmed orders at $7.51 per outcome. Both ads successfully met the secondary return rate constraint (<10% return rate). Furthermore, the signed trafficking handoff (ad-limit_927) explicitly mandates that the white SKU display (ad_219) is the only approved presentation for this retail inventory placement. Consequently, the entire $125.00 available budget is allocated to ad_219 on scope_1104 up to its verified spend limit, leaving $0.00 unallocated.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

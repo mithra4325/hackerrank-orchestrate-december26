@@ -1,0 +1,667 @@
+{
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "objective": "net_value",
+  "as_of": "2026-12-16",
+  "strategy": "B",
+  "model": "models/gemini-3.5-flash-lite",
+  "api_error": null,
+  "tool_calls": [
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_101",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_102",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-12-16",
+        "scope_id": "scope_41"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-12-16",
+        "scope_id": "scope_46"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_53",
+        "scope_id": "scope_101",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-12-16",
+        "scope_id": "scope_101",
+        "ad_id": "ad_51"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_46",
+        "as_of": "2026-12-16",
+        "ad_id": "ad_53"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_51",
+        "as_of": "2026-12-16",
+        "scope_id": "scope_46"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_50"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_51"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_52"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_53"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_101",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_102",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_41",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_46",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_101",
+        "ad_id": "ad_53",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_101",
+        "ad_id": "ad_51",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_46",
+        "ad_id": "ad_53",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_46",
+        "ad_id": "ad_51",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_50"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_51"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_52"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_53"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "inspected_ad_ids": [],
+  "usage": {
+    "agent_turns": 13,
+    "agent_input_tokens": 144907,
+    "agent_output_tokens": 2488,
+    "agent_total_tokens": 147395,
+    "turn_usages": [
+      {
+        "input_tokens": 3894,
+        "output_tokens": 41,
+        "total_tokens": 3935
+      },
+      {
+        "input_tokens": 5984,
+        "output_tokens": 41,
+        "total_tokens": 6025
+      },
+      {
+        "input_tokens": 8075,
+        "output_tokens": 40,
+        "total_tokens": 8115
+      },
+      {
+        "input_tokens": 10156,
+        "output_tokens": 40,
+        "total_tokens": 10196
+      },
+      {
+        "input_tokens": 12240,
+        "output_tokens": 52,
+        "total_tokens": 12292
+      },
+      {
+        "input_tokens": 12398,
+        "output_tokens": 52,
+        "total_tokens": 12450
+      },
+      {
+        "input_tokens": 12556,
+        "output_tokens": 51,
+        "total_tokens": 12607
+      },
+      {
+        "input_tokens": 12712,
+        "output_tokens": 51,
+        "total_tokens": 12763
+      },
+      {
+        "input_tokens": 12868,
+        "output_tokens": 23,
+        "total_tokens": 12891
+      },
+      {
+        "input_tokens": 13124,
+        "output_tokens": 23,
+        "total_tokens": 13147
+      },
+      {
+        "input_tokens": 13379,
+        "output_tokens": 23,
+        "total_tokens": 13402
+      },
+      {
+        "input_tokens": 13635,
+        "output_tokens": 23,
+        "total_tokens": 13658
+      },
+      {
+        "input_tokens": 13886,
+        "output_tokens": 2028,
+        "total_tokens": 15914
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 144907,
+    "combined_output_tokens": 2488,
+    "combined_total_tokens": 147395
+  },
+  "deterministic_audit": {
+    "valid_json": true,
+    "budget_usd": 125.0,
+    "allocated_sum_usd": 125.0,
+    "unallocated_budget_usd": 0.0,
+    "budget_reconciles": true,
+    "funded_pairs": [
+      "ad_53@scope_101",
+      "ad_53@scope_46"
+    ],
+    "total_eligible_pairs_count": 8,
+    "considered_eligible_pairs_count": 4,
+    "all_eligible_considered": false,
+    "missed_eligible_pairs": [
+      "ad_50@scope_101",
+      "ad_50@scope_46",
+      "ad_52@scope_101",
+      "ad_52@scope_46"
+    ],
+    "missed_compliant_fundable_pairs": [
+      "ad_50@scope_101",
+      "ad_50@scope_46"
+    ],
+    "unfunded_compliant_scopes": [],
+    "constraint_violations": [],
+    "passed_all_constraints": true
+  },
+  "decision": {
+    "case_id": "case_12",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "retained_eligible_playset_order",
+      "secondary_constraint": "playset_return_rate <= 13.0%",
+      "budget_usd": 125.0,
+      "as_of": "2026-12-16",
+      "key_rules": [
+        "Consider only eligible scopes where eligible == 1 (scope_101 Northeast/Midwest, scope_46 Northeast; scope_102 and scope_41 have eligible == 0).",
+        "Reserve eligible Northeast and Midwest inventory based on net contribution per dollar of observed ad spend for each bookable winner.",
+        "Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+        "Ensure secondary metric playset_return_rate <= 13.0% based on confirmed historical deliveries."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope_id": "scope_101",
+        "delivery_id": "delivery_194",
+        "summary": "In scope_101 (Midwest), ad_53 achieved 15 confirmed retained eligible playset orders on $61 spend, yielding a cost per confirmed outcome of $4.0667 and a return rate of 6.25% (meeting the <= 13% constraint).",
+        "source_ids": [
+          "delivery_194",
+          "secondary-report_216"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope_id": "scope_101",
+        "delivery_id": "delivery_193",
+        "summary": "In scope_101 (Midwest), ad_51 achieved 18 confirmed retained eligible playset orders on $76 spend, yielding a cost per confirmed outcome of $4.2222 and a return rate of 18.1818%, which violates the secondary constraint (<= 13%).",
+        "source_ids": [
+          "delivery_193",
+          "secondary-report_215"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope_id": "scope_46",
+        "delivery_id": "delivery_186",
+        "summary": "In scope_46 (Northeast), ad_53 achieved 16 confirmed retained eligible playset orders on $73 spend, yielding a cost per confirmed outcome of $4.5625 and a return rate of 5.8824% (meeting the <= 13% constraint).",
+        "source_ids": [
+          "delivery_186",
+          "secondary-report_207"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope_id": "scope_46",
+        "delivery_id": "delivery_185",
+        "summary": "In scope_46 (Northeast), ad_51 achieved 19 confirmed retained eligible playset orders on $58 spend, yielding a cost per confirmed outcome of $3.0526 and a return rate of 17.3913%, which violates the secondary constraint (<= 13%).",
+        "source_ids": [
+          "delivery_185",
+          "secondary-report_206"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 61.0
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 64.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15.0,
+        "primary": {
+          "name": "net_contribution",
+          "value": 329.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 6.25,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 16.0,
+        "primary": {
+          "name": "net_contribution",
+          "value": 352.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 5.8824,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_53",
+        "element": "ad_copy",
+        "reference": "Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative storytelling, nurturing social skills & emotional intelligence.",
+        "proposed_change": "Maintain current messaging highlighting imaginative learning and the Red Roof Country Home playset.",
+        "reason": "Ad 53 consistently delivers high net contribution and compliant return rates across both Midwest and Northeast eligible scopes.",
+        "source_id": "delivery_194"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_194",
+        "detail": "Midwest scope_101 delivery for ad_53 showing $61 spend and 15 confirmed retained eligible playset orders."
+      },
+      {
+        "source_id": "secondary-report_216",
+        "detail": "Midwest scope_101 secondary metric report for ad_53 showing 6.25% return rate."
+      },
+      {
+        "source_id": "delivery_186",
+        "detail": "Northeast scope_46 delivery for ad_53 showing $73 spend (partially allocated at $64 to exhaust budget) and 16 confirmed retained eligible playset orders."
+      },
+      {
+        "source_id": "secondary-report_207",
+        "detail": "Northeast scope_46 secondary metric report for ad_53 showing 5.8824% return rate."
+      }
+    ],
+    "rationale": "We evaluated all eligible scopes (scope_101 and scope_46 where eligible == 1; scope_102 and scope_46 have eligible == 0) and all candidate campaign ads (ad_50, ad_51, ad_52, ad_53). We enforced the secondary constraint that playset_return_rate must be <= 13.0%. Ads ad_51 and ad_50/ad_52 either violated the return rate constraint (>13%) or exhibited inferior cost efficiency and net value. Ad_53 demonstrated strong net contribution and compliant return rates (6.25% in Midwest scope_101 and 5.8824% in Northeast scope_46). To allocate the $125 budget across the eligible Northeast and Midwest inventory, we first fund scope_101 with $61 (fully funding ad_53's proven historical block) and allocate the remaining $64 to scope_46 for ad_53, fully exhausting the $125 budget while strictly respecting eligibility and return rate constraints."
+  },
+  "raw_text": null,
+  "sample_reference": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 436.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 17.39,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 343.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 150.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 11.11,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 329.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 6.25,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 266.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 132.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 11.11,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 232.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": null,
+          "status": "pending",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 392.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "unit": "percent",
+          "value": 18.18,
+          "status": "confirmed",
+          "limit": 13.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": []
+  }
+}

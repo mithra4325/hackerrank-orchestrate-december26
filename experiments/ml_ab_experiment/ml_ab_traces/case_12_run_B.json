@@ -1,0 +1,143 @@
+{
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "objective": "net_value",
+  "as_of": "2026-12-16",
+  "budget_usd": 125.0,
+  "condition": "B",
+  "ml_enabled": true,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 10003,
+  "ml_suggestions_supplied": [
+    {
+      "ad_id": "ad_51",
+      "scope_id": "scope_46",
+      "scope_summary": "Northeast/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_185",
+      "reference_delivery_date": "2026-12-03",
+      "evaluated_at_spend_usd": 58.0,
+      "predicted_confirmed_outcomes": 17.25,
+      "predicted_outcomes_per_usd": 0.2316,
+      "implied_cost_per_confirmed_outcome_usd": 3.36
+    },
+    {
+      "ad_id": "ad_52",
+      "scope_id": "scope_46",
+      "scope_summary": "Northeast/Facebook/facebook_feed",
+      "held_out_test_record": true,
+      "reference_delivery_id": "delivery_187",
+      "reference_delivery_date": "2026-12-05",
+      "evaluated_at_spend_usd": 80.0,
+      "predicted_confirmed_outcomes": 14.6,
+      "predicted_outcomes_per_usd": 0.203,
+      "implied_cost_per_confirmed_outcome_usd": 5.48
+    }
+  ],
+  "elapsed_seconds": 9.64,
+  "api_error": "GeminiApiError: Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_11"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_101",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_102",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_41",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_46",
+        "as_of": "2026-12-16",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_101",
+        "ad_id": "ad_53",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_101",
+        "ad_id": "ad_51",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_46",
+        "ad_id": "ad_53",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_46",
+        "ad_id": "ad_51",
+        "as_of": "2026-12-16"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 0,
+    "agent_input_tokens": 0,
+    "agent_output_tokens": 0,
+    "agent_total_tokens": 0,
+    "turn_usages": [],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 0,
+    "combined_output_tokens": 0,
+    "combined_total_tokens": 0
+  },
+  "raw_response": null,
+  "decision": null
+}

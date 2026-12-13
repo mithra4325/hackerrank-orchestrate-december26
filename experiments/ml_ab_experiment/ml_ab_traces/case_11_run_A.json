@@ -1,0 +1,377 @@
+{
+  "case_id": "case_11",
+  "campaign_id": "campaign_10",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-08-07",
+  "budget_usd": 200.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7402,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 95.71,
+  "api_error": null,
+  "parse_error": "Gemini returned an empty response.",
+  "retries": [
+    {
+      "attempt": 1,
+      "wait_seconds": 22.001836055,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20.001836055s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '20s'}]}}"
+    },
+    {
+      "attempt": 2,
+      "wait_seconds": 59.697487949,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 57.697487949s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}"
+    }
+  ],
+  "retries_count": 2,
+  "tool_calls": [
+    {
+      "name": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_17",
+        "as_of": "2026-08-07"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-08-07",
+        "scope_id": "scope_21"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_44",
+        "as_of": "2026-08-07"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_96",
+        "as_of": "2026-08-07"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_17",
+        "as_of": "2026-08-07",
+        "ad_id": "ad_46"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-08-07",
+        "scope_id": "scope_17",
+        "ad_id": "ad_47"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_48",
+        "scope_id": "scope_17",
+        "as_of": "2026-08-07"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-08-07",
+        "scope_id": "scope_17",
+        "ad_id": "ad_49"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-08-07",
+        "scope_id": "scope_96",
+        "ad_id": "ad_46"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_47",
+        "as_of": "2026-08-07",
+        "scope_id": "scope_96"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "ad_id": "ad_48",
+        "as_of": "2026-08-07"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "as_of": "2026-08-07",
+        "ad_id": "ad_49"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_46"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_47"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_48"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_10"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_17",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_21",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_44",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_96",
+        "as_of": "2026-08-07",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_17",
+        "ad_id": "ad_46",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_17",
+        "ad_id": "ad_47",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_17",
+        "ad_id": "ad_48",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_17",
+        "ad_id": "ad_49",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "ad_id": "ad_46",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "ad_id": "ad_47",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "ad_id": "ad_48",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_96",
+        "ad_id": "ad_49",
+        "as_of": "2026-08-07"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_46"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_47"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 16,
+    "agent_input_tokens": 180535,
+    "agent_output_tokens": 660,
+    "agent_total_tokens": 181195,
+    "turn_usages": [
+      {
+        "input_tokens": 3877,
+        "output_tokens": 23,
+        "total_tokens": 3900
+      },
+      {
+        "input_tokens": 4270,
+        "output_tokens": 40,
+        "total_tokens": 4310
+      },
+      {
+        "input_tokens": 6341,
+        "output_tokens": 40,
+        "total_tokens": 6381
+      },
+      {
+        "input_tokens": 8417,
+        "output_tokens": 40,
+        "total_tokens": 8457
+      },
+      {
+        "input_tokens": 10495,
+        "output_tokens": 40,
+        "total_tokens": 10535
+      },
+      {
+        "input_tokens": 12575,
+        "output_tokens": 51,
+        "total_tokens": 12626
+      },
+      {
+        "input_tokens": 12731,
+        "output_tokens": 51,
+        "total_tokens": 12782
+      },
+      {
+        "input_tokens": 12887,
+        "output_tokens": 51,
+        "total_tokens": 12938
+      },
+      {
+        "input_tokens": 13043,
+        "output_tokens": 51,
+        "total_tokens": 13094
+      },
+      {
+        "input_tokens": 13199,
+        "output_tokens": 51,
+        "total_tokens": 13250
+      },
+      {
+        "input_tokens": 13355,
+        "output_tokens": 51,
+        "total_tokens": 13406
+      },
+      {
+        "input_tokens": 13511,
+        "output_tokens": 51,
+        "total_tokens": 13562
+      },
+      {
+        "input_tokens": 13667,
+        "output_tokens": 51,
+        "total_tokens": 13718
+      },
+      {
+        "input_tokens": 13823,
+        "output_tokens": 23,
+        "total_tokens": 13846
+      },
+      {
+        "input_tokens": 14057,
+        "output_tokens": 23,
+        "total_tokens": 14080
+      },
+      {
+        "input_tokens": 14287,
+        "output_tokens": 23,
+        "total_tokens": 14310
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 180535,
+    "combined_output_tokens": 660,
+    "combined_total_tokens": 181195
+  },
+  "raw_response": "",
+  "decision": null
+}

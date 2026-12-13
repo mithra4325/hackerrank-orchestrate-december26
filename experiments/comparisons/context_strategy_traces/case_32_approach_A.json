@@ -1,0 +1,338 @@
+{
+  "case_id": "case_32",
+  "campaign_id": "campaign_22",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-07-12",
+  "strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "api_error": null,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "inspected_ad_ids": [],
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 6906,
+    "agent_output_tokens": 1981,
+    "agent_total_tokens": 8887,
+    "turn_usages": [
+      {
+        "input_tokens": 6906,
+        "output_tokens": 1981,
+        "total_tokens": 8887
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 6906,
+    "combined_output_tokens": 1981,
+    "combined_total_tokens": 8887
+  },
+  "deterministic_audit": {
+    "valid_json": true,
+    "budget_usd": 40.0,
+    "allocated_sum_usd": 40.0,
+    "unallocated_budget_usd": 0.0,
+    "budget_reconciles": true,
+    "funded_pairs": [
+      "ad_102@scope_123"
+    ],
+    "total_eligible_pairs_count": 2,
+    "considered_eligible_pairs_count": 2,
+    "all_eligible_considered": true,
+    "missed_eligible_pairs": [],
+    "missed_compliant_fundable_pairs": [],
+    "unfunded_compliant_scopes": [],
+    "constraint_violations": [],
+    "passed_all_constraints": true
+  },
+  "decision": {
+    "case_id": "case_32",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+      "secondary_constraint": "paid_pickup_cancellation_rate <= 8.0%",
+      "budget_usd": 40.0,
+      "as_of": "2026-07-12",
+      "key_rules": [
+        "Every dollar must be accounted for and sum to budget_usd.",
+        "Ground all findings in retrieved evidence.",
+        "Check secondary constraint limits against confirmed reports."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_123",
+        "delivery_id": "delivery_518",
+        "summary": "Ad 101 generated 12 fulfilled paid orders on $36 spend, resulting in a cost per confirmed outcome of $3.00, with a paid pickup cancellation rate of 3.0% (meeting the <= 8% limit).",
+        "source_ids": [
+          "delivery_518",
+          "outcome-report_1036",
+          "secondary-report_579"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope_id": "scope_123",
+        "delivery_id": "delivery_517",
+        "summary": "Ad 102 generated 18 fulfilled paid orders on $36 spend, resulting in a cost per confirmed outcome of $2.00, with a paid pickup cancellation rate of 2.0% (meeting the <= 8% limit).",
+        "source_ids": [
+          "delivery_517",
+          "outcome-report_1034",
+          "secondary-report_578"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "allocation_usd": 40.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 12.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 3.0,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 18.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 2.0,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "product image / framing",
+        "reference": "delivery_517",
+        "proposed_change": "Isolate the single-cup framing vs multi-cup composition in a structured A/B test",
+        "reason": "Ad 102 achieved a lower cost per fulfilled outcome ($2.00 vs $3.00), but the test simultaneously varied both cup composition and featured flavor, preventing causal attribution to the single-cup framing claim alone.",
+        "source_id": "ab-test_32"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_32",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "product image (cup composition and featured flavor)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_102 / delivery_517) achieved 18 fulfilled paid orders at $36 spend ($2.00 CPO) compared to Arm B (ad_101 / delivery_518) which achieved 12 fulfilled paid orders at $36 spend ($3.00 CPO)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Single-cup visual framing with Da Hong Pao oolong",
+          "Multi-cup visual framing with Da Hong Pao oolong"
+        ],
+        "varied": [
+          "cup composition framing (single-cup vs multi-cup) while holding featured flavor constant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption",
+          "spend"
+        ],
+        "decision_rule": "If single-cup framing achieves a lower cost per fulfilled paid featured tiramisu drink order while maintaining a paid pickup cancellation rate <= 8.0%, adopt single-cup framing for subsequent scaling."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_517",
+        "detail": "Delivery details for ad_102 showing $36 spend."
+      },
+      {
+        "source_id": "outcome-report_1034",
+        "detail": "Confirmed 18 fulfilled paid orders for delivery_517."
+      },
+      {
+        "source_id": "secondary-report_578",
+        "detail": "Confirmed 2.0% paid pickup cancellation rate for delivery_517."
+      },
+      {
+        "source_id": "delivery_518",
+        "detail": "Delivery details for ad_101 showing $36 spend."
+      },
+      {
+        "source_id": "outcome-report_1036",
+        "detail": "Confirmed 12 fulfilled paid orders for delivery_518."
+      },
+      {
+        "source_id": "secondary-report_579",
+        "detail": "Confirmed 3.0% paid pickup cancellation rate for delivery_518."
+      },
+      {
+        "source_id": "ab-test_32",
+        "ab_test_details": "A/B test details indicating multiple simultaneous changes between arms."
+      }
+    ],
+    "rationale": "Based on the finished A/B test evidence (ab-test_32), Ad 102 (delivery_517) delivered superior performance with 18 confirmed fulfilled paid orders at a cost of $36, yielding a cost per outcome of $2.00 and a paid pickup cancellation rate of 2.0% (well below the 8.0% limit). Ad 101 (delivery_518) yielded 12 confirmed fulfilled paid orders at $36 ($3.00 CPO) with a 3.0% cancellation rate. Therefore, Ad 102 is selected for the existing $40 budget allocation. Because the previous test varied both cup composition and featured flavor simultaneously, a follow-up test isolating cup framing while holding flavor constant is proposed."
+  },
+  "raw_text": null,
+  "sample_reference": {
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "allocation_usd": 40
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 2.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 3.0,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "cup count",
+        "proposed_change": "Make a two-cup version of the oolong still. Keep the drink, background, and caption.",
+        "reference": "The winning still shows one Da Hong Pao oolong cup."
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption",
+          "spend"
+        ],
+        "comparison_id": "ab-test_32",
+        "varied": [
+          "flavor",
+          "composition"
+        ],
+        "finding": "At $36 per arm, oolong had 18 fulfilled pickups at $2 each and 2% cancellations. Matcha had 12 at $3 each and 3% cancellations. Oolong’s 50% lift applies to the still as tested. Both the flavor and cup count changed."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Current one-cup oolong still (ad_102)",
+          "Matched two-cup oolong still"
+        ],
+        "varied": [
+          "Number of oolong cups shown"
+        ],
+        "held_fixed": [
+          "oolong flavor",
+          "caption",
+          "offer",
+          "Los Angeles pickup audience",
+          "placement",
+          "delivery dates",
+          "arm spend"
+        ],
+        "decision_rule": "Switch to two cups if cost per fulfilled pickup falls and paid pickup cancellations stay at or below 8%. Otherwise keep one cup."
+      }
+    ]
+  }
+}

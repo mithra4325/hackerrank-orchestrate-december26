@@ -1,0 +1,118 @@
+{
+  "run3": {
+    "attempted": 15,
+    "skipped_already_completed": 34,
+    "recovered_previously_failed": 1,
+    "completed": 15,
+    "failed": 0,
+    "round0_passes": 11,
+    "cases_requiring_regeneration": 4,
+    "regeneration_attempts": 5,
+    "regeneration_succeeded": 4,
+    "models_used": {
+      "models/gemini-3.5-flash-lite": 15
+    },
+    "tool_calls": 40,
+    "agent_turns": 64,
+    "multimodal_calls": 4,
+    "total_api_requests_excl_probe": 68,
+    "probe_tokens": {
+      "input_tokens": 11,
+      "output_tokens": 5,
+      "total_tokens": 16
+    },
+    "input_tokens": 606756,
+    "output_tokens": 52411,
+    "total_tokens": 659167,
+    "avg_tokens_per_attempted": 43944.47,
+    "avg_tokens_per_completed": 43944.47,
+    "validation_errors_by_cat": {
+      "evidence_or_metric_math": 11,
+      "schema_or_comparison": 1
+    },
+    "api_retries_by_cat": {
+      "rate_limit_or_quota_429": 2
+    }
+  },
+  "cumulative_49": {
+    "expected_cases_le_100": 49,
+    "completed": 49,
+    "failed": 0,
+    "pending": 451,
+    "round0_passes": 28,
+    "cases_requiring_regeneration": 21,
+    "regeneration_attempts": 23,
+    "regeneration_succeeded": 21,
+    "tool_calls": 94,
+    "agent_turns": 180,
+    "multimodal_calls": 15,
+    "total_api_requests_persisted": 195,
+    "input_tokens": 1799262,
+    "output_tokens": 170802,
+    "total_tokens": 1970064,
+    "avg_tokens_per_attempted": 40205.39,
+    "avg_tokens_per_completed": 40205.39,
+    "validation_errors_by_cat": {
+      "evidence_or_metric_math": 43,
+      "schema_or_comparison": 4,
+      "secondary_constraint": 1,
+      "other_validation": 1
+    },
+    "api_retries_by_cat": {
+      "service_unavailable_503": 26,
+      "rate_limit_or_quota_429": 5
+    },
+    "zero_allocation_cases": [
+      "case_58",
+      "case_80",
+      "case_87"
+    ],
+    "cases_with_warnings": []
+  },
+  "evaluator": {
+    "completed_schema_valid": 49,
+    "completed_constraints_valid": 49,
+    "completed_evidence_valid": 49,
+    "completed_objective_valid": 49,
+    "completed_overall_pass": 49,
+    "usage_by_model": {
+      "models/gemini-3.5-flash-lite": {
+        "cases_attributed": 46,
+        "agent_turns": 124,
+        "multimodal_calls": 7,
+        "input_tokens": 1194308,
+        "output_tokens": 158348,
+        "total_tokens": 1352656
+      },
+      "models/gemini-3.1-flash-lite": {
+        "cases_attributed": 3,
+        "agent_turns": 56,
+        "multimodal_calls": 8,
+        "input_tokens": 604954,
+        "output_tokens": 12454,
+        "total_tokens": 617408
+      }
+    },
+    "sample_37": {
+      "dataset": "sample_37",
+      "candidate_csv": "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\sample_output.csv",
+      "gold_csv": "C:\\Users\\mithr\\Downloads\\hackerrank-orchestrate-december26\\dataset\\sample_output.csv",
+      "csv_structural_valid": true,
+      "csv_parse_errors": [],
+      "total_cases": 37,
+      "present_rows": 37,
+      "schema_valid_count": 37,
+      "constraints_valid_count": 37,
+      "evidence_valid_count": 37,
+      "objective_valid_count": 37,
+      "overall_pass_count": 37,
+      "exact_gt_agreement_count": 37,
+      "mean_allocation_l1_usd": 0.0
+    }
+  },
+  "output_csv_verify": {
+    "rows": 49,
+    "unique_case_ids": 49,
+    "all_json_cells_valid": true
+  }
+}

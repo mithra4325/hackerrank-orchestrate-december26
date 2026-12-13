@@ -1,0 +1,311 @@
+{
+  "unit_and_integration": {
+    "tests_run": 15,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "test_names": [
+      "test_failure_injection_api_retry_and_model_fallback",
+      "test_failure_injection_fallback_exhaustion_fails_safely",
+      "test_failure_injection_tool_error_and_evidence_unavailable_safe_unalloc",
+      "test_integration_invalid_feedback_session_regeneration_passes",
+      "test_negative_missing_or_pending_represented_as_zero_rejected",
+      "test_regression_existing_agent_functions_untouched",
+      "test_tool_budget_tracking_and_cutoff",
+      "test_budget_boundaries_exact_within_and_beyond_tolerance",
+      "test_capacity_exact_minor_autocorrect_and_material_rejection",
+      "test_csv_validation_37_samples_and_corruptions",
+      "test_eligibility_negative_peer_ineligible_and_unknown",
+      "test_empty_allocations_and_zero_outcomes_rules",
+      "test_evidence_and_negative_cases",
+      "test_secondary_hard_constraint_and_objective_math",
+      "test_valid_baseline_and_normalizer"
+    ]
+  },
+  "gold_sample_output_csv_37": {
+    "valid": true,
+    "validated_rows": 37,
+    "failed_rows_count": 0
+  },
+  "live_gemini_sample_runs": {
+    "completed_count": 16,
+    "target_sample_pool": 37,
+    "stopped_early_by_user": true,
+    "passed_count": 12,
+    "failed_count": 4,
+    "first_try_passed": 0,
+    "passed_after_regeneration": 12,
+    "total_regenerations": 28,
+    "total_api_retries": 41,
+    "total_model_switches": 14,
+    "total_auto_corrections": 0,
+    "passing_subset_csv_validation": {
+      "valid": true,
+      "file_exists": true,
+      "csv_path": "code\\evaluation\\validation_sample_output.csv",
+      "header_errors": [],
+      "coverage_errors": [],
+      "row_errors": {},
+      "validated_rows": 12,
+      "failed_rows_count": 0
+    },
+    "per_case": [
+      {
+        "case_id": "case_01",
+        "status": "passed",
+        "model": "models/gemini-3.5-flash-lite",
+        "regenerations": 1,
+        "api_retries": 0,
+        "model_switches": 0,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 27116,
+        "first_round_errors": [
+          "`comparisons[0].held_fixed` must be an array of strings."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_02",
+        "status": "passed",
+        "model": "models/gemini-3.5-flash-lite",
+        "regenerations": 1,
+        "api_retries": 0,
+        "model_switches": 0,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 34610,
+        "first_round_errors": [
+          "`decision_metrics[0]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches requested objective `cost_per_outcome`.",
+          "`decision_metrics[1]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches requested objective `cost_per_outcome`."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_03",
+        "status": "passed",
+        "model": "models/gemini-3.5-flash-lite",
+        "regenerations": 1,
+        "api_retries": 1,
+        "model_switches": 0,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 37763,
+        "first_round_errors": [
+          "`decision_metrics[0]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[1]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[2]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[3]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[4]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_04",
+        "status": "passed",
+        "model": "models/gemini-3.5-flash-lite",
+        "regenerations": 1,
+        "api_retries": 1,
+        "model_switches": 0,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 47466,
+        "first_round_errors": [
+          "Scope cap exceeded on `scope_69` across ads (3 allocations): total $165.00 > scope `max_spend_usd`=$81.00 (excess $84.00).",
+          "Numerical mismatch in `decision_metrics[2]` (ad_12@scope_69): `spend_usd`=36.0 != DB spend 68.0."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_05",
+        "status": "passed",
+        "model": "models/gemini-3.5-flash-lite",
+        "regenerations": 2,
+        "api_retries": 0,
+        "model_switches": 0,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 76355,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_06",
+        "status": "passed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 1,
+        "api_retries": 2,
+        "model_switches": 1,
+        "tool_used": 10,
+        "auto_corrections": [],
+        "total_tokens": 180276,
+        "first_round_errors": [
+          "`decision_metrics[0]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatches requested objective `cost_per_outcome`.",
+          "`decision_metrics[1]` primary metric `cost_per_unique_confirmed_intended_guide_download` mismatches requested objective `cost_per_outcome`."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_07",
+        "status": "passed",
+        "model": "models/gemini-3.5-flash-lite",
+        "regenerations": 2,
+        "api_retries": 2,
+        "model_switches": 0,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 62420,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_08",
+        "status": "failed",
+        "model": "models/gemini-3.5-flash",
+        "regenerations": 2,
+        "api_retries": 5,
+        "model_switches": 3,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 0,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": "API failure (models/gemini-3.5-flash): Gemini API request failed (ServerError): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      },
+      {
+        "case_id": "case_09",
+        "status": "passed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 2,
+        "api_retries": 2,
+        "model_switches": 1,
+        "tool_used": 16,
+        "auto_corrections": [],
+        "total_tokens": 203612,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_10",
+        "status": "passed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 3,
+        "api_retries": 3,
+        "model_switches": 1,
+        "tool_used": 15,
+        "auto_corrections": [],
+        "total_tokens": 218729,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_11",
+        "status": "passed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 1,
+        "api_retries": 6,
+        "model_switches": 1,
+        "tool_used": 16,
+        "auto_corrections": [],
+        "total_tokens": 326411,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_12",
+        "status": "failed",
+        "model": "models/gemini-3.5-flash",
+        "regenerations": 2,
+        "api_retries": 6,
+        "model_switches": 3,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 0,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": "API failure (models/gemini-3.5-flash): Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h24m40.70406615s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '80680s'}]}}"
+      },
+      {
+        "case_id": "case_13",
+        "status": "failed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 3,
+        "api_retries": 4,
+        "model_switches": 1,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 0,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": "Response parse/schema error: Gemini returned an empty response."
+      },
+      {
+        "case_id": "case_14",
+        "status": "passed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 2,
+        "api_retries": 2,
+        "model_switches": 1,
+        "tool_used": 6,
+        "auto_corrections": [],
+        "total_tokens": 105300,
+        "first_round_errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_15",
+        "status": "passed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 2,
+        "api_retries": 3,
+        "model_switches": 1,
+        "tool_used": 15,
+        "auto_corrections": [],
+        "total_tokens": 343403,
+        "first_round_errors": [
+          "Response parse/schema error: Gemini returned an empty response."
+        ],
+        "error": null
+      },
+      {
+        "case_id": "case_16",
+        "status": "failed",
+        "model": "models/gemini-3.1-flash-lite",
+        "regenerations": 2,
+        "api_retries": 4,
+        "model_switches": 1,
+        "tool_used": 0,
+        "auto_corrections": [],
+        "total_tokens": 0,
+        "first_round_errors": [
+          "Scope cap exceeded on `scope_93` across ads (2 allocations): total $105.00 > scope `max_spend_usd`=$75.00 (excess $30.00).",
+          "Secondary hard constraint VIOLATED for `ad_68@scope_93`: `multipack_stock_cancellation_rate`=20.0% fails `<= 10.0%`.",
+          "Secondary hard constraint VIOLATED for `ad_67@scope_121`: `multipack_stock_cancellation_rate`=20.0% fails `<= 10.0%`.",
+          "Numerical mismatch in `decision_metrics[0]` (ad_68@scope_93): `spend_usd`=75.0 != DB spend 67.0.",
+          "Numerical mismatch in `decision_metrics[1]` (ad_67@scope_121): `spend_usd`=89.0 != DB spend 59.0.",
+          "Numerical mismatch in `decision_metrics[2]` (ad_69@scope_93): `spend_usd`=30.0 != DB spend 58.0."
+        ],
+        "error": "Response parse/schema error: Gemini returned an empty response."
+      }
+    ]
+  },
+  "repeated_run_consistency_tests": {
+    "executed": false,
+    "reason": "Stopped early per user instruction ('16 is enough stop') prior to reaching repeated-run stage."
+  }
+}

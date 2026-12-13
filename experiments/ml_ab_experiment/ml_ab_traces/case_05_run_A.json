@@ -1,0 +1,73 @@
+{
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-12-07",
+  "budget_usd": 182.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7754,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 24.17,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [
+    {
+      "attempt": 1,
+      "wait_seconds": 22.695625999,
+      "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20.695625999s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '20s'}]}}"
+    }
+  ],
+  "retries_count": 1,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 3968,
+    "agent_output_tokens": 267,
+    "agent_total_tokens": 4235,
+    "turn_usages": [
+      {
+        "input_tokens": 3968,
+        "output_tokens": 267,
+        "total_tokens": 4235
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 3968,
+    "combined_output_tokens": 267,
+    "combined_total_tokens": 4235
+  },
+  "raw_response": "{\n  \"case_id\": \"case_05\",\n  \"objective_interpretation\": {\n  \"primary_objective\": \"cost_per_outcome\",\n  \"success_event\": \"confirmed_eligible_gift_claim\",\n  \"secondary_constraint\": \"gift_claim_rejection_rate <= 11.0%\",\n  \"budget_usd\": 182.0,\n  \"as_of\": \"2026-12-07\",\n  \"key_rules\": [\n    \"Inspect all eligible client ads and scopes.\",\n    \"Verify spending limits, caps, and remaining capacity.\",\n    \"Ground every claim in retrieved tool evidence.\",\n    \"Ensure total allocations plus unallocated budget equals budget_usd.\"\n  ]\n  },\n  \"evidence_based_findings\": [],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 182.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [],\n  \"comparisons\": [],\n  \"evidence_refs\": [],\n  \"rationale\": \"All required tool calls and evidence retrieval must be fully executed and verified prior to formulating the final allocation.\"\n}",
+  "decision": {
+    "case_id": "case_05",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "confirmed_eligible_gift_claim",
+      "secondary_constraint": "gift_claim_rejection_rate <= 11.0%",
+      "budget_usd": 182.0,
+      "as_of": "2026-12-07",
+      "key_rules": [
+        "Inspect all eligible client ads and scopes.",
+        "Verify spending limits, caps, and remaining capacity.",
+        "Ground every claim in retrieved tool evidence.",
+        "Ensure total allocations plus unallocated budget equals budget_usd."
+      ]
+    },
+    "evidence_based_findings": [],
+    "allocations": [],
+    "unallocated_budget_usd": 182.0,
+    "decision_metrics": [],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [],
+    "rationale": "All required tool calls and evidence retrieval must be fully executed and verified prior to formulating the final allocation."
+  }
+}

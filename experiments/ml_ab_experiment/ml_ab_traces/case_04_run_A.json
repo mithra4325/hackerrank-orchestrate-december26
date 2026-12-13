@@ -1,0 +1,354 @@
+{
+  "case_id": "case_04",
+  "campaign_id": "campaign_03",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-05-26",
+  "budget_usd": 165.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7760,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 13.7,
+  "api_error": null,
+  "parse_error": "Gemini returned an empty response.",
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [
+    {
+      "name": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_04",
+        "as_of": "2026-05-26"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-05-26",
+        "scope_id": "scope_32"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_69",
+        "as_of": "2026-05-26"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-26",
+        "ad_id": "ad_12",
+        "scope_id": "scope_69"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "as_of": "2026-05-26",
+        "ad_id": "ad_13"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "ad_id": "ad_14",
+        "as_of": "2026-05-26"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "as_of": "2026-05-26",
+        "ad_id": "ad_15"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "as_of": "2026-05-26",
+        "scope_id": "scope_69",
+        "ad_id": "ad_16"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_12"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_13"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_14"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_15"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_16"
+      }
+    },
+    {
+      "name": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_04",
+        "as_of": "2026-05-26"
+      }
+    },
+    {
+      "name": "get_peer_benchmarks",
+      "args": {
+        "as_of": "2026-05-26",
+        "case_id": "case_04"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_03"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_04",
+        "as_of": "2026-05-26",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_32",
+        "as_of": "2026-05-26",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_69",
+        "as_of": "2026-05-26",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "ad_id": "ad_12",
+        "as_of": "2026-05-26"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "ad_id": "ad_13",
+        "as_of": "2026-05-26"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "ad_id": "ad_14",
+        "as_of": "2026-05-26"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "ad_id": "ad_15",
+        "as_of": "2026-05-26"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_69",
+        "ad_id": "ad_16",
+        "as_of": "2026-05-26"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_12"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_13"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_14"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_15"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_16"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_04",
+        "as_of": "2026-05-26"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 16,
+    "agent_input_tokens": 181322,
+    "agent_output_tokens": 596,
+    "agent_total_tokens": 181918,
+    "turn_usages": [
+      {
+        "input_tokens": 3959,
+        "output_tokens": 23,
+        "total_tokens": 3982
+      },
+      {
+        "input_tokens": 4529,
+        "output_tokens": 40,
+        "total_tokens": 4569
+      },
+      {
+        "input_tokens": 7044,
+        "output_tokens": 40,
+        "total_tokens": 7084
+      },
+      {
+        "input_tokens": 9567,
+        "output_tokens": 40,
+        "total_tokens": 9607
+      },
+      {
+        "input_tokens": 12089,
+        "output_tokens": 51,
+        "total_tokens": 12140
+      },
+      {
+        "input_tokens": 12245,
+        "output_tokens": 51,
+        "total_tokens": 12296
+      },
+      {
+        "input_tokens": 12401,
+        "output_tokens": 51,
+        "total_tokens": 12452
+      },
+      {
+        "input_tokens": 12557,
+        "output_tokens": 51,
+        "total_tokens": 12608
+      },
+      {
+        "input_tokens": 12713,
+        "output_tokens": 51,
+        "total_tokens": 12764
+      },
+      {
+        "input_tokens": 12869,
+        "output_tokens": 23,
+        "total_tokens": 12892
+      },
+      {
+        "input_tokens": 13010,
+        "output_tokens": 23,
+        "total_tokens": 13033
+      },
+      {
+        "input_tokens": 13235,
+        "output_tokens": 23,
+        "total_tokens": 13258
+      },
+      {
+        "input_tokens": 13465,
+        "output_tokens": 23,
+        "total_tokens": 13488
+      },
+      {
+        "input_tokens": 13694,
+        "output_tokens": 23,
+        "total_tokens": 13717
+      },
+      {
+        "input_tokens": 13928,
+        "output_tokens": 42,
+        "total_tokens": 13970
+      },
+      {
+        "input_tokens": 14017,
+        "output_tokens": 41,
+        "total_tokens": 14058
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 181322,
+    "combined_output_tokens": 596,
+    "combined_total_tokens": 181918
+  },
+  "raw_response": "",
+  "decision": null
+}

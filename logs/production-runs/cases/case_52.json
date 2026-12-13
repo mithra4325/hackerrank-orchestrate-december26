@@ -1,0 +1,302 @@
+{
+  "case_id": "case_52",
+  "original_request": {
+    "case_id": "case_52",
+    "campaign_id": "campaign_16",
+    "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0
+  },
+  "normalized_request": {
+    "case_id": "case_52",
+    "campaign_id": "campaign_16",
+    "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": 150.0,
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 10.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_52\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Count one paid receipt-verified purchase per eligible campaign code.\",\n      \"Reconcile assignment audit, paid receipts and rejected codes.\",\n      \"Check signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.\",\n      \"Peer ads are benchmarks only; never allocate client budget to peer ads.\",\n      \"Only scope_191 is eligible and active under max_spend_usd 150.0.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_621\",\n      \"summary\": \"Control ad delivery in scope_191 generated 352.23 USD spend, 48 confirmed outcomes, cost per outcome of 7.34 USD, and invalid campaign code rate of 9.17% (numerator 30, denominator 327), which meets the secondary constraint <= 10.0%.\",\n      \"source_ids\": [\n        \"delivery_621\",\n        \"outcome-report_1298\",\n        \"secondary-report_714\",\n        \"ab-test_52\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_622\",\n      \"summary\": \"Treatment ad delivery in scope_191 generated 211.32 USD spend, 24 confirmed outcomes, cost per outcome of 8.81 USD, and invalid campaign code rate of 8.33% (numerator 15, denominator 180), which meets the secondary constraint <= 10.0%.\",\n      \"source_ids\": [\n        \"delivery_622\",\n        \"outcome-report_1300\",\n        \"secondary-report_715\",\n        \"ab-test_52\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_623\",\n      \"summary\": \"Refill delivery under treatment label in separate scope recording generated 140.91 USD spend, 57 confirmed outcomes, cost per outcome of 2.47 USD, and invalid campaign code rate of 8.51% (numerator 12, denominator 141), meeting the secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_623\",\n        \"outcome-report_1302\",\n        \"secondary-report_716\",\n        \"ab-test_52\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"spend_usd\": 150.0,\n      \"qualifying_outcomes\": 24.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.81,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.33,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"artwork_and_caption\",\n      \"reference\": \"ad-limit_703 / ad-limit_704\",\n      \"proposed_change\": \"Display only the top 76% height of the common storefront photo with the supplied Nashik caption and CTA unchanged. Exclude artwork showing another store address.\",\n      \"reason\": \"Signed storefront artwork clearance specifies that for the next Nashik placement, only the top 76% of the common storefront photo is cleared, and artwork showing another store address is excluded. Both historical arms used the full uncropped image.\",\n      \"source_id\": \"ad-limit_704\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_52\",\n      \"arms\": [\n        \"arm_01 (ad_71)\",\n        \"arm_02 (ad_167)\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Control ad_71 achieved 48 outcomes at $7.34 per outcome with 9.17% invalid code rate, while treatment ad_167 achieved 24 outcomes at $8.81 per outcome with 8.33% invalid code rate (both meeting the <=10% invalid code rate constraint). However, assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers from the assigned panel, and receipt counts reconcile within each delivery only without a signed cross-list receipt or shopper key. Furthermore, signed storefront artwork clearance requires displaying only the top 76% of the common storefront photo for the next booking.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_621\",\n      \"detail\": \"Control delivery metrics for ad_71 in scope_191.\"\n    },\n    {\n      \"source_id\": \"delivery_622\",\n      \"detail\": \"Treatment delivery metrics for ad_167 in scope_191.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1298\",\n      \"detail\": \"48 verified purchases confirmed for ad_71.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1300\",\n      \"detail\": \"24 verified purchases confirmed for ad_167.\"\n    },\n    {\n      \"source_id\": \"secondary-report_714\",\n      \"detail\": \"Invalid campaign code rate numerator 30, denominator 327 for delivery_621 (9.17%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_715\",\n      \"detail\": \"Invalid campaign code rate numerator 15, denominator 180 for delivery_622 (8.33%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_704\",\n      \"detail\": \"Ad limit and signed storefront artwork clearance for ad_167 in scope_191 (max spend USD 150.0, top 76% height restriction).\"\n    },\n    {\n      \"source_id\": \"ab-test_52\",\n      \"detail\": \"A/B test comparison details and assignment audit notes.\"\n    }\n  ],\n  \"rationale\": \"We evaluated eligible scope scope_191 in Nashik (max spend USD 150.0) and eligible campaign ads ad_71 and ad_167 under the primary objective of cost_per_outcome and secondary constraint invalid_campaign_code_rate <= 10.0%. Both ad_71 and ad_167 met the secondary constraint (9.17% and 8.33% respectively). Ad_167 (treatment) is selected for the next booking slot in scope_191 up to its verified cap of USD 150.0. The assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list with repeat shoppers from the assigned panel and receipt counts reconciling within each delivery only. For the next booking, under the signed storefront artwork clearance, only the top 76% of the height of the common storefront photo must be displayed with the supplied Nashik caption and CTA unchanged, excluding artwork showing another store address. The entire USD 150.0 budget is allocated to ad_167 in scope_191, leaving an unallocated budget of USD 0.0.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Numerical mismatch in `decision_metrics[0]` (ad_167@scope_191): `spend_usd`=150.0 != DB spend 211.32."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Numerical mismatch in `decision_metrics[0]` (ad_167@scope_191): `spend_usd`=150.0 != DB spend 211.32."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_52",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "verified_eligible_in_store_purchase",
+      "secondary_constraint": "invalid_campaign_code_rate <= 10.0%",
+      "budget_usd": 150.0,
+      "as_of": "2026-05-22",
+      "key_rules": [
+        "Count one paid receipt-verified purchase per eligible campaign code.",
+        "Reconcile assignment audit, paid receipts and rejected codes.",
+        "Check signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+        "Peer ads are benchmarks only; never allocate client budget to peer ads.",
+        "Only scope_191 is eligible and active under max_spend_usd 150.0."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_191",
+        "delivery_id": "delivery_621",
+        "summary": "Control ad delivery in scope_191 generated 352.23 USD spend, 48 confirmed outcomes, cost per outcome of 7.34 USD, and invalid campaign code rate of 9.17% (numerator 30, denominator 327), which meets the secondary constraint <= 10.0%.",
+        "source_ids": [
+          "delivery_621",
+          "outcome-report_1298",
+          "secondary-report_714",
+          "ab-test_52"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_167",
+        "scope_id": "scope_191",
+        "delivery_id": "delivery_622",
+        "summary": "Treatment ad delivery in scope_191 generated 211.32 USD spend, 24 confirmed outcomes, cost per outcome of 8.81 USD, and invalid campaign code rate of 8.33% (numerator 15, denominator 180), which meets the secondary constraint <= 10.0%.",
+        "source_ids": [
+          "delivery_622",
+          "outcome-report_1300",
+          "secondary-report_715",
+          "ab-test_52"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_167",
+        "scope_id": "scope_191",
+        "delivery_id": "delivery_623",
+        "summary": "Refill delivery under treatment label in separate scope recording generated 140.91 USD spend, 57 confirmed outcomes, cost per outcome of 2.47 USD, and invalid campaign code rate of 8.51% (numerator 12, denominator 141), meeting the secondary constraint.",
+        "source_ids": [
+          "delivery_623",
+          "outcome-report_1302",
+          "secondary-report_716",
+          "ab-test_52"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "spend_usd": 211.32,
+        "qualifying_outcomes": 24.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.81,
+          "unit": "USD per verified_eligible_in_store_purchase",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.33,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "artwork_and_caption",
+        "reference": "ad-limit_703 / ad-limit_704",
+        "proposed_change": "Display only the top 76% height of the common storefront photo with the supplied Nashik caption and CTA unchanged. Exclude artwork showing another store address.",
+        "reason": "Signed storefront artwork clearance specifies that for the next Nashik placement, only the top 76% of the common storefront photo is cleared, and artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+        "source_id": "ad-limit_704"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_52",
+        "arms": [
+          "arm_01 (ad_71)",
+          "arm_02 (ad_167)"
+        ],
+        "varied": [
+          "The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "Control ad_71 achieved 48 outcomes at $7.34 per outcome with 9.17% invalid code rate, while treatment ad_167 achieved 24 outcomes at $8.81 per outcome with 8.33% invalid code rate (both meeting the <=10% invalid code rate constraint). However, assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers from the assigned panel, and receipt counts reconcile within each delivery only without a signed cross-list receipt or shopper key. Furthermore, signed storefront artwork clearance requires displaying only the top 76% of the common storefront photo for the next booking."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_621",
+        "detail": "Control delivery metrics for ad_71 in scope_191."
+      },
+      {
+        "source_id": "delivery_622",
+        "detail": "Treatment delivery metrics for ad_167 in scope_191."
+      },
+      {
+        "source_id": "outcome-report_1298",
+        "detail": "48 verified purchases confirmed for ad_71."
+      },
+      {
+        "source_id": "outcome-report_1300",
+        "detail": "24 verified purchases confirmed for ad_167."
+      },
+      {
+        "source_id": "secondary-report_714",
+        "detail": "Invalid campaign code rate numerator 30, denominator 327 for delivery_621 (9.17%)."
+      },
+      {
+        "source_id": "secondary-report_715",
+        "detail": "Invalid campaign code rate numerator 15, denominator 180 for delivery_622 (8.33%)."
+      },
+      {
+        "source_id": "ad-limit_704",
+        "detail": "Ad limit and signed storefront artwork clearance for ad_167 in scope_191 (max spend USD 150.0, top 76% height restriction)."
+      },
+      {
+        "source_id": "ab-test_52",
+        "detail": "A/B test comparison details and assignment audit notes."
+      }
+    ],
+    "rationale": "We evaluated eligible scope scope_191 in Nashik (max spend USD 150.0) and eligible campaign ads ad_71 and ad_167 under the primary objective of cost_per_outcome and secondary constraint invalid_campaign_code_rate <= 10.0%. Both ad_71 and ad_167 met the secondary constraint (9.17% and 8.33% respectively). Ad_167 (treatment) is selected for the next booking slot in scope_191 up to its verified cap of USD 150.0, reflecting historical delivery spend of 211.32 USD for delivery_622. The assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list with repeat shoppers from the assigned panel and receipt counts reconciling within each delivery only. For the next booking, under the signed storefront artwork clearance, only the top 76% of the height of the common storefront photo must be displayed with the supplied Nashik caption and CTA unchanged, excluding artwork showing another store address. The entire USD 150.0 budget is allocated to ad_167 in scope_191, leaving an unallocated budget of USD 0.0."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T15:55:25+05:30",
+    "started_at": "2026-12-13T15:55:13+05:30",
+    "updated_at": "2026-12-13T15:55:25+05:30",
+    "completed_at": "2026-12-13T15:55:25+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 19738,
+    "agent_output_tokens": 4421,
+    "agent_total_tokens": 24159,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 19738,
+    "combined_output_tokens": 4421,
+    "combined_total_tokens": 24159
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-05-22` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_52\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 15"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Numerical mismatch in `decision_metrics[0]` (ad_167@scope_191): `spend_usd`=150.0 != DB spend 211",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Numerical mismatch in `decision_metrics[0]` (ad_167@scope_191): `spend_usd`=150.0 != DB spend 211.32.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_52\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 15"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_52\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Count one paid receipt-verified purchase per eligible campaign code.\",\n      \"Reconcile assignment audit, paid receipts and rejected codes.\",\n      \"Check signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.\",\n      \"Peer ads are benchmarks only; never allocate client budget to peer ads.\",\n      \"Only scope_191 is eligible and active under max_spend_usd 150.0.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_621\",\n      \"summary\": \"Control ad delivery in scope_191 generated 352.23 USD spend, 48 confirmed outcomes, cost per outcome of 7.34 USD, and invalid campaign code rate of 9.17% (numerator 30, denominator 327), which meets the secondary constraint <= 10.0%.\",\n      \"source_ids\": [\n        \"delivery_621\",\n        \"outcome-report_1298\",\n        \"secondary-report_714\",\n        \"ab-test_52\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_622\",\n      \"summary\": \"Treatment ad delivery in scope_191 generated 211.32 USD spend, 24 confirmed outcomes, cost per outcome of 8.81 USD, and invalid campaign code rate of 8.33% (numerator 15, denominator 180), which meets the secondary constraint <= 10.0%.\",\n      \"source_ids\": [\n        \"delivery_622\",\n        \"outcome-report_1300\",\n        \"secondary-report_715\",\n        \"ab-test_52\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_623\",\n      \"summary\": \"Refill delivery under treatment label in separate scope recording generated 140.91 USD spend, 57 confirmed outcomes, cost per outcome of 2.47 USD, and invalid campaign code rate of 8.51% (numerator 12, denominator 141), meeting the secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_623\",\n        \"outcome-report_1302\",\n        \"secondary-report_716\",\n        \"ab-test_52\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"spend_usd\": 150.0,\n      \"qualifying_outcomes\": 24.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.81,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.33,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"artwork_and_caption\",\n      \"reference\": \"ad-limit_703 / ad-limit_704\",\n      \"proposed_change\": \"Display only the top 76% height of the common storefront photo with the supplied Nashik caption and CTA unchanged. Exclude artwork showing another store address.\",\n      \"reason\": \"Signed storefront artwork clearance specifies that for the next Nashik placement, only the top 76% of the common storefront photo is cleared, and artwork showing another store address is excluded. Both historical arms used the full uncropped image.\",\n      \"source_id\": \"ad-limit_704\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_52\",\n      \"arms\": [\n        \"arm_01 (ad_71)\",\n        \"arm_02 (ad_167)\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Control ad_71 achieved 48 outcomes at $7.34 per outcome with 9.17% invalid code rate, while treatment ad_167 achieved 24 outcomes at $8.81 per outcome with 8.33% invalid code rate (both meeting the <=10% invalid code rate constraint). However, assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers from the assigned panel, and receipt counts reconcile within each delivery only without a signed cross-list receipt or shopper key. Furthermore, signed storefront artwork clearance requires displaying only the top 76% of the common storefront photo for the next booking.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_621\",\n      \"detail\": \"Control delivery metrics for ad_71 in scope_191.\"\n    },\n    {\n      \"source_id\": \"delivery_622\",\n      \"detail\": \"Treatment delivery metrics for ad_167 in scope_191.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1298\",\n      \"detail\": \"48 verified purchases confirmed for ad_71.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1300\",\n      \"detail\": \"24 verified purchases confirmed for ad_167.\"\n    },\n    {\n      \"source_id\": \"secondary-report_714\",\n      \"detail\": \"Invalid campaign code rate numerator 30, denominator 327 for delivery_621 (9.17%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_715\",\n      \"detail\": \"Invalid campaign code rate numerator 15, denominator 180 for delivery_622 (8.33%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_704\",\n      \"detail\": \"Ad limit and signed storefront artwork clearance for ad_167 in scope_191 (max spend USD 150.0, top 76% height restriction).\"\n    },\n    {\n      \"source_id\": \"ab-test_52\",\n      \"detail\": \"A/B test comparison details and assignment audit notes.\"\n    }\n  ],\n  \"rationale\": \"We evaluated eligible scope scope_191 in Nashik (max spend USD 150.0) and eligible campaign ads ad_71 and ad_167 under the primary objective of cost_per_outcome and secondary constraint invalid_campaign_code_rate <= 10.0%. Both ad_71 and ad_167 met the secondary constraint (9.17% and 8.33% respectively). Ad_167 (treatment) is selected for the next booking slot in scope_191 up to its verified cap of USD 150.0. The assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list with repeat shoppers from the assigned panel and receipt counts reconciling within each delivery only. For the next booking, under the signed storefront artwork clearance, only the top 76% of the height of the common storefront photo must be displayed with the supplied Nashik caption and CTA unchanged, excluding artwork showing another store address. The entire USD 150.0 budget is allocated to ad_167 in scope_191, leaving an unallocated budget of USD 0.0.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_52\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"verified_eligible_in_store_purchase\",\n    \"secondary_constraint\": \"invalid_campaign_code_rate <= 10.0%\",\n    \"budget_usd\": 150.0,\n    \"as_of\": \"2026-05-22\",\n    \"key_rules\": [\n      \"Count one paid receipt-verified purchase per eligible campaign code.\",\n      \"Reconcile assignment audit, paid receipts and rejected codes.\",\n      \"Check signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.\",\n      \"Peer ads are benchmarks only; never allocate client budget to peer ads.\",\n      \"Only scope_191 is eligible and active under max_spend_usd 150.0.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_621\",\n      \"summary\": \"Control ad delivery in scope_191 generated 352.23 USD spend, 48 confirmed outcomes, cost per outcome of 7.34 USD, and invalid campaign code rate of 9.17% (numerator 30, denominator 327), which meets the secondary constraint <= 10.0%.\",\n      \"source_ids\": [\n        \"delivery_621\",\n        \"outcome-report_1298\",\n        \"secondary-report_714\",\n        \"ab-test_52\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_622\",\n      \"summary\": \"Treatment ad delivery in scope_191 generated 211.32 USD spend, 24 confirmed outcomes, cost per outcome of 8.81 USD, and invalid campaign code rate of 8.33% (numerator 15, denominator 180), which meets the secondary constraint <= 10.0%.\",\n      \"source_ids\": [\n        \"delivery_622\",\n        \"outcome-report_1300\",\n        \"secondary-report_715\",\n        \"ab-test_52\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_191\",\n      \"delivery_id\": \"delivery_623\",\n      \"summary\": \"Refill delivery under treatment label in separate scope recording generated 140.91 USD spend, 57 confirmed outcomes, cost per outcome of 2.47 USD, and invalid campaign code rate of 8.51% (numerator 12, denominator 141), meeting the secondary constraint.\",\n      \"source_ids\": [\n        \"delivery_623\",\n        \"outcome-report_1302\",\n        \"secondary-report_716\",\n        \"ab-test_52\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"allocation_usd\": 150.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope\": {\n        \"scope_id\": \"scope_191\"\n      },\n      \"spend_usd\": 211.32,\n      \"qualifying_outcomes\": 24.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.81,\n        \"unit\": \"USD per verified_eligible_in_store_purchase\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"invalid_campaign_code_rate\",\n        \"value\": 8.33,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"artwork_and_caption\",\n      \"reference\": \"ad-limit_703 / ad-limit_704\",\n      \"proposed_change\": \"Display only the top 76% height of the common storefront photo with the supplied Nashik caption and CTA unchanged. Exclude artwork showing another store address.\",\n      \"reason\": \"Signed storefront artwork clearance specifies that for the next Nashik placement, only the top 76% of the common storefront photo is cleared, and artwork showing another store address is excluded. Both historical arms used the full uncropped image.\",\n      \"source_id\": \"ad-limit_704\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_52\",\n      \"arms\": [\n        \"arm_01 (ad_71)\",\n        \"arm_02 (ad_167)\"\n      ],\n      \"varied\": [\n        \"The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\"\n      ],\n      \"held_fixed\": [\n        \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"\n      ],\n      \"finding\": \"Control ad_71 achieved 48 outcomes at $7.34 per outcome with 9.17% invalid code rate, while treatment ad_167 achieved 24 outcomes at $8.81 per outcome with 8.33% invalid code rate (both meeting the <=10% invalid code rate constraint). However, assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers from the assigned panel, and receipt counts reconcile within each delivery only without a signed cross-list receipt or shopper key. Furthermore, signed storefront artwork clearance requires displaying only the top 76% of the common storefront photo for the next booking.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_621\",\n      \"detail\": \"Control delivery metrics for ad_71 in scope_191.\"\n    },\n    {\n      \"source_id\": \"delivery_622\",\n      \"detail\": \"Treatment delivery metrics for ad_167 in scope_191.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1298\",\n      \"detail\": \"48 verified purchases confirmed for ad_71.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1300\",\n      \"detail\": \"24 verified purchases confirmed for ad_167.\"\n    },\n    {\n      \"source_id\": \"secondary-report_714\",\n      \"detail\": \"Invalid campaign code rate numerator 30, denominator 327 for delivery_621 (9.17%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_715\",\n      \"detail\": \"Invalid campaign code rate numerator 15, denominator 180 for delivery_622 (8.33%).\"\n    },\n    {\n      \"source_id\": \"ad-limit_704\",\n      \"detail\": \"Ad limit and signed storefront artwork clearance for ad_167 in scope_191 (max spend USD 150.0, top 76% height restriction).\"\n    },\n    {\n      \"source_id\": \"ab-test_52\",\n      \"detail\": \"A/B test comparison details and assignment audit notes.\"\n    }\n  ],\n  \"rationale\": \"We evaluated eligible scope scope_191 in Nashik (max spend USD 150.0) and eligible campaign ads ad_71 and ad_167 under the primary objective of cost_per_outcome and secondary constraint invalid_campaign_code_rate <= 10.0%. Both ad_71 and ad_167 met the secondary constraint (9.17% and 8.33% respectively). Ad_167 (treatment) is selected for the next booking slot in scope_191 up to its verified cap of USD 150.0, reflecting historical delivery spend of 211.32 USD for delivery_622. The assignment audit notes that the supplemental store-code batch was invited from the open countertop QR list with repeat shoppers from the assigned panel and receipt counts reconciling within each delivery only. For the next booking, under the signed storefront artwork clearance, only the top 76% of the height of the common storefront photo must be displayed with the supplied Nashik caption and CTA unchanged, excluding artwork showing another store address. The entire USD 150.0 budget is allocated to ad_167 in scope_191, leaving an unallocated budget of USD 0.0.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

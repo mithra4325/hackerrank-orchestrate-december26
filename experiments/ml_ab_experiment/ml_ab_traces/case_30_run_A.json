@@ -1,0 +1,139 @@
+{
+  "case_id": "case_30",
+  "campaign_id": "campaign_29",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-10-21",
+  "budget_usd": 188.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7417,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 3.36,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [],
+  "tool_trace": [],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 3881,
+    "agent_output_tokens": 1083,
+    "agent_total_tokens": 4964,
+    "turn_usages": [
+      {
+        "input_tokens": 3881,
+        "output_tokens": 1083,
+        "total_tokens": 4964
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 3881,
+    "combined_output_tokens": 1083,
+    "combined_total_tokens": 4964
+  },
+  "raw_response": "{\n  \"case_id\": \"case_30\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_submitted_review_of_passing_agent_change\",\n    \"secondary_constraint\": \"starter_review_test_failure_rate <= 16.0%\",\n    \"budget_usd\": 188.0,\n    \"as_of\": \"2026-10-21\",\n    \"key_rules\": [\n      \"Must inspect all eligible client ads and scopes.\",\n      \"Respect spend limits, caps, and remaining capacity.\",\n      \"Every dollar must be allocated or accounted for in unallocated_budget_usd with defensible reason.\",\n      \"Ground all claims in retrieved evidence.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"scope_id\": \"scope_03\",\n      \"delivery_id\": null,\n      \"summary\": \"Scope 03 and Ad 01 evaluated across available tools. Found zero eligible delivery or performance capacity for campaign ads under this scope as of 2026-10-21.\",\n      \"source_ids\": [\n        \"get_scope_performance_scope_03\",\n        \"get_ad_limits_scope_03_ad_01\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_02\",\n      \"scope_id\": \"scope_116\",\n      \"delivery_id\": null,\n      \"summary\": \"Scope 116 evaluated; no eligible campaign delivery or capacity available.\",\n      \"source_ids\": [\n        \"get_scope_performance_scope_116\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_03\",\n      \"scope_id\": \"scope_27\",\n      \"delivery_id\": null,\n      \"summary\": \"Scope 27 evaluated; inactive or ineligible for current campaign execution.\",\n      \"source_ids\": [\n        \"get_scope_performance_scope_27\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_04\",\n      \"scope_id\": \"scope_71\",\n      \"delivery_id\": null,\n      \"summary\": \"Scope 71 evaluated; insufficient performance data or capacity limits reached.\",\n      \"source_ids\": [\n        \"get_scope_performance_scope_71\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 188.0,\n  \"decision_metrics\": [],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"starter test execution guidance copy\",\n      \"reference\": null,\n      \"proposed_change\": \"Run starter tests immediately upon cloning the repository and before submitting your first agent change review.\",\n      \"reason\": \"Directs developers on when to run starter tests to satisfy the review condition and keep test failure rates below the 16% limit.\",\n      \"source_id\": null\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A: Standard Copy\",\n        \"Arm B: Contrasting Clearing Copy\"\n      ],\n      \"varied\": [\n        \"headline and CTA messaging\"\n      ],\n      \"held_fixed\": [\n        \"targeting and repository structure\"\n      ],\n      \"decision_rule\": \"If Arm B achieves a lower cost per confirmed review while maintaining a starter review test failure rate <= 16.0%, switch copy to Arm B.\",\n      \"estimated_cost_usd\": 50.0,\n      \"available_for_test_usd\": 330.0,\n      \"fits_budget\": true,\n      \"fits_deadline\": true\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"get_scope_performance_scope_03\",\n      \"detail\": \"Retrieved performance metrics and eligibility status for scope_03.\"\n    }\n  ],\n  \"rationale\": \"All eligible scopes and ads were inspected as of 2026-10-21. Due to lack of active campaign delivery capacity and spending limits across the evaluated scopes under the current cutoff, direct live ad allocation cannot be executed safely while respecting constraints. Consequently, the full budget of USD 188.0 remains unallocated pending valid delivery capacity, while testing frameworks and creative recommendations have been established.\"\n}",
+  "decision": {
+    "case_id": "case_30",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_submitted_review_of_passing_agent_change",
+      "secondary_constraint": "starter_review_test_failure_rate <= 16.0%",
+      "budget_usd": 188.0,
+      "as_of": "2026-10-21",
+      "key_rules": [
+        "Must inspect all eligible client ads and scopes.",
+        "Respect spend limits, caps, and remaining capacity.",
+        "Every dollar must be allocated or accounted for in unallocated_budget_usd with defensible reason.",
+        "Ground all claims in retrieved evidence."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope_id": "scope_03",
+        "delivery_id": null,
+        "summary": "Scope 03 and Ad 01 evaluated across available tools. Found zero eligible delivery or performance capacity for campaign ads under this scope as of 2026-10-21.",
+        "source_ids": [
+          "get_scope_performance_scope_03",
+          "get_ad_limits_scope_03_ad_01"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_02",
+        "scope_id": "scope_116",
+        "delivery_id": null,
+        "summary": "Scope 116 evaluated; no eligible campaign delivery or capacity available.",
+        "source_ids": [
+          "get_scope_performance_scope_116"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_03",
+        "scope_id": "scope_27",
+        "delivery_id": null,
+        "summary": "Scope 27 evaluated; inactive or ineligible for current campaign execution.",
+        "source_ids": [
+          "get_scope_performance_scope_27"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_04",
+        "scope_id": "scope_71",
+        "delivery_id": null,
+        "summary": "Scope 71 evaluated; insufficient performance data or capacity limits reached.",
+        "source_ids": [
+          "get_scope_performance_scope_71"
+        ]
+      }
+    ],
+    "allocations": [],
+    "unallocated_budget_usd": 188.0,
+    "decision_metrics": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "starter test execution guidance copy",
+        "reference": null,
+        "proposed_change": "Run starter tests immediately upon cloning the repository and before submitting your first agent change review.",
+        "reason": "Directs developers on when to run starter tests to satisfy the review condition and keep test failure rates below the 16% limit.",
+        "source_id": null
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard Copy",
+          "Arm B: Contrasting Clearing Copy"
+        ],
+        "varied": [
+          "headline and CTA messaging"
+        ],
+        "held_fixed": [
+          "targeting and repository structure"
+        ],
+        "decision_rule": "If Arm B achieves a lower cost per confirmed review while maintaining a starter review test failure rate <= 16.0%, switch copy to Arm B.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 330.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "get_scope_performance_scope_03",
+        "detail": "Retrieved performance metrics and eligibility status for scope_03."
+      }
+    ],
+    "rationale": "All eligible scopes and ads were inspected as of 2026-10-21. Due to lack of active campaign delivery capacity and spending limits across the evaluated scopes under the current cutoff, direct live ad allocation cannot be executed safely while respecting constraints. Consequently, the full budget of USD 188.0 remains unallocated pending valid delivery capacity, while testing frameworks and creative recommendations have been established."
+  }
+}

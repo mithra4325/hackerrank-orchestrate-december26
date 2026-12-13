@@ -1,0 +1,345 @@
+{
+  "status": "passed",
+  "case_id": "case_03",
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_03",
+    "objective_interpretation": {
+      "primary_objective": "max_confirmed_outcomes",
+      "success_event": "net_fulfilled_featured_apple_unit",
+      "secondary_constraint": "late_gift_fulfillment_rate <= 6.0%",
+      "budget_usd": 185.0,
+      "as_of": "2026-12-11",
+      "key_rules": [
+        "Target has a Chicago holiday pickup slot open in scope_76 with max spend $73.0.",
+        "The Chicago creative with the most eligible fulfilled units is ad_06 (delivery_36: 15 net fulfilled units), which logged late orders (numerator: 1, denominator: 24, rate: 4.17%).",
+        "Under the limit of 6.0% late fulfillment rate, for denominator 24, the maximum number of late orders (numerator) that can be tolerated is 1 (since 1/24 = 4.17% <= 6.0%, whereas 2/24 = 8.33% > 6.0%).",
+        "Twin Cities scope_115 has max_spend_usd = 0.0, so the remaining budget after booking Chicago ($73.0) is 185.0 - 73.0 = 112.0 unallocated.",
+        "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope_id": "scope_76",
+        "delivery_id": "delivery_36",
+        "summary": "Ad 06 in Chicago (scope_76) delivered 15 net fulfilled units (outcome-report_72) out of 42 ordered (outcome-report_71), with a secondary late gift fulfillment rate of 4.17% (numerator 1, denominator 24, secondary-report_40), which meets the <= 6.0% limit.",
+        "source_ids": [
+          "delivery_36",
+          "outcome-report_71",
+          "outcome-report_72",
+          "secondary-report_40"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_08",
+        "scope_id": "scope_76",
+        "delivery_id": "delivery_35",
+        "summary": "Ad 08 in Chicago (scope_76) delivered 19 net fulfilled units (outcome-report_70) out of 38 ordered (outcome-report_69), with a secondary late gift fulfillment rate of 17.39% (numerator 4, denominator 23, secondary-report_39), violating the <= 6.0% limit.",
+        "source_ids": [
+          "delivery_35",
+          "outcome-report_69",
+          "outcome-report_70",
+          "secondary-report_39"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope_id": "scope_76",
+        "delivery_id": "delivery_38",
+        "summary": "Ad 09 in Chicago (scope_76) delivered 9 net fulfilled units (outcome-report_76) out of 53 ordered (outcome-report_75), with a late gift fulfillment rate of 10.0% (numerator 1, denominator 10, secondary-report_43), violating the <= 6.0% limit.",
+        "source_ids": [
+          "delivery_38",
+          "outcome-report_75",
+          "outcome-report_76",
+          "secondary-report_43"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope_id": "scope_76",
+        "delivery_id": "delivery_37",
+        "summary": "Ad 11 in Chicago (scope_76) delivered 13 net fulfilled units (outcome-report_74) out of 44 ordered (outcome-report_73), with secondary reporting pending/unsettled as of as_of (secondary-report_41).",
+        "source_ids": [
+          "delivery_37",
+          "outcome-report_73",
+          "outcome-report_74",
+          "secondary-report_41"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_07",
+        "scope_id": "scope_76",
+        "delivery_id": "delivery_39",
+        "summary": "Ad 07 in Chicago (scope_76) delivered 5 net fulfilled units (outcome-report_78) out of 52 ordered (outcome-report_77), with a late gift fulfillment rate of 16.67% (numerator 1, denominator 6, secondary-report_44), violating the <= 6.0% limit.",
+        "source_ids": [
+          "delivery_39",
+          "outcome-report_77",
+          "outcome-report_78",
+          "secondary-report_44"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 112.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 15.0,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 15.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_08",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 19.0,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 19.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 17.39,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 9.0,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 9.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 13.0,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 13.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_07",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 5.0,
+        "primary": {
+          "name": "confirmed_outcomes",
+          "value": 5.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_06",
+        "element": "Pickup Availability Messaging",
+        "reference": "ad_06",
+        "proposed_change": "Highlight real-time pickup slot availability and ZIP code fulfillment times for featured Apple items.",
+        "reason": "Ad 06 achieved the highest eligible fulfilled units (15 units) while maintaining compliance with the secondary late fulfillment constraint (4.17% <= 6.0%).",
+        "source_id": "delivery_36"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_36",
+        "detail": "Delivery of ad_06 in Chicago scope_76 on 2026-11-29."
+      },
+      {
+        "source_id": "outcome-report_72",
+        "detail": "Net fulfilled featured Apple units for delivery_36 is 15."
+      },
+      {
+        "source_id": "secondary-report_40",
+        "detail": "Late gift fulfillment rate numerator is 1, denominator is 24 (4.17%), which is within the <= 6.0% limit."
+      },
+      {
+        "source_id": "scope_76",
+        "detail": "Chicago scope has a max spend limit of USD 73.0."
+      },
+      {
+        "source_id": "scope_115",
+        "detail": "Twin Cities scope has a max spend limit of USD 0.0."
+      }
+    ],
+    "rationale": "The request asks to analyze Target's Chicago holiday pickup slot open in scope_76, identify the Chicago creative with the most eligible fulfilled units that also logged late orders, determine the largest number of late orders its reviewed cohort could tolerate under the 6.0% limit, book the slot ($73.0 max spend), and account for the Twin Cities balance (scope_115 max spend is $0.0, leaving $112.0 unallocated from the $185.0 budget). Examining Chicago delivery history for ad variants shows ad_06 (delivery_36) logged 15 net fulfilled units and 1 late order out of 24 (4.17% late rate), which satisfies the <= 6.0% secondary constraint. Under a 6.0% limit with a cohort denominator of 24, the maximum number of late orders tolerable is 1 (since 1/24 = 4.17% <= 6.0%, and 2/24 = 8.33% > 6.0%). Ad 08, Ad 09, and Ad 07 violated the late fulfillment rate constraint (>6%), while Ad 11 has pending/unsettled secondary reporting as of 2026-12-11. Therefore, ad_06 in Chicago scope_76 is funded to its maximum spend limit of $73.0. Twin Cities scope_115 has a max spend of $0.0 and cannot be funded. The remaining budget of $112.0 is unallocated due to spending restrictions and secondary constraint violations on other eligible variants."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 0,
+    "remaining": 16
+  },
+  "tool_trace": [],
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 31594,
+    "agent_output_tokens": 6169,
+    "agent_total_tokens": 37763,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 31594,
+    "combined_output_tokens": 6169,
+    "combined_total_tokens": 37763
+  },
+  "recovery": {
+    "case_id": "case_03",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite"
+    ],
+    "model_switches": [],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "regeneration_attempts": 1,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`decision_metrics[0]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[1]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[2]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[3]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.",
+          "`decision_metrics[4]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-11` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_03\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"net_fulfilled_featured_apple_unit\",\n    \"secondary_constraint\": \"late_gift_fulfillment_rate <= 6.0%\",\n    \"budget_usd\":"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested obj"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_03\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"max_confirmed_outcomes\",\n    \"success_event\": \"net_fulfilled_featured_apple_unit\",\n    \"secondary_constraint\": \"late_gift_fulfillment_rate <= 6.0%\",\n    \"budget_usd\":"
+      }
+    ],
+    "last_errors": [
+      "`decision_metrics[0]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.; `decision_metrics[1]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.; `decision_metrics[2]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.; `decision_metrics[3]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`.; `decision_metrics[4]` primary metric `net_fulfilled_featured_apple_unit` mismatches requested objective `max_confirmed_outcomes`."
+    ]
+  },
+  "elapsed_seconds": 25.86
+}

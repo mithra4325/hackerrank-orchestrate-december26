@@ -1,0 +1,325 @@
+{
+  "status": "passed",
+  "case_id": "case_05",
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_05",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "confirmed_eligible_gift_claim",
+      "secondary_constraint": "gift_claim_rejection_rate <= 11.0",
+      "budget_usd": 182.0,
+      "as_of": "2026-12-07",
+      "key_rules": [
+        "Every dollar must be accounted for: sum(allocations.allocation_usd) + unallocated_budget_usd MUST equal budget_usd (182.0).",
+        "Turn confirmed gift claims into claims per $100 of observed ad spend for the two selected placements (Greater London scope_88 and West Midlands scope_117).",
+        "Respect secondary constraint (gift_claim_rejection_rate <= 11.0%) and scope max spend caps (scope_88 cap: $74.0, scope_117 cap: $87.0).",
+        "Only allocate budget to eligible scopes with eligible client ads where evidence supports compliance."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_18",
+        "scope_id": "scope_88",
+        "delivery_id": "delivery_68",
+        "summary": "Observed spend: $71.0, confirmed gift claims: 17, rejection rate: 1 / 18 = 5.56% (meets <= 11%). Cost per confirmed claim: $71.0 / 17 = $4.18. Claims per $100 of observed ad spend: (17 / 71) * 100 = 23.94 claims per $100.",
+        "source_ids": [
+          "delivery_68",
+          "outcome-report_136",
+          "secondary-report_76"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope_id": "scope_117",
+        "delivery_id": "delivery_78",
+        "summary": "Observed spend: $68.0, confirmed gift claims: 17, rejection rate: 1 / 18 = 5.56% (meets <= 11%). Cost per confirmed claim: $68.0 / 17 = $4.00. Claims per $100 of observed ad spend: (17 / 68) * 100 = 25.00 claims per $100.",
+        "source_ids": [
+          "delivery_78",
+          "outcome-report_156",
+          "secondary-report_87"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_19",
+        "scope_id": "scope_88",
+        "delivery_id": "delivery_65",
+        "summary": "Observed spend: $73.0, confirmed claims: 24, rejection rate: 6 / 30 = 20.0% (violates secondary constraint <= 11.0%).",
+        "source_ids": [
+          "delivery_65",
+          "outcome-report_130",
+          "secondary-report_72"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope_id": "scope_88",
+        "delivery_id": "delivery_66",
+        "summary": "Observed spend: $77.0, confirmed claims: 22, rejection rate: 1 / 23 = 4.35% (meets <= 11%). Cost per confirmed claim: $77.0 / 22 = $3.50. Claims per $100 of observed ad spend: (22 / 77) * 100 = 28.57 claims per $100.",
+        "source_ids": [
+          "delivery_66",
+          "outcome-report_132",
+          "secondary-report_73"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope_id": "scope_117",
+        "delivery_id": "delivery_75",
+        "summary": "Observed spend: $67.0, confirmed claims: 26, rejection rate: 6 / 32 = 18.75% (violates secondary constraint <= 11.0%).",
+        "source_ids": [
+          "delivery_75",
+          "outcome-report_150",
+          "secondary-report_83"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 87.0
+      }
+    ],
+    "unallocated_budget_usd": 21.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "Call-to-Action and Video Messaging",
+        "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+        "proposed_change": "Maintain ad_23 for Greater London (scope_88) as it achieved the lowest confirmed cost per outcome ($3.50) and 28.57 claims per $100 of ad spend while maintaining a low rejection rate (4.35%).",
+        "reason": "Ad 23 demonstrated superior efficiency and compliance in Greater London.",
+        "source_id": "delivery_66"
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "element": "Call-to-Action and Ad Copy",
+        "reference": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+        "proposed_change": "Deploy ad_18 in West Midlands (scope_117) up to the cap ($87.0) to capture 25.00 claims per $100 of ad spend while keeping rejection rate at 5.56%.",
+        "reason": "Ad 18 is the most compliant and efficient qualifying ad option in West Midlands that meets the <= 11% secondary rejection limit.",
+        "source_id": "delivery_78"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_23 in scope_88",
+          "ad_19 in scope_88",
+          "ad_18 in scope_117",
+          "ad_75 in scope_117"
+        ],
+        "varied": [
+          "Ad creative variants and geographical scopes"
+        ],
+        "held_fixed": [
+          "Campaign objective and tracking window"
+        ],
+        "finding": "Ad 23 in Greater London (scope_88) achieved $3.50 per confirmed claim (28.57 claims per $100 spend) with a 4.35% rejection rate. Ad 18 in West Midlands (scope_117) achieved $4.00 per confirmed claim (25.00 claims per $100 spend) with a 5.56% rejection rate. Other variants (e.g., ad_19 in scope_88 and ad_23 in scope_117) violated the secondary rejection rate limit (>11%).",
+        "decision_rule": "Select ads that achieve the lowest confirmed cost per outcome while keeping rejection rates at or below 11.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_66",
+        "detail": "Observed spend $77.0, 22 confirmed claims for ad_23 in scope_88."
+      },
+      {
+        "source_id": "secondary-report_73",
+        "detail": "Rejection rate for delivery_66 is 1 / 23 = 4.35% (meets <= 11%)."
+      },
+      {
+        "source_id": "delivery_78",
+        "detail": "Observed spend $68.0, 17 confirmed claims for ad_18 in scope_117."
+      },
+      {
+        "source_id": "secondary-report_87",
+        "detail": "Rejection rate for delivery_78 is 1 / 18 = 5.56% (meets <= 11%)."
+      },
+      {
+        "source_id": "delivery_65",
+        "detail": "Ad 19 in scope_88 rejection rate is 20.0% (violates secondary constraint)."
+      },
+      {
+        "source_id": "delivery_75",
+        "detail": "Ad 23 in scope_117 rejection rate is 18.75% (violates secondary constraint)."
+      }
+    ],
+    "rationale": "We evaluated all eligible client ads across the two eligible scopes (scope_88 in Greater London and scope_117 in West Midlands). For Greater London (scope_88, max spend cap $74.0), ad_23 achieved 28.57 confirmed claims per $100 of ad spend ($3.50 cost per confirmed claim) with a 4.35% rejection rate, fully complying with the secondary constraint (<= 11.0%). For West Midlands (scope_117, max spend cap $87.0), ad_18 achieved 25.00 confirmed claims per $100 of ad spend ($4.00 cost per confirmed claim) with a 5.56% rejection rate, also complying with the secondary constraint. Other variants in these scopes (such as ad_19 in scope_88 and ad_23 in scope_117) failed the secondary gift claim rejection rate limit (> 11%). Allocating maximum allowable spend to our two selected compliant placements uses $74.0 + $87.0 = $161.0. The remaining $21.0 of the $182.0 budget is left unallocated due to binding placement spending caps and secondary constraint rejections on alternative ads."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 0,
+    "remaining": 16
+  },
+  "tool_trace": [],
+  "usage": {
+    "agent_turns": 3,
+    "agent_input_tokens": 67448,
+    "agent_output_tokens": 8907,
+    "agent_total_tokens": 76355,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 67448,
+    "combined_output_tokens": 8907,
+    "combined_total_tokens": 76355
+  },
+  "recovery": {
+    "case_id": "case_05",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite"
+    ],
+    "model_switches": [],
+    "api_retries": [],
+    "regeneration_attempts": 2,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": false,
+        "errors": [
+          "`decision_metrics[0]` primary metric `cost_per_confirmed_eligible_gift_claim` mismatches requested objective `cost_per_outcome`.",
+          "`decision_metrics[1]` primary metric `cost_per_confirmed_eligible_gift_claim` mismatches requested objective `cost_per_outcome`.",
+          "Unknown or unverified `comparison_id` `comparison_case_05_analysis` in `comparisons[0]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 2,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-12-07` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_05\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"gift_claim_rejection_rate <= 11.0\",\n    \"budget_usd\": 182.0,\n   "
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.\n\nPlease rege"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_05\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"gift_claim_rejection_rate <= 11.0\",\n    \"budget_usd\": 182.0,\n   "
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` primary metric `cost_per_confirmed_eligible_gift_claim` mismatches requeste"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_05\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_gift_claim\",\n    \"secondary_constraint\": \"gift_claim_rejection_rate <= 11.0\",\n    \"budget_usd\": 182.0,\n   "
+      }
+    ],
+    "last_errors": [
+      "`comparisons[0].comparison_id` must be a non-empty string when status == 'analyzed'.",
+      "`decision_metrics[0]` primary metric `cost_per_confirmed_eligible_gift_claim` mismatches requested objective `cost_per_outcome`.; `decision_metrics[1]` primary metric `cost_per_confirmed_eligible_gift_claim` mismatches requested objective `cost_per_outcome`.; Unknown or unverified `comparison_id` `comparison_case_05_analysis` in `comparisons[0]`."
+    ]
+  },
+  "elapsed_seconds": 20.68
+}

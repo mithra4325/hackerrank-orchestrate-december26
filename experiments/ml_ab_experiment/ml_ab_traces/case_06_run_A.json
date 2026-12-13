@@ -1,0 +1,545 @@
+{
+  "case_id": "case_06",
+  "campaign_id": "campaign_05",
+  "objective": "cost_per_outcome",
+  "as_of": "2026-02-04",
+  "budget_usd": 160.0,
+  "condition": "A",
+  "ml_enabled": false,
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "Approach B (Minimal Initial Context)",
+  "max_tool_calls": 16,
+  "prompt_chars": 7688,
+  "ml_suggestions_supplied": [],
+  "elapsed_seconds": 19.1,
+  "api_error": null,
+  "parse_error": null,
+  "retries": [],
+  "retries_count": 0,
+  "tool_calls": [
+    {
+      "name": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_10",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_104",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "name": "get_scope_performance",
+      "args": {
+        "as_of": "2026-02-04",
+        "scope_id": "scope_91"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_24",
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_27",
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_104",
+        "ad_id": "ad_24",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "name": "get_ad_limits",
+      "args": {
+        "ad_id": "ad_27",
+        "as_of": "2026-02-04",
+        "scope_id": "scope_104"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_24"
+      }
+    },
+    {
+      "name": "get_creative_details",
+      "args": {
+        "ad_id": "ad_27"
+      }
+    },
+    {
+      "name": "get_ab_test_evidence",
+      "args": {
+        "as_of": "2026-02-04",
+        "case_id": "case_06"
+      }
+    },
+    {
+      "name": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_06",
+        "as_of": "2026-02-04"
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_05"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_02",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_10",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_104",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_91",
+        "as_of": "2026-02-04",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_02",
+        "ad_id": "ad_24",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_02",
+        "ad_id": "ad_27",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_104",
+        "ad_id": "ad_24",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_104",
+        "ad_id": "ad_27",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_24"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_27"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ab_test_evidence",
+      "args": {
+        "case_id": "case_06",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {
+        "case_id": "case_06",
+        "as_of": "2026-02-04"
+      },
+      "has_error": false
+    }
+  ],
+  "inspect_creative_used": false,
+  "usage": {
+    "agent_turns": 14,
+    "agent_input_tokens": 153474,
+    "agent_output_tokens": 3487,
+    "agent_total_tokens": 156961,
+    "turn_usages": [
+      {
+        "input_tokens": 3940,
+        "output_tokens": 23,
+        "total_tokens": 3963
+      },
+      {
+        "input_tokens": 4467,
+        "output_tokens": 40,
+        "total_tokens": 4507
+      },
+      {
+        "input_tokens": 6492,
+        "output_tokens": 40,
+        "total_tokens": 6532
+      },
+      {
+        "input_tokens": 8531,
+        "output_tokens": 41,
+        "total_tokens": 8572
+      },
+      {
+        "input_tokens": 10565,
+        "output_tokens": 40,
+        "total_tokens": 10605
+      },
+      {
+        "input_tokens": 12609,
+        "output_tokens": 51,
+        "total_tokens": 12660
+      },
+      {
+        "input_tokens": 12765,
+        "output_tokens": 51,
+        "total_tokens": 12816
+      },
+      {
+        "input_tokens": 12921,
+        "output_tokens": 52,
+        "total_tokens": 12973
+      },
+      {
+        "input_tokens": 13079,
+        "output_tokens": 52,
+        "total_tokens": 13131
+      },
+      {
+        "input_tokens": 13237,
+        "output_tokens": 23,
+        "total_tokens": 13260
+      },
+      {
+        "input_tokens": 13467,
+        "output_tokens": 23,
+        "total_tokens": 13490
+      },
+      {
+        "input_tokens": 13706,
+        "output_tokens": 42,
+        "total_tokens": 13748
+      },
+      {
+        "input_tokens": 13795,
+        "output_tokens": 41,
+        "total_tokens": 13836
+      },
+      {
+        "input_tokens": 13900,
+        "output_tokens": 2968,
+        "total_tokens": 16868
+      }
+    ],
+    "multimodal_calls": 0,
+    "multimodal_input_tokens": 0,
+    "multimodal_output_tokens": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 153474,
+    "combined_output_tokens": 3487,
+    "combined_total_tokens": 156961
+  },
+  "raw_response": "{\n  \"case_id\": \"case_06\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_intended_guide_download\",\n    \"secondary_constraint\": \"guide_delivery_failure_rate <= 7.0%\",\n    \"budget_usd\": 160.0,\n    \"as_of\": \"2026-02-04\",\n    \"key_rules\": [\n      \"Divide ad spend by confirmed downloads from the same reporting cohort.\",\n      \"Credit one download per eligible person when delivery of the guide advertised to them is confirmed within 48 hours.\",\n      \"Enforce market-level caps and secondary failure rate limits.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_02\",\n      \"delivery_id\": \"delivery_85\",\n      \"summary\": \"In US mobile (scope_02), ad_24 generated 20 confirmed downloads from 38 form submissions with spend of $56.00 (cost per confirmed outcome $2.80). However, the guide delivery failure rate was 20.0% (5 failed out of 25 deliveries, reported on 2026-02-01), which violates the secondary limit of <= 7.0%.\",\n      \"source_ids\": [\n        \"scope_02\",\n        \"delivery_85\",\n        \"outcome-report_169\",\n        \"outcome-report_170\",\n        \"secondary-report_94\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope_id\": \"scope_02\",\n      \"delivery_id\": \"delivery_86\",\n      \"summary\": \"In US mobile (scope_02), ad_27 generated 18 confirmed downloads from 30 form submissions with spend of $51.00 (cost per confirmed outcome $2.83). The guide delivery failure rate was 5.2632% (1 failed out of 19 deliveries, reported on 2026-01-30), which fully complies with the secondary limit of <= 7.0%.\",\n      \"source_ids\": [\n        \"scope_02\",\n        \"delivery_86\",\n        \"outcome-report_171\",\n        \"outcome-report_172\",\n        \"secondary-report_95\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_104\",\n      \"delivery_id\": \"delivery_95\",\n      \"summary\": \"In Canada mobile (scope_104), ad_24 had a pending secondary metric status as of 2026-02-04 (settles on 2026-02-05) and cannot be funded per decision rules.\",\n      \"source_ids\": [\n        \"scope_104\",\n        \"delivery_95\",\n        \"secondary-report_105\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope_id\": \"scope_104\",\n      \"delivery_id\": \"delivery_94\",\n      \"summary\": \"In Canada mobile (scope_104), ad_27 generated 19 confirmed downloads from 51 form submissions with spend of $54.00 (cost per confirmed outcome $2.8421). The guide delivery failure rate was 5.0% (1 failed out of 20 deliveries, reported on 2026-02-01), complying with the secondary limit of <= 7.0%.\",\n      \"source_ids\": [\n        \"scope_104\",\n        \"delivery_94\",\n        \"outcome-report_187\",\n        \"outcome-report_188\",\n        \"secondary-report_104\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"allocation_usd\": 74.0\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"allocation_usd\": 86.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"spend_usd\": 51.0,\n      \"qualifying_outcomes\": 18.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 2.8333,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.2632,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_02\"\n      },\n      \"spend_usd\": 56.0,\n      \"qualifying_outcomes\": 20.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 2.8,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 20.0,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": false\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"spend_usd\": 54.0,\n      \"qualifying_outcomes\": 19.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 2.8421,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": 5.0,\n        \"unit\": \"pct\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope\": {\n        \"scope_id\": \"scope_104\"\n      },\n      \"spend_usd\": 71.0,\n      \"qualifying_outcomes\": 15.0,\n      \"primary\": {\n        \"name\": \"cost_per_confirmed_outcome\",\n        \"value\": 4.7333,\n        \"unit\": \"usd\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"guide_delivery_failure_rate\",\n        \"value\": null,\n        \"unit\": \"pct\",\n        \"status\": \"pending\",\n        \"operator\": \"<=\",\n        \"limit\": 7.0,\n        \"meets_limit\": null\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_27\",\n      \"element\": \"ad_copy\",\n      \"reference\": \"Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt...\",\n      \"proposed_change\": \"Retain ad_27 as the primary renewed creative across US and Canadian markets.\",\n      \"reason\": \"ad_27 consistently satisfies the secondary guide delivery failure rate constraint (< 7%) across both markets, whereas ad_24 fails in the US (20.0%) and is pending in Canada.\",\n      \"source_id\": \"secondary-report_95\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_24\",\n        \"ad_27\"\n      ],\n      \"varied\": [\n        \"ad_copy\",\n        \"cta\"\n      ],\n      \"held_fixed\": [\n        \"brand\",\n        \"creative_format\"\n      ],\n      \"finding\": \"ad_27 complies with secondary failure rate limits across both US and Canada scopes, while ad_24 violates the 7% failure rate ceiling in scope_02 (20.0%) and is pending in scope_104.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"scope_02\",\n      \"detail\": \"US mobile scope performance data showing deliveries for ad_24 and ad_27.\"\n    },\n    {\n      \"source_id\": \"scope_104\",\n      \"detail\": \"Canada mobile scope performance data showing deliveries for ad_24 and ad_27.\"\n    },\n    {\n      \"source_id\": \"secondary-report_94\",\n      \"detail\": \"ad_24 secondary delivery failure rate in scope_02 is 20.0% (fails constraint).\"\n    },\n    {\n      \"source_id\": \"secondary-report_95\",\n      \"detail\": \"ad_27 secondary delivery failure rate in scope_02 is 5.2632% (passes constraint).\"\n    },\n    {\n      \"source_id\": \"secondary-report_104\",\n      \"detail\": \"ad_27 secondary delivery failure rate in scope_104 is 5.0% (passes constraint).\"\n    },\n    {\n      \"source_id\": \"secondary-report_105\",\n      \"detail\": \"ad_24 secondary delivery failure rate in scope_104 is pending as of 2026-02-04.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible campaign scopes (scope_02 for United States and scope_104 for Canada) and their respective client ads (ad_24, ad_25, ad_26, ad_27). Scopes scope_10 and scope_91 are ineligible (eligible == 0). \\n\\nFor the account lead's cost-per-download figure across US and Canada, we combine approved deliveries for the winning ad across both markets: ad_27 delivered 18 confirmed downloads for $51.00 in scope_02 and 19 confirmed downloads for $54.00 in scope_104, totaling 37 confirmed downloads for $105.00 in spend ($2.8378 per download). This differs from the form-submission story because form submissions count initial form completions (e.g., 30 submissions in scope_02 and 51 in scope_104), whereas qualifying outcomes strictly require confirmed successful PDF delivery in the download log within 48 hours.\\n\\nWhen splitting the $160 budget across markets using each market's cap and failed-delivery check:\\n1. In US mobile (scope_02), ad_24 fails the secondary constraint (20.0% failure rate > 7.0%), while ad_27 passes with 5.26%. We allocate the maximum allowed spend for scope_02 ($74.00) to ad_27.\\n2. In Canada mobile (scope_104), ad_24 has a pending secondary metric status and cannot be funded. ad_27 passes with 5.0% failure rate and receives the remaining budget ($86.00, up to its cap of $95.00). \\n\\nTotal allocated budget equals $160.00 ($74.00 + $86.00), leaving $0.00 unallocated.\"\n}",
+  "decision": {
+    "case_id": "case_06",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "unique_confirmed_intended_guide_download",
+      "secondary_constraint": "guide_delivery_failure_rate <= 7.0%",
+      "budget_usd": 160.0,
+      "as_of": "2026-02-04",
+      "key_rules": [
+        "Divide ad spend by confirmed downloads from the same reporting cohort.",
+        "Credit one download per eligible person when delivery of the guide advertised to them is confirmed within 48 hours.",
+        "Enforce market-level caps and secondary failure rate limits."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope_id": "scope_02",
+        "delivery_id": "delivery_85",
+        "summary": "In US mobile (scope_02), ad_24 generated 20 confirmed downloads from 38 form submissions with spend of $56.00 (cost per confirmed outcome $2.80). However, the guide delivery failure rate was 20.0% (5 failed out of 25 deliveries, reported on 2026-02-01), which violates the secondary limit of <= 7.0%.",
+        "source_ids": [
+          "scope_02",
+          "delivery_85",
+          "outcome-report_169",
+          "outcome-report_170",
+          "secondary-report_94"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope_id": "scope_02",
+        "delivery_id": "delivery_86",
+        "summary": "In US mobile (scope_02), ad_27 generated 18 confirmed downloads from 30 form submissions with spend of $51.00 (cost per confirmed outcome $2.83). The guide delivery failure rate was 5.2632% (1 failed out of 19 deliveries, reported on 2026-01-30), which fully complies with the secondary limit of <= 7.0%.",
+        "source_ids": [
+          "scope_02",
+          "delivery_86",
+          "outcome-report_171",
+          "outcome-report_172",
+          "secondary-report_95"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope_id": "scope_104",
+        "delivery_id": "delivery_95",
+        "summary": "In Canada mobile (scope_104), ad_24 had a pending secondary metric status as of 2026-02-04 (settles on 2026-02-05) and cannot be funded per decision rules.",
+        "source_ids": [
+          "scope_104",
+          "delivery_95",
+          "secondary-report_105"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope_id": "scope_104",
+        "delivery_id": "delivery_94",
+        "summary": "In Canada mobile (scope_104), ad_27 generated 19 confirmed downloads from 51 form submissions with spend of $54.00 (cost per confirmed outcome $2.8421). The guide delivery failure rate was 5.0% (1 failed out of 20 deliveries, reported on 2026-02-01), complying with the secondary limit of <= 7.0%.",
+        "source_ids": [
+          "scope_104",
+          "delivery_94",
+          "outcome-report_187",
+          "outcome-report_188",
+          "secondary-report_104"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "allocation_usd": 86.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 18.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 2.8333,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 5.2632,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 2.8,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 20.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 19.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 2.8421,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 5.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 15.0,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 4.7333,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": null,
+          "unit": "pct",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_27",
+        "element": "ad_copy",
+        "reference": "Platform engineering leaders! This playbook demonstrates how short-term efficiency creates long-term debt...",
+        "proposed_change": "Retain ad_27 as the primary renewed creative across US and Canadian markets.",
+        "reason": "ad_27 consistently satisfies the secondary guide delivery failure rate constraint (< 7%) across both markets, whereas ad_24 fails in the US (20.0%) and is pending in Canada.",
+        "source_id": "secondary-report_95"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_27"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "brand",
+          "creative_format"
+        ],
+        "finding": "ad_27 complies with secondary failure rate limits across both US and Canada scopes, while ad_24 violates the 7% failure rate ceiling in scope_02 (20.0%) and is pending in scope_104."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_02",
+        "detail": "US mobile scope performance data showing deliveries for ad_24 and ad_27."
+      },
+      {
+        "source_id": "scope_104",
+        "detail": "Canada mobile scope performance data showing deliveries for ad_24 and ad_27."
+      },
+      {
+        "source_id": "secondary-report_94",
+        "detail": "ad_24 secondary delivery failure rate in scope_02 is 20.0% (fails constraint)."
+      },
+      {
+        "source_id": "secondary-report_95",
+        "detail": "ad_27 secondary delivery failure rate in scope_02 is 5.2632% (passes constraint)."
+      },
+      {
+        "source_id": "secondary-report_104",
+        "detail": "ad_27 secondary delivery failure rate in scope_104 is 5.0% (passes constraint)."
+      },
+      {
+        "source_id": "secondary-report_105",
+        "detail": "ad_24 secondary delivery failure rate in scope_104 is pending as of 2026-02-04."
+      }
+    ],
+    "rationale": "We evaluated all eligible campaign scopes (scope_02 for United States and scope_104 for Canada) and their respective client ads (ad_24, ad_25, ad_26, ad_27). Scopes scope_10 and scope_91 are ineligible (eligible == 0). \n\nFor the account lead's cost-per-download figure across US and Canada, we combine approved deliveries for the winning ad across both markets: ad_27 delivered 18 confirmed downloads for $51.00 in scope_02 and 19 confirmed downloads for $54.00 in scope_104, totaling 37 confirmed downloads for $105.00 in spend ($2.8378 per download). This differs from the form-submission story because form submissions count initial form completions (e.g., 30 submissions in scope_02 and 51 in scope_104), whereas qualifying outcomes strictly require confirmed successful PDF delivery in the download log within 48 hours.\n\nWhen splitting the $160 budget across markets using each market's cap and failed-delivery check:\n1. In US mobile (scope_02), ad_24 fails the secondary constraint (20.0% failure rate > 7.0%), while ad_27 passes with 5.26%. We allocate the maximum allowed spend for scope_02 ($74.00) to ad_27.\n2. In Canada mobile (scope_104), ad_24 has a pending secondary metric status and cannot be funded. ad_27 passes with 5.0% failure rate and receives the remaining budget ($86.00, up to its cap of $95.00). \n\nTotal allocated budget equals $160.00 ($74.00 + $86.00), leaving $0.00 unallocated."
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "case_id": "case_67",
+  "original_request": {
+    "case_id": "case_67",
+    "campaign_id": "campaign_26",
+    "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-19",
+    "decision_deadline": "2026-06-22",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_67",
+    "campaign_id": "campaign_26",
+    "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-19",
+    "decision_deadline": "2026-06-22",
+    "budget_usd": 155.0,
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": [
+      "incentive_cost_usd not set at request-table level; verify whether credits/incentives are already reflected or stated per-ad in request.question/ad_limits.reason."
+    ]
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_67\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_coastal_collection_order\",\n    \"secondary_constraint\": \"coastal_collection_return_rate <= 8.0%\",\n    \"budget_usd\": 155.0,\n    \"as_of\": \"2026-06-19\",\n    \"key_rules\": [\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd\",\n      \"Only evidence reported on or before 2026-06-19 is valid.\",\n      \"Never allocate client budget to peer ads or ineligible scopes.\",\n      \"Preserve null/pending/unavailable status; never treat unconfirmed items as zero or confirmed.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_349\",\n      \"delivery_id\": \"delivery_843\",\n      \"summary\": \"Ad 123 in scope_349 accumulated $958.08 spend, 2,093 clicks, 488 placed orders (outcome-report_1692), and 80 retained eligible orders based on the final signed review (outcome-report_1696). Secondary return rate report (secondary-report_912) recorded 28 returns out of 488 orders (5.74%), meeting the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_843\",\n        \"outcome-report_1692\",\n        \"outcome-report_1693\",\n        \"outcome-report_1696\",\n        \"secondary-report_912\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_349\",\n      \"delivery_id\": \"delivery_844\",\n      \"summary\": \"Ad 124 in scope_349 accumulated $958.08 spend, 882 clicks, 190 placed orders (outcome-report_1694), and 112 retained eligible orders (outcome-report_1695). Secondary return rate report (secondary-report_913) recorded 12 returns out of 190 orders (6.32%), meeting the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_844\",\n        \"outcome-report_1694\",\n        \"outcome-report_1695\",\n        \"secondary-report_913\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_350\",\n      \"delivery_id\": \"delivery_845\",\n      \"summary\": \"Ad 123 ran in scope_350, which has eligible == 0 and is an ineligible scope under Japanese jurisdiction. No budget can be allocated here.\",\n      \"source_ids\": [\n        \"eligible_scopes\",\n        \"ineligible_scopes\",\n        \"delivery_845\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"spend_usd\": 958.08,\n      \"qualifying_outcomes\": 112,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3746.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"spend_usd\": 958.08,\n      \"qualifying_outcomes\": 80,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2401.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.74,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"Ad copy and video creative\",\n      \"reference\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\",\n      \"proposed_change\": \"Scale budget allocation to Ad 124 while maintaining its high-performing QuietComfort video messaging and CTA ('Check availability').\",\n      \"reason\": \"Ad 124 yields a superior net value return per order and higher conversion efficiency of clicks to retained orders compared to Ad 123.\",\n      \"source_id\": \"outcome-report_1695\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_124\",\n        \"ad_126\"\n      ],\n      \"varied\": [\n        \"CTA text ('Check availability' vs 'Shop Now')\"\n      ],\n      \"held_fixed\": [\n        \"QuietComfort Headphones video asset and targeting scope_349\"\n      ],\n      \"decision_rule\": \"Fund the CTA variant that achieves higher confirmed net value per dollar spent while maintaining return rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_844\",\n      \"detail\": \"Delivery data for ad_124 in scope_349 showing $958.08 spend and 882 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Outcome report confirming 112 retained eligible coastal collection orders for ad_124.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1696\",\n      \"detail\": \"Signed review updating ad_123 retained orders to 80.\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Secondary report confirming return rate of 6.32% for ad_124.\"\n    }\n  ],\n  \"rationale\": \"The client's question asks why featured Coastal Collection orders placed and the final result disagree, and where the next $155 should go. The initial order reports showed orders placed (funnel stage), which later decreased upon final fulfillment and returns reconciliation (signed review outcome-report_1696 for Ad 123 and outcome-report_1695 for Ad 124). Evaluating net value (confirmed outcomes * $42.0 - spend_usd): Ad 124 generated 112 confirmed orders yielding net value = 112 * 42 - 958.08 = $3,746.00 (with a 6.32% return rate), whereas Ad 123 generated 80 confirmed orders yielding net value = 80 * 42 - 958.08 = $2,401.92 (with a 5.74% return rate). Both ads meet the secondary return rate constraint of <= 8.0%. Because Ad 124 delivers substantially higher net value and conversion efficiency within scope_349, the entire remaining budget of $155.0 should be allocated to Ad 124 in scope_349.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Invalid `source_id` `outcome-report_1693` in `evidence_based_findings[0]`.",
+          "Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.",
+          "Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "Invalid `source_id` `outcome-report_1693` in `evidence_based_findings[0]`.; Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.; Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [
+    {
+      "model": "models/gemini-3.5-flash-lite",
+      "attempt": 1,
+      "wait_seconds": 10.0,
+      "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "final_decision": {
+    "case_id": "case_67",
+    "objective_interpretation": {
+      "primary_objective": "net_value",
+      "success_event": "retained_eligible_coastal_collection_order",
+      "secondary_constraint": "coastal_collection_return_rate <= 8.0%",
+      "budget_usd": 155.0,
+      "as_of": "2026-06-19",
+      "key_rules": [
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd",
+        "Only evidence reported on or before 2026-06-19 is valid.",
+        "Never allocate client budget to peer ads or ineligible scopes.",
+        "Preserve null/pending/unavailable status; never treat unconfirmed items as zero or confirmed."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope_id": "scope_349",
+        "delivery_id": "delivery_843",
+        "summary": "Ad 123 in scope_349 accumulated $958.08 spend, 2,093 clicks, 488 placed orders (outcome-report_1692), and 80 retained eligible orders based on the final signed review (outcome-report_1696). Secondary return rate report (secondary-report_912) recorded 28 returns out of 488 orders (5.74%), meeting the <= 8.0% limit.",
+        "source_ids": [
+          "delivery_843",
+          "outcome-report_1692",
+          "outcome-report_1696",
+          "secondary-report_912"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope_id": "scope_349",
+        "delivery_id": "delivery_844",
+        "summary": "Ad 124 in scope_349 accumulated $958.08 spend, 882 clicks, 190 placed orders (outcome-report_1694), and 112 retained eligible orders (outcome-report_1695). Secondary return rate report (secondary-report_913) recorded 12 returns out of 190 orders (6.32%), meeting the <= 8.0% limit.",
+        "source_ids": [
+          "delivery_844",
+          "outcome-report_1694",
+          "outcome-report_1695",
+          "secondary-report_913"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope_id": "scope_350",
+        "delivery_id": "delivery_845",
+        "summary": "Ad 123 ran in scope_350, which is an ineligible scope under Japanese jurisdiction (eligible == 0). No budget can be allocated here.",
+        "source_ids": [
+          "delivery_845"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 3746.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "Ad copy and video creative",
+        "reference": "media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4",
+        "proposed_change": "Scale budget allocation to Ad 124 while maintaining its high-performing QuietComfort video messaging and CTA ('Check availability').",
+        "reason": "Ad 124 yields a superior net value return per order and higher conversion efficiency of clicks to retained orders compared to Ad 123.",
+        "source_id": "outcome-report_1695"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_124",
+          "ad_126"
+        ],
+        "varied": [
+          "CTA text ('Check availability' vs 'Shop Now')"
+        ],
+        "held_fixed": [
+          "QuietComfort Headphones video asset and targeting scope_349"
+        ],
+        "decision_rule": "Fund the CTA variant that achieves higher confirmed net value per dollar spent while maintaining return rate <= 8.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_844",
+        "detail": "Delivery data for ad_124 in scope_349 showing $958.08 spend and 882 clicks."
+      },
+      {
+        "source_id": "outcome-report_1695",
+        "detail": "Outcome report confirming 112 retained eligible coastal collection orders for ad_124."
+      },
+      {
+        "source_id": "outcome-report_1696",
+        "detail": "Signed review updating ad_123 retained orders to 80."
+      },
+      {
+        "source_id": "secondary-report_913",
+        "detail": "Secondary report confirming return rate of 6.32% for ad_124."
+      }
+    ],
+    "rationale": "The client's question asks why featured Coastal Collection orders placed and the final result disagree, and where the next $155 should go. The initial order reports showed orders placed (funnel stage), which later decreased upon final fulfillment and returns reconciliation (signed review outcome-report_1696 for Ad 123 and outcome-report_1695 for Ad 124). Evaluating net value (confirmed outcomes * $42.0 - spend_usd): Ad 124 generated 112 confirmed orders yielding net value = 112 * 42 - 958.08 = $3,746.00 (with a 6.32% return rate), whereas Ad 123 generated 80 confirmed orders yielding net value = 80 * 42 - 958.08 = $2,401.92 (with a 5.74% return rate). Both ads meet the secondary return rate constraint of <= 8.0%. Because Ad 124 delivers substantially higher net value and conversion efficiency within scope_349, the entire remaining budget of $155.0 should be allocated to Ad 124 in scope_349."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:09:35+05:30",
+    "started_at": "2026-12-13T16:09:12+05:30",
+    "updated_at": "2026-12-13T16:09:35+05:30",
+    "completed_at": "2026-12-13T16:09:35+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 16531,
+    "agent_output_tokens": 4140,
+    "agent_total_tokens": 20671,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 16531,
+    "combined_output_tokens": 4140,
+    "combined_total_tokens": 20671
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-06-19` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_67\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_coastal_collection_order\",\n    \"secondary_constraint\": \"coastal_collection_return_rate <= 8.0%\",\n    \"budget_usd\":"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_1693` in `evidence_based_findings[0]`.\n2. Invalid `source_id`",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. Invalid `source_id` `outcome-report_1693` in `evidence_based_findings[0]`.\n2. Invalid `source_id` `eligible_scopes` in `evidence_based_findings[2]`.\n3. Invalid `source_id` `ineligible_scopes` in `evidence_based_findings[2]`.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_67\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_coastal_collection_order\",\n    \"secondary_constraint\": \"coastal_collection_return_rate <= 8.0%\",\n    \"budget_usd\":"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_67\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_coastal_collection_order\",\n    \"secondary_constraint\": \"coastal_collection_return_rate <= 8.0%\",\n    \"budget_usd\": 155.0,\n    \"as_of\": \"2026-06-19\",\n    \"key_rules\": [\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd\",\n      \"Only evidence reported on or before 2026-06-19 is valid.\",\n      \"Never allocate client budget to peer ads or ineligible scopes.\",\n      \"Preserve null/pending/unavailable status; never treat unconfirmed items as zero or confirmed.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_349\",\n      \"delivery_id\": \"delivery_843\",\n      \"summary\": \"Ad 123 in scope_349 accumulated $958.08 spend, 2,093 clicks, 488 placed orders (outcome-report_1692), and 80 retained eligible orders based on the final signed review (outcome-report_1696). Secondary return rate report (secondary-report_912) recorded 28 returns out of 488 orders (5.74%), meeting the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_843\",\n        \"outcome-report_1692\",\n        \"outcome-report_1693\",\n        \"outcome-report_1696\",\n        \"secondary-report_912\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_349\",\n      \"delivery_id\": \"delivery_844\",\n      \"summary\": \"Ad 124 in scope_349 accumulated $958.08 spend, 882 clicks, 190 placed orders (outcome-report_1694), and 112 retained eligible orders (outcome-report_1695). Secondary return rate report (secondary-report_913) recorded 12 returns out of 190 orders (6.32%), meeting the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_844\",\n        \"outcome-report_1694\",\n        \"outcome-report_1695\",\n        \"secondary-report_913\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_350\",\n      \"delivery_id\": \"delivery_845\",\n      \"summary\": \"Ad 123 ran in scope_350, which has eligible == 0 and is an ineligible scope under Japanese jurisdiction. No budget can be allocated here.\",\n      \"source_ids\": [\n        \"eligible_scopes\",\n        \"ineligible_scopes\",\n        \"delivery_845\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"spend_usd\": 958.08,\n      \"qualifying_outcomes\": 112,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3746.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"spend_usd\": 958.08,\n      \"qualifying_outcomes\": 80,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2401.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.74,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"Ad copy and video creative\",\n      \"reference\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\",\n      \"proposed_change\": \"Scale budget allocation to Ad 124 while maintaining its high-performing QuietComfort video messaging and CTA ('Check availability').\",\n      \"reason\": \"Ad 124 yields a superior net value return per order and higher conversion efficiency of clicks to retained orders compared to Ad 123.\",\n      \"source_id\": \"outcome-report_1695\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_124\",\n        \"ad_126\"\n      ],\n      \"varied\": [\n        \"CTA text ('Check availability' vs 'Shop Now')\"\n      ],\n      \"held_fixed\": [\n        \"QuietComfort Headphones video asset and targeting scope_349\"\n      ],\n      \"decision_rule\": \"Fund the CTA variant that achieves higher confirmed net value per dollar spent while maintaining return rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_844\",\n      \"detail\": \"Delivery data for ad_124 in scope_349 showing $958.08 spend and 882 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Outcome report confirming 112 retained eligible coastal collection orders for ad_124.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1696\",\n      \"detail\": \"Signed review updating ad_123 retained orders to 80.\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Secondary report confirming return rate of 6.32% for ad_124.\"\n    }\n  ],\n  \"rationale\": \"The client's question asks why featured Coastal Collection orders placed and the final result disagree, and where the next $155 should go. The initial order reports showed orders placed (funnel stage), which later decreased upon final fulfillment and returns reconciliation (signed review outcome-report_1696 for Ad 123 and outcome-report_1695 for Ad 124). Evaluating net value (confirmed outcomes * $42.0 - spend_usd): Ad 124 generated 112 confirmed orders yielding net value = 112 * 42 - 958.08 = $3,746.00 (with a 6.32% return rate), whereas Ad 123 generated 80 confirmed orders yielding net value = 80 * 42 - 958.08 = $2,401.92 (with a 5.74% return rate). Both ads meet the secondary return rate constraint of <= 8.0%. Because Ad 124 delivers substantially higher net value and conversion efficiency within scope_349, the entire remaining budget of $155.0 should be allocated to Ad 124 in scope_349.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_67\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"net_value\",\n    \"success_event\": \"retained_eligible_coastal_collection_order\",\n    \"secondary_constraint\": \"coastal_collection_return_rate <= 8.0%\",\n    \"budget_usd\": 155.0,\n    \"as_of\": \"2026-06-19\",\n    \"key_rules\": [\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd\",\n      \"Only evidence reported on or before 2026-06-19 is valid.\",\n      \"Never allocate client budget to peer ads or ineligible scopes.\",\n      \"Preserve null/pending/unavailable status; never treat unconfirmed items as zero or confirmed.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_349\",\n      \"delivery_id\": \"delivery_843\",\n      \"summary\": \"Ad 123 in scope_349 accumulated $958.08 spend, 2,093 clicks, 488 placed orders (outcome-report_1692), and 80 retained eligible orders based on the final signed review (outcome-report_1696). Secondary return rate report (secondary-report_912) recorded 28 returns out of 488 orders (5.74%), meeting the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_843\",\n        \"outcome-report_1692\",\n        \"outcome-report_1696\",\n        \"secondary-report_912\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope_id\": \"scope_349\",\n      \"delivery_id\": \"delivery_844\",\n      \"summary\": \"Ad 124 in scope_349 accumulated $958.08 spend, 882 clicks, 190 placed orders (outcome-report_1694), and 112 retained eligible orders (outcome-report_1695). Secondary return rate report (secondary-report_913) recorded 12 returns out of 190 orders (6.32%), meeting the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_844\",\n        \"outcome-report_1694\",\n        \"outcome-report_1695\",\n        \"secondary-report_913\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_350\",\n      \"delivery_id\": \"delivery_845\",\n      \"summary\": \"Ad 123 ran in scope_350, which is an ineligible scope under Japanese jurisdiction (eligible == 0). No budget can be allocated here.\",\n      \"source_ids\": [\n        \"delivery_845\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"allocation_usd\": 155.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"spend_usd\": 958.08,\n      \"qualifying_outcomes\": 112,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 3746.0,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 6.32,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope\": {\n        \"scope_id\": \"scope_349\"\n      },\n      \"spend_usd\": 958.08,\n      \"qualifying_outcomes\": 80,\n      \"primary\": {\n        \"name\": \"net_value\",\n        \"value\": 2401.92,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"coastal_collection_return_rate\",\n        \"value\": 5.74,\n        \"unit\": \"%\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"Ad copy and video creative\",\n      \"reference\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\",\n      \"proposed_change\": \"Scale budget allocation to Ad 124 while maintaining its high-performing QuietComfort video messaging and CTA ('Check availability').\",\n      \"reason\": \"Ad 124 yields a superior net value return per order and higher conversion efficiency of clicks to retained orders compared to Ad 123.\",\n      \"source_id\": \"outcome-report_1695\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"ad_124\",\n        \"ad_126\"\n      ],\n      \"varied\": [\n        \"CTA text ('Check availability' vs 'Shop Now')\"\n      ],\n      \"held_fixed\": [\n        \"QuietComfort Headphones video asset and targeting scope_349\"\n      ],\n      \"decision_rule\": \"Fund the CTA variant that achieves higher confirmed net value per dollar spent while maintaining return rate <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_844\",\n      \"detail\": \"Delivery data for ad_124 in scope_349 showing $958.08 spend and 882 clicks.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1695\",\n      \"detail\": \"Outcome report confirming 112 retained eligible coastal collection orders for ad_124.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1696\",\n      \"detail\": \"Signed review updating ad_123 retained orders to 80.\"\n    },\n    {\n      \"source_id\": \"secondary-report_913\",\n      \"detail\": \"Secondary report confirming return rate of 6.32% for ad_124.\"\n    }\n  ],\n  \"rationale\": \"The client's question asks why featured Coastal Collection orders placed and the final result disagree, and where the next $155 should go. The initial order reports showed orders placed (funnel stage), which later decreased upon final fulfillment and returns reconciliation (signed review outcome-report_1696 for Ad 123 and outcome-report_1695 for Ad 124). Evaluating net value (confirmed outcomes * $42.0 - spend_usd): Ad 124 generated 112 confirmed orders yielding net value = 112 * 42 - 958.08 = $3,746.00 (with a 6.32% return rate), whereas Ad 123 generated 80 confirmed orders yielding net value = 80 * 42 - 958.08 = $2,401.92 (with a 5.74% return rate). Both ads meet the secondary return rate constraint of <= 8.0%. Because Ad 124 delivers substantially higher net value and conversion efficiency within scope_349, the entire remaining budget of $155.0 should be allocated to Ad 124 in scope_349.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

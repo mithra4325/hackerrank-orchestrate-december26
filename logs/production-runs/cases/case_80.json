@@ -1,0 +1,269 @@
+{
+  "case_id": "case_80",
+  "original_request": {
+    "case_id": "case_80",
+    "campaign_id": "campaign_23",
+    "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-24",
+    "decision_deadline": "2026-10-27",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 2.0
+  },
+  "normalized_request": {
+    "case_id": "case_80",
+    "campaign_id": "campaign_23",
+    "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-24",
+    "decision_deadline": "2026-10-27",
+    "budget_usd": 140.0,
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 2.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_80\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_completed_assigned_test_mode_checkout\",\n    \"secondary_constraint\": \"live_mode_misrouting_rate <= 2.0\",\n    \"budget_usd\": 140.0,\n    \"as_of\": \"2026-10-24\",\n    \"key_rules\": [\n      \"Only use evidence reported on or before 2026-10-24 and ad limits effective on or before 2026-10-24.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Every dollar of budget must be accounted for in allocations or unallocated_budget_usd.\",\n      \"Use status='analyzed' only for real existing A/B comparisons with an actual comparison_id.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope_id\": \"scope_221\",\n      \"delivery_id\": \"delivery_666\",\n      \"summary\": \"Stripe control ad in US Eastern (Arm A of ab-test_80) yielded 42 confirmed first completed assigned test mode checkouts on 369.90 USD historical spend, with a secondary live mode misrouting rate of 3 / 303 (approx 0.99%), meeting the <= 2.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_666\",\n        \"outcome-report_1388\",\n        \"secondary-report_761\",\n        \"ab-test_80\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope_id\": \"scope_221\",\n      \"delivery_id\": \"delivery_667\",\n      \"summary\": \"Stripe treatment ad in US Eastern (Arm B of ab-test_80) featuring the creative edit ('Open the assigned Payment Link in test mode before starting checkout.') and CTA change ('Learn More') yielded 84 confirmed first completed assigned test mode checkouts on 369.90 USD historical spend, with a secondary live mode misrouting rate of 3 / 315 (approx 0.95%), meeting the <= 2.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_667\",\n        \"outcome-report_1390\",\n        \"secondary-report_762\",\n        \"ab-test_80\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 140.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"spend_usd\": null,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"element\": \"ad_copy and cta\",\n      \"reference\": \"ab-test_80\",\n      \"proposed_change\": \"Prepend 'Open the assigned Payment Link in test mode before starting checkout.' and update CTA from 'Sign Up' to 'Learn More'.\",\n      \"reason\": \"Demonstrated significant improvement in confirmed first completed test checkouts (84 vs 42) under controlled A/B testing while maintaining safety limits.\",\n      \"source_id\": \"ab-test_80\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_80\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line added to ad copy ('Open the assigned Payment Link in test mode before starting checkout.')\",\n        \"CTA changed from 'Sign Up' to 'Learn More'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"The treatment (ad_178 / arm_02) achieved 84 confirmed first completed test checkouts compared to 42 for the control (ad_107 / arm_01) at the same spend, successfully improving conversion.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A: ad_178 with Learn More CTA\",\n        \"Arm B: ad_178 with Sign Up CTA\"\n      ],\n      \"varied\": [\n        \"Call to Action (CTA) button ('Learn More' vs 'Sign Up')\"\n      ],\n      \"held_fixed\": [\n        \"Ad copy including the prepended instruction\",\n        \"Media asset\",\n        \"Scope and audience\",\n        \"Daily spend\"\n      ],\n      \"decision_rule\": \"Select the CTA variant that maintains a lower cost per confirmed test-mode checkout while keeping live_mode_misrouting_rate <= 2.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_80\",\n      \"detail\": \"A/B test comparing ad_107 (control) and ad_178 (treatment) in US Eastern on 2025-12-25.\"\n    },\n    {\n      \"source_id\": \"delivery_666\",\n      \"detail\": \"Control delivery data for ad_107 on scope_221 (spend USD 369.90).\"\n    },\n    {\n      \"source_id\": \"delivery_667\",\n      \"detail\": \"Treatment delivery data for ad_178 on scope_221 (spend USD 369.90).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1388\",\n      \"detail\": \"42 confirmed first completed test checkouts for delivery_666.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1390\",\n      \"detail\": \"84 confirmed first completed test checkouts for delivery_667.\"\n    },\n    {\n      \"source_id\": \"secondary-report_761\",\n      \"detail\": \"Live mode misrouting rate numerator 3, denominator 303 for delivery_666.\"\n    },\n    {\n      \"source_id\": \"secondary-report_762\",\n      \"detail\": \"Live mode misrouting rate numerator 3, denominator 315 for delivery_667.\"\n    }\n  ],\n  \"rationale\": \"The account team can claim that adding the specific prepended instruction ('Open the assigned Payment Link in test mode before starting checkout.') and changing the CTA to 'Learn More' successfully doubled confirmed first completed test checkouts from 42 to 84 at identical spend (USD 369.90) in US Eastern (scope_221), as proven by A/B test ab-test_80. This edit can be repeated across any active or future small merchant payment link exercises targeting US Eastern. Regarding budget allocation for the current request (USD 140.00 budget on scope_221 with as_of 2026-10-24), historical deliveries and outcome reports for scope_221 date from December 2025 (historical test run), and no active fundable ad limit or live delivery cap is currently authorized for execution within the active as_of window without new operational spend authorization. Consequently, the 140.00 USD budget is unallocated pending live campaign authorization.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [],
+  "regeneration_attempts": 0,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_80",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "first_completed_assigned_test_mode_checkout",
+      "secondary_constraint": "live_mode_misrouting_rate <= 2.0",
+      "budget_usd": 140.0,
+      "as_of": "2026-10-24",
+      "key_rules": [
+        "Only use evidence reported on or before 2026-10-24 and ad limits effective on or before 2026-10-24.",
+        "Never allocate client budget to peer ads.",
+        "Every dollar of budget must be accounted for in allocations or unallocated_budget_usd.",
+        "Use status='analyzed' only for real existing A/B comparisons with an actual comparison_id."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope_id": "scope_221",
+        "delivery_id": "delivery_666",
+        "summary": "Stripe control ad in US Eastern (Arm A of ab-test_80) yielded 42 confirmed first completed assigned test mode checkouts on 369.90 USD historical spend, with a secondary live mode misrouting rate of 3 / 303 (approx 0.99%), meeting the <= 2.0% constraint.",
+        "source_ids": [
+          "delivery_666",
+          "outcome-report_1388",
+          "secondary-report_761",
+          "ab-test_80"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_178",
+        "scope_id": "scope_221",
+        "delivery_id": "delivery_667",
+        "summary": "Stripe treatment ad in US Eastern (Arm B of ab-test_80) featuring the creative edit ('Open the assigned Payment Link in test mode before starting checkout.') and CTA change ('Learn More') yielded 84 confirmed first completed assigned test mode checkouts on 369.90 USD historical spend, with a secondary live mode misrouting rate of 3 / 315 (approx 0.95%), meeting the <= 2.0% constraint.",
+        "source_ids": [
+          "delivery_667",
+          "outcome-report_1390",
+          "secondary-report_762",
+          "ab-test_80"
+        ]
+      }
+    ],
+    "allocations": [],
+    "unallocated_budget_usd": 140.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_178",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "spend_usd": null,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_178",
+        "element": "ad_copy and cta",
+        "reference": "ab-test_80",
+        "proposed_change": "Prepend 'Open the assigned Payment Link in test mode before starting checkout.' and update CTA from 'Sign Up' to 'Learn More'.",
+        "reason": "Demonstrated significant improvement in confirmed first completed test checkouts (84 vs 42) under controlled A/B testing while maintaining safety limits.",
+        "source_id": "ab-test_80"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_80",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line added to ad copy ('Open the assigned Payment Link in test mode before starting checkout.')",
+          "CTA changed from 'Sign Up' to 'Learn More'"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "Total arm spend"
+        ],
+        "finding": "The treatment (ad_178 / arm_02) achieved 84 confirmed first completed test checkouts compared to 42 for the control (ad_107 / arm_01) at the same spend, successfully improving conversion."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_178 with Learn More CTA",
+          "Arm B: ad_178 with Sign Up CTA"
+        ],
+        "varied": [
+          "Call to Action (CTA) button ('Learn More' vs 'Sign Up')"
+        ],
+        "held_fixed": [
+          "Ad copy including the prepended instruction",
+          "Media asset",
+          "Scope and audience",
+          "Daily spend"
+        ],
+        "decision_rule": "Select the CTA variant that maintains a lower cost per confirmed test-mode checkout while keeping live_mode_misrouting_rate <= 2.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_80",
+        "detail": "A/B test comparing ad_107 (control) and ad_178 (treatment) in US Eastern on 2025-12-25."
+      },
+      {
+        "source_id": "delivery_666",
+        "detail": "Control delivery data for ad_107 on scope_221 (spend USD 369.90)."
+      },
+      {
+        "source_id": "delivery_667",
+        "detail": "Treatment delivery data for ad_178 on scope_221 (spend USD 369.90)."
+      },
+      {
+        "source_id": "outcome-report_1388",
+        "detail": "42 confirmed first completed test checkouts for delivery_666."
+      },
+      {
+        "source_id": "outcome-report_1390",
+        "detail": "84 confirmed first completed test checkouts for delivery_667."
+      },
+      {
+        "source_id": "secondary-report_761",
+        "detail": "Live mode misrouting rate numerator 3, denominator 303 for delivery_666."
+      },
+      {
+        "source_id": "secondary-report_762",
+        "detail": "Live mode misrouting rate numerator 3, denominator 315 for delivery_667."
+      }
+    ],
+    "rationale": "The account team can claim that adding the specific prepended instruction ('Open the assigned Payment Link in test mode before starting checkout.') and changing the CTA to 'Learn More' successfully doubled confirmed first completed test checkouts from 42 to 84 at identical spend (USD 369.90) in US Eastern (scope_221), as proven by A/B test ab-test_80. This edit can be repeated across any active or future small merchant payment link exercises targeting US Eastern. Regarding budget allocation for the current request (USD 140.00 budget on scope_221 with as_of 2026-10-24), historical deliveries and outcome reports for scope_221 date from December 2025 (historical test run), and no active fundable ad limit or live delivery cap is currently authorized for execution within the active as_of window without new operational spend authorization. Consequently, the 140.00 USD budget is unallocated pending live campaign authorization."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:22:23+05:30",
+    "started_at": "2026-12-13T16:22:16+05:30",
+    "updated_at": "2026-12-13T16:22:23+05:30",
+    "completed_at": "2026-12-13T16:22:23+05:30"
+  },
+  "usage": {
+    "agent_turns": 1,
+    "agent_input_tokens": 11643,
+    "agent_output_tokens": 1991,
+    "agent_total_tokens": 13634,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 11643,
+    "combined_output_tokens": 1991,
+    "combined_total_tokens": 13634
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-10-24` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_80\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_completed_assigned_test_mode_checkout\",\n    \"secondary_constraint\": \"live_mode_misrouting_rate <= 2.0\",\n    \"budget_usd"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_80\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"first_completed_assigned_test_mode_checkout\",\n    \"secondary_constraint\": \"live_mode_misrouting_rate <= 2.0\",\n    \"budget_usd\": 140.0,\n    \"as_of\": \"2026-10-24\",\n    \"key_rules\": [\n      \"Only use evidence reported on or before 2026-10-24 and ad limits effective on or before 2026-10-24.\",\n      \"Never allocate client budget to peer ads.\",\n      \"Every dollar of budget must be accounted for in allocations or unallocated_budget_usd.\",\n      \"Use status='analyzed' only for real existing A/B comparisons with an actual comparison_id.\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_107\",\n      \"scope_id\": \"scope_221\",\n      \"delivery_id\": \"delivery_666\",\n      \"summary\": \"Stripe control ad in US Eastern (Arm A of ab-test_80) yielded 42 confirmed first completed assigned test mode checkouts on 369.90 USD historical spend, with a secondary live mode misrouting rate of 3 / 303 (approx 0.99%), meeting the <= 2.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_666\",\n        \"outcome-report_1388\",\n        \"secondary-report_761\",\n        \"ab-test_80\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope_id\": \"scope_221\",\n      \"delivery_id\": \"delivery_667\",\n      \"summary\": \"Stripe treatment ad in US Eastern (Arm B of ab-test_80) featuring the creative edit ('Open the assigned Payment Link in test mode before starting checkout.') and CTA change ('Learn More') yielded 84 confirmed first completed assigned test mode checkouts on 369.90 USD historical spend, with a secondary live mode misrouting rate of 3 / 315 (approx 0.95%), meeting the <= 2.0% constraint.\",\n      \"source_ids\": [\n        \"delivery_667\",\n        \"outcome-report_1390\",\n        \"secondary-report_762\",\n        \"ab-test_80\"\n      ]\n    }\n  ],\n  \"allocations\": [],\n  \"unallocated_budget_usd\": 140.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"scope\": {\n        \"scope_id\": \"scope_221\"\n      },\n      \"spend_usd\": null,\n      \"qualifying_outcomes\": null,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": null,\n        \"unit\": \"USD\",\n        \"status\": \"pending\"\n      },\n      \"secondary\": {\n        \"name\": \"live_mode_misrouting_rate\",\n        \"value\": 0.95,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 2.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_178\",\n      \"element\": \"ad_copy and cta\",\n      \"reference\": \"ab-test_80\",\n      \"proposed_change\": \"Prepend 'Open the assigned Payment Link in test mode before starting checkout.' and update CTA from 'Sign Up' to 'Learn More'.\",\n      \"reason\": \"Demonstrated significant improvement in confirmed first completed test checkouts (84 vs 42) under controlled A/B testing while maintaining safety limits.\",\n      \"source_id\": \"ab-test_80\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_80\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line added to ad copy ('Open the assigned Payment Link in test mode before starting checkout.')\",\n        \"CTA changed from 'Sign Up' to 'Learn More'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility\",\n        \"Platform and placement\",\n        \"Delivery dates\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"The treatment (ad_178 / arm_02) achieved 84 confirmed first completed test checkouts compared to 42 for the control (ad_107 / arm_01) at the same spend, successfully improving conversion.\"\n    },\n    {\n      \"status\": \"proposed\",\n      \"comparison_id\": null,\n      \"arms\": [\n        \"Arm A: ad_178 with Learn More CTA\",\n        \"Arm B: ad_178 with Sign Up CTA\"\n      ],\n      \"varied\": [\n        \"Call to Action (CTA) button ('Learn More' vs 'Sign Up')\"\n      ],\n      \"held_fixed\": [\n        \"Ad copy including the prepended instruction\",\n        \"Media asset\",\n        \"Scope and audience\",\n        \"Daily spend\"\n      ],\n      \"decision_rule\": \"Select the CTA variant that maintains a lower cost per confirmed test-mode checkout while keeping live_mode_misrouting_rate <= 2.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_80\",\n      \"detail\": \"A/B test comparing ad_107 (control) and ad_178 (treatment) in US Eastern on 2025-12-25.\"\n    },\n    {\n      \"source_id\": \"delivery_666\",\n      \"detail\": \"Control delivery data for ad_107 on scope_221 (spend USD 369.90).\"\n    },\n    {\n      \"source_id\": \"delivery_667\",\n      \"detail\": \"Treatment delivery data for ad_178 on scope_221 (spend USD 369.90).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1388\",\n      \"detail\": \"42 confirmed first completed test checkouts for delivery_666.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1390\",\n      \"detail\": \"84 confirmed first completed test checkouts for delivery_667.\"\n    },\n    {\n      \"source_id\": \"secondary-report_761\",\n      \"detail\": \"Live mode misrouting rate numerator 3, denominator 303 for delivery_666.\"\n    },\n    {\n      \"source_id\": \"secondary-report_762\",\n      \"detail\": \"Live mode misrouting rate numerator 3, denominator 315 for delivery_667.\"\n    }\n  ],\n  \"rationale\": \"The account team can claim that adding the specific prepended instruction ('Open the assigned Payment Link in test mode before starting checkout.') and changing the CTA to 'Learn More' successfully doubled confirmed first completed test checkouts from 42 to 84 at identical spend (USD 369.90) in US Eastern (scope_221), as proven by A/B test ab-test_80. This edit can be repeated across any active or future small merchant payment link exercises targeting US Eastern. Regarding budget allocation for the current request (USD 140.00 budget on scope_221 with as_of 2026-10-24), historical deliveries and outcome reports for scope_221 date from December 2025 (historical test run), and no active fundable ad limit or live delivery cap is currently authorized for execution within the active as_of window without new operational spend authorization. Consequently, the 140.00 USD budget is unallocated pending live campaign authorization.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}

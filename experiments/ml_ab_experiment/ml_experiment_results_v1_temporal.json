@@ -1,0 +1,1061 @@
+{
+  "data_audit": {
+    "build_stats": {
+      "total_delivery_rows": 2155,
+      "peer_deliveries_excluded": 45,
+      "after_cutoff_excluded": 0,
+      "missing_outcome_stage_excluded": 42,
+      "pending_or_unsettled_excluded": 0,
+      "duplicate_signature_excluded": 70,
+      "usable_records": 1998
+    },
+    "distinct_campaigns": 30,
+    "distinct_ads": 207,
+    "distinct_cases": 525,
+    "eligible_1_count": 1320,
+    "eligible_0_count": 678,
+    "zero_confirmed_outcomes_count": 20,
+    "date_range": {
+      "min_delivery_date": "2025-02-18",
+      "max_delivery_date": "2026-12-09"
+    },
+    "target_distributions": {
+      "confirmed_outcomes": {
+        "count": 1998,
+        "min": 0.0,
+        "p25": 23.0,
+        "median": 77.0,
+        "p75": 147.0,
+        "p95": 266.0,
+        "max": 480.0,
+        "mean": 95.9645
+      },
+      "outcomes_per_usd": {
+        "count": 1998,
+        "min": 0.0,
+        "p25": 0.1414,
+        "median": 0.2063,
+        "p75": 0.2805,
+        "p95": 0.4242,
+        "max": 0.6364,
+        "mean": 0.221
+      },
+      "click_to_outcome_rate": {
+        "count": 1998,
+        "min": 0.0,
+        "p25": 0.0539,
+        "median": 0.0851,
+        "p75": 0.1309,
+        "p95": 0.2164,
+        "max": 0.3966,
+        "mean": 0.0981
+      },
+      "spend_usd": {
+        "count": 1998,
+        "min": 36.0,
+        "p25": 79.45,
+        "median": 446.95,
+        "p75": 751.77,
+        "p95": 1368.15,
+        "max": 4187.54,
+        "mean": 517.1428
+      }
+    },
+    "missing_value_pct": {
+      "spend_usd": 0.0,
+      "impressions": 0.0,
+      "clicks": 0.0,
+      "interactions": 0.0,
+      "video_starts": 57.01,
+      "scope_max_spend_usd": 40.24,
+      "region": 0.0,
+      "language": 0.2,
+      "secondary_rate": 0.3,
+      "funnel_count": 0.0,
+      "prior_ad_limit_max_spend": 100.0
+    }
+  },
+  "experiments": {
+    "outcomes": {
+      "target_column": "confirmed_outcomes",
+      "best_sklearn_model": "random_forest",
+      "within_campaign_temporal": {
+        "train_n": 1443,
+        "val_n": 555,
+        "models": {
+          "prior_rate_heuristic": {
+            "train": {
+              "n": 1443,
+              "mae": 46.6363,
+              "rmse": 77.4772,
+              "medae": 25.5079,
+              "r2": 0.2319,
+              "derived_outcomes_per_usd_mae": 0.0893,
+              "derived_cpo_mae_usd": 2.6819,
+              "derived_cpo_valid_n": 1431
+            },
+            "val": {
+              "n": 555,
+              "mae": 24.431,
+              "rmse": 44.6683,
+              "medae": 11.033,
+              "r2": 0.6408,
+              "derived_outcomes_per_usd_mae": 0.0922,
+              "derived_cpo_mae_usd": 2.0171,
+              "derived_cpo_valid_n": 547
+            }
+          },
+          "dummy_median": {
+            "train": {
+              "n": 1443,
+              "mae": 68.3368,
+              "rmse": 90.4091,
+              "medae": 63.0,
+              "r2": -0.0459,
+              "derived_outcomes_per_usd_mae": 0.3222,
+              "derived_cpo_mae_usd": 4.1624,
+              "derived_cpo_valid_n": 1431
+            },
+            "val": {
+              "n": 555,
+              "mae": 65.2126,
+              "rmse": 77.3162,
+              "medae": 66.0,
+              "r2": -0.0762,
+              "derived_outcomes_per_usd_mae": 0.5778,
+              "derived_cpo_mae_usd": 3.633,
+              "derived_cpo_valid_n": 547
+            }
+          },
+          "ridge": {
+            "train": {
+              "n": 1443,
+              "mae": 33.0365,
+              "rmse": 46.7425,
+              "medae": 22.1599,
+              "r2": 0.7204,
+              "derived_outcomes_per_usd_mae": 0.0895,
+              "derived_cpo_mae_usd": 2.7865,
+              "derived_cpo_valid_n": 1367
+            },
+            "val": {
+              "n": 555,
+              "mae": 27.6491,
+              "rmse": 38.308,
+              "medae": 18.6135,
+              "r2": 0.7358,
+              "derived_outcomes_per_usd_mae": 0.1877,
+              "derived_cpo_mae_usd": 2.7052,
+              "derived_cpo_valid_n": 486
+            }
+          },
+          "svr_rbf": {
+            "train": {
+              "n": 1443,
+              "mae": 32.7748,
+              "rmse": 51.4707,
+              "medae": 19.3037,
+              "r2": 0.661,
+              "derived_outcomes_per_usd_mae": 0.0727,
+              "derived_cpo_mae_usd": 2.1136,
+              "derived_cpo_valid_n": 1431
+            },
+            "val": {
+              "n": 555,
+              "mae": 30.596,
+              "rmse": 43.6873,
+              "medae": 23.074,
+              "r2": 0.6564,
+              "derived_outcomes_per_usd_mae": 0.2093,
+              "derived_cpo_mae_usd": 2.1569,
+              "derived_cpo_valid_n": 547
+            }
+          },
+          "random_forest": {
+            "train": {
+              "n": 1443,
+              "mae": 19.7288,
+              "rmse": 30.0434,
+              "medae": 12.3587,
+              "r2": 0.8845,
+              "derived_outcomes_per_usd_mae": 0.0386,
+              "derived_cpo_mae_usd": 1.4026,
+              "derived_cpo_valid_n": 1431
+            },
+            "val": {
+              "n": 555,
+              "mae": 17.8554,
+              "rmse": 32.6857,
+              "medae": 5.8453,
+              "r2": 0.8077,
+              "derived_outcomes_per_usd_mae": 0.0545,
+              "derived_cpo_mae_usd": 1.3485,
+              "derived_cpo_valid_n": 547
+            }
+          },
+          "hist_gradient_boosting": {
+            "train": {
+              "n": 1443,
+              "mae": 18.6281,
+              "rmse": 27.083,
+              "medae": 12.3289,
+              "r2": 0.9061,
+              "derived_outcomes_per_usd_mae": 0.0429,
+              "derived_cpo_mae_usd": 1.4508,
+              "derived_cpo_valid_n": 1431
+            },
+            "val": {
+              "n": 555,
+              "mae": 19.8592,
+              "rmse": 34.0332,
+              "medae": 8.6788,
+              "r2": 0.7915,
+              "derived_outcomes_per_usd_mae": 0.0781,
+              "derived_cpo_mae_usd": 1.6858,
+              "derived_cpo_valid_n": 547
+            }
+          }
+        }
+      },
+      "global_temporal": {
+        "cutoff_date": "2026-10-25",
+        "train_n": 1593,
+        "val_n": 405,
+        "models": {
+          "prior_rate_heuristic": {
+            "train": {
+              "n": 1593,
+              "mae": 39.1406,
+              "rmse": 67.9809,
+              "medae": 18.082,
+              "r2": 0.3265,
+              "derived_outcomes_per_usd_mae": 0.0889,
+              "derived_cpo_mae_usd": 2.4825,
+              "derived_cpo_valid_n": 1575
+            },
+            "val": {
+              "n": 405,
+              "mae": 45.7317,
+              "rmse": 77.1897,
+              "medae": 23.114,
+              "r2": 0.3924,
+              "derived_outcomes_per_usd_mae": 0.0947,
+              "derived_cpo_mae_usd": 2.5601,
+              "derived_cpo_valid_n": 403
+            }
+          },
+          "dummy_median": {
+            "train": {
+              "n": 1593,
+              "mae": 63.548,
+              "rmse": 84.7029,
+              "medae": 54.0,
+              "r2": -0.0456,
+              "derived_outcomes_per_usd_mae": 0.3247,
+              "derived_cpo_mae_usd": 4.4335,
+              "derived_cpo_valid_n": 1575
+            },
+            "val": {
+              "n": 405,
+              "mae": 79.4494,
+              "rmse": 104.6425,
+              "medae": 59.0,
+              "r2": -0.1166,
+              "derived_outcomes_per_usd_mae": 0.3651,
+              "derived_cpo_mae_usd": 5.3124,
+              "derived_cpo_valid_n": 403
+            }
+          },
+          "ridge": {
+            "train": {
+              "n": 1593,
+              "mae": 29.0526,
+              "rmse": 41.9521,
+              "medae": 18.9562,
+              "r2": 0.7435,
+              "derived_outcomes_per_usd_mae": 0.092,
+              "derived_cpo_mae_usd": 2.7253,
+              "derived_cpo_valid_n": 1489
+            },
+            "val": {
+              "n": 405,
+              "mae": 39.4094,
+              "rmse": 56.7693,
+              "medae": 29.4113,
+              "r2": 0.6714,
+              "derived_outcomes_per_usd_mae": 0.1447,
+              "derived_cpo_mae_usd": 2.8515,
+              "derived_cpo_valid_n": 388
+            }
+          },
+          "svr_rbf": {
+            "train": {
+              "n": 1593,
+              "mae": 28.2094,
+              "rmse": 47.3761,
+              "medae": 13.1415,
+              "r2": 0.6729,
+              "derived_outcomes_per_usd_mae": 0.0648,
+              "derived_cpo_mae_usd": 1.9188,
+              "derived_cpo_valid_n": 1574
+            },
+            "val": {
+              "n": 405,
+              "mae": 39.765,
+              "rmse": 63.0432,
+              "medae": 25.5102,
+              "r2": 0.5947,
+              "derived_outcomes_per_usd_mae": 0.116,
+              "derived_cpo_mae_usd": 2.1617,
+              "derived_cpo_valid_n": 403
+            }
+          },
+          "random_forest": {
+            "train": {
+              "n": 1593,
+              "mae": 17.0338,
+              "rmse": 27.0665,
+              "medae": 8.6819,
+              "r2": 0.8932,
+              "derived_outcomes_per_usd_mae": 0.0386,
+              "derived_cpo_mae_usd": 1.3195,
+              "derived_cpo_valid_n": 1575
+            },
+            "val": {
+              "n": 405,
+              "mae": 31.9123,
+              "rmse": 51.5444,
+              "medae": 15.9684,
+              "r2": 0.7291,
+              "derived_outcomes_per_usd_mae": 0.066,
+              "derived_cpo_mae_usd": 1.6692,
+              "derived_cpo_valid_n": 403
+            }
+          },
+          "hist_gradient_boosting": {
+            "train": {
+              "n": 1593,
+              "mae": 16.3053,
+              "rmse": 24.4344,
+              "medae": 9.5638,
+              "r2": 0.913,
+              "derived_outcomes_per_usd_mae": 0.0429,
+              "derived_cpo_mae_usd": 1.363,
+              "derived_cpo_valid_n": 1575
+            },
+            "val": {
+              "n": 405,
+              "mae": 33.0252,
+              "rmse": 52.4956,
+              "medae": 17.2824,
+              "r2": 0.719,
+              "derived_outcomes_per_usd_mae": 0.0778,
+              "derived_cpo_mae_usd": 1.9645,
+              "derived_cpo_valid_n": 403
+            }
+          }
+        }
+      },
+      "campaign_grouped_5fold": {
+        "prior_rate_heuristic": {
+          "mean_train_mae": 40.4807,
+          "oof_val": {
+            "n": 1998,
+            "mae": 40.5037,
+            "rmse": 69.9514,
+            "medae": 18.717,
+            "r2": 0.3476,
+            "derived_outcomes_per_usd_mae": 0.0901,
+            "derived_cpo_mae_usd": 2.4991,
+            "derived_cpo_valid_n": 1978
+          }
+        },
+        "dummy_median": {
+          "mean_train_mae": 66.7178,
+          "oof_val": {
+            "n": 1998,
+            "mae": 67.0966,
+            "rmse": 89.2594,
+            "medae": 56.0,
+            "r2": -0.0622,
+            "derived_outcomes_per_usd_mae": 0.339,
+            "derived_cpo_mae_usd": 4.5961,
+            "derived_cpo_valid_n": 1978
+          }
+        },
+        "ridge": {
+          "mean_train_mae": 29.6893,
+          "oof_val": {
+            "n": 1998,
+            "mae": 35.1527,
+            "rmse": 49.8875,
+            "medae": 24.385,
+            "r2": 0.6682,
+            "derived_outcomes_per_usd_mae": 0.119,
+            "derived_cpo_mae_usd": 3.4029,
+            "derived_cpo_valid_n": 1854
+          }
+        },
+        "svr_rbf": {
+          "mean_train_mae": 28.9641,
+          "oof_val": {
+            "n": 1998,
+            "mae": 34.6833,
+            "rmse": 53.6613,
+            "medae": 20.4367,
+            "r2": 0.6161,
+            "derived_outcomes_per_usd_mae": 0.0998,
+            "derived_cpo_mae_usd": 2.3702,
+            "derived_cpo_valid_n": 1976
+          }
+        },
+        "random_forest": {
+          "mean_train_mae": 17.4944,
+          "oof_val": {
+            "n": 1998,
+            "mae": 28.9509,
+            "rmse": 45.5859,
+            "medae": 15.1832,
+            "r2": 0.7229,
+            "derived_outcomes_per_usd_mae": 0.0619,
+            "derived_cpo_mae_usd": 1.8631,
+            "derived_cpo_valid_n": 1978
+          }
+        },
+        "hist_gradient_boosting": {
+          "mean_train_mae": 16.634,
+          "oof_val": {
+            "n": 1998,
+            "mae": 29.0349,
+            "rmse": 45.2404,
+            "medae": 15.6671,
+            "r2": 0.7271,
+            "derived_outcomes_per_usd_mae": 0.0671,
+            "derived_cpo_mae_usd": 1.9708,
+            "derived_cpo_valid_n": 1978
+          }
+        }
+      },
+      "top_permutation_importances": [
+        {
+          "feature": "spend_usd",
+          "mae_increase_mean": 20.2252,
+          "mae_increase_std": 0.4838
+        },
+        {
+          "feature": "log_spend_usd",
+          "mae_increase_mean": 20.0576,
+          "mae_increase_std": 0.4691
+        },
+        {
+          "feature": "eligible",
+          "mae_increase_mean": 3.2894,
+          "mae_increase_std": 0.5018
+        },
+        {
+          "feature": "expected_outcomes_from_camp_prior",
+          "mae_increase_mean": 1.6665,
+          "mae_increase_std": 0.1402
+        },
+        {
+          "feature": "ad_copy_len",
+          "mae_increase_mean": 0.6328,
+          "mae_increase_std": 0.1667
+        },
+        {
+          "feature": "age_band",
+          "mae_increase_mean": 0.2312,
+          "mae_increase_std": 0.0879
+        },
+        {
+          "feature": "prior_camp_spend_sum",
+          "mae_increase_mean": 0.1633,
+          "mae_increase_std": 0.0683
+        },
+        {
+          "feature": "has_scope_cap",
+          "mae_increase_mean": 0.1027,
+          "mae_increase_std": 0.0364
+        },
+        {
+          "feature": "scope_max_spend_usd",
+          "mae_increase_mean": 0.0838,
+          "mae_increase_std": 0.1479
+        },
+        {
+          "feature": "days_since_last_ad_delivery",
+          "mae_increase_mean": 0.0835,
+          "mae_increase_std": 0.0258
+        },
+        {
+          "feature": "prior_camp_outcomes_sum",
+          "mae_increase_mean": 0.0639,
+          "mae_increase_std": 0.0457
+        },
+        {
+          "feature": "prior_ad_cpc",
+          "mae_increase_mean": 0.0604,
+          "mae_increase_std": 0.05
+        }
+      ]
+    },
+    "rate": {
+      "target_column": "outcomes_per_usd",
+      "best_sklearn_model": "hist_gradient_boosting",
+      "within_campaign_temporal": {
+        "train_n": 1443,
+        "val_n": 555,
+        "models": {
+          "prior_rate_heuristic": {
+            "train": {
+              "n": 1443,
+              "mae": 0.0893,
+              "rmse": 0.1138,
+              "medae": 0.0735,
+              "r2": -0.2055,
+              "derived_outcomes_mae": 46.6363,
+              "derived_outcomes_rmse": 77.4772,
+              "derived_outcomes_r2": 0.2319
+            },
+            "val": {
+              "n": 555,
+              "mae": 0.0922,
+              "rmse": 0.1215,
+              "medae": 0.0714,
+              "r2": -0.19,
+              "derived_outcomes_mae": 24.431,
+              "derived_outcomes_rmse": 44.6683,
+              "derived_outcomes_r2": 0.6408
+            }
+          },
+          "dummy_median": {
+            "train": {
+              "n": 1443,
+              "mae": 0.0818,
+              "rmse": 0.1048,
+              "medae": 0.0681,
+              "r2": -0.0208,
+              "derived_outcomes_mae": 40.106,
+              "derived_outcomes_rmse": 62.789,
+              "derived_outcomes_r2": 0.4955
+            },
+            "val": {
+              "n": 555,
+              "mae": 0.0878,
+              "rmse": 0.1173,
+              "medae": 0.066,
+              "r2": -0.1098,
+              "derived_outcomes_mae": 23.6106,
+              "derived_outcomes_rmse": 45.4113,
+              "derived_outcomes_r2": 0.6287
+            }
+          },
+          "ridge": {
+            "train": {
+              "n": 1443,
+              "mae": 0.0604,
+              "rmse": 0.0772,
+              "medae": 0.0499,
+              "r2": 0.4461,
+              "derived_outcomes_mae": 30.4474,
+              "derived_outcomes_rmse": 45.5189,
+              "derived_outcomes_r2": 0.7349
+            },
+            "val": {
+              "n": 555,
+              "mae": 0.0617,
+              "rmse": 0.0805,
+              "medae": 0.0476,
+              "r2": 0.4778,
+              "derived_outcomes_mae": 18.2905,
+              "derived_outcomes_rmse": 32.5771,
+              "derived_outcomes_r2": 0.8089
+            }
+          },
+          "svr_rbf": {
+            "train": {
+              "n": 1443,
+              "mae": 0.0204,
+              "rmse": 0.0275,
+              "medae": 0.02,
+              "r2": 0.9298,
+              "derived_outcomes_mae": 10.6551,
+              "derived_outcomes_rmse": 14.775,
+              "derived_outcomes_r2": 0.9721
+            },
+            "val": {
+              "n": 555,
+              "mae": 0.0779,
+              "rmse": 0.1011,
+              "medae": 0.0652,
+              "r2": 0.1756,
+              "derived_outcomes_mae": 24.2675,
+              "derived_outcomes_rmse": 44.8025,
+              "derived_outcomes_r2": 0.6386
+            }
+          },
+          "random_forest": {
+            "train": {
+              "n": 1443,
+              "mae": 0.0419,
+              "rmse": 0.0537,
+              "medae": 0.0346,
+              "r2": 0.7323,
+              "derived_outcomes_mae": 22.2972,
+              "derived_outcomes_rmse": 34.0352,
+              "derived_outcomes_r2": 0.8518
+            },
+            "val": {
+              "n": 555,
+              "mae": 0.0539,
+              "rmse": 0.0679,
+              "medae": 0.0448,
+              "r2": 0.6286,
+              "derived_outcomes_mae": 17.643,
+              "derived_outcomes_rmse": 31.0669,
+              "derived_outcomes_r2": 0.8262
+            }
+          },
+          "hist_gradient_boosting": {
+            "train": {
+              "n": 1443,
+              "mae": 0.0384,
+              "rmse": 0.0494,
+              "medae": 0.0314,
+              "r2": 0.7726,
+              "derived_outcomes_mae": 20.007,
+              "derived_outcomes_rmse": 31.5282,
+              "derived_outcomes_r2": 0.8728
+            },
+            "val": {
+              "n": 555,
+              "mae": 0.0534,
+              "rmse": 0.0674,
+              "medae": 0.0456,
+              "r2": 0.6331,
+              "derived_outcomes_mae": 17.1626,
+              "derived_outcomes_rmse": 31.0433,
+              "derived_outcomes_r2": 0.8265
+            }
+          }
+        }
+      },
+      "global_temporal": {
+        "cutoff_date": "2026-10-25",
+        "train_n": 1593,
+        "val_n": 405,
+        "models": {
+          "prior_rate_heuristic": {
+            "train": {
+              "n": 1593,
+              "mae": 0.0889,
+              "rmse": 0.1142,
+              "medae": 0.0722,
+              "r2": -0.1564,
+              "derived_outcomes_mae": 39.1406,
+              "derived_outcomes_rmse": 67.9809,
+              "derived_outcomes_r2": 0.3265
+            },
+            "val": {
+              "n": 405,
+              "mae": 0.0947,
+              "rmse": 0.123,
+              "medae": 0.0745,
+              "r2": -0.326,
+              "derived_outcomes_mae": 45.7317,
+              "derived_outcomes_rmse": 77.1897,
+              "derived_outcomes_r2": 0.3924
+            }
+          },
+          "dummy_median": {
+            "train": {
+              "n": 1593,
+              "mae": 0.0835,
+              "rmse": 0.1074,
+              "medae": 0.0676,
+              "r2": -0.0226,
+              "derived_outcomes_mae": 35.3288,
+              "derived_outcomes_rmse": 58.2828,
+              "derived_outcomes_r2": 0.5049
+            },
+            "val": {
+              "n": 405,
+              "mae": 0.0832,
+              "rmse": 0.1092,
+              "medae": 0.067,
+              "r2": -0.0448,
+              "derived_outcomes_mae": 38.7043,
+              "derived_outcomes_rmse": 64.3237,
+              "derived_outcomes_r2": 0.5781
+            }
+          },
+          "ridge": {
+            "train": {
+              "n": 1593,
+              "mae": 0.0594,
+              "rmse": 0.0762,
+              "medae": 0.0479,
+              "r2": 0.4845,
+              "derived_outcomes_mae": 26.0214,
+              "derived_outcomes_rmse": 41.4304,
+              "derived_outcomes_r2": 0.7498
+            },
+            "val": {
+              "n": 405,
+              "mae": 0.0647,
+              "rmse": 0.085,
+              "medae": 0.0525,
+              "r2": 0.3664,
+              "derived_outcomes_mae": 33.4861,
+              "derived_outcomes_rmse": 55.1002,
+              "derived_outcomes_r2": 0.6904
+            }
+          },
+          "svr_rbf": {
+            "train": {
+              "n": 1593,
+              "mae": 0.0206,
+              "rmse": 0.0285,
+              "medae": 0.02,
+              "r2": 0.9281,
+              "derived_outcomes_mae": 9.2207,
+              "derived_outcomes_rmse": 13.6374,
+              "derived_outcomes_r2": 0.9729
+            },
+            "val": {
+              "n": 405,
+              "mae": 0.0759,
+              "rmse": 0.0994,
+              "medae": 0.0569,
+              "r2": 0.1335,
+              "derived_outcomes_mae": 42.1479,
+              "derived_outcomes_rmse": 70.7771,
+              "derived_outcomes_r2": 0.4892
+            }
+          },
+          "random_forest": {
+            "train": {
+              "n": 1593,
+              "mae": 0.0405,
+              "rmse": 0.0518,
+              "medae": 0.033,
+              "r2": 0.7622,
+              "derived_outcomes_mae": 18.783,
+              "derived_outcomes_rmse": 29.8045,
+              "derived_outcomes_r2": 0.8705
+            },
+            "val": {
+              "n": 405,
+              "mae": 0.0584,
+              "rmse": 0.0753,
+              "medae": 0.0476,
+              "r2": 0.5026,
+              "derived_outcomes_mae": 32.1979,
+              "derived_outcomes_rmse": 50.8847,
+              "derived_outcomes_r2": 0.736
+            }
+          },
+          "hist_gradient_boosting": {
+            "train": {
+              "n": 1593,
+              "mae": 0.0379,
+              "rmse": 0.049,
+              "medae": 0.031,
+              "r2": 0.7873,
+              "derived_outcomes_mae": 17.3362,
+              "derived_outcomes_rmse": 28.5915,
+              "derived_outcomes_r2": 0.8809
+            },
+            "val": {
+              "n": 405,
+              "mae": 0.061,
+              "rmse": 0.0799,
+              "medae": 0.0488,
+              "r2": 0.4403,
+              "derived_outcomes_mae": 31.8775,
+              "derived_outcomes_rmse": 51.761,
+              "derived_outcomes_r2": 0.7268
+            }
+          }
+        }
+      },
+      "campaign_grouped_5fold": {
+        "prior_rate_heuristic": {
+          "mean_train_mae": 0.0901,
+          "oof_val": {
+            "n": 1998,
+            "mae": 0.0901,
+            "rmse": 0.116,
+            "medae": 0.0732,
+            "r2": -0.1906,
+            "derived_outcomes_mae": 40.5037,
+            "derived_outcomes_rmse": 69.9514,
+            "derived_outcomes_r2": 0.3476
+          }
+        },
+        "dummy_median": {
+          "mean_train_mae": 0.0834,
+          "oof_val": {
+            "n": 1998,
+            "mae": 0.0836,
+            "rmse": 0.1077,
+            "medae": 0.0685,
+            "r2": -0.0268,
+            "derived_outcomes_mae": 36.349,
+            "derived_outcomes_rmse": 60.1445,
+            "derived_outcomes_r2": 0.5177
+          }
+        },
+        "ridge": {
+          "mean_train_mae": 0.0589,
+          "oof_val": {
+            "n": 1998,
+            "mae": 0.0689,
+            "rmse": 0.0892,
+            "medae": 0.0552,
+            "r2": 0.2955,
+            "derived_outcomes_mae": 31.2649,
+            "derived_outcomes_rmse": 49.5053,
+            "derived_outcomes_r2": 0.6732
+          }
+        },
+        "svr_rbf": {
+          "mean_train_mae": 0.0204,
+          "oof_val": {
+            "n": 1998,
+            "mae": 0.0803,
+            "rmse": 0.1036,
+            "medae": 0.0655,
+            "r2": 0.0513,
+            "derived_outcomes_mae": 37.2447,
+            "derived_outcomes_rmse": 60.1943,
+            "derived_outcomes_r2": 0.5169
+          }
+        },
+        "random_forest": {
+          "mean_train_mae": 0.0398,
+          "oof_val": {
+            "n": 1998,
+            "mae": 0.0602,
+            "rmse": 0.0775,
+            "medae": 0.049,
+            "r2": 0.469,
+            "derived_outcomes_mae": 28.4245,
+            "derived_outcomes_rmse": 45.0679,
+            "derived_outcomes_r2": 0.7292
+          }
+        },
+        "hist_gradient_boosting": {
+          "mean_train_mae": 0.0381,
+          "oof_val": {
+            "n": 1998,
+            "mae": 0.0603,
+            "rmse": 0.078,
+            "medae": 0.0494,
+            "r2": 0.4624,
+            "derived_outcomes_mae": 28.1747,
+            "derived_outcomes_rmse": 45.6249,
+            "derived_outcomes_r2": 0.7225
+          }
+        }
+      },
+      "top_permutation_importances": [
+        {
+          "feature": "spend_usd",
+          "mae_increase_mean": 0.022,
+          "mae_increase_std": 0.0017
+        },
+        {
+          "feature": "eligible",
+          "mae_increase_mean": 0.019,
+          "mae_increase_std": 0.0013
+        },
+        {
+          "feature": "prior_channel_deliveries",
+          "mae_increase_mean": 0.0016,
+          "mae_increase_std": 0.0004
+        },
+        {
+          "feature": "ad_copy_len",
+          "mae_increase_mean": 0.0012,
+          "mae_increase_std": 0.0003
+        },
+        {
+          "feature": "expected_outcomes_from_ad_prior",
+          "mae_increase_mean": 0.001,
+          "mae_increase_std": 0.0003
+        },
+        {
+          "feature": "age_band",
+          "mae_increase_mean": 0.0009,
+          "mae_increase_std": 0.0003
+        },
+        {
+          "feature": "scope_max_spend_usd",
+          "mae_increase_mean": 0.0008,
+          "mae_increase_std": 0.0002
+        },
+        {
+          "feature": "country",
+          "mae_increase_mean": 0.0007,
+          "mae_increase_std": 0.0005
+        },
+        {
+          "feature": "has_scope_cap",
+          "mae_increase_mean": 0.0006,
+          "mae_increase_std": 0.0002
+        },
+        {
+          "feature": "expected_outcomes_from_camp_prior",
+          "mae_increase_mean": 0.0006,
+          "mae_increase_std": 0.0003
+        },
+        {
+          "feature": "platform",
+          "mae_increase_mean": 0.0005,
+          "mae_increase_std": 0.0002
+        },
+        {
+          "feature": "prior_camp_spend_sum",
+          "mae_increase_mean": 0.0004,
+          "mae_increase_std": 0.0001
+        }
+      ]
+    }
+  },
+  "saved_metadata": {
+    "model_version": "1.0.0",
+    "training_rows": 1998,
+    "training_campaigns": 30,
+    "training_date_range": {
+      "min_delivery_date": "2025-02-18",
+      "max_delivery_date": "2026-12-09"
+    },
+    "feature_columns": [
+      "spend_usd",
+      "log_spend_usd",
+      "eligible",
+      "has_scope_cap",
+      "scope_max_spend_usd",
+      "ad_copy_len",
+      "has_ad_copy",
+      "has_cta",
+      "media_count",
+      "prior_ad_deliveries",
+      "prior_ad_spend_sum",
+      "prior_ad_outcomes_sum",
+      "prior_ad_outcomes_per_usd",
+      "prior_ad_last_outcomes_per_usd",
+      "prior_ad_ctr",
+      "prior_ad_cvr",
+      "prior_ad_cpc",
+      "prior_ad_avg_spend",
+      "prior_ad_secondary_rate",
+      "days_since_last_ad_delivery",
+      "prior_ad_region_deliveries",
+      "prior_ad_region_outcomes_per_usd",
+      "prior_ad_region_cvr",
+      "prior_camp_deliveries",
+      "prior_camp_spend_sum",
+      "prior_camp_outcomes_sum",
+      "prior_camp_outcomes_per_usd",
+      "prior_camp_ctr",
+      "prior_camp_cvr",
+      "prior_camp_secondary_rate",
+      "prior_channel_deliveries",
+      "prior_channel_outcomes_per_usd",
+      "expected_outcomes_from_ad_prior",
+      "expected_outcomes_from_camp_prior",
+      "creative_format",
+      "platform",
+      "channel",
+      "device",
+      "os",
+      "age_band",
+      "country",
+      "cta_label",
+      "language"
+    ],
+    "numeric_features": [
+      "spend_usd",
+      "log_spend_usd",
+      "eligible",
+      "has_scope_cap",
+      "scope_max_spend_usd",
+      "ad_copy_len",
+      "has_ad_copy",
+      "has_cta",
+      "media_count",
+      "prior_ad_deliveries",
+      "prior_ad_spend_sum",
+      "prior_ad_outcomes_sum",
+      "prior_ad_outcomes_per_usd",
+      "prior_ad_last_outcomes_per_usd",
+      "prior_ad_ctr",
+      "prior_ad_cvr",
+      "prior_ad_cpc",
+      "prior_ad_avg_spend",
+      "prior_ad_secondary_rate",
+      "days_since_last_ad_delivery",
+      "prior_ad_region_deliveries",
+      "prior_ad_region_outcomes_per_usd",
+      "prior_ad_region_cvr",
+      "prior_camp_deliveries",
+      "prior_camp_spend_sum",
+      "prior_camp_outcomes_sum",
+      "prior_camp_outcomes_per_usd",
+      "prior_camp_ctr",
+      "prior_camp_cvr",
+      "prior_camp_secondary_rate",
+      "prior_channel_deliveries",
+      "prior_channel_outcomes_per_usd",
+      "expected_outcomes_from_ad_prior",
+      "expected_outcomes_from_camp_prior"
+    ],
+    "categorical_features": [
+      "creative_format",
+      "platform",
+      "channel",
+      "device",
+      "os",
+      "age_band",
+      "country",
+      "cta_label",
+      "language"
+    ],
+    "outcomes_model": {
+      "algorithm": "random_forest",
+      "artifact": "outcomes_model.joblib",
+      "within_campaign_val_metrics": {
+        "n": 555,
+        "mae": 17.8554,
+        "rmse": 32.6857,
+        "medae": 5.8453,
+        "r2": 0.8077,
+        "derived_outcomes_per_usd_mae": 0.0545,
+        "derived_cpo_mae_usd": 1.3485,
+        "derived_cpo_valid_n": 547
+      },
+      "residual_p10": -29.09,
+      "residual_p90": 27.4,
+      "residual_abs_p80": 28.98
+    },
+    "rate_model": {
+      "algorithm": "hist_gradient_boosting",
+      "artifact": "rate_model.joblib",
+      "within_campaign_val_metrics": {
+        "n": 555,
+        "mae": 0.0534,
+        "rmse": 0.0674,
+        "medae": 0.0456,
+        "r2": 0.6331,
+        "derived_outcomes_mae": 17.1626,
+        "derived_outcomes_rmse": 31.0433,
+        "derived_outcomes_r2": 0.8265
+      },
+      "residual_p10": -0.088,
+      "residual_p90": 0.0814,
+      "residual_abs_p80": 0.0852
+    }
+  }
+}

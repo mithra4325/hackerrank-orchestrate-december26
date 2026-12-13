@@ -1,0 +1,252 @@
+{
+  "status": "passed",
+  "case_id": "case_02",
+  "model": "models/gemini-3.5-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_02",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "confirmed_eligible_kit_request",
+      "secondary_constraint": "kit_request_rejection_rate <= 8.0%",
+      "budget_usd": 171.0,
+      "as_of": "2026-01-17",
+      "key_rules": [
+        "Every dollar must be accounted for and sum(allocations) + unallocated_budget_usd must equal budget_usd ($171.0).",
+        "Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+        "Respect secondary metric constraint (kit_request_rejection_rate <= 8.0%).",
+        "Only fund eligible campaign ads and scopes (scope_40 for Chicago, scope_54 for New York City).",
+        "Primary metric name in decision_metrics must be exactly 'cost_per_outcome'."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope_id": "scope_40",
+        "delivery_id": "delivery_18",
+        "summary": "In Chicago (scope_40), ad_01 spent $62.0 with 13 confirmed qualifying outcomes and a secondary rejection rate of 1/14 = 7.14%, which satisfies the <= 8.0% limit.",
+        "source_ids": [
+          "delivery_18",
+          "outcome-report_36",
+          "secondary-report_21"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_03",
+        "scope_id": "scope_40",
+        "delivery_id": "delivery_19",
+        "summary": "In Chicago (scope_40), ad_03 spent $58.0 with 10 confirmed qualifying outcomes and a secondary rejection rate of 1/11 = 9.09%, violating the <= 8.0% secondary constraint.",
+        "source_ids": [
+          "delivery_19",
+          "outcome-report_38",
+          "secondary-report_22"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_02",
+        "scope_id": "scope_54",
+        "delivery_id": "delivery_05",
+        "summary": "In New York City (scope_54), ad_02 spent $68.0 with 21 confirmed qualifying outcomes and a secondary rejection rate of 5/26 = 19.23%, violating the <= 8.0% secondary constraint.",
+        "source_ids": [
+          "delivery_05",
+          "outcome-report_10",
+          "secondary-report_06"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope_id": "scope_54",
+        "delivery_id": "delivery_06",
+        "summary": "In New York City (scope_54), ad_05 spent $52.0 with 19 confirmed qualifying outcomes and a secondary rejection rate of 1/20 = 5.00%, satisfying the <= 8.0% constraint with an efficient cost per confirmed outcome of $2.74.",
+        "source_ids": [
+          "delivery_06",
+          "outcome-report_12",
+          "secondary-report_07"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_54"
+        },
+        "allocation_usd": 52.0
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_40"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_54"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 19.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_40"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 13.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_06",
+        "detail": "New York City (scope_54) delivery for ad_05 with spend of $52.0."
+      },
+      {
+        "source_id": "outcome-report_12",
+        "detail": "19 confirmed qualifying outcomes for delivery_06."
+      },
+      {
+        "source_id": "secondary-report_07",
+        "detail": "Kit request rejection rate for delivery_06 is 1/20 (5.0%)."
+      },
+      {
+        "source_id": "delivery_18",
+        "detail": "Chicago (scope_40) delivery for ad_01 with spend of $62.0."
+      },
+      {
+        "source_id": "outcome-report_36",
+        "detail": "13 confirmed qualifying outcomes for delivery_18."
+      },
+      {
+        "source_id": "secondary-report_21",
+        "detail": "Kit request rejection rate for delivery_18 is 1/14 (7.14%)."
+      }
+    ],
+    "rationale": "We evaluated all eligible client ads and scopes (Chicago scope_40 and New York City scope_54) against the primary objective of minimizing cost_per_outcome while enforcing the secondary constraint that the kit request rejection rate must be <= 8.0%. In New York City (scope_54), ad_05 achieved 19 confirmed outcomes for $52.0 with a 5.0% rejection rate (satisfying the constraint), whereas ad_02 in the same scope violated the rejection rate constraint (19.23%). In Chicago (scope_40), ad_01 achieved 13 confirmed outcomes for $62.0 with a 7.14% rejection rate (satisfying the constraint), whereas ad_03 violated the rejection rate constraint (9.09%). Other eligible ad deliveries in these scopes failed secondary constraints or had unsettled/pending status. Allocating $52.0 to ad_05 in scope_54 and $62.0 to ad_01 in scope_40 fully utilizes compliant historical performance options, leaving $57.0 unallocated due to lack of further fully-compliant eligible historical deliveries within the $171.0 budget."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 0,
+    "remaining": 16
+  },
+  "tool_trace": [],
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 30702,
+    "agent_output_tokens": 3908,
+    "agent_total_tokens": 34610,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 30702,
+    "combined_output_tokens": 3908,
+    "combined_total_tokens": 34610
+  },
+  "recovery": {
+    "case_id": "case_02",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite"
+    ],
+    "model_switches": [],
+    "api_retries": [],
+    "regeneration_attempts": 1,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`decision_metrics[0]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches requested objective `cost_per_outcome`.",
+          "`decision_metrics[1]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches requested objective `cost_per_outcome`."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-01-17` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_02\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_kit_request\",\n    \"secondary_constraint\": \"kit_request_rejection_rate <= 8.0%\",\n    \"budget_usd\": 171.0,\n "
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `decision_metrics[0]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches request"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 16,
+        "raw_text_preview": "{\n  \"case_id\": \"case_02\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"confirmed_eligible_kit_request\",\n    \"secondary_constraint\": \"kit_request_rejection_rate <= 8.0%\",\n    \"budget_usd\": 171.0,\n "
+      }
+    ],
+    "last_errors": [
+      "`decision_metrics[0]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches requested objective `cost_per_outcome`.; `decision_metrics[1]` primary metric `cost_per_confirmed_eligible_kit_request` mismatches requested objective `cost_per_outcome`."
+    ]
+  },
+  "elapsed_seconds": 8.61
+}

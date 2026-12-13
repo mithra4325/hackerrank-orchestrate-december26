@@ -1,0 +1,407 @@
+{
+  "status": "passed",
+  "case_id": "case_15",
+  "model": "models/gemini-3.1-flash-lite",
+  "context_strategy": "A",
+  "decision": {
+    "case_id": "case_15",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "eligible_attributed_first_app_open",
+      "secondary_constraint": "first_session_eligibility_rejection_rate <= 5.0%",
+      "budget_usd": 171.0,
+      "as_of": "2026-09-20",
+      "key_rules": [
+        "Allocate budget to maximize eligible attributed first app opens.",
+        "Maintain first_session_eligibility_rejection_rate <= 5.0%.",
+        "Only fund eligible scopes (scope_99 is the only eligible scope with capacity).",
+        "Area A (scope_73) has max_spend_usd 0.0 and is ineligible for funding.",
+        "Archive scopes (scope_39, scope_58) are ineligible for funding."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope_id": "scope_99",
+        "delivery_id": "delivery_246",
+        "summary": "Strongest performer in scope_99 with a cost per outcome of $3.44 and a secondary metric of 4.0%, which meets the 5.0% limit.",
+        "source_ids": [
+          "secondary-report_274",
+          "outcome-report_492"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_66",
+        "scope_id": "scope_99",
+        "delivery_id": "delivery_245",
+        "summary": "High volume of outcomes (22), but secondary metric (18.5%) exceeds the 5.0% limit.",
+        "source_ids": [
+          "secondary-report_273",
+          "outcome-report_490"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_65",
+        "scope_id": "scope_99",
+        "delivery_id": "delivery_247",
+        "summary": "Secondary metric is pending settlement until 2026-09-21; cannot confirm compliance.",
+        "source_ids": [
+          "secondary-report_275"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope_id": "scope_99",
+        "delivery_id": "delivery_248",
+        "summary": "Secondary metric (7.7%) exceeds the 5.0% limit.",
+        "source_ids": [
+          "secondary-report_277"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_99"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 101.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_99"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_confirmed_outcome",
+          "value": 3.4444,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_session_eligibility_rejection_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "copy",
+        "reference": null,
+        "proposed_change": "Maintain current copy.",
+        "reason": "Ad 63 is the only ad in scope_99 that currently meets the secondary metric constraint.",
+        "source_id": null
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_65"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "scope_99"
+        ],
+        "finding": null,
+        "decision_rule": "If ad_65 secondary metric settles <= 5.0%, test against ad_63 to determine if lower cost per outcome can be achieved.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 101.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "secondary-report_274",
+        "detail": "Ad 63 secondary metric is 4.0%."
+      },
+      {
+        "source_id": "secondary-report_273",
+        "detail": "Ad 66 secondary metric is 18.5%."
+      },
+      {
+        "source_id": "secondary-report_277",
+        "detail": "Ad 64 secondary metric is 7.7%."
+      }
+    ],
+    "rationale": "Scope 99 is the only eligible scope with capacity. Ad 63 is the only ad in this scope that currently meets the secondary metric constraint (<= 5.0%). Ad 66 and Ad 64 exceed the constraint. Ad 65 has a pending secondary metric and cannot be safely allocated until it settles. Therefore, the full $70 capacity of scope 99 is allocated to Ad 63. The remaining $101 is unallocated due to lack of eligible capacity and pending secondary metrics."
+  },
+  "validation_report": {
+    "valid": true,
+    "warnings": [],
+    "auto_corrections": []
+  },
+  "tool_budget": {
+    "limit": 16,
+    "used": 15,
+    "remaining": 1
+  },
+  "tool_trace": [
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_99",
+        "as_of": "2026-09-20",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_99",
+        "ad_id": "ad_63",
+        "as_of": "2026-09-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "scope_id": "scope_73",
+        "as_of": "2026-09-20",
+        "ad_id": null
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_99",
+        "ad_id": "ad_66",
+        "as_of": "2026-09-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_99",
+        "ad_id": "ad_65",
+        "as_of": "2026-09-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_ad_limits",
+      "args": {
+        "scope_id": "scope_99",
+        "ad_id": "ad_64",
+        "as_of": "2026-09-20"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_63"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_63"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_66"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_66"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_65"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_65"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_64"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "ad_id": "ad_64"
+      },
+      "has_error": false
+    },
+    {
+      "tool": "get_creative_details",
+      "args": {
+        "ad_id": "ad_164"
+      },
+      "has_error": false
+    }
+  ],
+  "usage": {
+    "agent_turns": 22,
+    "agent_input_tokens": 332032,
+    "agent_output_tokens": 4190,
+    "agent_total_tokens": 336222,
+    "multimodal_calls": 4,
+    "multimodal_total_tokens": 7181,
+    "combined_input_tokens": 337056,
+    "combined_output_tokens": 6347,
+    "combined_total_tokens": 343403
+  },
+  "recovery": {
+    "case_id": "case_15",
+    "context_strategy": "A",
+    "models_attempted": [
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-3.1-flash-lite"
+    ],
+    "model_switches": [
+      {
+        "from_model": "models/gemini-3.5-flash-lite",
+        "to_model": "models/gemini-3.1-flash-lite",
+        "reason": "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      }
+    ],
+    "api_retries": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "attempt": 2,
+        "wait_seconds": 10.0,
+        "error": "Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "attempt": 1,
+        "wait_seconds": 55.606179993,
+        "error": "Gemini quota or rate limit exceeded: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 53.606179993s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '53s'}]}}"
+      }
+    ],
+    "regeneration_attempts": 2,
+    "validation_history": [
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "Response parse/schema error: Gemini returned an empty response."
+        ],
+        "auto_corrections": []
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "valid": false,
+        "errors": [
+          "Response parse/schema error: Gemini returned an empty response."
+        ],
+        "auto_corrections": []
+      },
+      {
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ],
+    "session_messages": [
+      {
+        "role": "user",
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-09-20` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_before": 16,
+        "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-09-20` and checking `effective_on <= as_of` on ad limits). Return a single valid JSON object matching `require"
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 0,
+        "remaining_tool_calls_after": 1,
+        "raw_text_preview": ""
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_before": 1,
+        "message_preview": "VALIDATION FAILED: Response parse/schema error: Gemini returned an empty response.\nRemaining tool calls in this session: 1.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`."
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 1,
+        "remaining_tool_calls_after": 1,
+        "raw_text_preview": ""
+      },
+      {
+        "role": "user",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_before": 1,
+        "message_preview": "VALIDATION FAILED: Response parse/schema error: Gemini returned an empty response.\nRemaining tool calls in this session: 1.\nRegenerate the ENTIRE valid JSON object matching `required_json_schema`."
+      },
+      {
+        "role": "model",
+        "model": "models/gemini-3.1-flash-lite",
+        "round": 2,
+        "remaining_tool_calls_after": 1,
+        "raw_text_preview": "{\n  \"case_id\": \"case_15\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"eligible_attributed_first_app_open\",\n    \"secondary_constraint\": \"first_session_eligibility_rejection_rate <= 5.0%\",\n    \"bud"
+      }
+    ],
+    "last_errors": [
+      "API failure (models/gemini-3.5-flash-lite): Gemini API request failed (ServerError): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "Response parse/schema error: Gemini returned an empty response.",
+      "Response parse/schema error: Gemini returned an empty response."
+    ]
+  },
+  "elapsed_seconds": 130.81
+}

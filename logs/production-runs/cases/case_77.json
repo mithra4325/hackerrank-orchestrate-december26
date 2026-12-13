@@ -1,0 +1,329 @@
+{
+  "case_id": "case_77",
+  "original_request": {
+    "case_id": "case_77",
+    "campaign_id": "campaign_10",
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0
+  },
+  "normalized_request": {
+    "case_id": "case_77",
+    "campaign_id": "campaign_10",
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "budget_usd": 120.0,
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": 8.0,
+    "ambiguities": []
+  },
+  "context_strategy": "A",
+  "model": "models/gemini-3.5-flash-lite",
+  "initial_response": "{\n  \"case_id\": \"case_77\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-22 (and ad limits effective on or before 2026-08-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_167\",\n      \"delivery_id\": \"delivery_584\",\n      \"summary\": \"NVIDIA control ad in Northeast on Facebook mobile feed (delivery_584). Spend: $720.12, Clicks: 2110, Confirmed Downloads: 78, Cost per confirmed outcome: $9.23. Secondary failed_guide_delivery_rate: 7.14% (36/504), which meets the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_584\",\n        \"outcome-report_1223\",\n        \"outcome-report_1224\",\n        \"secondary-report_675\",\n        \"ab-test_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope_id\": \"scope_167\",\n      \"delivery_id\": \"delivery_585\",\n      \"summary\": \"NVIDIA treatment ad in Northeast on Facebook mobile feed (delivery_585) with added opening line and CTA 'See Details'. Spend: $720.12, Clicks: 2182, Confirmed Downloads: 162, Cost per confirmed outcome: $4.45. Secondary failed_guide_delivery_rate: 7.14% (48/672), which meets the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_585\",\n        \"outcome-report_1225\",\n        \"outcome-report_1226\",\n        \"secondary-report_676\",\n        \"ab-test_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_168\",\n      \"delivery_id\": \"delivery_586\",\n      \"summary\": \"Ad run in ineligible scope scope_168 (West Coast Android). Not eligible for funding under eligible_scopes.\",\n      \"source_ids\": [\n        \"delivery_586\",\n        \"outcome-report_1227\",\n        \"outcome-report_1228\",\n        \"secondary-report_677\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"spend_usd\": 720.12,\n      \"qualifying_outcomes\": 162.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"spend_usd\": 720.12,\n      \"qualifying_outcomes\": 78.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"element\": \"Ad copy and Call-to-Action (CTA)\",\n      \"reference\": \"ab-test_77\",\n      \"proposed_change\": \"Scale the creative edit featuring the opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details'.\",\n      \"reason\": \"Demonstrated superior performance in A/B test ab-test_77, doubling confirmed AI factory guide downloads (162 vs 78) and achieving a lower cost per confirmed outcome ($4.45 vs $9.23) while maintaining compliance with secondary failure rate constraints.\",\n      \"source_id\": \"ab-test_77\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_77\",\n      \"arms\": [\n        \"arm_01 (ad_46)\",\n        \"arm_02 (ad_158)\"\n      ],\n      \"varied\": [\n        \"Added opening line to existing ad copy: 'Start here if you are planning AI factory infrastructure.'\",\n        \"CTA changed from 'Learn more' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility ('Infrastructure leads planning their first AI factory build')\",\n        \"Platform and placement (Facebook feed)\",\n        \"Delivery dates (2026-03-30)\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm 2 (ad_158) achieved 162 confirmed downloads at $4.45 cost per outcome versus Arm 1 (ad_46) which achieved 78 confirmed downloads at $9.23 cost per outcome, representing a major improvement in unique confirmed downloads while both met the secondary failed guide delivery rate constraint of <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_584\",\n      \"detail\": \"Delivery metrics for ad_46 in scope_167 on 2026-03-30 ($720.12 spend, 2110 clicks).\"\n    },\n    {\n      \"source_id\": \"delivery_585\",\n      \"detail\": \"Delivery metrics for ad_158 in scope_167 on 2026-03-30 ($720.12 spend, 2182 clicks).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1224\",\n      \"detail\": \"78 confirmed unique confirmed AI factory guide downloads for ad_46.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1226\",\n      \"detail\": \"162 confirmed unique confirmed AI factory guide downloads for ad_158.\"\n    },\n    {\n      \"source_id\": \"secondary-report_675\",\n      \"detail\": \"failed_guide_delivery_rate numerator 36, denominator 504 (7.14%) for ad_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_676\",\n      \"detail\": \"failed_guide_delivery_rate numerator 48, denominator 672 (7.14%) for ad_158.\"\n    },\n    {\n      \"source_id\": \"ab-test_77\",\n      \"comparison_id\": \"ab-test_77\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads and scopes for campaign_10 under the request constraints (as_of 2026-08-22, budget $120.00, primary objective cost_per_outcome, success event unique_confirmed_ai_factory_guide_download, secondary constraint failed_guide_delivery_rate <= 8.0%). Scope scope_167 (Northeast, US, Facebook feed) is the sole eligible scope with a max spend of $120.00. Within scope_167, historical A/B test ab-test_77 compared control ad_46 ('Learn more', standard copy) against treatment ad_158 ('See Details', added opening line). Ad_158 delivered 162 confirmed downloads at $4.45 per outcome with a 7.14% failed delivery rate, outperforming ad_46 ($9.23 per outcome, 78 confirmed downloads, 7.14% failed delivery rate). Both ads complied with the secondary constraint. Therefore, we allocate the full $120.00 budget to winning variant ad_158 in scope_167, leaving $0.00 unallocated.\"\n}",
+  "tool_calls": [],
+  "tool_results": [],
+  "validation_results": {
+    "final_report": {
+      "valid": true,
+      "warnings": [],
+      "auto_corrections": []
+    },
+    "history": [
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 0,
+        "valid": false,
+        "errors": [
+          "`evidence_refs[6].detail` must be a non-empty string."
+        ],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      },
+      {
+        "model": "models/gemini-3.5-flash-lite",
+        "round": 1,
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "auto_corrections": [],
+        "material_change_required": false
+      }
+    ]
+  },
+  "validation_errors": [
+    "`evidence_refs[6].detail` must be a non-empty string."
+  ],
+  "regeneration_attempts": 1,
+  "api_retries": [],
+  "final_decision": {
+    "case_id": "case_77",
+    "objective_interpretation": {
+      "primary_objective": "cost_per_outcome",
+      "success_event": "unique_confirmed_ai_factory_guide_download",
+      "secondary_constraint": "failed_guide_delivery_rate <= 8.0%",
+      "budget_usd": 120.0,
+      "as_of": "2026-08-22",
+      "key_rules": [
+        "Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.",
+        "Only evidence reported on or before 2026-08-22 (and ad limits effective on or before 2026-08-22) is included or valid.",
+        "peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.",
+        "net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio)."
+      ]
+    },
+    "evidence_based_findings": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope_id": "scope_167",
+        "delivery_id": "delivery_584",
+        "summary": "NVIDIA control ad in Northeast on Facebook mobile feed (delivery_584). Spend: $720.12, Clicks: 2110, Confirmed Downloads: 78, Cost per confirmed outcome: $9.23. Secondary failed_guide_delivery_rate: 7.14% (36/504), which meets the <= 8.0% limit.",
+        "source_ids": [
+          "delivery_584",
+          "outcome-report_1223",
+          "outcome-report_1224",
+          "secondary-report_675",
+          "ab-test_77"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_158",
+        "scope_id": "scope_167",
+        "delivery_id": "delivery_585",
+        "summary": "NVIDIA treatment ad in Northeast on Facebook mobile feed (delivery_585) with added opening line and CTA 'See Details'. Spend: $720.12, Clicks: 2182, Confirmed Downloads: 162, Cost per confirmed outcome: $4.45. Secondary failed_guide_delivery_rate: 7.14% (48/672), which meets the <= 8.0% limit.",
+        "source_ids": [
+          "delivery_585",
+          "outcome-report_1225",
+          "outcome-report_1226",
+          "secondary-report_676",
+          "ab-test_77"
+        ]
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope_id": "scope_168",
+        "delivery_id": "delivery_586",
+        "summary": "Ad run in ineligible scope scope_168 (West Coast Android). Not eligible for funding under eligible_scopes.",
+        "source_ids": [
+          "delivery_586",
+          "outcome-report_1227",
+          "outcome-report_1228",
+          "secondary-report_677"
+        ]
+      }
+    ],
+    "allocations": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 162.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 78.0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_158",
+        "element": "Ad copy and Call-to-Action (CTA)",
+        "reference": "ab-test_77",
+        "proposed_change": "Scale the creative edit featuring the opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details'.",
+        "reason": "Demonstrated superior performance in A/B test ab-test_77, doubling confirmed AI factory guide downloads (162 vs 78) and achieving a lower cost per confirmed outcome ($4.45 vs $9.23) while maintaining compliance with secondary failure rate constraints.",
+        "source_id": "ab-test_77"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01 (ad_46)",
+          "arm_02 (ad_158)"
+        ],
+        "varied": [
+          "Added opening line to existing ad copy: 'Start here if you are planning AI factory infrastructure.'",
+          "CTA changed from 'Learn more' to 'See Details'"
+        ],
+        "held_fixed": [
+          "Audience eligibility ('Infrastructure leads planning their first AI factory build')",
+          "Platform and placement (Facebook feed)",
+          "Delivery dates (2026-03-30)",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "Total arm spend"
+        ],
+        "finding": "Arm 2 (ad_158) achieved 162 confirmed downloads at $4.45 cost per outcome versus Arm 1 (ad_46) which achieved 78 confirmed downloads at $9.23 cost per outcome, representing a major improvement in unique confirmed downloads while both met the secondary failed guide delivery rate constraint of <= 8.0%."
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_584",
+        "detail": "Delivery metrics for ad_46 in scope_167 on 2026-03-30 ($720.12 spend, 2110 clicks)."
+      },
+      {
+        "source_id": "delivery_585",
+        "detail": "Delivery metrics for ad_158 in scope_167 on 2026-03-30 ($720.12 spend, 2182 clicks)."
+      },
+      {
+        "source_id": "outcome-report_1224",
+        "detail": "78 confirmed unique confirmed AI factory guide downloads for ad_46."
+      },
+      {
+        "source_id": "outcome-report_1226",
+        "detail": "162 confirmed unique confirmed AI factory guide downloads for ad_158."
+      },
+      {
+        "source_id": "secondary-report_675",
+        "detail": "failed_guide_delivery_rate numerator 36, denominator 504 (7.14%) for ad_46."
+      },
+      {
+        "source_id": "secondary-report_676",
+        "detail": "failed_guide_delivery_rate numerator 48, denominator 672 (7.14%) for ad_158."
+      },
+      {
+        "source_id": "ab-test_77",
+        "detail": "A/B test comparison record ab-test_77 establishing the performance difference between arm_01 and arm_02."
+      }
+    ],
+    "rationale": "We evaluated all eligible client ads and scopes for campaign_10 under the request constraints (as_of 2026-08-22, budget $120.00, primary objective cost_per_outcome, success event unique_confirmed_ai_factory_guide_download, secondary constraint failed_guide_delivery_rate <= 8.0%). Scope scope_167 (Northeast, US, Facebook feed) is the sole eligible scope with a max spend of $120.00. Within scope_167, historical A/B test ab-test_77 compared control ad_46 ('Learn more', standard copy) against treatment ad_158 ('See Details', added opening line). Ad_158 delivered 162 confirmed downloads at $4.45 per outcome with a 7.14% failed delivery rate, outperforming ad_46 ($9.23 per outcome, 78 confirmed downloads, 7.14% failed delivery rate). Both ads complied with the secondary constraint. Therefore, we allocate the full $120.00 budget to winning variant ad_158 in scope_167, leaving $0.00 unallocated."
+  },
+  "failure_reason": null,
+  "execution_status": "completed",
+  "timestamps": {
+    "created_at": "2026-12-13T16:22:09+05:30",
+    "started_at": "2026-12-13T16:21:57+05:30",
+    "updated_at": "2026-12-13T16:22:09+05:30",
+    "completed_at": "2026-12-13T16:22:09+05:30"
+  },
+  "usage": {
+    "agent_turns": 2,
+    "agent_input_tokens": 17798,
+    "agent_output_tokens": 4946,
+    "agent_total_tokens": 22744,
+    "multimodal_calls": 0,
+    "multimodal_total_tokens": 0,
+    "combined_input_tokens": 17798,
+    "combined_output_tokens": 4946,
+    "combined_total_tokens": 22744
+  },
+  "session_state": {
+    "in_memory_session_active": false,
+    "system_instruction_sha256": "1980f4475f343ba74702510269b0f88e6ea4252bab1e2211c9f796c4a1c488f7",
+    "tool_budget": {
+      "limit": 16,
+      "used": 0,
+      "remaining": 16
+    },
+    "conversation_history": {
+      "session_messages": [
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "Analyze this marketing request using the full initial context provided below and any additional tool calls needed (respecting `as_of = 2026-08-22` and checking `effective_on <= as_of` and `reported_on <= as_of` on ad limits). Consider every eligible ",
+          "regeneration_instruction": null
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_77\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_us"
+        },
+        {
+          "role": "user",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_before": 16,
+          "message_preview": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `evidence_refs[6].detail` must be a non-empty string.\n\nPlease regenerate the ENTIRE valid JSON ob",
+          "regeneration_instruction": "VALIDATION FAILED. Your previous allocation decision violated one or more required rules.\nRemaining tool calls in this session: 16.\n\nErrors detected:\n1. `evidence_refs[6].detail` must be a non-empty string.\n\nPlease regenerate the ENTIRE valid JSON object from scratch (do NOT return a partial patch).\nEnsure sum(allocations.allocation_usd) + unallocated_budget_usd == budget_usd within $0.000001, respect every eligibility, spend-cap, remaining-capacity, and confirmed secondary-metric constraint as of `as_of`, and cite only existing, non-future source_ids."
+        },
+        {
+          "role": "model",
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "remaining_tool_calls_after": 16,
+          "raw_text_preview": "{\n  \"case_id\": \"case_77\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_us"
+        }
+      ],
+      "raw_responses": [
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 0,
+          "raw_text": "{\n  \"case_id\": \"case_77\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-22 (and ad limits effective on or before 2026-08-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_167\",\n      \"delivery_id\": \"delivery_584\",\n      \"summary\": \"NVIDIA control ad in Northeast on Facebook mobile feed (delivery_584). Spend: $720.12, Clicks: 2110, Confirmed Downloads: 78, Cost per confirmed outcome: $9.23. Secondary failed_guide_delivery_rate: 7.14% (36/504), which meets the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_584\",\n        \"outcome-report_1223\",\n        \"outcome-report_1224\",\n        \"secondary-report_675\",\n        \"ab-test_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope_id\": \"scope_167\",\n      \"delivery_id\": \"delivery_585\",\n      \"summary\": \"NVIDIA treatment ad in Northeast on Facebook mobile feed (delivery_585) with added opening line and CTA 'See Details'. Spend: $720.12, Clicks: 2182, Confirmed Downloads: 162, Cost per confirmed outcome: $4.45. Secondary failed_guide_delivery_rate: 7.14% (48/672), which meets the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_585\",\n        \"outcome-report_1225\",\n        \"outcome-report_1226\",\n        \"secondary-report_676\",\n        \"ab-test_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_168\",\n      \"delivery_id\": \"delivery_586\",\n      \"summary\": \"Ad run in ineligible scope scope_168 (West Coast Android). Not eligible for funding under eligible_scopes.\",\n      \"source_ids\": [\n        \"delivery_586\",\n        \"outcome-report_1227\",\n        \"outcome-report_1228\",\n        \"secondary-report_677\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"spend_usd\": 720.12,\n      \"qualifying_outcomes\": 162.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"spend_usd\": 720.12,\n      \"qualifying_outcomes\": 78.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"element\": \"Ad copy and Call-to-Action (CTA)\",\n      \"reference\": \"ab-test_77\",\n      \"proposed_change\": \"Scale the creative edit featuring the opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details'.\",\n      \"reason\": \"Demonstrated superior performance in A/B test ab-test_77, doubling confirmed AI factory guide downloads (162 vs 78) and achieving a lower cost per confirmed outcome ($4.45 vs $9.23) while maintaining compliance with secondary failure rate constraints.\",\n      \"source_id\": \"ab-test_77\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_77\",\n      \"arms\": [\n        \"arm_01 (ad_46)\",\n        \"arm_02 (ad_158)\"\n      ],\n      \"varied\": [\n        \"Added opening line to existing ad copy: 'Start here if you are planning AI factory infrastructure.'\",\n        \"CTA changed from 'Learn more' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility ('Infrastructure leads planning their first AI factory build')\",\n        \"Platform and placement (Facebook feed)\",\n        \"Delivery dates (2026-03-30)\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm 2 (ad_158) achieved 162 confirmed downloads at $4.45 cost per outcome versus Arm 1 (ad_46) which achieved 78 confirmed downloads at $9.23 cost per outcome, representing a major improvement in unique confirmed downloads while both met the secondary failed guide delivery rate constraint of <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_584\",\n      \"detail\": \"Delivery metrics for ad_46 in scope_167 on 2026-03-30 ($720.12 spend, 2110 clicks).\"\n    },\n    {\n      \"source_id\": \"delivery_585\",\n      \"detail\": \"Delivery metrics for ad_158 in scope_167 on 2026-03-30 ($720.12 spend, 2182 clicks).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1224\",\n      \"detail\": \"78 confirmed unique confirmed AI factory guide downloads for ad_46.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1226\",\n      \"detail\": \"162 confirmed unique confirmed AI factory guide downloads for ad_158.\"\n    },\n    {\n      \"source_id\": \"secondary-report_675\",\n      \"detail\": \"failed_guide_delivery_rate numerator 36, denominator 504 (7.14%) for ad_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_676\",\n      \"detail\": \"failed_guide_delivery_rate numerator 48, denominator 672 (7.14%) for ad_158.\"\n    },\n    {\n      \"source_id\": \"ab-test_77\",\n      \"comparison_id\": \"ab-test_77\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads and scopes for campaign_10 under the request constraints (as_of 2026-08-22, budget $120.00, primary objective cost_per_outcome, success event unique_confirmed_ai_factory_guide_download, secondary constraint failed_guide_delivery_rate <= 8.0%). Scope scope_167 (Northeast, US, Facebook feed) is the sole eligible scope with a max spend of $120.00. Within scope_167, historical A/B test ab-test_77 compared control ad_46 ('Learn more', standard copy) against treatment ad_158 ('See Details', added opening line). Ad_158 delivered 162 confirmed downloads at $4.45 per outcome with a 7.14% failed delivery rate, outperforming ad_46 ($9.23 per outcome, 78 confirmed downloads, 7.14% failed delivery rate). Both ads complied with the secondary constraint. Therefore, we allocate the full $120.00 budget to winning variant ad_158 in scope_167, leaving $0.00 unallocated.\"\n}"
+        },
+        {
+          "model": "models/gemini-3.5-flash-lite",
+          "round": 1,
+          "raw_text": "{\n  \"case_id\": \"case_77\",\n  \"objective_interpretation\": {\n    \"primary_objective\": \"cost_per_outcome\",\n    \"success_event\": \"unique_confirmed_ai_factory_guide_download\",\n    \"secondary_constraint\": \"failed_guide_delivery_rate <= 8.0%\",\n    \"budget_usd\": 120.0,\n    \"as_of\": \"2026-08-22\",\n    \"key_rules\": [\n      \"Preserve NULL/unavailable/pending status; never convert unknown/pending numerators to 0 or confirmed.\",\n      \"Only evidence reported on or before 2026-08-22 (and ad limits effective on or before 2026-08-22) is included or valid.\",\n      \"peer_ads_benchmarks_only and peer_evidence_up_to_as_of are benchmarks ONLY; NEVER allocate client budget to peer ads.\",\n      \"net_value = confirmed_outcomes * (outcome_value_usd - incentive_cost_usd) - spend_usd (total USD contribution, never an ROI ratio).\"\n    ]\n  },\n  \"evidence_based_findings\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope_id\": \"scope_167\",\n      \"delivery_id\": \"delivery_584\",\n      \"summary\": \"NVIDIA control ad in Northeast on Facebook mobile feed (delivery_584). Spend: $720.12, Clicks: 2110, Confirmed Downloads: 78, Cost per confirmed outcome: $9.23. Secondary failed_guide_delivery_rate: 7.14% (36/504), which meets the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_584\",\n        \"outcome-report_1223\",\n        \"outcome-report_1224\",\n        \"secondary-report_675\",\n        \"ab-test_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope_id\": \"scope_167\",\n      \"delivery_id\": \"delivery_585\",\n      \"summary\": \"NVIDIA treatment ad in Northeast on Facebook mobile feed (delivery_585) with added opening line and CTA 'See Details'. Spend: $720.12, Clicks: 2182, Confirmed Downloads: 162, Cost per confirmed outcome: $4.45. Secondary failed_guide_delivery_rate: 7.14% (48/672), which meets the <= 8.0% limit.\",\n      \"source_ids\": [\n        \"delivery_585\",\n        \"outcome-report_1225\",\n        \"outcome-report_1226\",\n        \"secondary-report_676\",\n        \"ab-test_77\"\n      ]\n    },\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"scope_id\": \"scope_168\",\n      \"delivery_id\": \"delivery_586\",\n      \"summary\": \"Ad run in ineligible scope scope_168 (West Coast Android). Not eligible for funding under eligible_scopes.\",\n      \"source_ids\": [\n        \"delivery_586\",\n        \"outcome-report_1227\",\n        \"outcome-report_1228\",\n        \"secondary-report_677\"\n      ]\n    }\n  ],\n  \"allocations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"allocation_usd\": 120.0\n    }\n  ],\n  \"unallocated_budget_usd\": 0.0,\n  \"decision_metrics\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"spend_usd\": 720.12,\n      \"qualifying_outcomes\": 162.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.45,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"scope\": {\n        \"scope_id\": \"scope_167\"\n      },\n      \"spend_usd\": 720.12,\n      \"qualifying_outcomes\": 78.0,\n      \"primary\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 9.23,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary\": {\n        \"name\": \"failed_guide_delivery_rate\",\n        \"value\": 7.14,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_158\",\n      \"element\": \"Ad copy and Call-to-Action (CTA)\",\n      \"reference\": \"ab-test_77\",\n      \"proposed_change\": \"Scale the creative edit featuring the opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details'.\",\n      \"reason\": \"Demonstrated superior performance in A/B test ab-test_77, doubling confirmed AI factory guide downloads (162 vs 78) and achieving a lower cost per confirmed outcome ($4.45 vs $9.23) while maintaining compliance with secondary failure rate constraints.\",\n      \"source_id\": \"ab-test_77\"\n    }\n  ],\n  \"comparisons\": [\n    {\n      \"status\": \"analyzed\",\n      \"comparison_id\": \"ab-test_77\",\n      \"arms\": [\n        \"arm_01 (ad_46)\",\n        \"arm_02 (ad_158)\"\n      ],\n      \"varied\": [\n        \"Added opening line to existing ad copy: 'Start here if you are planning AI factory infrastructure.'\",\n        \"CTA changed from 'Learn more' to 'See Details'\"\n      ],\n      \"held_fixed\": [\n        \"Audience eligibility ('Infrastructure leads planning their first AI factory build')\",\n        \"Platform and placement (Facebook feed)\",\n        \"Delivery dates (2026-03-30)\",\n        \"Media asset\",\n        \"Offer\",\n        \"Original body copy\",\n        \"Total arm spend\"\n      ],\n      \"finding\": \"Arm 2 (ad_158) achieved 162 confirmed downloads at $4.45 cost per outcome versus Arm 1 (ad_46) which achieved 78 confirmed downloads at $9.23 cost per outcome, representing a major improvement in unique confirmed downloads while both met the secondary failed guide delivery rate constraint of <= 8.0%.\"\n    }\n  ],\n  \"evidence_refs\": [\n    {\n      \"source_id\": \"delivery_584\",\n      \"detail\": \"Delivery metrics for ad_46 in scope_167 on 2026-03-30 ($720.12 spend, 2110 clicks).\"\n    },\n    {\n      \"source_id\": \"delivery_585\",\n      \"detail\": \"Delivery metrics for ad_158 in scope_167 on 2026-03-30 ($720.12 spend, 2182 clicks).\"\n    },\n    {\n      \"source_id\": \"outcome-report_1224\",\n      \"detail\": \"78 confirmed unique confirmed AI factory guide downloads for ad_46.\"\n    },\n    {\n      \"source_id\": \"outcome-report_1226\",\n      \"detail\": \"162 confirmed unique confirmed AI factory guide downloads for ad_158.\"\n    },\n    {\n      \"source_id\": \"secondary-report_675\",\n      \"detail\": \"failed_guide_delivery_rate numerator 36, denominator 504 (7.14%) for ad_46.\"\n    },\n    {\n      \"source_id\": \"secondary-report_676\",\n      \"detail\": \"failed_guide_delivery_rate numerator 48, denominator 672 (7.14%) for ad_158.\"\n    },\n    {\n      \"source_id\": \"ab-test_77\",\n      \"detail\": \"A/B test comparison record ab-test_77 establishing the performance difference between arm_01 and arm_02.\"\n    }\n  ],\n  \"rationale\": \"We evaluated all eligible client ads and scopes for campaign_10 under the request constraints (as_of 2026-08-22, budget $120.00, primary objective cost_per_outcome, success event unique_confirmed_ai_factory_guide_download, secondary constraint failed_guide_delivery_rate <= 8.0%). Scope scope_167 (Northeast, US, Facebook feed) is the sole eligible scope with a max spend of $120.00. Within scope_167, historical A/B test ab-test_77 compared control ad_46 ('Learn more', standard copy) against treatment ad_158 ('See Details', added opening line). Ad_158 delivered 162 confirmed downloads at $4.45 per outcome with a 7.14% failed delivery rate, outperforming ad_46 ($9.23 per outcome, 78 confirmed downloads, 7.14% failed delivery rate). Both ads complied with the secondary constraint. Therefore, we allocate the full $120.00 budget to winning variant ad_158 in scope_167, leaving $0.00 unallocated.\"\n}"
+        }
+      ]
+    },
+    "model_switches": [],
+    "attempt_count": 1,
+    "prior_attempts": []
+  }
+}
